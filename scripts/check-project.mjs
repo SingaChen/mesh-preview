@@ -138,6 +138,7 @@ import {
   parseLineSegments,
   parseStripeResource,
   parseVertexColoredTriangles,
+  seamHighlightPositions,
   separateStripePieces,
   srgbChannelToLinear,
   stripeStatusUsable,
@@ -1833,6 +1834,7 @@ async function assertOpenBoundaryStripes() {
       app.includes("cylinder_00_stripe_texture.txt?url") &&
       app.includes("cylinder_00_isolines.txt?url") &&
       app.includes("cylinder_00_mesh.txt?url") &&
+      app.includes("cylinder_00_seams.json?url") &&
       !app.includes("cylinder_01_") &&
       !app.includes("cylinder_03_") &&
       !app.includes("缺少四边界条纹") &&
@@ -1926,6 +1928,17 @@ async function assertOpenBoundaryStripes() {
     },
   );
   assert(joined === payload, "a server that ignores Range is read once as the whole file");
+  const seams = JSON.parse(readFileSync(join(dir, "cylinder_00_seams.json"), "utf8"));
+  const nearSeam = (a, b) => a.length === b.length && a.every((v, i) => Math.abs(v - b[i]) < 1e-5);
+  assert(seams.piece === "cylinder_00" && !seams.upper && !seams.lower, "seam file is the body cut only");
+  assert(seams.left.length === 127 && seams.right.length === 126, "left and right chains keep the field lengths");
+  assert(nearSeam(seams.left[0], [-9.38696, -15.977064, -0.000001]), "left seam starts at the official corner");
+  assert(nearSeam(seams.left.at(-1), [-15.280096, 0.004967, 57.484481]), "left seam ends at the other official corner");
+  assert(nearSeam(seams.right[0], [-9.38696, -15.977064, -0.000001]) && nearSeam(seams.right.at(-1), [-15.280096, 0.004967, 57.484481]), "right seam uses the other bank of the same cut");
+  const highlight = seamHighlightPositions(seams, 1);
+  assert(highlight.length === ((seams.left.length - 1) + (seams.right.length - 1)) * 18, "the highlight draws both cut chains and does not add a bridge");
+  const ignoredRim = seamHighlightPositions({ left: seams.left, upper: [[0, 0, 0], [9, 9, 9]], lower: [[1, 1, 1], [2, 2, 2]] }, 1);
+  assert(ignoredRim.length === (seams.left.length - 1) * 18, "upper and lower rims are not highlighted");
 }
 
 await assertOpenBoundaryStripes();

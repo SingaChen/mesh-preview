@@ -1,5 +1,9 @@
 # 开发日志
 
+## 2026-11-30 — 身体预览标出左右切缝
+
+`?sheet=bunny-exp-open-boundary-stripes` 在条纹纹理和零等值线上都画出 `cylinder_00` 的左右切缝。折线来自已经提交的 `cylinder_00_field.npz` 里 `orient_boundaries_by_upper_lower` 之后的 `left.npy` 和 `right.npy`，没有重切，也没有把上下缘当成切缝。仍只画身体。分段读取和 Service Worker 例外保持不变。官方 Bunny 没有改。
+
 ## 2026-11-30 — 手机上的身体条纹不再报缺少
 
 `?sheet=bunny-exp-open-boundary-stripes` 把 51MB 的 `cylinder_00_stripe_texture.obj` 一次 `fetch`。文件在桌面返回 200，但 `response.ok` 只认 200–299；手机上这一次大请求会失败，状态列就写成 `缺少四边界条纹`。身体和等值线还没开始载，所以画面是空的。
