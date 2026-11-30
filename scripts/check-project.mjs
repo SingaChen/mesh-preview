@@ -1482,12 +1482,12 @@ function assertSideNeumannSwallow() {
   const page = readFileSync(join(root, "index.html"), "utf8");
   const app = readFileSync(join(root, "src", "main.js"), "utf8");
   assert(
-    page.includes('id="load-bunny-exp-side-neumann-swallow"') &&
-      page.includes("Exp: Side-Neumann swallow") &&
-      page.indexOf('id="load-bunny-exp-side-neumann-swallow"') > page.indexOf('id="load-bunny-corridor-field-swallow"') &&
-      page.indexOf('id="load-bunny-corridor-field-swallow"') > page.indexOf('id="load-faces-ring0"') &&
-      /id="load-faces-ring0"[^>]*>Bunny<\/button>/.test(page),
-    "Open menu keeps official Bunny and the corridor sheet, and adds Side-Neumann after them",
+    !page.includes('id="load-bunny-exp-side-neumann-swallow"') &&
+      !page.includes('id="load-bunny-corridor-field-swallow"') &&
+      /id="load-faces-ring0"[^>]*>Bunny<\/button>/.test(page) &&
+      page.includes('id="load-dense-bunny-4split"') &&
+      page.includes('id="load-dense-bunny-le"'),
+    "Open menu keeps official Bunny and Dense Bunny; Side-Neumann and corridor swallow stay off the menu",
   );
   assert(
     app.includes('const BUNNY_SIDE_NEUMANN_SHEET = "bunny-exp-side-neumann-swallow"') &&
@@ -1600,13 +1600,11 @@ function assertSideNeumannUniformSwallow() {
   const page = readFileSync(join(root, "index.html"), "utf8");
   const app = readFileSync(join(root, "src", "main.js"), "utf8");
   assert(
-    page.includes('id="load-bunny-exp-side-neumann-uniform-swallow"') &&
-      page.includes("Exp: Side-Neumann one-pass swallow") &&
-      page.includes('id="load-bunny-exp-side-neumann-swallow"') &&
-      page.indexOf('id="load-bunny-exp-side-neumann-uniform-swallow"') > page.indexOf('id="load-bunny-exp-side-neumann-swallow"') &&
-      page.indexOf('id="load-bunny-exp-side-neumann-swallow"') > page.indexOf('id="load-bunny-corridor-field-swallow"') &&
+    !page.includes('id="load-bunny-exp-side-neumann-uniform-swallow"') &&
+      !page.includes('id="load-bunny-exp-side-neumann-swallow"') &&
+      !page.includes('id="load-bunny-corridor-field-swallow"') &&
       /id="load-faces-ring0"[^>]*>Bunny<\/button>/.test(page),
-    "Open menu keeps Bunny, the corridor sheet, and the earlier Side-Neumann item, then adds one-pass",
+    "Open menu keeps Bunny and leaves the one-pass swallow off the menu",
   );
   assert(
     app.includes('const BUNNY_SIDE_NEUMANN_UNIFORM_SHEET = "bunny-exp-side-neumann-uniform-swallow"') &&
@@ -1727,13 +1725,14 @@ function assertSideNeumannWeightedSwallow() {
   const page = readFileSync(join(root, "index.html"), "utf8");
   const app = readFileSync(join(root, "src", "main.js"), "utf8");
   assert(
-    page.includes('id="load-bunny-exp-side-neumann-weighted-swallow"') &&
-      page.includes("Exp: Side-Neumann σ-weighted swallow") &&
-      page.indexOf('id="load-bunny-exp-side-neumann-weighted-swallow"') > page.indexOf('id="load-bunny-exp-side-neumann-uniform-swallow"') &&
-      page.indexOf('id="load-bunny-exp-side-neumann-uniform-swallow"') > page.indexOf('id="load-bunny-exp-side-neumann-swallow"') &&
-      page.indexOf('id="load-bunny-exp-side-neumann-swallow"') > page.indexOf('id="load-bunny-corridor-field-swallow"') &&
-      /id="load-faces-ring0"[^>]*>Bunny<\/button>/.test(page),
-    "Open menu keeps Bunny and the earlier experiment sheets, then adds σ-weighted swallow",
+    !page.includes('id="load-bunny-exp-side-neumann-weighted-swallow"') &&
+      !page.includes('id="load-bunny-exp-side-neumann-uniform-swallow"') &&
+      !page.includes('id="load-bunny-exp-side-neumann-swallow"') &&
+      !page.includes('id="load-bunny-corridor-field-swallow"') &&
+      /id="load-faces-ring0"[^>]*>Bunny<\/button>/.test(page) &&
+      page.includes('id="load-dense-bunny-4split"') &&
+      page.includes('id="load-dense-bunny-le"'),
+    "Open menu keeps Bunny and Dense Bunny and leaves every swallow sheet off the menu",
   );
   assert(
     app.includes('const BUNNY_SIDE_NEUMANN_WEIGHTED_SHEET = "bunny-exp-side-neumann-weighted-swallow"') &&
@@ -1875,9 +1874,21 @@ function assertPromotedRowSchedule() {
   const app = readFileSync(join(root, "src/main.js"), "utf8");
   assert(!page.includes("实验（新时序）"), "Open menu no longer lists a 新时序 experiment");
   assert(/id="load-faces-ring0"[^>]*>Bunny<\/button>/.test(page), "Bunny stays the official menu entry");
-  assert(page.includes('id="load-bunny-corridor-field-swallow"'), "corridor sheet stays in the menu");
-  assert(page.includes('id="load-bunny-exp-side-neumann-swallow"'), "Side-Neumann sheet stays in the menu");
+  assert(!page.includes('id="load-bunny-corridor-field-swallow"'), "corridor swallow stays off the menu");
+  assert(!page.includes('id="load-bunny-exp-side-neumann-swallow"'), "Side-Neumann swallow stays off the menu");
+  assert(!page.includes('id="load-bunny-exp-side-neumann-uniform-swallow"'), "one-pass swallow stays off the menu");
+  assert(!page.includes('id="load-bunny-exp-side-neumann-weighted-swallow"'), "σ-weighted swallow stays off the menu");
   assert(page.includes('id="load-dense-bunny-4split"') && page.includes('id="load-dense-bunny-le"'), "Dense Bunny sheets stay in the menu");
+  const swallowLog = readFileSync(join(root, "docs/dev-log.md"), "utf8");
+  for (const id of [
+    "bunny-corridor-field-swallow",
+    "bunny-exp-side-neumann-swallow",
+    "bunny-exp-side-neumann-uniform-swallow",
+    "bunny-exp-side-neumann-weighted-swallow",
+  ]) {
+    assert(swallowLog.includes(`?sheet=${id}`), `${id} hidden query is documented`);
+    assert(swallowLog.includes(`experiments/${id}/`), `${id} archive path is documented`);
+  }
   assert(app.includes("canonicalSheetId") && app.includes("loadLegacySchedule") && app.includes("applyNewSchedule"), "official sheets promote the new schedule and keep a legacy loader");
   assert(app.includes('output.knitCode = "exp-knitcode.json"') && app.includes("exp-readable-map.xls"), "official preview points at the reviewed new-schedule tables");
   assert(!app.includes("不是官方床图"), "promoted sheets do not keep the experiment bed caption");
@@ -4865,12 +4876,12 @@ assertDenseCylinderSample({
     }
     assert(y0 >= meshY0 - 1e-3 && y1 <= meshY1 + 1e-3, "corridor columns sit on the smoothed cut");
     assert(
-      html.includes('id="load-bunny-corridor-field-swallow"') &&
-        html.includes("Bunny 走廊抽列（实验）") &&
-        html.includes("实验走廊抽列预览，不是官方 Bunny") &&
-        html.indexOf('id="load-bunny-corridor-field-swallow"') > html.indexOf('id="load-faces-ring0"') &&
-        /id="load-faces-ring0"[^>]*>Bunny<\/button>/.test(html),
-      "Open menu keeps official Bunny and adds the corridor experiment",
+      !html.includes('id="load-bunny-corridor-field-swallow"') &&
+        !html.includes("Bunny 走廊抽列（实验）") &&
+        /id="load-faces-ring0"[^>]*>Bunny<\/button>/.test(html) &&
+        html.includes('id="load-dense-bunny-4split"') &&
+        html.includes('id="load-dense-bunny-le"'),
+      "Open menu keeps official Bunny and Dense Bunny and leaves the corridor experiment off the menu",
     );
     assert(
       mainSrc.includes('const BUNNY_CORRIDOR_SHEET = "bunny-corridor-field-swallow"') &&

@@ -134,6 +134,8 @@ const knitDatBtn = document.querySelector("#knit-dat");
 const openFolderBtn = document.querySelector("#open-folder");
 const openFilesBtn = document.querySelector("#open-files");
 const facesRing0Btn = document.querySelector("#load-faces-ring0");
+// Delisted from the Open menu on 2026-11-30. The four ids below still load
+// from ?sheet= and are not menu items. Files stay in experiments/. See docs/dev-log.md.
 const BUNNY_CORRIDOR_SHEET = "bunny-corridor-field-swallow";
 const BUNNY_CORRIDOR_LABEL = "Bunny 走廊抽列（实验）";
 const BUNNY_CORRIDOR_MENU_TITLE = "实验走廊抽列预览，不是官方 Bunny";
