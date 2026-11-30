@@ -1,0 +1,15 @@
+{
+  "field_energy": 0.2388059757910445,
+  "field_residual": 5.478475358467051e-15,
+  "corners_used_seam_normal": 4,
+  "stripe_eigenvalue": 0.00543302743314408,
+  "branch_nonzero": 2,
+  "crest_spacing": [
+    2.000957503606335,
+    2.000083392725802,
+    2.0001380286074983,
+    2.0011731579300207
+  ],
+  "unitW": 2.0,
+  "cycles_per_length": 0.5
+}

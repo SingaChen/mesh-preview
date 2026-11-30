@@ -6,6 +6,7 @@ import { stitchesVisibleForSliders } from "./range.js";
 import { aspectFromSize, displayedSize, needsViewportSync } from "./viewport.js";
 import { defaultBaseLayers, isBaseHidden, normalizeBaseLayers } from "./display.js";
 import { KNIT_BED_RGB } from "./excel-map.js";
+import { linearizeSrgbColors } from "./stripe-field.js";
 
 const YARN = 0xe8d5c4;
 const OVERLAY = 0x5eead4;
@@ -71,6 +72,11 @@ export class MeshViewer {
     this.selectedOverlay = null;
     this.trailLines = null;
     this.colsGroup = null;
+    this.stripeGroup = null;
+    this._stripeMode = "texture";
+    this._stripeTextureMeshes = [];
+    this._stripeBodyMeshes = [];
+    this._stripeLines = [];
     this._stitchState = null;
     this._selectedStitch = null;
     this._colsState = null;
@@ -606,6 +612,7 @@ export class MeshViewer {
     if (this.overlay && this.overlay.visible) box.expandByObject(this.overlay);
     if (this.stitchMesh && this.stitchMesh.visible) box.expandByObject(this.stitchMesh);
     if (this.colsGroup && this.colsGroup.visible) box.expandByObject(this.colsGroup);
+    if (this.stripeGroup) box.expandByObject(this.stripeGroup);
     if (box.isEmpty()) return;
 
     const sphere = new THREE.Sphere();
@@ -700,7 +707,106 @@ export class MeshViewer {
     });
   }
 
+  stripeMode() {
+    return this.stripeGroup ? this._stripeMode : "texture";
+  }
+
+  /**
+   * Draw each cut piece as its own mesh. Texture and isolines share coordinates
+   * but are not welded, so stripes stop at the cut between body and ears.
+   */
+  setStripePieces(pieces) {
+    this.clearMeshes();
+    const textureMat = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      vertexColors: true,
+      roughness: 0.84,
+      metalness: 0,
+      side: THREE.DoubleSide,
+    });
+    const bodyMat = new THREE.MeshStandardMaterial({
+      color: 0xc9c0b4,
+      roughness: 0.78,
+      metalness: 0,
+      side: THREE.DoubleSide,
+      polygonOffset: true,
+      polygonOffsetFactor: 1,
+      polygonOffsetUnits: 1,
+    });
+    const lineMat = new THREE.LineBasicMaterial({
+      color: 0x161616,
+      polygonOffset: true,
+      polygonOffsetFactor: -2,
+      polygonOffsetUnits: -2,
+    });
+    const group = new THREE.Group();
+    group.name = "open-boundary-stripes";
+    this.stripeGroup = group;
+    this._stripeTextureMeshes = [];
+    this._stripeBodyMeshes = [];
+    this._stripeLines = [];
+    this.root.add(group);
+    try {
+      for (const piece of pieces || []) {
+        if (!piece?.texture?.triangleCount || !piece?.body?.triangleCount) {
+          throw new Error(`条纹网格不完整 / Incomplete stripe piece ${piece?.name || ""}`);
+        }
+        const tex = new THREE.Mesh(coloredMeshGeometry(piece.texture), textureMat);
+        tex.name = `${piece.name}-texture`;
+        this._stripeTextureMeshes.push(tex);
+        group.add(tex);
+        const body = new THREE.Mesh(plainMeshGeometry(piece.body), bodyMat);
+        body.name = `${piece.name}-body`;
+        this._stripeBodyMeshes.push(body);
+        group.add(body);
+        const lines = new THREE.LineSegments(segmentGeometry(piece.isolines), lineMat);
+        lines.name = `${piece.name}-isolines`;
+        this._stripeLines.push(lines);
+        group.add(lines);
+      }
+      if (!this._stripeTextureMeshes.length) {
+        throw new Error("没有四边界条纹 / No four-boundary stripe pieces");
+      }
+      this._stripeMode = "texture";
+      this._applyStripeMode();
+    } catch (err) {
+      this._disposeStripeGroup();
+      throw err;
+    }
+  }
+
+  setStripeMode(mode) {
+    if (!this.stripeGroup) return;
+    this._stripeMode = mode === "isolines" ? "isolines" : "texture";
+    this._applyStripeMode();
+  }
+
+  _applyStripeMode() {
+    const texture = this._stripeMode !== "isolines";
+    for (const mesh of this._stripeTextureMeshes) mesh.visible = texture;
+    for (const mesh of this._stripeBodyMeshes) mesh.visible = !texture;
+    for (const line of this._stripeLines) line.visible = !texture;
+  }
+
+  _disposeStripeGroup() {
+    const group = this.stripeGroup;
+    if (!group) return;
+    this.root.remove(group);
+    const materials = new Set();
+    group.traverse((child) => {
+      child.geometry?.dispose();
+      if (child.material) materials.add(child.material);
+    });
+    for (const material of materials) material.dispose();
+    this.stripeGroup = null;
+    this._stripeMode = "texture";
+    this._stripeTextureMeshes = [];
+    this._stripeBodyMeshes = [];
+    this._stripeLines = [];
+  }
+
   clearMeshes() {
+    this._disposeStripeGroup();
     this._clearSelectedOverlay();
     this._selectedStitch = null;
     for (const child of [...this.root.children]) {
@@ -734,6 +840,32 @@ export class MeshViewer {
     this.controls.dispose();
     this.renderer.dispose();
   }
+}
+
+function coloredMeshGeometry(parsed) {
+  const geom = new THREE.BufferGeometry();
+  geom.setAttribute("position", new THREE.BufferAttribute(parsed.positions, 3));
+  geom.setAttribute("color", new THREE.BufferAttribute(linearizeSrgbColors(parsed.colors), 3));
+  geom.setIndex(new THREE.BufferAttribute(parsed.indices, 1));
+  geom.computeVertexNormals();
+  geom.computeBoundingSphere();
+  return geom;
+}
+
+function plainMeshGeometry(parsed) {
+  const geom = new THREE.BufferGeometry();
+  geom.setAttribute("position", new THREE.BufferAttribute(parsed.positions, 3));
+  geom.setIndex(new THREE.BufferAttribute(parsed.indices, 1));
+  geom.computeVertexNormals();
+  geom.computeBoundingSphere();
+  return geom;
+}
+
+function segmentGeometry(parsed) {
+  const geom = new THREE.BufferGeometry();
+  const positions = parsed?.positions || new Float32Array();
+  geom.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+  return geom;
 }
 
 function paintStitchColor(color, bed, stitch, dim, columns, highlightCol) {

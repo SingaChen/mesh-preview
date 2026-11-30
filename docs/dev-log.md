@@ -1,5 +1,28 @@
 # 开发日志
 
+## 2026-11-30 — 四边界条纹实验预览
+
+官方 Bunny 仍是 `?sheet=faces-ring0`，菜单里每个模型仍只有一条官方项。新增的是实验预览，不是抽列。
+
+- 菜单：`Bunny 四边界条纹（实验）`
+- sheet id：`bunny-exp-open-boundary-stripes`
+- 地址：`?sheet=bunny-exp-open-boundary-stripes`
+- 目录：`experiments/bunny-exp-open-boundary-stripes/`
+
+这是官方切开片（`cylinder_00` 身体、`cylinder_01` 与 `cylinder_03` 耳朵）上的四边界约束最平滑 2-RoSy 方向场，再加上条纹纹理和零等值线。左右缝把 2-RoSy 锁在边界法向，上下缘锁在边界切向，直角角落退回缝的法向。方向场不是官方左右 mean-value 调和切向梯度。频率是 `1/unitW = 0.5`，`unitW = 2`。身体分支面 8，两只耳朵各 3。三片网格分开画，条纹不跨切口接上。
+
+没有跑 `extractColumns`。官方 Stripe Pattern 抽列、官方列、官方床、编织码和官方 Bunny 表都没有改。吞噬法四项仍不在打开菜单上，隐藏 `?sheet=` 仍可打开。
+
+来源是 SingaLab 草稿 PR #58，分支 `cursor/knoeppel-raw-stripes-3306` 的 `output/Bunny/knoeppel_raw_stripes_open_boundary_field/`。不要合并 #58，也不要改写 `knoeppel_raw_stripes/` 或 `knoeppel_raw_stripes_geometry_central/`。
+
+SHA256：
+
+- `cylinder_00_field.npz` `8be5e67a2d2deb0047d724157b4ccb69746a91f0578e223f178dbb1fb80c4d71`
+- `render_body_three_quarter_texture.png` `f2e356eaa821c4b05863b0e43e1d433a94941ca9d4495b726873b9f7b906dba8`
+- `render_ears_texture.png` `03b81083979a9fcdb77e1865d2644906653902aecf0e7b1cea5bd56516f5a4b7`
+- `render_waist_isolines.png` `b732dfa8ae751f08dc87615b3fc0028b5fc8c85ae6a070d936205540910a53ea`
+- `README.md` `77b59ca2e996e2648766ca42788847100564026867c54d37527d486428f70883`
+
 ## 2026-11-30 — 吞噬法抽列实验退出菜单
 
 Singa 决定演示和论文只保留官方 Stripe Pattern。下面四项是吞噬法（field-swallow / corridor-swallow / Side-Neumann swallow）抽列实验，已从打开菜单拿掉。列折线、类型、顺序、summary 和预览用的切开网格都留在原来的 `experiments/` 目录，没有改写、没有重抽。隐藏地址 `?sheet=` 仍然打开它们。官方 Stripe Pattern、官方床、编织码、stitchmesh、制造用 `.dat` / `.k`、默认 `?sheet=faces-ring0`，以及 `public/archive/legacy-official-schedule/` 里的 `legacy-*` 都没有动。Dense Bunny 4split 和 Dense Bunny LE 仍在菜单上；LE 说明里的「吞噬后」是 `regular_le` 抽列，不是这次下架的实验。

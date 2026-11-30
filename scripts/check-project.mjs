@@ -131,6 +131,13 @@ import {
   canonicalSheetId,
   scheduleBaseName,
 } from "../src/row-schedule-catalog.js";
+import {
+  linearizeSrgbColors,
+  parseLineSegments,
+  parseVertexColoredTriangles,
+  separateStripePieces,
+  srgbChannelToLinear,
+} from "../src/stripe-field.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const sampleDir = join(root, "public", "sample");
@@ -1751,6 +1758,114 @@ function assertSideNeumannWeightedSwallow() {
 }
 
 assertSideNeumannWeightedSwallow();
+
+function assertOpenBoundaryStripes() {
+  const dir = join(root, "experiments/bunny-exp-open-boundary-stripes");
+  const shaFile = (name) => createHash("sha256").update(readFileSync(join(dir, name))).digest("hex");
+  assert(
+    shaFile("cylinder_00_field.npz") === "8be5e67a2d2deb0047d724157b4ccb69746a91f0578e223f178dbb1fb80c4d71",
+    "four-boundary body field matches SingaLab",
+  );
+  assert(
+    shaFile("render_body_three_quarter_texture.png") === "f2e356eaa821c4b05863b0e43e1d433a94941ca9d4495b726873b9f7b906dba8",
+    "four-boundary body texture render matches SingaLab",
+  );
+  assert(
+    shaFile("render_ears_texture.png") === "03b81083979a9fcdb77e1865d2644906653902aecf0e7b1cea5bd56516f5a4b7",
+    "four-boundary ears texture render matches SingaLab",
+  );
+  assert(
+    shaFile("render_waist_isolines.png") === "b732dfa8ae751f08dc87615b3fc0028b5fc8c85ae6a070d936205540910a53ea",
+    "four-boundary waist isolines render matches SingaLab",
+  );
+  assert(
+    shaFile("README.md") === "77b59ca2e996e2648766ca42788847100564026867c54d37527d486428f70883",
+    "four-boundary README matches SingaLab",
+  );
+  const sums = readFileSync(join(dir, "SHA256SUMS.txt"), "utf8");
+  for (const line of sums.split(/\n/)) {
+    const match = line.match(/^([0-9a-f]{64})  (\S+)$/);
+    if (!match) continue;
+    assert(shaFile(match[2]) === match[1], `${match[2]} stays the fetched four-boundary file`);
+  }
+  const pieces = JSON.parse(readFileSync(join(dir, "pieces.json"), "utf8"));
+  assert(
+    pieces.map((piece) => `${piece.name}:${piece.branch_nonzero}`).join(",") === "cylinder_00:8,cylinder_01:3,cylinder_03:3",
+    "four-boundary preview keeps the 8/3/3 branch counts, not the harmonic-field run",
+  );
+  assert(datForSheet("bunny-exp-open-boundary-stripes") == null, "four-boundary stripe sheet has no dat export");
+  assert(canonicalSheetId("bunny-exp-open-boundary-stripes") === "bunny-exp-open-boundary-stripes", "four-boundary sheet does not canonicalize onto official Bunny");
+  assert(!existsSync(join(sampleDir, "bunny-exp-open-boundary-stripes")), "four-boundary assets stay out of public/sample");
+  const page = readFileSync(join(root, "index.html"), "utf8");
+  const app = readFileSync(join(root, "src", "main.js"), "utf8");
+  assert(
+    page.includes('id="load-bunny-exp-open-boundary-stripes"') &&
+      page.includes("Bunny 四边界条纹（实验）") &&
+      /id="load-faces-ring0"[^>]*>Bunny<\/button>/.test(page) &&
+      !page.includes('id="load-bunny-corridor-field-swallow"') &&
+      !page.includes('id="load-bunny-exp-side-neumann-swallow"') &&
+      !page.includes('id="load-bunny-exp-side-neumann-uniform-swallow"') &&
+      !page.includes('id="load-bunny-exp-side-neumann-weighted-swallow"') &&
+      page.indexOf('id="load-dense-bunny-4split"') > page.indexOf('id="load-faces-ring0"'),
+    "Open menu adds the four-boundary stripe experiment and leaves swallow sheets off",
+  );
+  const start = app.indexOf("async function loadBunnyOpenBoundaryStripes");
+  const end = app.indexOf("\nasync function loadSample", start);
+  const fn = app.slice(start, end);
+  assert(
+    start > 0 &&
+      end > start &&
+      app.includes('const BUNNY_OPEN_BOUNDARY_STRIPE_SHEET = "bunny-exp-open-boundary-stripes"') &&
+      app.includes("cylinder_00_stripe_texture.obj?url") &&
+      app.includes("cylinder_01_stripe_texture.obj?url") &&
+      app.includes("cylinder_03_stripe_texture.obj?url") &&
+      app.includes("cylinder_00_isolines.obj?url") &&
+      app.includes("cylinder_01_mesh.obj?url") &&
+      app.includes("cylinder_03_mesh.obj?url") &&
+      app.includes("isBunnyOpenBoundaryStripeSheet(sheetQuery())") &&
+      app.includes('if (!sheetQuery()) setSheetQuery("faces-ring0")') &&
+      fn.includes("separateStripePieces") &&
+      fn.includes("setStripePieces") &&
+      !fn.includes("parseExtractColumns") &&
+      !fn.includes("columns_polyline") &&
+      !fn.includes("extractColumns"),
+    "four-boundary sheet loads its own pieces and does not extract columns",
+  );
+  const toy = separateStripePieces([
+    {
+      name: "cylinder_00",
+      textureText: "v 0 0 0 0.1 0.09 0.14\nv 1 0 0 0.96 0.93 0.86\nv 0 1 0 0.1 0.09 0.14\nf 1 2 3\n",
+      bodyText: "v 0 0 0\nv 2 0 0\nv 0 2 0\nf 1 2 3\n",
+      isolineText: "v 0 0 0\nv 1 0 0\nl 1 2\n",
+    },
+    {
+      name: "cylinder_01",
+      textureText: "v 9 9 9 0.2 0.2 0.2\nv 10 9 9 0.8 0.8 0.8\nv 9 10 9 0.2 0.2 0.2\nf 1 2 3\n",
+      bodyText: "v 9 9 9\nv 11 9 9\nv 9 11 9\nf 1 2 3\n",
+      isolineText: "v 9 9 9\nv 10 9 9\nv 10 10 9\nl 1 2\nl 2 3\n",
+    },
+  ]);
+  assert(toy.length === 2 && toy[0].name === "cylinder_00" && toy[1].name === "cylinder_01", "stripe pieces stay separate records");
+  const near = (a, b) => Math.abs(a - b) < 1e-5;
+  assert(toy[0].texture.vertexCount === 3 && toy[0].texture.triangleCount === 1 && toy[0].texture.colored, "body texture keeps its own triangle and colors");
+  assert(near(toy[0].texture.colors[0], 0.1) && near(toy[0].texture.colors[3], 0.96) && toy[0].texture.positions[3] === 1, "texture colors stay the file RGB");
+  assert(toy[1].texture.positions[0] === 9 && toy[0].texture.positions[0] === 0, "ear vertices are not copied onto the body");
+  assert(toy[0].isolines.segmentCount === 1 && toy[1].isolines.segmentCount === 2, "isolines stay on the piece that owned the lines");
+  assert(near(toy[0].body.colors[0], 0.72) && toy[0].body.colored === false, "an uncolored body mesh is not given stripe colors");
+  const quad = parseVertexColoredTriangles("v 0 0 0 1 0 0\nv 1 0 0 0 1 0\nv 1 1 0 0 0 1\nv 0 1 0 1 1 0\nf 1 2 3 4\n");
+  assert(quad.triangleCount === 2 && quad.indices[0] === 0 && quad.indices[5] === 3, "a quad face fans into two triangles inside one piece");
+  const lines = parseLineSegments("# note\n\nv 0 0 0\nv 1 0 0\nv 1 1 0\nl 1 2 3\n");
+  assert(
+    lines.segmentCount === 2 && lines.positions[0] === 0 && lines.positions[6] === 1 && lines.positions[10] === 1,
+    "a polyline becomes segments without dropping the comment",
+  );
+  assert(srgbChannelToLinear(0) === 0 && srgbChannelToLinear(1) === 1 && srgbChannelToLinear(0.1) < 0.1, "stripe RGB converts toward linear for WebGL");
+  const linear = linearizeSrgbColors(toy[0].texture.colors);
+  assert(linear[0] < toy[0].texture.colors[0] && linear.length === toy[0].texture.colors.length, "linear colors are a copy");
+  assert(near(toy[0].texture.colors[0], 0.1), "linearizing does not rewrite the parsed piece");
+}
+
+assertOpenBoundaryStripes();
 
 function assertExperimentOperationTables() {
   const sheets = [
