@@ -24,10 +24,27 @@ function shouldBypassHttpCache(request, url) {
   return !isHashedAsset(url);
 }
 
+/** Body stripe geometry is fetched in ranges. Caching or cloning the 51MB body fails phones. */
+function isDirectStripeGeometry(url) {
+  const path = url.pathname;
+  return (
+    path.includes("cylinder_00_stripe_texture") ||
+    path.includes("cylinder_00_mesh") ||
+    path.includes("cylinder_00_isolines")
+  );
+}
+
+function shouldStoreResponse(response) {
+  if (!response || response.ok !== true || response.status === 206) return false;
+  const len = Number(response.headers?.get?.("content-length") || "0");
+  if (Number.isFinite(len) && len > 2 * 1024 * 1024) return false;
+  return true;
+}
+
 async function networkFirst(request, cache, { bypassHttpCache }) {
   try {
     const fresh = await fetch(bypassHttpCache ? new Request(request, { cache: "reload" }) : request);
-    if (fresh.ok) cache.put(request, fresh.clone());
+    if (shouldStoreResponse(fresh)) cache.put(request, fresh.clone());
     return fresh;
   } catch (err) {
     const cached = await cache.match(request);
@@ -40,7 +57,7 @@ async function cacheFirstHashed(request, cache) {
   const cached = await cache.match(request);
   if (cached) return cached;
   const fresh = await fetch(request);
-  if (fresh.ok) cache.put(request, fresh.clone());
+  if (shouldStoreResponse(fresh)) cache.put(request, fresh.clone());
   return fresh;
 }
 
@@ -69,6 +86,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.endsWith("/sw.js")) return;
+  if (isDirectStripeGeometry(url)) return;
 
   event.respondWith(
     caches.open(CACHE).then((cache) => {

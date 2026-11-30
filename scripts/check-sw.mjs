@@ -72,6 +72,30 @@ assert(
   !policy.shouldBypassHttpCache({ mode: "cors", destination: "script" }, hashedJs),
   "hashed assets may use cache-first without HTTP reload",
 );
+assert(typeof policy.shouldStoreResponse === "function", "SW can decide which responses are safe to cache");
+assert(typeof policy.isDirectStripeGeometry === "function", "SW can let stripe geometry skip the cache");
+assert(
+  !policy.shouldStoreResponse({
+    ok: true,
+    status: 200,
+    headers: { get: () => String(51 * 1024 * 1024) },
+  }),
+  "the 51MB stripe texture must not be cloned into Cache Storage",
+);
+assert(
+  !policy.shouldStoreResponse({ ok: true, status: 206, headers: { get: () => "201" } }),
+  "a 206 range slice must not be stored as the whole file",
+);
+assert(
+  policy.shouldStoreResponse({ ok: true, status: 200, headers: { get: () => "1200" } }),
+  "a small successful response may still be cached",
+);
+const stripeUrl = new URL("/mesh-preview/assets/cylinder_00_stripe_texture-DaIqK3uw.txt", origin);
+assert(policy.isDirectStripeGeometry(stripeUrl), "stripe texture requests bypass the service worker");
+assert(
+  !policy.isDirectStripeGeometry(sampleObj),
+  "sample objs stay on the network-first path",
+);
 
 const current = "mesh-preview-v2-deadbeef";
 const leftover = ["mesh-preview-v1", current, "mesh-preview-v2-oldhash", "unrelated-cache"].filter(

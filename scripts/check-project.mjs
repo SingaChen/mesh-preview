@@ -132,11 +132,15 @@ import {
   scheduleBaseName,
 } from "../src/row-schedule-catalog.js";
 import {
+  contentRangeTotal,
+  forEachStripeTextChunk,
   linearizeSrgbColors,
   parseLineSegments,
+  parseStripeResource,
   parseVertexColoredTriangles,
   separateStripePieces,
   srgbChannelToLinear,
+  stripeStatusUsable,
 } from "../src/stripe-field.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -1759,7 +1763,7 @@ function assertSideNeumannWeightedSwallow() {
 
 assertSideNeumannWeightedSwallow();
 
-function assertOpenBoundaryStripes() {
+async function assertOpenBoundaryStripes() {
   const dir = join(root, "experiments/bunny-exp-open-boundary-stripes");
   const shaFile = (name) => createHash("sha256").update(readFileSync(join(dir, name))).digest("hex");
   assert(
@@ -1826,14 +1830,15 @@ function assertOpenBoundaryStripes() {
     start > 0 &&
       end > start &&
       app.includes('const BUNNY_OPEN_BOUNDARY_STRIPE_SHEET = "bunny-exp-open-boundary-stripes"') &&
-      app.includes("cylinder_00_stripe_texture.obj?url") &&
-      app.includes("cylinder_00_isolines.obj?url") &&
-      app.includes("cylinder_00_mesh.obj?url") &&
+      app.includes("cylinder_00_stripe_texture.txt?url") &&
+      app.includes("cylinder_00_isolines.txt?url") &&
+      app.includes("cylinder_00_mesh.txt?url") &&
       !app.includes("cylinder_01_") &&
       !app.includes("cylinder_03_") &&
+      !app.includes("缺少四边界条纹") &&
       app.includes("isBunnyOpenBoundaryStripeSheet(sheetQuery())") &&
       app.includes('if (!sheetQuery()) setSheetQuery("faces-ring0")') &&
-      fn.includes("separateStripePieces") &&
+      fn.includes("parseStripeResource") &&
       fn.includes("setStripePieces") &&
       !fn.includes("parseExtractColumns") &&
       !fn.includes("columns_polyline") &&
@@ -1872,9 +1877,58 @@ function assertOpenBoundaryStripes() {
   const linear = linearizeSrgbColors(toy[0].texture.colors);
   assert(linear[0] < toy[0].texture.colors[0] && linear.length === toy[0].texture.colors.length, "linear colors are a copy");
   assert(near(toy[0].texture.colors[0], 0.1), "linearizing does not rewrite the parsed piece");
+  const payload = "v 0 0 0 0.1 0.09 0.14\nv 1 0 0 0.96 0.93 0.86\nv 0 1 0 0.1 0.09 0.14\nf 1 2 3\n";
+  assert(stripeStatusUsable(200) && stripeStatusUsable(206) && !stripeStatusUsable(0) && !stripeStatusUsable(404), "a phone status 0 is not a usable stripe response");
+  assert(contentRangeTotal("bytes 0-19/40") === 40, "content-range total is the whole file");
+  const fetched = [];
+  const ranged = await parseStripeResource("body.txt", "triangles", {
+    chunkBytes: 20,
+    fetchImpl: async (_url, init) => {
+      const range = init?.headers?.Range || "";
+      fetched.push(range || "FULL");
+      if (!range) return { status: 404, ok: false, headers: { get: () => null }, text: async () => "" };
+      const match = /bytes=(\d+)-(\d+)/.exec(range);
+      const start = Number(match[1]);
+      const end = Number(match[2]);
+      const slice = payload.slice(start, Math.min(payload.length, end + 1));
+      const last = start + slice.length - 1;
+      return {
+        status: 206,
+        ok: true,
+        headers: { get: (name) => (name === "content-range" ? `bytes ${start}-${last}/${payload.length}` : null) },
+        text: async () => slice,
+      };
+    },
+  });
+  const whole = parseVertexColoredTriangles(payload);
+  assert(!fetched.includes("FULL") && fetched.length > 1, "a failed full GET is not required when ranges work");
+  assert(
+    ranged.triangleCount === whole.triangleCount &&
+      ranged.vertexCount === whole.vertexCount &&
+      ranged.colors[0] === whole.colors[0] &&
+      ranged.indices[2] === whole.indices[2],
+    "ranged reads rebuild the same stripe triangles",
+  );
+  let joined = "";
+  await forEachStripeTextChunk(
+    "body.txt",
+    (text) => {
+      joined += text;
+    },
+    {
+      chunkBytes: 20,
+      fetchImpl: async () => ({
+        status: 200,
+        ok: true,
+        headers: { get: () => null },
+        text: async () => payload,
+      }),
+    },
+  );
+  assert(joined === payload, "a server that ignores Range is read once as the whole file");
 }
 
-assertOpenBoundaryStripes();
+await assertOpenBoundaryStripes();
 
 function assertExperimentOperationTables() {
   const sheets = [

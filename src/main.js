@@ -18,10 +18,10 @@ import sideNeumannWeightedSummary from "../experiments/bunny-exp-side-neumann-we
 import sideNeumannWeightedPolylineUrl from "../experiments/bunny-exp-side-neumann-weighted-swallow/columns_polyline.obj?url";
 import sideNeumannWeightedTypeUrl from "../experiments/bunny-exp-side-neumann-weighted-swallow/columns_type.obj?url";
 import sideNeumannWeightedOrderUrl from "../experiments/bunny-exp-side-neumann-weighted-swallow/columns_order.json?url";
-import bodyStripeTexUrl from "../experiments/bunny-exp-open-boundary-stripes/cylinder_00_stripe_texture.obj?url";
-import bodyStripeMeshUrl from "../experiments/bunny-exp-open-boundary-stripes/cylinder_00_mesh.obj?url";
-import bodyStripeIsoUrl from "../experiments/bunny-exp-open-boundary-stripes/cylinder_00_isolines.obj?url";
-import { separateStripePieces } from "./stripe-field.js";
+import bodyStripeTexUrl from "../experiments/bunny-exp-open-boundary-stripes/cylinder_00_stripe_texture.txt?url";
+import bodyStripeMeshUrl from "../experiments/bunny-exp-open-boundary-stripes/cylinder_00_mesh.txt?url";
+import bodyStripeIsoUrl from "../experiments/bunny-exp-open-boundary-stripes/cylinder_00_isolines.txt?url";
+import { parseStripeResource } from "./stripe-field.js";
 import { NEW_SCHEDULE_ASSETS } from "./row-schedule-assets.js";
 import {
   canonicalSheetId,
@@ -1623,12 +1623,6 @@ function syncStripeModeChrome() {
   pressed(stripeIsolinesBtn, isolines);
 }
 
-async function readStripeObj(url, name) {
-  const file = await fetch(url);
-  if (!file.ok) throw new Error(`缺少四边界条纹 / Missing ${name}`);
-  return file.text();
-}
-
 async function loadBunnyOpenBoundaryStripes() {
   if (!isBunnyOpenBoundaryStripeSheet()) setSheetQuery(BUNNY_OPEN_BOUNDARY_STRIPE_SHEET);
   setStatus(`加载 ${BUNNY_OPEN_BOUNDARY_STRIPE_LABEL}…`);
@@ -1639,14 +1633,27 @@ async function loadBunnyOpenBoundaryStripes() {
     const pieces = [];
     for (const [name, , texUrl, meshUrl, isoUrl] of OPEN_BOUNDARY_STRIPE_PIECES) {
       setStatus(`加载 ${BUNNY_OPEN_BOUNDARY_STRIPE_LABEL} · ${name}…`);
-      const textureText = await readStripeObj(texUrl, `${name}_stripe_texture.obj`);
-      const bodyText = await readStripeObj(meshUrl, `${name}_mesh.obj`);
-      const isolineText = await readStripeObj(isoUrl, `${name}_isolines.obj`);
-      pieces.push(separateStripePieces([{ name, textureText, bodyText, isolineText }])[0]);
+      const body = await parseStripeResource(meshUrl, "triangles");
+      const isolines = await parseStripeResource(isoUrl, "segments");
+      let texture = null;
+      try {
+        texture = await parseStripeResource(texUrl, "triangles");
+      } catch {
+        texture = null;
+      }
+      const showTexture = Boolean(texture?.triangleCount);
+      pieces.push({
+        name,
+        texture: showTexture ? texture : body,
+        body,
+        isolines,
+        showTexture,
+      });
     }
     baseLayers = defaultBaseLayers();
     viewer.setBaseLayers(baseLayers);
     viewer.setStripePieces(pieces);
+    if (pieces.some((piece) => piece.showTexture === false)) viewer.setStripeMode("isolines");
     syncViewportAfterLayout(() => viewer.fitToView());
     project = {
       name: BUNNY_OPEN_BOUNDARY_STRIPE_LABEL,
