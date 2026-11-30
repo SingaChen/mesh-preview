@@ -289,6 +289,111 @@ export function linearizeSrgbColors(colors) {
   return out;
 }
 
+function vecSub(a, b) {
+  return [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+}
+
+function vecAdd(a, b) {
+  return [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+}
+
+function vecMul(a, s) {
+  return [a[0] * s, a[1] * s, a[2] * s];
+}
+
+function vecDot(a, b) {
+  return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+}
+
+function vecCross(a, b) {
+  return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+}
+
+function vecLen(a) {
+  return Math.hypot(a[0], a[1], a[2]);
+}
+
+function vecNorm(a) {
+  const l = vecLen(a);
+  return l > 1e-12 ? vecMul(a, 1 / l) : [1, 0, 0];
+}
+
+/**
+ * A triangle ribbon around one seam polyline. Left and right are drawn
+ * separately so the highlight does not bridge across the opened cut.
+ */
+export function seamRibbonTriangles(polyline, radius, lift = radius * 0.45) {
+  const pts = Array.isArray(polyline) ? polyline : [];
+  if (pts.length < 2 || !(radius > 0)) return new Float32Array();
+  const tangents = pts.map((p, i) => {
+    const a = pts[Math.max(0, i - 1)];
+    const b = pts[Math.min(pts.length - 1, i + 1)];
+    let t = vecSub(b, a);
+    if (vecLen(t) < 1e-8) t = i > 0 ? vecSub(pts[i], pts[i - 1]) : [0, 0, 1];
+    return vecNorm(t);
+  });
+  let side = vecCross(tangents[0], Math.abs(tangents[0][2]) < 0.85 ? [0, 0, 1] : [0, 1, 0]);
+  side = vecNorm(side);
+  const sides = [];
+  const bins = [];
+  for (let i = 0; i < pts.length; i++) {
+    const t = tangents[i];
+    side = vecSub(side, vecMul(t, vecDot(side, t)));
+    if (vecLen(side) < 1e-6) side = vecCross(t, Math.abs(t[1]) < 0.85 ? [0, 1, 0] : [1, 0, 0]);
+    side = vecNorm(side);
+    sides.push(side);
+    bins.push(vecNorm(vecCross(t, side)));
+  }
+  const out = new Float32Array((pts.length - 1) * 18);
+  let o = 0;
+  const corner = (i, sign) => {
+    const p = pts[i];
+    const s = sides[i];
+    const b = bins[i];
+    return [
+      p[0] + s[0] * radius * sign + b[0] * lift,
+      p[1] + s[1] * radius * sign + b[1] * lift,
+      p[2] + s[2] * radius * sign + b[2] * lift,
+    ];
+  };
+  const put = (p) => {
+    out[o++] = p[0];
+    out[o++] = p[1];
+    out[o++] = p[2];
+  };
+  for (let i = 0; i + 1 < pts.length; i++) {
+    const a0 = corner(i, -1);
+    const b0 = corner(i, 1);
+    const a1 = corner(i + 1, -1);
+    const b1 = corner(i + 1, 1);
+    put(a0); put(b0); put(b1);
+    put(a0); put(b1); put(a1);
+  }
+  return out;
+}
+
+/** Highlight only the left and right cut chains. Upper and lower rims are ignored. */
+export function seamHighlightPositions(seams, radius, lift) {
+  const parts = ["left", "right"].map((key) => seamRibbonTriangles(seams?.[key], radius, lift)).filter((part) => part.length);
+  let n = 0;
+  for (const part of parts) n += part.length;
+  const out = new Float32Array(n);
+  let o = 0;
+  for (const part of parts) {
+    out.set(part, o);
+    o += part.length;
+  }
+  return out;
+}
+
+export async function readStripeText(url, options = {}) {
+  let text = "";
+  await forEachStripeTextChunk(url, (chunk) => {
+    text += chunk;
+  }, options);
+  return text;
+}
+
 /**
  * Parse each piece on its own. The returned list keeps body and ears apart
  * so a later mesh can draw them without joining stripes across the cut.

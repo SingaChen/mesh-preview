@@ -21,7 +21,8 @@ import sideNeumannWeightedOrderUrl from "../experiments/bunny-exp-side-neumann-w
 import bodyStripeTexUrl from "../experiments/bunny-exp-open-boundary-stripes/cylinder_00_stripe_texture.txt?url";
 import bodyStripeMeshUrl from "../experiments/bunny-exp-open-boundary-stripes/cylinder_00_mesh.txt?url";
 import bodyStripeIsoUrl from "../experiments/bunny-exp-open-boundary-stripes/cylinder_00_isolines.txt?url";
-import { parseStripeResource } from "./stripe-field.js";
+import bodySeamUrl from "../experiments/bunny-exp-open-boundary-stripes/cylinder_00_seams.json?url";
+import { parseStripeResource, readStripeText } from "./stripe-field.js";
 import { NEW_SCHEDULE_ASSETS } from "./row-schedule-assets.js";
 import {
   canonicalSheetId,
@@ -1641,12 +1642,19 @@ async function loadBunnyOpenBoundaryStripes() {
       } catch {
         texture = null;
       }
+      let seams = null;
+      try {
+        seams = JSON.parse(await readStripeText(bodySeamUrl));
+      } catch {
+        seams = null;
+      }
       const showTexture = Boolean(texture?.triangleCount);
       pieces.push({
         name,
         texture: showTexture ? texture : body,
         body,
         isolines,
+        seams,
         showTexture,
       });
     }
@@ -1654,7 +1662,7 @@ async function loadBunnyOpenBoundaryStripes() {
     viewer.setBaseLayers(baseLayers);
     viewer.setStripePieces(pieces);
     if (pieces.some((piece) => piece.showTexture === false)) viewer.setStripeMode("isolines");
-    syncViewportAfterLayout(() => viewer.fitToView());
+    syncViewportAfterLayout(() => viewer.frameCutSeams());
     project = {
       name: BUNNY_OPEN_BOUNDARY_STRIPE_LABEL,
       banner: BUNNY_OPEN_BOUNDARY_STRIPE_BANNER,

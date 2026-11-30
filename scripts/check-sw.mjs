@@ -91,7 +91,9 @@ assert(
   "a small successful response may still be cached",
 );
 const stripeUrl = new URL("/mesh-preview/assets/cylinder_00_stripe_texture-DaIqK3uw.txt", origin);
+const seamUrl = new URL("/mesh-preview/assets/cylinder_00_seams-DaIqK3uw.json", origin);
 assert(policy.isDirectStripeGeometry(stripeUrl), "stripe texture requests bypass the service worker");
+assert(policy.isDirectStripeGeometry(seamUrl), "cut-seam requests bypass the service worker");
 assert(
   !policy.isDirectStripeGeometry(sampleObj),
   "sample objs stay on the network-first path",

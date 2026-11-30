@@ -6,7 +6,7 @@ import { stitchesVisibleForSliders } from "./range.js";
 import { aspectFromSize, displayedSize, needsViewportSync } from "./viewport.js";
 import { defaultBaseLayers, isBaseHidden, normalizeBaseLayers } from "./display.js";
 import { KNIT_BED_RGB } from "./excel-map.js";
-import { linearizeSrgbColors } from "./stripe-field.js";
+import { linearizeSrgbColors, seamHighlightPositions } from "./stripe-field.js";
 
 const YARN = 0xe8d5c4;
 const OVERLAY = 0x5eead4;
@@ -77,6 +77,7 @@ export class MeshViewer {
     this._stripeTextureMeshes = [];
     this._stripeBodyMeshes = [];
     this._stripeLines = [];
+    this._seamMeshes = [];
     this._stitchState = null;
     this._selectedStitch = null;
     this._colsState = null;
@@ -744,6 +745,7 @@ export class MeshViewer {
     this._stripeTextureMeshes = [];
     this._stripeBodyMeshes = [];
     this._stripeLines = [];
+    this._seamMeshes = [];
     this.root.add(group);
     try {
       for (const piece of pieces || []) {
@@ -762,6 +764,22 @@ export class MeshViewer {
         lines.name = `${piece.name}-isolines`;
         this._stripeLines.push(lines);
         group.add(lines);
+        const halo = seamRibbonGeometry(piece.seams, 1.85, 0.28);
+        const core = seamRibbonGeometry(piece.seams, 1.05, 0.95);
+        if (halo) {
+          const haloMesh = new THREE.Mesh(halo, seamMaterial(0xfff6ea));
+          haloMesh.name = `${piece.name}-seam-halo`;
+          haloMesh.renderOrder = 4;
+          this._seamMeshes.push(haloMesh);
+          group.add(haloMesh);
+        }
+        if (core) {
+          const coreMesh = new THREE.Mesh(core, seamMaterial(0xff2d3a));
+          coreMesh.name = `${piece.name}-seam`;
+          coreMesh.renderOrder = 5;
+          this._seamMeshes.push(coreMesh);
+          group.add(coreMesh);
+        }
       }
       if (!this._stripeTextureMeshes.length) {
         throw new Error("没有四边界条纹 / No four-boundary stripe pieces");
@@ -772,6 +790,37 @@ export class MeshViewer {
       this._disposeStripeGroup();
       throw err;
     }
+  }
+
+  frameCutSeams() {
+    const seam = this._seamMeshes?.find((mesh) => mesh.visible);
+    const body = this._stripeTextureMeshes?.[0] || this._stripeBodyMeshes?.[0];
+    if (!seam || !body) {
+      this.fitToView();
+      return;
+    }
+    const bodyBox = geometryBox(body);
+    const seamBox = geometryBox(seam);
+    if (bodyBox.isEmpty() || seamBox.isEmpty()) {
+      this.fitToView();
+      return;
+    }
+    const bodyCenter = bodyBox.getCenter(new THREE.Vector3());
+    const seamCenter = seamBox.getCenter(new THREE.Vector3());
+    const outward = seamCenter.clone().sub(bodyCenter);
+    if (outward.lengthSq() < 1e-6) outward.set(1, 0.35, 0.55);
+    outward.normalize();
+    const sphere = bodyBox.getBoundingSphere(new THREE.Sphere());
+    const dist = Math.max(sphere.radius / Math.sin(THREE.MathUtils.degToRad(this.camera.fov) / 2), 0.4);
+    this.controls.target.copy(sphere.center);
+    this.camera.position.copy(sphere.center).add(outward.multiplyScalar(dist * 1.2));
+    this.camera.near = Math.max(dist / 200, 0.01);
+    this.camera.far = dist * 40;
+    this.camera.updateProjectionMatrix();
+    this.controls.update();
+    this.ground.position.y = bodyBox.min.y - 0.02;
+    const size = bodyBox.getSize(new THREE.Vector3()).length();
+    this.ground.scale.setScalar(Math.max(1, size / 8));
   }
 
   setStripeMode(mode) {
@@ -802,6 +851,7 @@ export class MeshViewer {
     this._stripeTextureMeshes = [];
     this._stripeBodyMeshes = [];
     this._stripeLines = [];
+    this._seamMeshes = [];
   }
 
   clearMeshes() {
@@ -865,6 +915,31 @@ function segmentGeometry(parsed) {
   const positions = parsed?.positions || new Float32Array();
   geom.setAttribute("position", new THREE.BufferAttribute(positions, 3));
   return geom;
+}
+
+function seamRibbonGeometry(seams, radius, lift) {
+  const positions = seamHighlightPositions(seams, radius, lift);
+  if (!positions.length) return null;
+  const geom = new THREE.BufferGeometry();
+  geom.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+  geom.computeVertexNormals();
+  return geom;
+}
+
+function geometryBox(mesh) {
+  if (!mesh?.geometry) return new THREE.Box3();
+  mesh.geometry.computeBoundingBox();
+  return mesh.geometry.boundingBox.clone();
+}
+
+function seamMaterial(color) {
+  return new THREE.MeshBasicMaterial({
+    color,
+    side: THREE.DoubleSide,
+    polygonOffset: true,
+    polygonOffsetFactor: -4,
+    polygonOffsetUnits: -4,
+  });
 }
 
 function paintStitchColor(color, bed, stitch, dim, columns, highlightCol) {
