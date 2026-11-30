@@ -1,9 +1,9 @@
 /**
  * Four-boundary Knöppel stripe preview geometry.
  *
- * Each call parses one already-cut piece. Body and ears stay separate objects;
- * nothing here welds vertices or continues a stripe across a cut. These are
- * direction-field textures and zero isolines, not extractColumns output.
+ * Each call parses one already-cut piece. The experimental sheet passes only
+ * the body. These are direction-field textures and zero isolines, not
+ * extractColumns output.
  */
 
 function growFloat(arr, need) {

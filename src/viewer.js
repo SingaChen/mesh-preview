@@ -712,8 +712,7 @@ export class MeshViewer {
   }
 
   /**
-   * Draw each cut piece as its own mesh. Texture and isolines share coordinates
-   * but are not welded, so stripes stop at the cut between body and ears.
+   * Draw each supplied piece on its own mesh. This preview passes only the body.
    */
   setStripePieces(pieces) {
     this.clearMeshes();

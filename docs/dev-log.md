@@ -1,5 +1,11 @@
 # 开发日志
 
+## 2026-11-30 — 四边界条纹预览只留身体
+
+Singa 只要主体。实验 sheet `bunny-exp-open-boundary-stripes`（菜单仍是 `Bunny 四边界条纹（实验）`）现在只加载、只画官方切开的身体 `cylinder_00`。`cylinder_01` 和 `cylinder_03` 两只耳朵不再进入这个预览，对应的网格、条纹纹理、等值线、场和耳朵渲染图也从 `experiments/bunny-exp-open-boundary-stripes/` 拿掉。
+
+方法没有重算：仍是四边界约束的 2-RoSy，`unitW = 2`，身体分支面 8，不是官方调和梯度，也没有跑 `extractColumns`。官方 Bunny 仍是 `?sheet=faces-ring0`，官方抽列、列、床、编织码都没有改。吞噬法四项仍不在打开菜单上。
+
 ## 2026-11-30 — 四边界条纹实验预览
 
 官方 Bunny 仍是 `?sheet=faces-ring0`，菜单里每个模型仍只有一条官方项。新增的是实验预览，不是抽列。
@@ -9,7 +15,7 @@
 - 地址：`?sheet=bunny-exp-open-boundary-stripes`
 - 目录：`experiments/bunny-exp-open-boundary-stripes/`
 
-这是官方切开片（`cylinder_00` 身体、`cylinder_01` 与 `cylinder_03` 耳朵）上的四边界约束最平滑 2-RoSy 方向场，再加上条纹纹理和零等值线。左右缝把 2-RoSy 锁在边界法向，上下缘锁在边界切向，直角角落退回缝的法向。方向场不是官方左右 mean-value 调和切向梯度。频率是 `1/unitW = 0.5`，`unitW = 2`。身体分支面 8，两只耳朵各 3。三片网格分开画，条纹不跨切口接上。
+这是官方切开片（`cylinder_00` 身体、`cylinder_01` 与 `cylinder_03` 耳朵）上的四边界约束最平滑 2-RoSy 方向场，再加上条纹纹理和零等值线。左右缝把 2-RoSy 锁在边界法向，上下缘锁在边界切向，直角角落退回缝的法向。方向场不是官方左右 mean-value 调和切向梯度。频率是 `1/unitW = 0.5`，`unitW = 2`。身体分支面 8。最初把两只耳朵也挂上；同日改成只画身体，见上面一节。
 
 没有跑 `extractColumns`。官方 Stripe Pattern 抽列、官方列、官方床、编织码和官方 Bunny 表都没有改。吞噬法四项仍不在打开菜单上，隐藏 `?sheet=` 仍可打开。
 

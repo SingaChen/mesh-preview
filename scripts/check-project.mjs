@@ -1771,10 +1771,6 @@ function assertOpenBoundaryStripes() {
     "four-boundary body texture render matches SingaLab",
   );
   assert(
-    shaFile("render_ears_texture.png") === "03b81083979a9fcdb77e1865d2644906653902aecf0e7b1cea5bd56516f5a4b7",
-    "four-boundary ears texture render matches SingaLab",
-  );
-  assert(
     shaFile("render_waist_isolines.png") === "b732dfa8ae751f08dc87615b3fc0028b5fc8c85ae6a070d936205540910a53ea",
     "four-boundary waist isolines render matches SingaLab",
   );
@@ -1790,9 +1786,23 @@ function assertOpenBoundaryStripes() {
   }
   const pieces = JSON.parse(readFileSync(join(dir, "pieces.json"), "utf8"));
   assert(
-    pieces.map((piece) => `${piece.name}:${piece.branch_nonzero}`).join(",") === "cylinder_00:8,cylinder_01:3,cylinder_03:3",
-    "four-boundary preview keeps the 8/3/3 branch counts, not the harmonic-field run",
+    pieces.length === 1 && pieces[0].name === "cylinder_00" && pieces[0].branch_nonzero === 8,
+    "the preview sheet keeps only the body, with 8 branch faces",
   );
+  for (const name of [
+    "cylinder_01_field.npz",
+    "cylinder_01_mesh.obj",
+    "cylinder_01_stripe_texture.obj",
+    "cylinder_01_isolines.obj",
+    "cylinder_03_field.npz",
+    "cylinder_03_mesh.obj",
+    "cylinder_03_stripe_texture.obj",
+    "cylinder_03_isolines.obj",
+    "render_ears_texture.png",
+    "render_ears_isolines.png",
+  ]) {
+    assert(!existsSync(join(dir, name)), `ear asset stays out of the body-only sheet: ${name}`);
+  }
   assert(datForSheet("bunny-exp-open-boundary-stripes") == null, "four-boundary stripe sheet has no dat export");
   assert(canonicalSheetId("bunny-exp-open-boundary-stripes") === "bunny-exp-open-boundary-stripes", "four-boundary sheet does not canonicalize onto official Bunny");
   assert(!existsSync(join(sampleDir, "bunny-exp-open-boundary-stripes")), "four-boundary assets stay out of public/sample");
@@ -1817,11 +1827,10 @@ function assertOpenBoundaryStripes() {
       end > start &&
       app.includes('const BUNNY_OPEN_BOUNDARY_STRIPE_SHEET = "bunny-exp-open-boundary-stripes"') &&
       app.includes("cylinder_00_stripe_texture.obj?url") &&
-      app.includes("cylinder_01_stripe_texture.obj?url") &&
-      app.includes("cylinder_03_stripe_texture.obj?url") &&
       app.includes("cylinder_00_isolines.obj?url") &&
-      app.includes("cylinder_01_mesh.obj?url") &&
-      app.includes("cylinder_03_mesh.obj?url") &&
+      app.includes("cylinder_00_mesh.obj?url") &&
+      !app.includes("cylinder_01_") &&
+      !app.includes("cylinder_03_") &&
       app.includes("isBunnyOpenBoundaryStripeSheet(sheetQuery())") &&
       app.includes('if (!sheetQuery()) setSheetQuery("faces-ring0")') &&
       fn.includes("separateStripePieces") &&

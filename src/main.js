@@ -21,12 +21,6 @@ import sideNeumannWeightedOrderUrl from "../experiments/bunny-exp-side-neumann-w
 import bodyStripeTexUrl from "../experiments/bunny-exp-open-boundary-stripes/cylinder_00_stripe_texture.obj?url";
 import bodyStripeMeshUrl from "../experiments/bunny-exp-open-boundary-stripes/cylinder_00_mesh.obj?url";
 import bodyStripeIsoUrl from "../experiments/bunny-exp-open-boundary-stripes/cylinder_00_isolines.obj?url";
-import ear1StripeTexUrl from "../experiments/bunny-exp-open-boundary-stripes/cylinder_01_stripe_texture.obj?url";
-import ear1StripeMeshUrl from "../experiments/bunny-exp-open-boundary-stripes/cylinder_01_mesh.obj?url";
-import ear1StripeIsoUrl from "../experiments/bunny-exp-open-boundary-stripes/cylinder_01_isolines.obj?url";
-import ear3StripeTexUrl from "../experiments/bunny-exp-open-boundary-stripes/cylinder_03_stripe_texture.obj?url";
-import ear3StripeMeshUrl from "../experiments/bunny-exp-open-boundary-stripes/cylinder_03_mesh.obj?url";
-import ear3StripeIsoUrl from "../experiments/bunny-exp-open-boundary-stripes/cylinder_03_isolines.obj?url";
 import { separateStripePieces } from "./stripe-field.js";
 import { NEW_SCHEDULE_ASSETS } from "./row-schedule-assets.js";
 import {
@@ -202,11 +196,9 @@ const BUNNY_OPEN_BOUNDARY_STRIPE_LABEL = "Bunny 四边界条纹（实验）";
 const BUNNY_OPEN_BOUNDARY_STRIPE_MENU_TITLE = "实验四边界 2-RoSy 条纹，不是官方抽列，也不是官方 Bunny";
 const BUNNY_OPEN_BOUNDARY_STRIPE_BANNER = "实验 · 四边界条纹 · 不是官方 Bunny";
 const BUNNY_OPEN_BOUNDARY_STRIPE_STATUS =
-  "Bunny 四边界条纹（实验） · 2-RoSy · unitW=2 · 身体分支面 8 · 耳朵各 3 · 三片分开 · 不是官方抽列";
+  "Bunny 四边界条纹（实验） · 2-RoSy · unitW=2 · 只画身体 cylinder_00 · 分支面 8 · 不是官方抽列";
 const OPEN_BOUNDARY_STRIPE_PIECES = [
   ["cylinder_00", "身体", bodyStripeTexUrl, bodyStripeMeshUrl, bodyStripeIsoUrl],
-  ["cylinder_01", "耳朵", ear1StripeTexUrl, ear1StripeMeshUrl, ear1StripeIsoUrl],
-  ["cylinder_03", "耳朵", ear3StripeTexUrl, ear3StripeMeshUrl, ear3StripeIsoUrl],
 ];
 const bunnyCorridorBtn = document.querySelector("#load-bunny-corridor-field-swallow");
 const bunnyOpenBoundaryStripeBtn = document.querySelector("#load-bunny-exp-open-boundary-stripes");
@@ -1685,10 +1677,9 @@ async function loadBunnyOpenBoundaryStripes() {
     paintReadableMap();
     paintBaseChecks();
     updateChrome();
-    const counts = pieces
-      .map((piece) => `${piece.name} ${piece.texture.triangleCount} tris`)
+    statsEl.textContent = pieces
+      .map((piece) => `身体 ${piece.name} ${piece.texture.triangleCount} tris`)
       .join(" · ");
-    statsEl.textContent = `${pieces.length} pieces · ${counts}`;
     if (!statusEl.classList.contains("error")) setStatus(BUNNY_OPEN_BOUNDARY_STRIPE_STATUS);
   } catch (err) {
     statsEl.textContent = "";
