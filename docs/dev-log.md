@@ -1,0 +1,123 @@
+# 开发日志
+
+## 2026-11-30 — 吞噬法抽列实验退出菜单
+
+Singa 决定演示和论文只保留官方 Stripe Pattern。下面四项是吞噬法（field-swallow / corridor-swallow / Side-Neumann swallow）抽列实验，已从打开菜单拿掉。列折线、类型、顺序、summary 和预览用的切开网格都留在原来的 `experiments/` 目录，没有改写、没有重抽。隐藏地址 `?sheet=` 仍然打开它们。官方 Stripe Pattern、官方床、编织码、stitchmesh、制造用 `.dat` / `.k`、默认 `?sheet=faces-ring0`，以及 `public/archive/legacy-official-schedule/` 里的 `legacy-*` 都没有动。Dense Bunny 4split 和 Dense Bunny LE 仍在菜单上；LE 说明里的「吞噬后」是 `regular_le` 抽列，不是这次下架的实验。
+
+SingaLab #54、#55、#56、#57 都还是未合并草稿。这份记录只保存 mesh-preview 里已经复制进来的字节，不要把那些草稿合并进 SingaLab master，也不要用草稿上较新的另一次抽取覆盖这里的文件。
+
+### 怎么打开，怎么放回菜单
+
+站点：`https://singachen.github.io/mesh-preview/?sheet=<id>`。本机开发服务器同样使用 `?sheet=<id>`（Vite `base` 是 `/mesh-preview/`）。没有 `sheet` 时仍打开官方 Bunny `faces-ring0`。
+
+| 名称 | sheet id | 隐藏地址 |
+| --- | --- | --- |
+| Bunny 走廊抽列（实验） | `bunny-corridor-field-swallow` | `?sheet=bunny-corridor-field-swallow` |
+| Exp: Side-Neumann swallow | `bunny-exp-side-neumann-swallow` | `?sheet=bunny-exp-side-neumann-swallow` |
+| Exp: Side-Neumann one-pass swallow | `bunny-exp-side-neumann-uniform-swallow` | `?sheet=bunny-exp-side-neumann-uniform-swallow` |
+| Exp: Side-Neumann σ-weighted swallow | `bunny-exp-side-neumann-weighted-swallow` | `?sheet=bunny-exp-side-neumann-weighted-swallow` |
+
+`src/main.js` 里的加载函数还在。菜单按钮不在时，对应的点击监听不会挂上。要放回菜单，把下面的按钮按这个顺序加回 `index.html` 的 Bunny 和 Dense Bunny 4split 之间。标签会由 `main.js` 里的常量再写一次。
+
+```html
+<button class="open-item" id="load-bunny-corridor-field-swallow" type="button" role="menuitem" title="实验走廊抽列预览，不是官方 Bunny">Bunny 走廊抽列（实验）</button>
+<button class="open-item" id="load-bunny-exp-side-neumann-swallow" type="button" role="menuitem" title="实验 Side-Neumann 抽列，不是官方 Bunny">Exp: Side-Neumann swallow</button>
+<button class="open-item" id="load-bunny-exp-side-neumann-uniform-swallow" type="button" role="menuitem" title="实验 Side-Neumann 一次吞列，不是官方 Bunny">Exp: Side-Neumann one-pass swallow</button>
+<button class="open-item" id="load-bunny-exp-side-neumann-weighted-swallow" type="button" role="menuitem" title="实验 Side-Neumann 正σ一次吞列，不是官方 Bunny">Exp: Side-Neumann σ-weighted swallow</button>
+```
+
+四项都没有床图、编织码、stitchmesh、`.dat`、`.k`。
+
+### 1. Bunny 走廊抽列（实验）
+
+- sheet id：`bunny-corridor-field-swallow`
+- 目录：`experiments/bunny-corridor-field-swallow/`
+- 文件：`manifest.json`、`columns_polyline.obj`、`columns_type.obj`、`columns_order.json`、`official_bunny_cut_smoothed.obj`
+- 这份目录没有 `summary.json`。计数来自已提交的列文件和 `scripts/check-project.mjs`。
+- 锁定结果：120 列，FULL 9，SHORT 111。相邻 FULL 之间的短列根数是 `4,10,15,3,14,10,5,14,36`。
+- SHA256：
+  - `columns_polyline.obj` `529046efbe2814c568da710f2df9e1eae3950d814777a82f7f0d0d5a27e0b5a0`
+  - `columns_type.obj` `6044697ecf6a80429d53cb582328e62c591703bbd06e341acb95afe415c1ef68`
+  - `columns_order.json` `44849615fd2fd8967262418d1b763fd2ebba7917c4cff09da0a4e15b5db784b1`
+  - `official_bunny_cut_smoothed.obj` `1d4f7163dfcd51de8d44982483797ff5a238d23e7f4d60703ab89172f6f49e23`
+- 来源：SingaLab `c9a61394d1a5f9fab7af8d5e89858aacf6723acc` 的 `experiments/bunny_corridor_columns/out_field_swallow/`，由 mesh-preview #147 复制。mesh-preview 提交 `0236859158d246c36586956a9cdbf668391738bd`。SingaLab #54 仍是草稿，不要合并。#54 后来把头改成 `div(σ∇φ)=0` 的另一次抽取（折线 `b29e010c9141ecc5d73212b4e11d6934f852f84f501a231c475b961549e2e13a`），那一次没有复制进这个 sheet。
+
+方法是 `field_swallow`，写在该提交的 `experiments/bunny_corridor_columns/corridor_extract.py`。不是纯测地生长，也不是先 `extract_columns` 再按官方吞噬排序。`used_extract_columns` 为假。
+
+- 场：切开曲面的周向调和场。左缝 Dirichlet 0，右缝 Dirichlet 1，上下边各自按从左缝角到右缝角的弧长钉成 `φ = s/L`。四条边界都是 Dirichlet，用现有 mean-value Laplace 重解。短列再用走廊局部调和场：左墙 0、右墙 1。这一份不是 `div(σ∇φ)=0`。
+- 官方 Bunny 的 `unitW = unitH = 5` 没有改。FULL 根数是最窄一条完整高度截面的宽度除以 `unitW` 后四舍五入（0.5 进 1）。间距和往回走也用 `unitW`：未平滑等值线的测地间距小于 `unitW`，或相对上一道墙往回走，就跳过。mesh-preview #147 记录配额 9 因为未平滑间距小于 `unitW` 而缺席，所以留下 9 根 FULL。这不是 `0.8·unitW`。`0.8·unitW` 的对照快照在 SingaLab 的 `out_field_swallow_full08/`（折线 `d91a592a5928c124aa783a144499ae19b8517a005c6ac1a9b2451c204dcc758e`），Side-Neumann 一次吞列的 summary 把它记成 120 列、11 根整高、109 根短列；那一份不在本仓库。
+- 短列步长 `0.5·unitW = 2.5`。测地等值线找候选，走廊调和场 `φ` 决定整段抬门槛还是只吞落后段。`X` 取刚收下的门槛列上 `φ` 的最大值。
+- 整段前线按弧长做多数。能过右墙条件的弧长短于 `0.5·unitH = 2.5` 时，整段 F 视为空。没有单段长度下限。
+- 后处理全关：不做三维 Taubin，不做窗口拉普拉斯，不吸附端点。短列留在测地前线上，通高也不改写成 FULL。
+- 预览同时画出平滑切口 `official_bunny_cut_smoothed.obj`。这只是底模，列本身没有再平滑。
+
+菜单上曾经换过几次列，那些中间结果已经不在目录里。#141 最初是 10 FULL、33 SHORT、43 列。#146 是整段前线多数过滤之后的 10 FULL、116 SHORT、126 列（折线 `3a7966099cc2ab50b5f285015b047907a945bddb72eb8189da885aa6eea0a13c`）。现在留下的是 #147 的 9 FULL、111 SHORT、120 列。
+
+### 2. Exp: Side-Neumann swallow（FOLD-first）
+
+- sheet id：`bunny-exp-side-neumann-swallow`
+- 目录：`experiments/bunny-exp-side-neumann-swallow/`
+- 文件：`manifest.json`、`summary.json`、`columns_polyline.obj`、`columns_type.obj`、`columns_order.json`
+- `summary.json` 的 `method` 是 `side_neumann_field_swallow`
+- 锁定结果：`n_columns` 118，`n_full` 9，`n_short` 109。类型只有 FULL 9 和 SHORT 109。`n_skeleton_fulls` 8，`n_full_quotas` 15。第 0 列是左缝，最后一列是右缝，缝隙都是 0，两道都不是 φ 等值线。
+- SHA256：
+  - `columns_polyline.obj` `57b6f4f0be416ff300cb47c456cfb8f3f62216e3cf0ea9cf7b1cb9f0f6457bd6`
+  - `columns_type.obj` `2245f77ad7075673654adc51ba18992588e19ef7538d0f85194c096570c5ccef`
+  - `columns_order.json` `5727a48113410a38877277947bce71b4362305f4d74292d497a72ba2f1bdaaff`
+  - `summary.json` `30c02bea541b48bad6df3904de20ea3e8a7f5bf10b59e5c167da190d6cbaed7c`
+- 来源：SingaLab #55（草稿，分支 `cursor/bunny-side-neumann-columns-ccf3`，头 `4f9b8b5c25a03d5ca71ab12e750df3ba1f0a6f7d`）的 `experiments/bunny_side_neumann_columns/out/`。mesh-preview #152，提交 `ec0de24a3ab08849a52e31b9e001e5a580474589`。不要合并 #55。
+
+输入 `resource/knitting/Single_Cylinder_Test.obj`，SHA256 `31aa27edb7c56bbe6d98a4e6e360bcde0fb02244b11675ea0dfb95186eca184f`。`unit_w` 5、`unit_h` 5。`used_extract_columns` 为假，`weighted_field` 为假。`official_output_unchanged` 为真。没有复制切开网格。
+
+- 场：无权重 mean-value 调和场。上下边各自按从左到右的弧长钉成 0→1，左右缝是自然 Neumann，不用 `div(σ∇φ)=0`。左右缝因此不是等值线。summary 记录下边界和上边界 `|φ-s/L|` 最大都是 0，左右缝自由顶点 96 个。
+- 先铺 FULL / FOLD 骨架，再在相邻墙之间做走廊吞噬。FULL 间距、配额和等值线是 `full_step` 4.0，也就是 `0.8·unitW`。summary 记录最窄完整截面宽 60.283（height-section），按 `0.8·unitW = 4.000` 摊成 15 份配额。截面宽度沿高度变化，FULL 用最窄截面上的调和等值线。配额 1、2、3、13、14 没有唯一的高度单调脊线，配额 11、12 相对上一道墙往回走，都按原规则跳过。
+- 短列步长 `swallow_step` 2.5，也就是 `0.5·unitW`。走廊按相邻墙的 φ 切开，不按高度 Reeb 拆开。短列用整张网格的无权重 φ 当门槛、测地 `0.5·unitW` 当尺。第一道合格前线记下 X，之后才用 X。离右边界不足 `0.5·unitW` 的顶点不收进源。
+- 前线按整段弧长判断。到右墙的测地严格大于步长的弧长短于 `0.5·unitH = 2.5` 时，F 视为空。没有单段长度下限。
+- 后处理全关：`smooth_full_ridge`、`smooth_swallow_short`、`smooth_along_polyline`、`taubin`、`snap_ridge_ends`、`legacy_snap` 都是 0。`column_postprocess` 是 `none`。
+
+### 3. Exp: Side-Neumann one-pass swallow（无权重）
+
+- sheet id：`bunny-exp-side-neumann-uniform-swallow`
+- 目录：`experiments/bunny-exp-side-neumann-uniform-swallow/`
+- 文件：`manifest.json`、`summary.json`、`columns_polyline.obj`、`columns_type.obj`、`columns_order.json`
+- `summary.json` 的 `method` 是 `side_neumann_uniform_field_swallow`
+- 锁定结果：`n_columns` 89，`n_full_height` 13，`n_short` 76。类型是 FULL 13、SHORT_BEGIN 34、SHORT_END 3、SHORT_INNER 39。`n_swallowed` 87，其中整高 11、短 76。第 0 列是左缝，最后一列是右缝。
+- SHA256：
+  - `columns_polyline.obj` `782d669e531855f2105a5744d3aa699892545eaae842a487ac58c9ca532d8c5c`
+  - `columns_type.obj` `ed3ac4726d9561eaf85b15803d5b848f2b0a711fb62e8099ed00ff3ab4da5a9d`
+  - `columns_order.json` `082bd42ba0fdf9693c9f35ac2783307ff665bbfe7ffc84d95f966d8f778f49a5`
+  - `summary.json` `5b03b82adffe3131296a51779a75053489803e974fee222ea39dd6bbc9704a34`
+- 来源：SingaLab #56（草稿，头 `42033004eaa95e9e4a97faa4f5172bfba5ade5b3`）的 `experiments/bunny_side_neumann_uniform_swallow/`。mesh-preview #153，提交 `82f835f251f899823cd9ed6c7bc96f69f2ff9b50`。不要合并 #56。
+
+同一只官方 Bunny，`unit_w` 5、`unit_h` 5，源网格 SHA256 与上一节相同。`used_extract_columns`、`used_full_skeleton`、`fold_first`、`weighted_field` 都是假。`postprocess_all_off` 为真。
+
+- 场与 FOLD-first 那次相同：无权重 mean-value Laplace，上下边弧长 Dirichlet 0→1，左右缝齐次 Neumann。不是余切，不是 `div(σ∇φ)=0`。summary 记录它与 #55 的场一致：221 个固定顶点，96 个侧缝自由顶点，上下边界误差 0。
+- 不先生成 FULL / FOLD 等值线骨架，也不在 FULL 之间开走廊。整域一次 `field_swallow`。每根柱的步长都是 `step` 2.5，`step_ratio` 0.5，也就是 `0.5·unitW`。不用 `0.8·unitW`。
+- 只收离右边界测地严格大于 `0.5·unitW` 的点。`d_right <= 2.5` 的顶点不收。这次收进源的最小右边界余量是 2.5580572541370876。
+- 第一道合格前线记下 `X`，X 是该柱 φ 的最大值。之后只留 `φ < X`；整段 φ 都大于 X 时整段收下并更新 X。
+- 前线按整段弧长判断。过右边界的部分短于 `0.5·unitH = 2.5` 则整段为空。这次停在：等值线弧长 64.097898，过线弧长 1.050183，短于 2.5。没有单段长度下限。短列和长列都保留。
+- 整高是几何定义，不是配额：折线一端到 lower、另一端到 upper 的折线距离都不超过 `1·unitH`。其余算短列。没有配额，也不把吞噬列改写成 SHORT。13 根整高里，两道书挡是缝，11 道是吞噬前线。
+- 后处理全关：Taubin、端点吸附、Laplace 回退、沿折线平滑都是 0。
+
+### 4. Exp: Side-Neumann σ-weighted swallow
+
+- sheet id：`bunny-exp-side-neumann-weighted-swallow`
+- 目录：`experiments/bunny-exp-side-neumann-weighted-swallow/`
+- 文件：`manifest.json`、`summary.json`、`columns_polyline.obj`、`columns_type.obj`、`columns_order.json`
+- `summary.json` 的 `method` 是 `side_neumann_weighted_field_swallow`
+- 锁定结果：`n_columns` 97，`n_full_height` 14，`n_short` 83。类型是 FULL 14、SHORT_BEGIN 34、SHORT_END 2、SHORT_INNER 47。`n_swallowed` 95，其中整高 12、短 83。第 0 列是左缝，最后一列是右缝。没有旧的 `n_full` 配额键。
+- SHA256：
+  - `columns_polyline.obj` `b4a7e3b2953571141f23600e80da1823f21289ad0cf4461b9a3e56b98007804c`
+  - `columns_type.obj` `99b2abbaf961f06622b750f92071ba2133b28a3ecbb3de7661adfd7ec5e9d63f`
+  - `columns_order.json` `3ae5dcaa2391db6fed07e06cd9081b7fcf6cbe5a99796c4f902f9a7195b1b3db`
+  - `summary.json` `434a1236ffaf8f9ca8670b33d5e6be8ec56b877c43ad33840229c12a82c25fc4`
+- 来源：SingaLab #57（草稿，头 `7f381d12a0f5f77bbae8358b4e3b31d39a0ce732`）的 `experiments/bunny_side_neumann_weighted_swallow/`。mesh-preview #154，提交 `f8efe984281914417e17c93a7610d203dc4d692b`。不要合并 #57，也不要合并 #55 或 #56。
+
+同一只官方 Bunny，`unit_w` 5、`unit_h` 5，源网格 SHA256 与上面相同。`fold_first` 为假，`used_full_skeleton` 为假，`used_extract_columns` 为假，`weighted_field` 为真。`postprocess_all_off` 为真。
+
+- 边界与 #55 / #56 相同。无权重 φ0 用生产 mean-value Laplacian 和 `spsolve`。内部再解 `div(σ∇φ)=0`，不是余切，不是扩散迭代。
+- σ 从 1 和无权重 Side-Neumann φ0 出发。`g` 是到左缝的测地距离。`eps = max(1e-3, 0.05 * median(|∇g|))`，这次 `eps` 是 0.05242939103752684。做两遍：`raw = |∇φ| / max(|∇g|, eps)`，`factor = clip(raw / median(raw > 0), 0.05, 20)`，非有限 factor 置 1，然后 `σ *= factor`；再 `σ = clip(σ / median(σ > 0), 0.05, 20)`，非有限 σ 置 1，然后重解。边电导是两端顶点 σ 的平均。边权仍是正 mean-value，`w_ij = (tan(α/2)+tan(β/2))/|e_ij|`，下限 `1e-10`。最终 σ 最小 0.05、中位 1.0、最大 20.0。5228 个顶点里 82 个贴在裁剪端（低 18，高 64）。
+- 吞列规则与无权重一次吞列相同：每根柱 `0.5·unitW = 2.5`，只收 `d_right > 2.5`，整段前线过线弧长短于 `0.5·unitH` 则整段为空，没有单段长度下限。这次最小右边界余量是 2.5580572541370876。停在：2.5 等值线弧长 62.968076，过线弧长 0，短于 2.5。
+- 整高同样是几何定义：折线在 `1·unitH` 内同时碰到上下边界。后处理全关。
+
+相对无权重一次吞列（#56，`42033004eaa95e9e4a97faa4f5172bfba5ade5b3`）是 97 对 89 列、14 对 13 整高、83 对 76 短。两边的整高都用上面的几何定义。

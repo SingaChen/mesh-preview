@@ -66,6 +66,8 @@ npm run preview
 | **Fat Cylinder** | 打开 SingaLab 绕向修正后的开口粗筒针迹 `public/sample/fat/fat_cylinder_KnittingStitches.obj`（10 环、333 针、1270 个顶点，高度沿 Y）。`n_terms` 是 13、13、14、24、70、46、70、31、39、13。`cols_resample` 24 条（FULL 12，SHORT_INNER 10，SHORT_BEGIN 1，SHORT_END 1）。右侧床图是 `fat_cylinder_bed.xls`，由 `scripts/build-step4-faces-ring0.mjs --input public/sample/fat/fat_cylinder_faces_ring_layout.json` 写出，10 环都在这一张表上。十环落座后的活针是 13、14、24、24、24、24、24、23、13、13。第一课前床 F0–F6，后床 B6–B1。表宽 28。已提交的 `.dat` / `.k` 没有换。预览器不旋转网格。地址可带 `?sheet=fat-cylinder`。 |
 | **Dense Fat Cylinder** | 打开同一份 Fat 网格，加密到圆周 64 段、高度 64 段。切后平均边长 1.119962，小于 1.25（unitW=unitH=2.5）。针迹在 `public/sample/dense-fat/dense_fat_cylinder_KnittingStitches.obj`。`n_terms` 是 25、25、26、26、29、149、171、145、81、143、73、143、80、117、52、72、33，共 1390。床图用 `--partial` 写出抛出之前的行。前五环落座 25、26、26、29、33。ring 5 course 17 停下：前床不在 F0（3…25）。后面的行没有补。第一课前床 F0–F12，后床 B12–B1。表宽 48。`cols_resample` 51 条。预览器不旋转网格。地址可带 `?sheet=dense-fat-cylinder`。 |
 | **文件夹 Folder** | 桌面 Chrome：File System Access 选目录。Android Chrome：回退为 `webkitdirectory` 多文件选择。 |
+
+2026-11-30 起，吞噬法抽列实验不再出现在这个菜单里：走廊 field-swallow，以及 Side-Neumann 的 FOLD-first、一次吞列、σ 加权一次吞列。Dense Bunny 4split、Dense Bunny LE 和官方 Stripe Pattern 仍在菜单上。实验文件留在 `experiments/`，隐藏地址 `?sheet=` 仍能打开。方法和参数记在 `docs/dev-log.md`。旧的 `legacy-*` 官方时序归档没有动。
 | **文件 Files** | 多选 `.obj` / 清单 `.json` / `*_readable_map_step3_xfer.xls` / `readable_map.txt` / `*_cols_resample.xls`（Android 上最稳）。 |
 
 没有清单时，会收集选中的 Wavefront OBJ，按文件名自然排序。文件名含 `overlay` / `field` / `stitch` / `KnittingStitches` 的 OBJ 会当作叠加层；同目录的 `*_readable_map_step3_xfer.xls`（优先于 `*_readable_map.txt`）与 `*_cols_resample.xls` 会自动绑到针迹 / 列场。
