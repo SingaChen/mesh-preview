@@ -1,5 +1,11 @@
 # 开发日志
 
+## 2026-11-30 — 手机上的身体条纹不再报缺少
+
+`?sheet=bunny-exp-open-boundary-stripes` 把 51MB 的 `cylinder_00_stripe_texture.obj` 一次 `fetch`。文件在桌面返回 200，但 `response.ok` 只认 200–299；手机上这一次大请求会失败，状态列就写成 `缺少四边界条纹`。身体和等值线还没开始载，所以画面是空的。
+
+现在这三份几何改由 `.txt` 按 1MB 分段读取（206），Service Worker 不再拦截、也不把大于 2MB 的响应克隆进 Cache Storage。分段失败时仍画出身体上的零等值线，不再用「缺少条纹」把整页清掉。官方 Bunny 和抽列没有改。仍只画 `cylinder_00`。
+
 ## 2026-11-30 — 四边界条纹预览只留身体
 
 Singa 只要主体。实验 sheet `bunny-exp-open-boundary-stripes`（菜单仍是 `Bunny 四边界条纹（实验）`）现在只加载、只画官方切开的身体 `cylinder_00`。`cylinder_01` 和 `cylinder_03` 两只耳朵不再进入这个预览，对应的网格、条纹纹理、等值线、场和耳朵渲染图也从 `experiments/bunny-exp-open-boundary-stripes/` 拿掉。
