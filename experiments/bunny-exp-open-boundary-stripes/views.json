@@ -7,12 +7,6 @@
       "framed_vertices": 24620
     },
     {
-      "key": "ears_texture",
-      "title": "open 4-boundary field \u2014 ears texture, pieces 1,3",
-      "path": "/agent/repos/SingaLab/output/Bunny/knoeppel_raw_stripes_open_boundary_field/render_ears_texture.png",
-      "framed_vertices": 10217
-    },
-    {
       "key": "waist_isolines",
       "title": "open 4-boundary field \u2014 waist zero isolines",
       "path": "/agent/repos/SingaLab/output/Bunny/knoeppel_raw_stripes_open_boundary_field/render_waist_isolines.png",
@@ -25,12 +19,6 @@
       "framed_vertices": 24620
     },
     {
-      "key": "ears_isolines",
-      "title": "open 4-boundary field \u2014 ears zero isolines",
-      "path": "/agent/repos/SingaLab/output/Bunny/knoeppel_raw_stripes_open_boundary_field/render_ears_isolines.png",
-      "framed_vertices": 10217
-    },
-    {
       "key": "waist_texture",
       "title": "open 4-boundary field \u2014 waist texture",
       "path": "/agent/repos/SingaLab/output/Bunny/knoeppel_raw_stripes_open_boundary_field/render_waist_texture.png",
@@ -39,10 +27,6 @@
   ],
   "meta": {
     "body_index": 0,
-    "ear_piece_indices": [
-      1,
-      3
-    ],
     "up": [
       -0.3318324536519504,
       0.09876933257516232,
