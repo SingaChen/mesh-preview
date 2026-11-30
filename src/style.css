@@ -745,8 +745,15 @@ body.narrow-split.show-3d .map-pane:not([hidden]) {
 
 .hud-actions {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 6px;
+  max-width: 100%;
   pointer-events: auto;
+}
+
+.hud-actions .fit[hidden] {
+  display: none;
 }
 
 .hud-actions .fit[aria-pressed="true"] {

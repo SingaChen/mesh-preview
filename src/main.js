@@ -18,6 +18,16 @@ import sideNeumannWeightedSummary from "../experiments/bunny-exp-side-neumann-we
 import sideNeumannWeightedPolylineUrl from "../experiments/bunny-exp-side-neumann-weighted-swallow/columns_polyline.obj?url";
 import sideNeumannWeightedTypeUrl from "../experiments/bunny-exp-side-neumann-weighted-swallow/columns_type.obj?url";
 import sideNeumannWeightedOrderUrl from "../experiments/bunny-exp-side-neumann-weighted-swallow/columns_order.json?url";
+import bodyStripeTexUrl from "../experiments/bunny-exp-open-boundary-stripes/cylinder_00_stripe_texture.obj?url";
+import bodyStripeMeshUrl from "../experiments/bunny-exp-open-boundary-stripes/cylinder_00_mesh.obj?url";
+import bodyStripeIsoUrl from "../experiments/bunny-exp-open-boundary-stripes/cylinder_00_isolines.obj?url";
+import ear1StripeTexUrl from "../experiments/bunny-exp-open-boundary-stripes/cylinder_01_stripe_texture.obj?url";
+import ear1StripeMeshUrl from "../experiments/bunny-exp-open-boundary-stripes/cylinder_01_mesh.obj?url";
+import ear1StripeIsoUrl from "../experiments/bunny-exp-open-boundary-stripes/cylinder_01_isolines.obj?url";
+import ear3StripeTexUrl from "../experiments/bunny-exp-open-boundary-stripes/cylinder_03_stripe_texture.obj?url";
+import ear3StripeMeshUrl from "../experiments/bunny-exp-open-boundary-stripes/cylinder_03_mesh.obj?url";
+import ear3StripeIsoUrl from "../experiments/bunny-exp-open-boundary-stripes/cylinder_03_isolines.obj?url";
+import { separateStripePieces } from "./stripe-field.js";
 import { NEW_SCHEDULE_ASSETS } from "./row-schedule-assets.js";
 import {
   canonicalSheetId,
@@ -187,7 +197,23 @@ const BUNNY_SIDE_NEUMANN_WEIGHTED_STATUS = [
 ]
   .filter(Boolean)
   .join(" · ");
+const BUNNY_OPEN_BOUNDARY_STRIPE_SHEET = "bunny-exp-open-boundary-stripes";
+const BUNNY_OPEN_BOUNDARY_STRIPE_LABEL = "Bunny 四边界条纹（实验）";
+const BUNNY_OPEN_BOUNDARY_STRIPE_MENU_TITLE = "实验四边界 2-RoSy 条纹，不是官方抽列，也不是官方 Bunny";
+const BUNNY_OPEN_BOUNDARY_STRIPE_BANNER = "实验 · 四边界条纹 · 不是官方 Bunny";
+const BUNNY_OPEN_BOUNDARY_STRIPE_STATUS =
+  "Bunny 四边界条纹（实验） · 2-RoSy · unitW=2 · 身体分支面 8 · 耳朵各 3 · 三片分开 · 不是官方抽列";
+const OPEN_BOUNDARY_STRIPE_PIECES = [
+  ["cylinder_00", "身体", bodyStripeTexUrl, bodyStripeMeshUrl, bodyStripeIsoUrl],
+  ["cylinder_01", "耳朵", ear1StripeTexUrl, ear1StripeMeshUrl, ear1StripeIsoUrl],
+  ["cylinder_03", "耳朵", ear3StripeTexUrl, ear3StripeMeshUrl, ear3StripeIsoUrl],
+];
 const bunnyCorridorBtn = document.querySelector("#load-bunny-corridor-field-swallow");
+const bunnyOpenBoundaryStripeBtn = document.querySelector("#load-bunny-exp-open-boundary-stripes");
+if (bunnyOpenBoundaryStripeBtn) {
+  bunnyOpenBoundaryStripeBtn.textContent = BUNNY_OPEN_BOUNDARY_STRIPE_LABEL;
+  bunnyOpenBoundaryStripeBtn.title = BUNNY_OPEN_BOUNDARY_STRIPE_MENU_TITLE;
+}
 const bunnySideNeumannBtn = document.querySelector("#load-bunny-exp-side-neumann-swallow");
 const bunnySideNeumannUniformBtn = document.querySelector("#load-bunny-exp-side-neumann-uniform-swallow");
 const bunnySideNeumannWeightedBtn = document.querySelector("#load-bunny-exp-side-neumann-weighted-swallow");
@@ -220,6 +246,8 @@ const denseFatBtn = document.querySelector("#load-dense-fat-cylinder");
 const denseBunny4SplitBtn = document.querySelector("#load-dense-bunny-4split");
 const denseBunnyLeBtn = document.querySelector("#load-dense-bunny-le");
 const fitBtn = document.querySelector("#fit-view");
+const stripeTextureBtn = document.querySelector("#stripe-texture");
+const stripeIsolinesBtn = document.querySelector("#stripe-isolines");
 const slider = document.querySelector("#mesh-slider");
 const meshRow = document.querySelector("#mesh-row");
 const colsRow = document.querySelector("#cols-row");
@@ -438,6 +466,7 @@ function updateChrome() {
     : "未打开项目 / No project";
   overlayBtn.disabled = !current?.overlayFile && !current?.stitchFile && !scene?.stitches;
   if (warpBtn) warpBtn.disabled = !scene?.columns?.length;
+  syncStripeModeChrome();
 
   const hasCols = Boolean(scene?.columns?.length);
   const hasStitches = Boolean(scene?.stitches?.rowChunks?.length);
@@ -1588,6 +1617,87 @@ async function loadBunnyCorridorFieldSwallow() {
   }
 }
 
+function isBunnyOpenBoundaryStripeSheet(sheet = sheetQuery()) {
+  return String(sheet || "").trim().toLowerCase() === BUNNY_OPEN_BOUNDARY_STRIPE_SHEET;
+}
+
+function syncStripeModeChrome() {
+  const on = isBunnyOpenBoundaryStripeSheet();
+  if (stripeTextureBtn) stripeTextureBtn.hidden = !on;
+  if (stripeIsolinesBtn) stripeIsolinesBtn.hidden = !on;
+  if (!on) return;
+  const isolines = viewer.stripeMode() === "isolines";
+  pressed(stripeTextureBtn, !isolines);
+  pressed(stripeIsolinesBtn, isolines);
+}
+
+async function readStripeObj(url, name) {
+  const file = await fetch(url);
+  if (!file.ok) throw new Error(`缺少四边界条纹 / Missing ${name}`);
+  return file.text();
+}
+
+async function loadBunnyOpenBoundaryStripes() {
+  if (!isBunnyOpenBoundaryStripeSheet()) setSheetQuery(BUNNY_OPEN_BOUNDARY_STRIPE_SHEET);
+  setStatus(`加载 ${BUNNY_OPEN_BOUNDARY_STRIPE_LABEL}…`);
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  try {
+    geomCache.clear();
+    textCache.clear();
+    const pieces = [];
+    for (const [name, , texUrl, meshUrl, isoUrl] of OPEN_BOUNDARY_STRIPE_PIECES) {
+      setStatus(`加载 ${BUNNY_OPEN_BOUNDARY_STRIPE_LABEL} · ${name}…`);
+      const textureText = await readStripeObj(texUrl, `${name}_stripe_texture.obj`);
+      const bodyText = await readStripeObj(meshUrl, `${name}_mesh.obj`);
+      const isolineText = await readStripeObj(isoUrl, `${name}_isolines.obj`);
+      pieces.push(separateStripePieces([{ name, textureText, bodyText, isolineText }])[0]);
+    }
+    baseLayers = defaultBaseLayers();
+    viewer.setBaseLayers(baseLayers);
+    viewer.setStripePieces(pieces);
+    syncViewportAfterLayout(() => viewer.fitToView());
+    project = {
+      name: BUNNY_OPEN_BOUNDARY_STRIPE_LABEL,
+      banner: BUNNY_OPEN_BOUNDARY_STRIPE_BANNER,
+      source: "manifest",
+      warnings: [],
+      outputs: [
+        {
+          label: BUNNY_OPEN_BOUNDARY_STRIPE_LABEL,
+          meshFile: null,
+          overlayFile: null,
+          stitchFile: null,
+          columnExtract: false,
+        },
+      ],
+    };
+    outputIndex = 0;
+    scene = {
+      models: [],
+      columns: null,
+      extract: null,
+      stitches: null,
+      readableMap: null,
+      knitCode: null,
+      stripePieces: pieces.map((piece) => piece.name),
+    };
+    paintStitchPick(null);
+    paintReadableMap();
+    paintBaseChecks();
+    updateChrome();
+    const counts = pieces
+      .map((piece) => `${piece.name} ${piece.texture.triangleCount} tris`)
+      .join(" · ");
+    statsEl.textContent = `${pieces.length} pieces · ${counts}`;
+    if (!statusEl.classList.contains("error")) setStatus(BUNNY_OPEN_BOUNDARY_STRIPE_STATUS);
+  } catch (err) {
+    statsEl.textContent = "";
+    scene = null;
+    paintReadableMap();
+    updateChrome();
+    setStatus(err.message || String(err), true);
+  }
+}
 
 async function loadSample(sheet = sheetQuery()) {
   const want = sheetKey(sheet) || "faces-ring0";
@@ -1718,6 +1828,23 @@ bunnyCorridorBtn?.addEventListener("click", () => {
   setOpenMenu(false);
   setSheetQuery(BUNNY_CORRIDOR_SHEET);
   loadBunnyCorridorFieldSwallow();
+});
+bunnyOpenBoundaryStripeBtn?.addEventListener("click", () => {
+  setOpenMenu(false);
+  setSheetQuery(BUNNY_OPEN_BOUNDARY_STRIPE_SHEET);
+  loadBunnyOpenBoundaryStripes();
+});
+stripeTextureBtn?.addEventListener("click", () => {
+  if (!isBunnyOpenBoundaryStripeSheet()) return;
+  viewer.setStripeMode("texture");
+  syncStripeModeChrome();
+  setStatus(`${BUNNY_OPEN_BOUNDARY_STRIPE_STATUS} · 条纹纹理`);
+});
+stripeIsolinesBtn?.addEventListener("click", () => {
+  if (!isBunnyOpenBoundaryStripeSheet()) return;
+  viewer.setStripeMode("isolines");
+  syncStripeModeChrome();
+  setStatus(`${BUNNY_OPEN_BOUNDARY_STRIPE_STATUS} · 零等值线`);
 });
 bunnySideNeumannBtn?.addEventListener("click", () => {
   setOpenMenu(false);
@@ -2522,6 +2649,7 @@ else if (isBunnySideNeumannWeightedSheet(sheetQuery())) loadBunnySideNeumannWeig
 else if (isBunnySideNeumannUniformSheet(sheetQuery())) loadBunnySideNeumannUniformSwallow();
 else if (isBunnySideNeumannSheet(sheetQuery())) loadBunnySideNeumannSwallow();
 else if (isBunnyCorridorSheet(sheetQuery())) loadBunnyCorridorFieldSwallow();
+else if (isBunnyOpenBoundaryStripeSheet(sheetQuery())) loadBunnyOpenBoundaryStripes();
 else if (isDenseBunny4SplitSheet(sheetQuery())) loadDenseBunny4Split();
 else if (isDenseBunnyLeSheet(sheetQuery())) loadDenseBunnyLe();
 else if (isDenseFatSheet(sheetQuery())) loadDenseFatCylinder();
