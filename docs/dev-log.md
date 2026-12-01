@@ -1,5 +1,9 @@
 # 开发日志
 
+## 2026-12-01 — 掉头标记可以关掉
+
+`?sheet=bunny-exp-open-boundary-stripes` 顶栏加了「掉头」。默认开着。关掉只藏掉头标记，条纹、等值线、网格和左右切缝还在。官方 Bunny 和其他官方 sheet 没有这个按钮。
+
 ## 2026-12-01 — 实验预览改挂官方 cut_iteration_0
 
 `?sheet=bunny-exp-open-boundary-stripes` 改用官方 Bunny 的 `cut_iteration_0`，姿态是官方原生 Y-up，和 `?sheet=faces-ring0` 同一套坐标，没有再转轴。镜头仍把 Y 当上，从侧面看左右切缝。网格 5228 顶点、10137 面，两只耳朵还连着。左右切缝是切开后重合的缝岸，上缘下缘不画。分支面 7。等值线 110 条，掉头 23 个：干净 22，不清楚 1，平顶 0，多次 0。`public/sample/cylinder/cut_iteration_0.obj` 没有替换。官方抽列、菜单、床和 `.dat` 没有改。分段读取和 Service Worker 例外改指到新的 `cut_iteration_0_*` 文件名。

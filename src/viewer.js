@@ -79,6 +79,7 @@ export class MeshViewer {
     this._stripeLines = [];
     this._seamMeshes = [];
     this._turnMeshes = [];
+    this._turnMarkersVisible = true;
     this._stitchState = null;
     this._selectedStitch = null;
     this._colsState = null;
@@ -713,6 +714,19 @@ export class MeshViewer {
     return this.stripeGroup ? this._stripeMode : "texture";
   }
 
+  hasTurnMarkers() {
+    return this._turnMeshes.length > 0;
+  }
+
+  turnMarkersVisible() {
+    return this._turnMarkersVisible !== false;
+  }
+
+  setTurnMarkersVisible(on) {
+    this._turnMarkersVisible = Boolean(on);
+    for (const mesh of this._turnMeshes) mesh.visible = this._turnMarkersVisible;
+  }
+
   /**
    * Draw each supplied piece on its own mesh. This preview passes only the body.
    */
@@ -748,6 +762,7 @@ export class MeshViewer {
     this._stripeLines = [];
     this._seamMeshes = [];
     this._turnMeshes = [];
+    this._turnMarkersVisible = true;
     this.root.add(group);
     try {
       for (const piece of pieces || []) {
@@ -892,6 +907,7 @@ export class MeshViewer {
     this._stripeLines = [];
     this._seamMeshes = [];
     this._turnMeshes = [];
+    this._turnMarkersVisible = true;
   }
 
   clearMeshes() {

@@ -242,6 +242,7 @@ const denseBunnyLeBtn = document.querySelector("#load-dense-bunny-le");
 const fitBtn = document.querySelector("#fit-view");
 const stripeTextureBtn = document.querySelector("#stripe-texture");
 const stripeIsolinesBtn = document.querySelector("#stripe-isolines");
+const stripeTurnsBtn = document.querySelector("#stripe-turns");
 const slider = document.querySelector("#mesh-slider");
 const meshRow = document.querySelector("#mesh-row");
 const colsRow = document.querySelector("#cols-row");
@@ -1617,12 +1618,15 @@ function isBunnyOpenBoundaryStripeSheet(sheet = sheetQuery()) {
 
 function syncStripeModeChrome() {
   const on = isBunnyOpenBoundaryStripeSheet();
+  const turns = on && viewer.hasTurnMarkers();
   if (stripeTextureBtn) stripeTextureBtn.hidden = !on;
   if (stripeIsolinesBtn) stripeIsolinesBtn.hidden = !on;
+  if (stripeTurnsBtn) stripeTurnsBtn.hidden = !turns;
   if (!on) return;
   const isolines = viewer.stripeMode() === "isolines";
   pressed(stripeTextureBtn, !isolines);
   pressed(stripeIsolinesBtn, isolines);
+  if (turns && stripeTurnsBtn) pressed(stripeTurnsBtn, viewer.turnMarkersVisible());
 }
 
 async function loadBunnyOpenBoundaryStripes() {
@@ -1863,6 +1867,11 @@ stripeIsolinesBtn?.addEventListener("click", () => {
   viewer.setStripeMode("isolines");
   syncStripeModeChrome();
   setStatus(`${BUNNY_OPEN_BOUNDARY_STRIPE_STATUS} · 零等值线`);
+});
+stripeTurnsBtn?.addEventListener("click", () => {
+  if (!isBunnyOpenBoundaryStripeSheet() || !viewer.hasTurnMarkers()) return;
+  viewer.setTurnMarkersVisible(!viewer.turnMarkersVisible());
+  syncStripeModeChrome();
 });
 bunnySideNeumannBtn?.addEventListener("click", () => {
   setOpenMenu(false);

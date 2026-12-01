@@ -1838,8 +1838,20 @@ async function assertOpenBoundaryStripes() {
       !page.includes('id="load-bunny-exp-side-neumann-swallow"') &&
       !page.includes('id="load-bunny-exp-side-neumann-uniform-swallow"') &&
       !page.includes('id="load-bunny-exp-side-neumann-weighted-swallow"') &&
-      page.indexOf('id="load-dense-bunny-4split"') > page.indexOf('id="load-faces-ring0"'),
+      page.indexOf('id="load-dense-bunny-4split"') > page.indexOf('id="load-faces-ring0"') &&
+      page.includes('id="stripe-turns" type="button" hidden aria-pressed="true"') &&
+      page.includes("掉头 <span class=\"en\">Turns</span>") &&
+      page.indexOf('id="stripe-turns"') > page.indexOf('id="stripe-isolines"') &&
+      page.indexOf('id="stripe-turns"') < page.indexOf('id="toggle-knit-bed"'),
     "Open menu adds the four-boundary stripe experiment and leaves swallow sheets off",
+  );
+  assert(
+    app.includes('document.querySelector("#stripe-turns")') &&
+      app.includes("viewer.hasTurnMarkers()") &&
+      app.includes("viewer.setTurnMarkersVisible") &&
+      app.includes("viewer.turnMarkersVisible()") &&
+      readFileSync(join(root, "src", "viewer.js"), "utf8").includes("setTurnMarkersVisible(on)"),
+    "turn markers have a show/hide toggle and stay on by default",
   );
   const start = app.indexOf("async function loadBunnyOpenBoundaryStripes");
   const end = app.indexOf("\nasync function loadSample", start);
