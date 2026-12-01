@@ -791,6 +791,40 @@ body.narrow-split.show-3d .map-pane:not([hidden]) {
   margin-bottom: 2px;
 }
 
+.stripe-class-legend {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.stripe-class-legend[hidden] {
+  display: none;
+}
+
+.stripe-class-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.stripe-class-legend i {
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+}
+
+.stripe-class-legend .full {
+  background: #1af0ff;
+}
+
+.stripe-class-legend .short {
+  background: #8e97a4;
+}
+
+.stripe-class-legend .excluded {
+  background: #d946ef;
+}
+
 .chip.stitch-pick {
   max-width: min(100%, 320px);
   border-color: rgba(94, 234, 212, 0.45);

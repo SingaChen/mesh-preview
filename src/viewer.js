@@ -77,6 +77,7 @@ export class MeshViewer {
     this._stripeTextureMeshes = [];
     this._stripeBodyMeshes = [];
     this._stripeLines = [];
+    this._columnLines = [];
     this._seamMeshes = [];
     this._turnMeshes = [];
     this._turnMarkersVisible = true;
@@ -714,6 +715,10 @@ export class MeshViewer {
     return this.stripeGroup ? this._stripeMode : "texture";
   }
 
+  hasClassifiedColumns() {
+    return this._columnLines.length > 0;
+  }
+
   hasTurnMarkers() {
     return this._turnMeshes.length > 0;
   }
@@ -760,6 +765,7 @@ export class MeshViewer {
     this._stripeTextureMeshes = [];
     this._stripeBodyMeshes = [];
     this._stripeLines = [];
+    this._columnLines = [];
     this._seamMeshes = [];
     this._turnMeshes = [];
     this._turnMarkersVisible = true;
@@ -781,6 +787,7 @@ export class MeshViewer {
         lines.name = `${piece.name}-isolines`;
         this._stripeLines.push(lines);
         group.add(lines);
+        addClassifiedColumns(group, this._columnLines, piece);
         const halo = seamRibbonGeometry(piece.seams, 1.85, 0.28);
         const core = seamRibbonGeometry(piece.seams, 1.05, 0.95);
         if (halo) {
@@ -879,15 +886,19 @@ export class MeshViewer {
 
   setStripeMode(mode) {
     if (!this.stripeGroup) return;
-    this._stripeMode = mode === "isolines" ? "isolines" : "texture";
+    if (mode === "columns" && this._columnLines.length) this._stripeMode = "columns";
+    else if (mode === "isolines") this._stripeMode = "isolines";
+    else this._stripeMode = "texture";
     this._applyStripeMode();
   }
 
   _applyStripeMode() {
-    const texture = this._stripeMode !== "isolines";
+    const texture = this._stripeMode === "texture";
+    const columns = this._stripeMode === "columns";
     for (const mesh of this._stripeTextureMeshes) mesh.visible = texture;
     for (const mesh of this._stripeBodyMeshes) mesh.visible = !texture;
-    for (const line of this._stripeLines) line.visible = !texture;
+    for (const line of this._stripeLines) line.visible = this._stripeMode === "isolines";
+    for (const line of this._columnLines) line.visible = columns;
   }
 
   _disposeStripeGroup() {
@@ -905,6 +916,7 @@ export class MeshViewer {
     this._stripeTextureMeshes = [];
     this._stripeBodyMeshes = [];
     this._stripeLines = [];
+    this._columnLines = [];
     this._seamMeshes = [];
     this._turnMeshes = [];
     this._turnMarkersVisible = true;
@@ -963,6 +975,80 @@ function plainMeshGeometry(parsed) {
   geom.setIndex(new THREE.BufferAttribute(parsed.indices, 1));
   geom.computeVertexNormals();
   geom.computeBoundingSphere();
+  return geom;
+}
+
+function addClassifiedColumns(group, bucket, piece) {
+  const columns = piece?.columns;
+  if (!columns) return;
+  const addLines = (parsed, color, name, order) => {
+    if (!parsed?.segmentCount) return;
+    const line = new THREE.LineSegments(segmentGeometry(parsed), new THREE.LineBasicMaterial({
+      color,
+      polygonOffset: true,
+      polygonOffsetFactor: -3,
+      polygonOffsetUnits: -3,
+    }));
+    line.name = `${piece.name}-${name}`;
+    line.renderOrder = order;
+    bucket.push(line);
+    group.add(line);
+  };
+  const ribbon = segmentRibbonGeometry(columns.full, 0.72);
+  if (ribbon) {
+    const mesh = new THREE.Mesh(ribbon, new THREE.MeshBasicMaterial({
+      color: 0x1af0ff,
+      side: THREE.DoubleSide,
+      polygonOffset: true,
+      polygonOffsetFactor: -3,
+      polygonOffsetUnits: -3,
+    }));
+    mesh.name = `${piece.name}-columns-full`;
+    mesh.renderOrder = 3;
+    bucket.push(mesh);
+    group.add(mesh);
+  }
+  addLines(columns.full, 0xf4fffe, "columns-full-core", 3);
+  addLines(columns.short, 0x8e97a4, "columns-short", 2);
+  addLines(columns.excluded, 0xd946ef, "columns-excluded", 3);
+}
+
+function segmentRibbonGeometry(parsed, radius) {
+  const src = parsed?.positions;
+  if (!src || src.length < 6) return null;
+  const positions = [];
+  const up = new THREE.Vector3(0, 1, 0);
+  const alt = new THREE.Vector3(1, 0, 0);
+  const a = new THREE.Vector3();
+  const b = new THREE.Vector3();
+  const dir = new THREE.Vector3();
+  const side = new THREE.Vector3();
+  for (let i = 0; i + 5 < src.length; i += 6) {
+    a.set(src[i], src[i + 1], src[i + 2]);
+    b.set(src[i + 3], src[i + 4], src[i + 5]);
+    dir.subVectors(b, a);
+    if (dir.lengthSq() < 1e-10) continue;
+    dir.normalize();
+    side.crossVectors(dir, up);
+    if (side.lengthSq() < 1e-8) side.crossVectors(dir, alt);
+    side.normalize().multiplyScalar(radius);
+    const ax = a.x + side.x;
+    const ay = a.y + side.y;
+    const az = a.z + side.z;
+    const bx = a.x - side.x;
+    const by = a.y - side.y;
+    const bz = a.z - side.z;
+    const cx = b.x + side.x;
+    const cy = b.y + side.y;
+    const cz = b.z + side.z;
+    const dx = b.x - side.x;
+    const dy = b.y - side.y;
+    const dz = b.z - side.z;
+    positions.push(ax, ay, az, bx, by, bz, cx, cy, cz, bx, by, bz, dx, dy, dz, cx, cy, cz);
+  }
+  if (!positions.length) return null;
+  const geom = new THREE.BufferGeometry();
+  geom.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
   return geom;
 }
 

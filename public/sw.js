@@ -33,7 +33,13 @@ function isDirectStripeGeometry(url) {
     path.includes("cut_iteration_0_mesh") ||
     path.includes("cut_iteration_0_isolines") ||
     path.includes("cut_iteration_0_seams") ||
-    path.includes("cut_iteration_0_turns")
+    path.includes("cut_iteration_0_turns") ||
+    path.includes("columns_full") ||
+    path.includes("columns_short") ||
+    path.includes("columns_excluded") ||
+    path.includes("columns_stats") ||
+    path.includes("bunny-exp-open-boundary-stripes/columns.json") ||
+    /\/columns-[A-Za-z0-9_-]{8,}\.json$/i.test(path)
   );
 }
 

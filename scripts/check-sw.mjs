@@ -100,6 +100,16 @@ const denseIso = new URL("/mesh-preview/assets/cut_iteration_0_isolines-DenseW02
 const denseTurns = new URL("/mesh-preview/experiments/bunny-exp-open-boundary-stripes-dense/cut_iteration_0_turns.json", origin);
 assert(policy.isDirectStripeGeometry(denseIso), "dense unitW=0.2 isolines bypass the service worker");
 assert(policy.isDirectStripeGeometry(denseTurns), "dense unitW=0.2 turn markers bypass the service worker");
+const fullColumns = new URL("/mesh-preview/assets/columns_full-UnitW2cut.txt", origin);
+const columnJson = new URL("/mesh-preview/assets/columns-Abcd1234.json", origin);
+const columnDev = new URL("/mesh-preview/experiments/bunny-exp-open-boundary-stripes/columns.json", origin);
+assert(policy.isDirectStripeGeometry(fullColumns), "classified full columns bypass the service worker");
+assert(policy.isDirectStripeGeometry(columnJson), "classified column record bypasses the service worker");
+assert(policy.isDirectStripeGeometry(columnDev), "classified column record bypasses the service worker in dev");
+assert(
+  !policy.isDirectStripeGeometry(new URL("/mesh-preview/assets/columns_polyline-DaIqK3uw.obj", origin)),
+  "extract polylines stay off the stripe geometry bypass",
+);
 assert(
   !policy.isDirectStripeGeometry(sampleObj),
   "sample objs stay on the network-first path",
