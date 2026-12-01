@@ -143,6 +143,7 @@ import {
   srgbChannelToLinear,
   stripeStatusUsable,
 } from "../src/stripe-field.js";
+import { markLineTurns, markTurns, turnCounts } from "../src/stripe-turns.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const sampleDir = join(root, "public", "sample");
@@ -1835,6 +1836,7 @@ async function assertOpenBoundaryStripes() {
       app.includes("cylinder_00_isolines.txt?url") &&
       app.includes("cylinder_00_mesh.txt?url") &&
       app.includes("cylinder_00_seams.json?url") &&
+      app.includes("cylinder_00_turns.json?url") &&
       !app.includes("cylinder_01_") &&
       !app.includes("cylinder_03_") &&
       !app.includes("缺少四边界条纹") &&
@@ -1939,6 +1941,34 @@ async function assertOpenBoundaryStripes() {
   assert(highlight.length === ((seams.left.length - 1) + (seams.right.length - 1)) * 18, "the highlight draws both cut chains and does not add a bridge");
   const ignoredRim = seamHighlightPositions({ left: seams.left, upper: [[0, 0, 0], [9, 9, 9]], lower: [[1, 1, 1], [2, 2, 2]] }, 1);
   assert(ignoredRim.length === (seams.left.length - 1) * 18, "upper and lower rims are not highlighted");
+  assert(markLineTurns({ h: [0, 0.2, 0.5, 0.8, 1], s: [0, 1, 2, 3, 4], sing: [0, 0, 0, 0, 0] }).length === 0, "a monotone isoline has no turn");
+  const wiggle = markLineTurns({ h: [0, 0.2, 0.205, 0.2, 0.5, 0.8], s: [0, 1, 2, 3, 4, 5], sing: [0, 0, 0, 0, 0, 0] });
+  assert(wiggle.length === 0, "a one-step height wiggle stays under the prominence threshold");
+  const clean = markLineTurns({ h: [0, 0.2, 0.5, 0.2, 0], s: [0, 10, 20, 30, 40], sing: [0, 0, 0, 0, 0] });
+  assert(clean.length === 1 && clean[0].class === "clean" && clean[0].kind === "max" && clean[0].index === 2, "one interior height reversal is a clean turn");
+  const many = markLineTurns({ h: [0, 0.4, 0.1, 0.45, 0.05], s: [0, 20, 40, 60, 80], sing: [0, 0, 0, 0, 0] });
+  assert(many.length === 3 && many.every((mark) => mark.class === "multiple"), "two peaks and the valley between them are marked multiple, not clean");
+  const flat = markLineTurns({ h: [0, 0.3, 0.5, 0.5, 0.5, 0.3, 0], s: [0, 10, 20, 50, 80, 90, 100], sing: [0, 0, 0, 0, 0, 0, 0] });
+  assert(flat.length === 1 && flat[0].class === "flat", "a long crest is not drawn as a clean turn");
+  const messy = markLineTurns({ h: [0, 0.3, 0.05], s: [0, 5, 10], sing: [0, 0, 0] });
+  assert(messy.length === 1 && messy[0].class === "unclear", "a reversal parked on an endpoint is unclear");
+  const singular = markLineTurns({ h: [0, 0.4, 0], s: [0, 20, 40], sing: [0, 1, 0] });
+  assert(singular.length === 1 && singular[0].class === "unclear", "a turn on a singular face is unclear");
+  const turns = JSON.parse(readFileSync(join(dir, "cylinder_00_turns.json"), "utf8"));
+  const recomputed = markTurns(turns.lines);
+  assert(turns.threshold.prominence === 0.02, "the committed prominence threshold is 0.02");
+  assert(turns.counts.isolines === 114 && turns.lines.length === 114, "all 114 body isolines are in the turn file");
+  assert(turns.counts.clean === 20 && turns.counts.unclear === 1 && turns.counts.multiple === 0 && turns.counts.flat === 0 && turns.counts.markers === 21, "body turns are 20 clean and 1 unclear");
+  assert(turnCounts(recomputed).clean === 20 && recomputed.length === turns.markers.length, "markers are the extrema of the stored harmonic heights");
+  assert(
+    recomputed.every((mark, i) => {
+      const saved = turns.markers[i];
+      return mark.line === saved.line && mark.index === saved.index && mark.kind === saved.kind && mark.class === saved.class && Math.abs(mark.prominence - saved.prominence) < 1e-6;
+    }),
+    "each saved marker matches a recomputed height extremum",
+  );
+  assert(turns.markers.every((mark) => mark.xyz?.length === 3), "every turn marker has a position");
+  assert(!app.includes("cylinder_01_") && !existsSync(join(dir, "cylinder_01_mesh.obj")) && !existsSync(join(dir, "cylinder_03_mesh.obj")), "ears stay out of the body turn preview");
 }
 
 await assertOpenBoundaryStripes();

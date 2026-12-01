@@ -78,6 +78,7 @@ export class MeshViewer {
     this._stripeBodyMeshes = [];
     this._stripeLines = [];
     this._seamMeshes = [];
+    this._turnMeshes = [];
     this._stitchState = null;
     this._selectedStitch = null;
     this._colsState = null;
@@ -746,6 +747,7 @@ export class MeshViewer {
     this._stripeBodyMeshes = [];
     this._stripeLines = [];
     this._seamMeshes = [];
+    this._turnMeshes = [];
     this.root.add(group);
     try {
       for (const piece of pieces || []) {
@@ -780,6 +782,30 @@ export class MeshViewer {
           this._seamMeshes.push(coreMesh);
           group.add(coreMesh);
         }
+        const bodyCenter = geometryBox(tex).getCenter(new THREE.Vector3());
+        for (const marker of piece.turns?.markers || []) {
+          const pos = marker.xyz;
+          if (!pos || pos.length < 3) continue;
+          const at = new THREE.Vector3(pos[0], pos[1], pos[2]);
+          if (marker.n?.length === 3) {
+            at.add(new THREE.Vector3(marker.n[0], marker.n[1], marker.n[2]).multiplyScalar(2.8));
+          } else {
+            const outward = at.clone().sub(bodyCenter);
+            if (outward.lengthSq() > 1e-8) at.add(outward.normalize().multiplyScalar(2.8));
+          }
+          const geom = turnGeometry(marker.class);
+          const outline = new THREE.Mesh(geom, new THREE.MeshBasicMaterial({ color: 0x14080c, depthTest: false }));
+          outline.scale.setScalar(1.22);
+          outline.position.copy(at);
+          outline.renderOrder = 6;
+          outline.name = `${piece.name}-turn-outline`;
+          const dot = new THREE.Mesh(geom, turnMaterial(marker.class));
+          dot.position.copy(at);
+          dot.renderOrder = 7;
+          dot.name = `${piece.name}-turn-${marker.class}`;
+          this._turnMeshes.push(outline, dot);
+          group.add(outline, dot);
+        }
       }
       if (!this._stripeTextureMeshes.length) {
         throw new Error("没有四边界条纹 / No four-boundary stripe pieces");
@@ -793,14 +819,17 @@ export class MeshViewer {
   }
 
   frameCutSeams() {
-    const seam = this._seamMeshes?.find((mesh) => mesh.visible);
+    const turns = (this._turnMeshes || []).filter((mesh) => mesh.name?.endsWith("-turn-clean") || mesh.name?.includes("-turn-"));
+    const focusList = turns.length ? turns.filter((mesh) => !mesh.name?.includes("outline")) : this._seamMeshes || [];
+    const focus = focusList[0];
     const body = this._stripeTextureMeshes?.[0] || this._stripeBodyMeshes?.[0];
-    if (!seam || !body) {
+    if (!focus || !body) {
       this.fitToView();
       return;
     }
-    const bodyBox = geometryBox(body);
-    const seamBox = geometryBox(seam);
+    const bodyBox = new THREE.Box3().setFromObject(body);
+    const seamBox = new THREE.Box3();
+    for (const mesh of focusList) seamBox.expandByObject(mesh);
     if (bodyBox.isEmpty() || seamBox.isEmpty()) {
       this.fitToView();
       return;
@@ -852,6 +881,7 @@ export class MeshViewer {
     this._stripeBodyMeshes = [];
     this._stripeLines = [];
     this._seamMeshes = [];
+    this._turnMeshes = [];
   }
 
   clearMeshes() {
@@ -930,6 +960,18 @@ function geometryBox(mesh) {
   if (!mesh?.geometry) return new THREE.Box3();
   mesh.geometry.computeBoundingBox();
   return mesh.geometry.boundingBox.clone();
+}
+
+function turnGeometry(klass) {
+  if (klass === "multiple") return new THREE.OctahedronGeometry(2.6);
+  if (klass === "flat") return new THREE.TorusGeometry(2.2, 0.55, 8, 18);
+  if (klass === "unclear") return new THREE.TetrahedronGeometry(2.7);
+  return new THREE.SphereGeometry(2.35, 16, 12);
+}
+
+function turnMaterial(klass) {
+  const color = klass === "multiple" ? 0xff8a00 : klass === "flat" ? 0x3ec6ff : klass === "unclear" ? 0xd946ef : 0xffd000;
+  return new THREE.MeshBasicMaterial({ color, depthTest: false });
 }
 
 function seamMaterial(color) {

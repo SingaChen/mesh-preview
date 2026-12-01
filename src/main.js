@@ -22,6 +22,7 @@ import bodyStripeTexUrl from "../experiments/bunny-exp-open-boundary-stripes/cyl
 import bodyStripeMeshUrl from "../experiments/bunny-exp-open-boundary-stripes/cylinder_00_mesh.txt?url";
 import bodyStripeIsoUrl from "../experiments/bunny-exp-open-boundary-stripes/cylinder_00_isolines.txt?url";
 import bodySeamUrl from "../experiments/bunny-exp-open-boundary-stripes/cylinder_00_seams.json?url";
+import bodyTurnUrl from "../experiments/bunny-exp-open-boundary-stripes/cylinder_00_turns.json?url";
 import { parseStripeResource, readStripeText } from "./stripe-field.js";
 import { NEW_SCHEDULE_ASSETS } from "./row-schedule-assets.js";
 import {
@@ -1643,10 +1644,16 @@ async function loadBunnyOpenBoundaryStripes() {
         texture = null;
       }
       let seams = null;
+      let turns = null;
       try {
         seams = JSON.parse(await readStripeText(bodySeamUrl));
       } catch {
         seams = null;
+      }
+      try {
+        turns = JSON.parse(await readStripeText(bodyTurnUrl));
+      } catch {
+        turns = null;
       }
       const showTexture = Boolean(texture?.triangleCount);
       pieces.push({
@@ -1655,6 +1662,7 @@ async function loadBunnyOpenBoundaryStripes() {
         body,
         isolines,
         seams,
+        turns,
         showTexture,
       });
     }
@@ -1693,7 +1701,11 @@ async function loadBunnyOpenBoundaryStripes() {
     paintBaseChecks();
     updateChrome();
     statsEl.textContent = pieces
-      .map((piece) => `身体 ${piece.name} ${piece.texture.triangleCount} tris`)
+      .map((piece) => {
+        const turns = piece.turns?.counts;
+        const mark = turns ? ` · 掉头 ${turns.markers}（干净 ${turns.clean}）` : "";
+        return `身体 ${piece.name} ${piece.texture.triangleCount} tris${mark}`;
+      })
       .join(" · ");
     if (!statusEl.classList.contains("error")) setStatus(BUNNY_OPEN_BOUNDARY_STRIPE_STATUS);
   } catch (err) {
