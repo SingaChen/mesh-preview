@@ -1,5 +1,11 @@
 # 开发日志
 
+## 2026-12-01 — 身体等值线标出掉头
+
+`?sheet=bunny-exp-open-boundary-stripes` 在 `cylinder_00` 的条纹等值线上标高度掉头。高度是这片切开身体上的 mean-value 调和场：下缘 Dirichlet 0，上缘 Dirichlet 1，左右切缝不钉死。下缘、上缘用 `cylinder_00_field.npz` 里 `orient_boundaries_by_upper_lower` 的 `lower.npy` / `upper.npy`。左右切缝仍只高亮，不当成缘。
+
+沿每条已有等值线看这个高度。掉头是内部局部极值：升高改成下降，或下降改成升高。端点不算。突出度低于 `0.02` 的起伏当作网格抖动丢掉。这个门槛落在噪声团（小于 `1e-4`）和真掉头团（大于 `0.16`）之间的空档里，也高于相邻采样 `|Δh|` 的 99 分位 `0.0125`。离端点弧长小于 12，或落在分支面 / 条纹奇异面上，标成不清楚。波峰在 `0.02` 高度内连着超过 40 长度或整条的 35%，标成平顶。同一条上有两个以上干净极值，标成多次掉头。这一次是 114 条等值线，20 个干净掉头，1 个不清楚，多次和平顶都是 0。没有切开等值线，也没有跑 `extractColumns`。
+
 ## 2026-11-30 — 身体预览标出左右切缝
 
 `?sheet=bunny-exp-open-boundary-stripes` 在条纹纹理和零等值线上都画出 `cylinder_00` 的左右切缝。折线来自已经提交的 `cylinder_00_field.npz` 里 `orient_boundaries_by_upper_lower` 之后的 `left.npy` 和 `right.npy`，没有重切，也没有把上下缘当成切缝。仍只画身体。分段读取和 Service Worker 例外保持不变。官方 Bunny 没有改。

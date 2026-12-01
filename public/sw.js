@@ -31,7 +31,8 @@ function isDirectStripeGeometry(url) {
     path.includes("cylinder_00_stripe_texture") ||
     path.includes("cylinder_00_mesh") ||
     path.includes("cylinder_00_isolines") ||
-    path.includes("cylinder_00_seams")
+    path.includes("cylinder_00_seams") ||
+    path.includes("cylinder_00_turns")
   );
 }
 
