@@ -1,0 +1,60 @@
+{
+  "piece": "cut_iteration_0",
+  "mesh_sha256": "57c203cd218bc90d29aec109f714e857081ec1153ed9e20458950a9839514114",
+  "vertices": 5228,
+  "faces": 10137,
+  "boundary_loop": 317,
+  "boundary_lengths": {
+    "left": 49,
+    "right": 51,
+    "upper": 45,
+    "lower": 176
+  },
+  "field_energy": 0.026284241333865074,
+  "field_residual": 6.079403428578446e-14,
+  "field_solver": "Dirichlet minimizer of the connection Laplacian, L_II x = -L_IB g, SuperLU; boundary values kept",
+  "corners": [
+    {
+      "vertex": 751,
+      "agreement": 1.2246467991473532e-16,
+      "used_seam_normal": true
+    },
+    {
+      "vertex": 2010,
+      "agreement": 1.2246467991473532e-16,
+      "used_seam_normal": true
+    },
+    {
+      "vertex": 2134,
+      "agreement": 1.2246467991473532e-16,
+      "used_seam_normal": true
+    },
+    {
+      "vertex": 2181,
+      "agreement": 1.2246467991473532e-16,
+      "used_seam_normal": true
+    }
+  ],
+  "eigenvalue": 0.009370274433058995,
+  "residual": 0.00020758398029734103,
+  "iterations": 20,
+  "branch_nonzero": 7,
+  "stripe_nonzero": 107,
+  "match_failures": 0,
+  "connector_failures": 0,
+  "polylines": 110,
+  "solver": "20-step inverse iteration, SuperLU stand-in for PositiveDefiniteSolver; seed 0 uniform[-1,1]",
+  "turns": {
+    "markers": 23,
+    "clean": 22,
+    "multiple": 0,
+    "flat": 0,
+    "unclear": 1,
+    "linesWithMarkers": 23,
+    "isolines": 110
+  },
+  "height_residual": 2.1825141105438693e-13,
+  "unitW": 2.0,
+  "cycles_per_length": 0.5,
+  "frame": "official native Y-up"
+}

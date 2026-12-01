@@ -18,11 +18,11 @@ import sideNeumannWeightedSummary from "../experiments/bunny-exp-side-neumann-we
 import sideNeumannWeightedPolylineUrl from "../experiments/bunny-exp-side-neumann-weighted-swallow/columns_polyline.obj?url";
 import sideNeumannWeightedTypeUrl from "../experiments/bunny-exp-side-neumann-weighted-swallow/columns_type.obj?url";
 import sideNeumannWeightedOrderUrl from "../experiments/bunny-exp-side-neumann-weighted-swallow/columns_order.json?url";
-import bodyStripeTexUrl from "../experiments/bunny-exp-open-boundary-stripes/cylinder_00_stripe_texture.txt?url";
-import bodyStripeMeshUrl from "../experiments/bunny-exp-open-boundary-stripes/cylinder_00_mesh.txt?url";
-import bodyStripeIsoUrl from "../experiments/bunny-exp-open-boundary-stripes/cylinder_00_isolines.txt?url";
-import bodySeamUrl from "../experiments/bunny-exp-open-boundary-stripes/cylinder_00_seams.json?url";
-import bodyTurnUrl from "../experiments/bunny-exp-open-boundary-stripes/cylinder_00_turns.json?url";
+import bodyStripeTexUrl from "../experiments/bunny-exp-open-boundary-stripes/cut_iteration_0_stripe_texture.txt?url";
+import bodyStripeMeshUrl from "../experiments/bunny-exp-open-boundary-stripes/cut_iteration_0_mesh.txt?url";
+import bodyStripeIsoUrl from "../experiments/bunny-exp-open-boundary-stripes/cut_iteration_0_isolines.txt?url";
+import bodySeamUrl from "../experiments/bunny-exp-open-boundary-stripes/cut_iteration_0_seams.json?url";
+import bodyTurnUrl from "../experiments/bunny-exp-open-boundary-stripes/cut_iteration_0_turns.json?url";
 import { parseStripeResource, readStripeText } from "./stripe-field.js";
 import { NEW_SCHEDULE_ASSETS } from "./row-schedule-assets.js";
 import {
@@ -198,9 +198,9 @@ const BUNNY_OPEN_BOUNDARY_STRIPE_LABEL = "Bunny 四边界条纹（实验）";
 const BUNNY_OPEN_BOUNDARY_STRIPE_MENU_TITLE = "实验四边界 2-RoSy 条纹，不是官方抽列，也不是官方 Bunny";
 const BUNNY_OPEN_BOUNDARY_STRIPE_BANNER = "实验 · 四边界条纹 · 不是官方 Bunny";
 const BUNNY_OPEN_BOUNDARY_STRIPE_STATUS =
-  "Bunny 四边界条纹（实验） · 2-RoSy · unitW=2 · 只画身体 cylinder_00 · 分支面 8 · 不是官方抽列";
+  "Bunny 四边界条纹（实验） · 官方 cut_iteration_0 · Y-up · 耳朵还在 · 分支面 7 · 不是官方抽列";
 const OPEN_BOUNDARY_STRIPE_PIECES = [
-  ["cylinder_00", "身体", bodyStripeTexUrl, bodyStripeMeshUrl, bodyStripeIsoUrl],
+  ["cut_iteration_0", "官方切口", bodyStripeTexUrl, bodyStripeMeshUrl, bodyStripeIsoUrl],
 ];
 const bunnyCorridorBtn = document.querySelector("#load-bunny-corridor-field-swallow");
 const bunnyOpenBoundaryStripeBtn = document.querySelector("#load-bunny-exp-open-boundary-stripes");
@@ -1704,7 +1704,7 @@ async function loadBunnyOpenBoundaryStripes() {
       .map((piece) => {
         const turns = piece.turns?.counts;
         const mark = turns ? ` · 掉头 ${turns.markers}（干净 ${turns.clean}）` : "";
-        return `身体 ${piece.name} ${piece.texture.triangleCount} tris${mark}`;
+        return `${piece.name} ${piece.texture.triangleCount} tris${mark}`;
       })
       .join(" · ");
     if (!statusEl.classList.contains("error")) setStatus(BUNNY_OPEN_BOUNDARY_STRIPE_STATUS);
