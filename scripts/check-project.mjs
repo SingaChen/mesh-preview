@@ -2078,8 +2078,49 @@ async function assertDenseOpenBoundaryStripes() {
   );
 }
 
+async function assertClassifiedStripeColumns() {
+  const dir = join(root, "experiments/bunny-exp-open-boundary-stripes");
+  const shaFile = (name) => createHash("sha256").update(readFileSync(join(dir, name))).digest("hex");
+  assert(shaFile("stats.json") === "72a48bacf9c78aa072040a7cafac009f6c9310cc913aca0ad9cdd13b5a0ae42a", "unitW=2 field stats.json stays the uncut preview record");
+  assert(shaFile("columns_full.txt") === "9f6eb0109a2b1af131c8a83325311ee2b9b968b8ca15795b2b1f9d720baae551", "full columns match the classify archive");
+  assert(shaFile("columns_short.txt") === "ed9c39fec94184463a466d07ec4f7d3243e2eff5aea4f35aaa87bda7f33a66fd", "short columns match the classify archive");
+  assert(shaFile("columns_excluded.txt") === "b7571020a630ffd50c97a1d666d7f161bf8b6774ff0ddd10e6a186ce61ddcb43", "excluded columns match the classify archive");
+  assert(shaFile("columns.json") === "d782fef4bc43104ed7b03ed03fedb920f1bd8ffd6a8b8b25c56736db7ca3a3df", "column record matches the classify archive");
+  assert(shaFile("columns_stats.json") === "166683e8927d6252dea6f247a97542bb9135db5b32e261605a50551fb3be1728", "classify stats are stored beside the field stats");
+  const stats = JSON.parse(readFileSync(join(dir, "columns_stats.json"), "utf8"));
+  assert(stats.inputIsolines === 110 && stats.segments.total === 132 && stats.segments.full === 10 && stats.segments.short === 119 && stats.segments.excluded === 3, "110 isolines become 10 full, 119 short, and 3 excluded");
+  assert(stats.lines.cut === 22 && stats.reasons.unclear_marker === 1 && stats.reasons.singular_face === 2, "22 clean lines were cut, and excluded lines are one unclear plus two singular");
+  const record = JSON.parse(readFileSync(join(dir, "columns.json"), "utf8"));
+  const shorts = record.segments.filter((seg) => seg.class === "short");
+  const full = record.segments.filter((seg) => seg.class === "full");
+  const excluded = record.segments.filter((seg) => seg.class === "excluded");
+  assert(shorts.filter((seg) => seg.cut).length === 44 && full.every((seg) => seg.cut === false), "the 22 clean turns become 44 short pieces and no full column");
+  assert(excluded.some((seg) => seg.sourceLine === 46 && seg.reason === "unclear_marker") && excluded.filter((seg) => seg.reason === "singular_face").length === 2, "excluded columns are isoline 46 and two singular-face lines");
+  const page = readFileSync(join(root, "index.html"), "utf8");
+  const app = readFileSync(join(root, "src", "main.js"), "utf8");
+  assert(
+    page.includes('id="stripe-columns" type="button" hidden') &&
+      page.includes("分列 <span class=\"en\">Columns</span>") &&
+      page.includes('id="stripe-class-legend"') &&
+      page.indexOf('id="stripe-columns"') > page.indexOf('id="stripe-texture"') &&
+      page.indexOf('id="stripe-columns"') < page.indexOf('id="stripe-isolines"'),
+    "classified columns sit with the unitW=2 stripe controls and start hidden",
+  );
+  assert(
+    app.includes("bunny-exp-open-boundary-stripes/columns_full.txt?url") &&
+      app.includes("bunny-exp-open-boundary-stripes/columns_short.txt?url") &&
+      app.includes("bunny-exp-open-boundary-stripes/columns_excluded.txt?url") &&
+      app.includes("bunny-exp-open-boundary-stripes/columns_stats.json?url") &&
+      app.includes('viewer.setStripeMode("columns")') &&
+      app.includes("sheet === BUNNY_OPEN_BOUNDARY_STRIPE_SHEET") &&
+      !app.includes("bunny-exp-open-boundary-stripes-dense/columns_"),
+    "only the unitW=2 sheet loads the classified columns",
+  );
+}
+
 await assertOpenBoundaryStripes();
 await assertDenseOpenBoundaryStripes();
+await assertClassifiedStripeColumns();
 
 function assertExperimentOperationTables() {
   const sheets = [
