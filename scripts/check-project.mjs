@@ -1769,20 +1769,29 @@ async function assertOpenBoundaryStripes() {
   const dir = join(root, "experiments/bunny-exp-open-boundary-stripes");
   const shaFile = (name) => createHash("sha256").update(readFileSync(join(dir, name))).digest("hex");
   assert(
-    shaFile("cylinder_00_field.npz") === "8be5e67a2d2deb0047d724157b4ccb69746a91f0578e223f178dbb1fb80c4d71",
-    "four-boundary body field matches SingaLab",
+    shaFile("cut_iteration_0_mesh.txt") === "4d8201641fbad9628f04f3eeeccc93d12abe4e92ddf01a622d35fedb7ea74880",
+    "official-cut mesh text matches the hang archive",
   );
   assert(
-    shaFile("render_body_three_quarter_texture.png") === "f2e356eaa821c4b05863b0e43e1d433a94941ca9d4495b726873b9f7b906dba8",
-    "four-boundary body texture render matches SingaLab",
+    shaFile("cut_iteration_0_isolines.txt") === "806c181f1a4233131a3a1197992f7bce86e682c5975224820744dad96e425fd9",
+    "official-cut isolines match the hang archive",
   );
   assert(
-    shaFile("render_waist_isolines.png") === "b732dfa8ae751f08dc87615b3fc0028b5fc8c85ae6a070d936205540910a53ea",
-    "four-boundary waist isolines render matches SingaLab",
+    shaFile("cut_iteration_0_stripe_texture.txt") === "67a2c2d2a8ca9216f896ae6a1b9c77cfd58815aa43dd216e3100193da88f7a8c",
+    "official-cut stripe texture matches the hang archive",
   );
   assert(
-    shaFile("README.md") === "77b59ca2e996e2648766ca42788847100564026867c54d37527d486428f70883",
-    "four-boundary README matches SingaLab",
+    shaFile("cut_iteration_0_seams.json") === "c21b2612eac55b4b5007b514233bfafebd27226e8abc5026fad498a50058c398",
+    "official-cut seams match the hang archive",
+  );
+  assert(
+    shaFile("cut_iteration_0_turns.json") === "f1d813e098af94f3445cad4f9bd6bad383bc064b534647bda125130031966653",
+    "official-cut turn markers match the hang archive",
+  );
+  assert(
+    createHash("sha256").update(readFileSync(join(cylDir, "cut_iteration_0.obj"))).digest("hex") ===
+      "57c203cd218bc90d29aec109f714e857081ec1153ed9e20458950a9839514114",
+    "official sample cut_iteration_0.obj stays the Bunny mesh",
   );
   const sums = readFileSync(join(dir, "SHA256SUMS.txt"), "utf8");
   for (const line of sums.split(/\n/)) {
@@ -1790,10 +1799,17 @@ async function assertOpenBoundaryStripes() {
     if (!match) continue;
     assert(shaFile(match[2]) === match[1], `${match[2]} stays the fetched four-boundary file`);
   }
-  const pieces = JSON.parse(readFileSync(join(dir, "pieces.json"), "utf8"));
+  const stats = JSON.parse(readFileSync(join(dir, "stats.json"), "utf8"));
   assert(
-    pieces.length === 1 && pieces[0].name === "cylinder_00" && pieces[0].branch_nonzero === 8,
-    "the preview sheet keeps only the body, with 8 branch faces",
+    stats.piece === "cut_iteration_0" &&
+      stats.vertices === 5228 &&
+      stats.faces === 10137 &&
+      stats.branch_nonzero === 7 &&
+      stats.frame === "official native Y-up" &&
+      stats.turns.clean === 22 &&
+      stats.turns.unclear === 1 &&
+      stats.turns.isolines === 110,
+    "the preview sheet is the official Y-up cut, ears attached, 7 branch faces",
   );
   for (const name of [
     "cylinder_01_field.npz",
@@ -1832,11 +1848,12 @@ async function assertOpenBoundaryStripes() {
     start > 0 &&
       end > start &&
       app.includes('const BUNNY_OPEN_BOUNDARY_STRIPE_SHEET = "bunny-exp-open-boundary-stripes"') &&
-      app.includes("cylinder_00_stripe_texture.txt?url") &&
-      app.includes("cylinder_00_isolines.txt?url") &&
-      app.includes("cylinder_00_mesh.txt?url") &&
-      app.includes("cylinder_00_seams.json?url") &&
-      app.includes("cylinder_00_turns.json?url") &&
+      app.includes("cut_iteration_0_stripe_texture.txt?url") &&
+      app.includes("cut_iteration_0_isolines.txt?url") &&
+      app.includes("cut_iteration_0_mesh.txt?url") &&
+      app.includes("cut_iteration_0_seams.json?url") &&
+      app.includes("cut_iteration_0_turns.json?url") &&
+      !app.includes("cylinder_00_") &&
       !app.includes("cylinder_01_") &&
       !app.includes("cylinder_03_") &&
       !app.includes("缺少四边界条纹") &&
@@ -1930,13 +1947,12 @@ async function assertOpenBoundaryStripes() {
     },
   );
   assert(joined === payload, "a server that ignores Range is read once as the whole file");
-  const seams = JSON.parse(readFileSync(join(dir, "cylinder_00_seams.json"), "utf8"));
+  const seams = JSON.parse(readFileSync(join(dir, "cut_iteration_0_seams.json"), "utf8"));
   const nearSeam = (a, b) => a.length === b.length && a.every((v, i) => Math.abs(v - b[i]) < 1e-5);
-  assert(seams.piece === "cylinder_00" && !seams.upper && !seams.lower, "seam file is the body cut only");
-  assert(seams.left.length === 127 && seams.right.length === 126, "left and right chains keep the field lengths");
-  assert(nearSeam(seams.left[0], [-9.38696, -15.977064, -0.000001]), "left seam starts at the official corner");
-  assert(nearSeam(seams.left.at(-1), [-15.280096, 0.004967, 57.484481]), "left seam ends at the other official corner");
-  assert(nearSeam(seams.right[0], [-9.38696, -15.977064, -0.000001]) && nearSeam(seams.right.at(-1), [-15.280096, 0.004967, 57.484481]), "right seam uses the other bank of the same cut");
+  assert(seams.piece === "cut_iteration_0" && seams.frame.startsWith("official native Y-up"), "seams are the official Y-up cut");
+  assert(seams.left.length === 49 && seams.right.length === 51, "left and right are the coincident slit banks");
+  assert(nearSeam(seams.left[0], [-16.249184, 0.352137, -13.085137]) && nearSeam(seams.right[0], [-16.249184, 0.352137, -13.085137]), "both slit banks start at the base corner");
+  assert(nearSeam(seams.left.at(-1), [-20.370199, 53.339668, -10.191596]) && nearSeam(seams.right.at(-1), [-20.370199, 53.339668, -10.191596]), "both slit banks end at the ear-fork corner");
   const highlight = seamHighlightPositions(seams, 1);
   assert(highlight.length === ((seams.left.length - 1) + (seams.right.length - 1)) * 18, "the highlight draws both cut chains and does not add a bridge");
   const ignoredRim = seamHighlightPositions({ left: seams.left, upper: [[0, 0, 0], [9, 9, 9]], lower: [[1, 1, 1], [2, 2, 2]] }, 1);
@@ -1954,12 +1970,13 @@ async function assertOpenBoundaryStripes() {
   assert(messy.length === 1 && messy[0].class === "unclear", "a reversal parked on an endpoint is unclear");
   const singular = markLineTurns({ h: [0, 0.4, 0], s: [0, 20, 40], sing: [0, 1, 0] });
   assert(singular.length === 1 && singular[0].class === "unclear", "a turn on a singular face is unclear");
-  const turns = JSON.parse(readFileSync(join(dir, "cylinder_00_turns.json"), "utf8"));
+  const turns = JSON.parse(readFileSync(join(dir, "cut_iteration_0_turns.json"), "utf8"));
   const recomputed = markTurns(turns.lines);
   assert(turns.threshold.prominence === 0.02, "the committed prominence threshold is 0.02");
-  assert(turns.counts.isolines === 114 && turns.lines.length === 114, "all 114 body isolines are in the turn file");
-  assert(turns.counts.clean === 20 && turns.counts.unclear === 1 && turns.counts.multiple === 0 && turns.counts.flat === 0 && turns.counts.markers === 21, "body turns are 20 clean and 1 unclear");
-  assert(turnCounts(recomputed).clean === 20 && recomputed.length === turns.markers.length, "markers are the extrema of the stored harmonic heights");
+  assert(turns.counts.isolines === 110 && turns.lines.length === 110, "all 110 official-cut isolines are in the turn file");
+  assert(turns.counts.clean === 22 && turns.counts.unclear === 1 && turns.counts.multiple === 0 && turns.counts.flat === 0 && turns.counts.markers === 23, "official-cut turns are 22 clean and 1 unclear");
+  assert(turns.height.branchFaces === 7 && turns.height.nLower === 176 && turns.height.nUpper === 45, "height field uses the official lower and upper rims and 7 branch faces");
+  assert(turnCounts(recomputed).clean === 22 && recomputed.length === turns.markers.length, "markers are the extrema of the stored harmonic heights");
   assert(
     recomputed.every((mark, i) => {
       const saved = turns.markers[i];
@@ -1968,7 +1985,7 @@ async function assertOpenBoundaryStripes() {
     "each saved marker matches a recomputed height extremum",
   );
   assert(turns.markers.every((mark) => mark.xyz?.length === 3), "every turn marker has a position");
-  assert(!app.includes("cylinder_01_") && !existsSync(join(dir, "cylinder_01_mesh.obj")) && !existsSync(join(dir, "cylinder_03_mesh.obj")), "ears stay out of the body turn preview");
+  assert(!app.includes("cylinder_01_") && !existsSync(join(dir, "cylinder_01_mesh.obj")) && !existsSync(join(dir, "cylinder_03_mesh.obj")) && !existsSync(join(dir, "cylinder_00_mesh.txt")), "ears and the old cylinder_00 sheet stay out of this preview");
 }
 
 await assertOpenBoundaryStripes();

@@ -1,5 +1,9 @@
 # 开发日志
 
+## 2026-12-01 — 实验预览改挂官方 cut_iteration_0
+
+`?sheet=bunny-exp-open-boundary-stripes` 改用官方 Bunny 的 `cut_iteration_0`，姿态是官方原生 Y-up，和 `?sheet=faces-ring0` 同一套坐标，没有再转轴。镜头仍把 Y 当上，从侧面看左右切缝。网格 5228 顶点、10137 面，两只耳朵还连着。左右切缝是切开后重合的缝岸，上缘下缘不画。分支面 7。等值线 110 条，掉头 23 个：干净 22，不清楚 1，平顶 0，多次 0。`public/sample/cylinder/cut_iteration_0.obj` 没有替换。官方抽列、菜单、床和 `.dat` 没有改。分段读取和 Service Worker 例外改指到新的 `cut_iteration_0_*` 文件名。
+
 ## 2026-12-01 — 身体等值线标出掉头
 
 `?sheet=bunny-exp-open-boundary-stripes` 在 `cylinder_00` 的条纹等值线上标高度掉头。高度是这片切开身体上的 mean-value 调和场：下缘 Dirichlet 0，上缘 Dirichlet 1，左右切缝不钉死。下缘、上缘用 `cylinder_00_field.npz` 里 `orient_boundaries_by_upper_lower` 的 `lower.npy` / `upper.npy`。左右切缝仍只高亮，不当成缘。

@@ -819,8 +819,8 @@ export class MeshViewer {
   }
 
   frameCutSeams() {
-    const turns = (this._turnMeshes || []).filter((mesh) => mesh.name?.endsWith("-turn-clean") || mesh.name?.includes("-turn-"));
-    const focusList = turns.length ? turns.filter((mesh) => !mesh.name?.includes("outline")) : this._seamMeshes || [];
+    const seams = (this._seamMeshes || []).filter((mesh) => !mesh.name?.includes("halo"));
+    const focusList = seams.length ? seams : this._seamMeshes || [];
     const focus = focusList[0];
     const body = this._stripeTextureMeshes?.[0] || this._stripeBodyMeshes?.[0];
     if (!focus || !body) {
@@ -837,7 +837,17 @@ export class MeshViewer {
     const bodyCenter = bodyBox.getCenter(new THREE.Vector3());
     const seamCenter = seamBox.getCenter(new THREE.Vector3());
     const outward = seamCenter.clone().sub(bodyCenter);
-    if (outward.lengthSq() < 1e-6) outward.set(1, 0.35, 0.55);
+    // Official Bunny stays Y-up (camera.up is +Y, no mesh rotation). Face the
+    // slit from the side. Turn markers sit on the crown, so using them as the
+    // look target would put the camera overhead.
+    const horizontal = Math.hypot(outward.x, outward.z);
+    const officialLift = 1.4 / Math.hypot(2.4, 3.2);
+    if (horizontal < 1e-4) outward.set(-1, officialLift, -0.55);
+    else {
+      outward.x /= horizontal;
+      outward.z /= horizontal;
+      outward.y = officialLift;
+    }
     outward.normalize();
     const sphere = bodyBox.getBoundingSphere(new THREE.Sphere());
     const dist = Math.max(sphere.radius / Math.sin(THREE.MathUtils.degToRad(this.camera.fov) / 2), 0.4);

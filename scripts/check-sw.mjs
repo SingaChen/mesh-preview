@@ -90,11 +90,11 @@ assert(
   policy.shouldStoreResponse({ ok: true, status: 200, headers: { get: () => "1200" } }),
   "a small successful response may still be cached",
 );
-const stripeUrl = new URL("/mesh-preview/assets/cylinder_00_stripe_texture-DaIqK3uw.txt", origin);
-const seamUrl = new URL("/mesh-preview/assets/cylinder_00_seams-DaIqK3uw.json", origin);
+const stripeUrl = new URL("/mesh-preview/assets/cut_iteration_0_stripe_texture-DaIqK3uw.txt", origin);
+const seamUrl = new URL("/mesh-preview/assets/cut_iteration_0_seams-DaIqK3uw.json", origin);
 assert(policy.isDirectStripeGeometry(stripeUrl), "stripe texture requests bypass the service worker");
 assert(policy.isDirectStripeGeometry(seamUrl), "cut-seam requests bypass the service worker");
-const turnUrl = new URL("/mesh-preview/assets/cylinder_00_turns-DaIqK3uw.json", origin);
+const turnUrl = new URL("/mesh-preview/assets/cut_iteration_0_turns-DaIqK3uw.json", origin);
 assert(policy.isDirectStripeGeometry(turnUrl), "turn-marker requests bypass the service worker");
 assert(
   !policy.isDirectStripeGeometry(sampleObj),

@@ -28,11 +28,11 @@ function shouldBypassHttpCache(request, url) {
 function isDirectStripeGeometry(url) {
   const path = url.pathname;
   return (
-    path.includes("cylinder_00_stripe_texture") ||
-    path.includes("cylinder_00_mesh") ||
-    path.includes("cylinder_00_isolines") ||
-    path.includes("cylinder_00_seams") ||
-    path.includes("cylinder_00_turns")
+    path.includes("cut_iteration_0_stripe_texture") ||
+    path.includes("cut_iteration_0_mesh") ||
+    path.includes("cut_iteration_0_isolines") ||
+    path.includes("cut_iteration_0_seams") ||
+    path.includes("cut_iteration_0_turns")
   );
 }
 
