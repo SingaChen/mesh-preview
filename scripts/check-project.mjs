@@ -2000,7 +2000,86 @@ async function assertOpenBoundaryStripes() {
   assert(!app.includes("cylinder_01_") && !existsSync(join(dir, "cylinder_01_mesh.obj")) && !existsSync(join(dir, "cylinder_03_mesh.obj")) && !existsSync(join(dir, "cylinder_00_mesh.txt")), "ears and the old cylinder_00 sheet stay out of this preview");
 }
 
+async function assertDenseOpenBoundaryStripes() {
+  const dir = join(root, "experiments/bunny-exp-open-boundary-stripes-dense");
+  const shaFile = (name) => createHash("sha256").update(readFileSync(join(dir, name))).digest("hex");
+  assert(shaFile("cut_iteration_0_mesh.txt") === "4d8201641fbad9628f04f3eeeccc93d12abe4e92ddf01a622d35fedb7ea74880", "dense sheet reuses the official-cut mesh text");
+  assert(shaFile("cut_iteration_0_isolines.txt") === "ad06ea24b936d3e4684c0749ab5bced8a230731340875bc276e364255ed73d68", "dense isolines match the unitW=0.2 archive");
+  assert(shaFile("cut_iteration_0_seams.json") === "c21b2612eac55b4b5007b514233bfafebd27226e8abc5026fad498a50058c398", "dense seams match the unitW=2 slit banks");
+  assert(shaFile("cut_iteration_0_turns.json") === "51fc4a75760ce6019847fd3b59a3561e266a595df4abca6d8db49e408a4dc456", "dense turn markers match the unitW=0.2 archive");
+  assert(shaFile("stats.json") === "c8d71f4c7767f43db5ee3de3c408ef4e0c12e391664ac90ae00112e60b2cd628", "dense stats match the unitW=0.2 archive");
+  assert(!existsSync(join(dir, "cut_iteration_0_stripe_texture.txt")), "the dense sheet hangs no stripe texture");
+  const sums = readFileSync(join(dir, "SHA256SUMS.txt"), "utf8");
+  for (const line of sums.split(/\n/)) {
+    const match = line.match(/^([0-9a-f]{64})  (\S+)$/);
+    if (!match) continue;
+    assert(shaFile(match[2]) === match[1], `${match[2]} stays the fetched dense-stripe file`);
+  }
+  const stats = JSON.parse(readFileSync(join(dir, "stats.json"), "utf8"));
+  assert(
+    stats.piece === "cut_iteration_0" &&
+      stats.unitW === 0.2 &&
+      stats.cycles_per_length === 5 &&
+      stats.vertices === 5228 &&
+      stats.faces === 10137 &&
+      stats.branch_nonzero === 7 &&
+      stats.stripe_nonzero === 1306 &&
+      stats.polylines === 1240 &&
+      stats.match_failures === 0 &&
+      stats.connector_failures === 1 &&
+      stats.iterations === 20 &&
+      stats.frame === "official native Y-up" &&
+      stats.texture.decision === "skipped" &&
+      stats.turns.isolines === 1240 &&
+      stats.turns.markers === 490 &&
+      stats.turns.clean === 214 &&
+      stats.turns.unclear === 227 &&
+      stats.turns.multiple === 49 &&
+      stats.turns.flat === 0 &&
+      Math.abs(stats.field_energy - 0.026284241333865074) < 1e-18 &&
+      Math.abs(stats.field_residual - 6.079403428578446e-14) < 1e-24 &&
+      Math.abs(stats.height_residual - 2.1825141105438693e-13) < 1e-24 &&
+      Math.abs(stats.eigenvalue - -0.020692853234561267) < 1e-18 &&
+      Math.abs(stats.residual - 5.534118296155534e-05) < 1e-18,
+    "dense sheet is unitW=0.2 on the official cut, isolines only",
+  );
+  const turns = JSON.parse(readFileSync(join(dir, "cut_iteration_0_turns.json"), "utf8"));
+  assert(turns.lines.length === 1240 && turns.markers.length === 490, "dense turn file keeps every isoline and marker");
+  assert(turns.counts.clean === 214 && turns.counts.unclear === 227 && turns.counts.multiple === 49 && turns.counts.flat === 0, "dense turns are 214 clean, 227 unclear, 49 multiple");
+  const seams = JSON.parse(readFileSync(join(dir, "cut_iteration_0_seams.json"), "utf8"));
+  assert(seams.piece === "cut_iteration_0" && seams.left.length === 49 && seams.right.length === 51, "dense seams are the same left and right slit banks");
+  assert(datForSheet("bunny-exp-open-boundary-stripes-dense") == null, "dense stripe sheet has no dat export");
+  assert(canonicalSheetId("bunny-exp-open-boundary-stripes-dense") === "bunny-exp-open-boundary-stripes-dense", "dense sheet does not canonicalize onto official Bunny");
+  assert(!existsSync(join(sampleDir, "bunny-exp-open-boundary-stripes-dense")), "dense stripe assets stay out of public/sample");
+  const page = readFileSync(join(root, "index.html"), "utf8");
+  const app = readFileSync(join(root, "src", "main.js"), "utf8");
+  const unit = page.indexOf('id="load-bunny-exp-open-boundary-stripes"');
+  const dense = page.indexOf('id="load-bunny-exp-open-boundary-stripes-dense"');
+  assert(
+    unit > 0 &&
+      dense > unit &&
+      dense < page.indexOf('id="load-dense-bunny-4split"') &&
+      page.includes("Bunny 四边界条纹 1/10 间距（实验）") &&
+      page.includes("unitW=0.2"),
+    "the dense sheet sits next to the unitW=2 experiment",
+  );
+  assert(
+    app.includes('const BUNNY_DENSE_STRIPE_SHEET = "bunny-exp-open-boundary-stripes-dense"') &&
+      app.includes("bunny-exp-open-boundary-stripes-dense/cut_iteration_0_mesh.txt?url") &&
+      app.includes("bunny-exp-open-boundary-stripes-dense/cut_iteration_0_isolines.txt?url") &&
+      app.includes("bunny-exp-open-boundary-stripes-dense/cut_iteration_0_seams.json?url") &&
+      app.includes("bunny-exp-open-boundary-stripes-dense/cut_iteration_0_turns.json?url") &&
+      !app.includes("bunny-exp-open-boundary-stripes-dense/cut_iteration_0_stripe_texture") &&
+      app.includes("allowTexture: false") &&
+      app.includes("isBunnyDenseStripeSheet(sheetQuery())") &&
+      app.includes("experiments/bunny-exp-open-boundary-stripes/cut_iteration_0_stripe_texture.txt?url") &&
+      !app.includes("缺少四边界条纹"),
+    "dense sheet loads isolines without a texture and leaves the unitW=2 texture import in place",
+  );
+}
+
 await assertOpenBoundaryStripes();
+await assertDenseOpenBoundaryStripes();
 
 function assertExperimentOperationTables() {
   const sheets = [

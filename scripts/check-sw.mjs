@@ -96,6 +96,10 @@ assert(policy.isDirectStripeGeometry(stripeUrl), "stripe texture requests bypass
 assert(policy.isDirectStripeGeometry(seamUrl), "cut-seam requests bypass the service worker");
 const turnUrl = new URL("/mesh-preview/assets/cut_iteration_0_turns-DaIqK3uw.json", origin);
 assert(policy.isDirectStripeGeometry(turnUrl), "turn-marker requests bypass the service worker");
+const denseIso = new URL("/mesh-preview/assets/cut_iteration_0_isolines-DenseW02.txt", origin);
+const denseTurns = new URL("/mesh-preview/experiments/bunny-exp-open-boundary-stripes-dense/cut_iteration_0_turns.json", origin);
+assert(policy.isDirectStripeGeometry(denseIso), "dense unitW=0.2 isolines bypass the service worker");
+assert(policy.isDirectStripeGeometry(denseTurns), "dense unitW=0.2 turn markers bypass the service worker");
 assert(
   !policy.isDirectStripeGeometry(sampleObj),
   "sample objs stay on the network-first path",

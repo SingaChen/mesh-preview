@@ -1,5 +1,9 @@
 # 开发日志
 
+## 2026-12-01 — 四边界条纹十分之一间距
+
+新表 `?sheet=bunny-exp-open-boundary-stripes-dense` 用同一份官方 `cut_iteration_0`（Y-up，耳朵还在），把条纹间距收到原来的十分之一：`unitW=2` 变成 `unitW=0.2`，`cycles_per_length=5`。方向场没变：能量 `0.026284241`，残差 `6.079e-14`，分支面 7。高度场没变，残差 `2.183e-13`。`unitW=0.2` 的条纹求解成功：`λ=-0.020692853`，20 步逆迭代后残差 `5.534e-05`，比 `unitW=2` 的 `2.076e-04` 更小。条纹奇异面 1306（原来 107）。`match_failures` 0，`connector_failures` 1（原来 0）。等值线 1240 条。掉头 490 个：干净 214，不清楚 227，多转 49，平顶 0。同样设置的纹理大约 149MB，没有挂。这张表只画等值线，不报缺少条纹。左右切缝和掉头开关跟 `unitW=2` 那张一样，默认开着。`bunny-exp-open-boundary-stripes` 和官方 Bunny 没有改。
+
 ## 2026-12-01 — 掉头标记可以关掉
 
 `?sheet=bunny-exp-open-boundary-stripes` 顶栏加了「掉头」。默认开着。关掉只藏掉头标记，条纹、等值线、网格和左右切缝还在。官方 Bunny 和其他官方 sheet 没有这个按钮。
