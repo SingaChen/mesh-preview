@@ -2082,20 +2082,22 @@ async function assertClassifiedStripeColumns() {
   const dir = join(root, "experiments/bunny-exp-open-boundary-stripes");
   const shaFile = (name) => createHash("sha256").update(readFileSync(join(dir, name))).digest("hex");
   assert(shaFile("stats.json") === "72a48bacf9c78aa072040a7cafac009f6c9310cc913aca0ad9cdd13b5a0ae42a", "unitW=2 field stats.json stays the uncut preview record");
-  assert(shaFile("columns_full.txt") === "9f6eb0109a2b1af131c8a83325311ee2b9b968b8ca15795b2b1f9d720baae551", "full columns match the classify archive");
-  assert(shaFile("columns_short.txt") === "ed9c39fec94184463a466d07ec4f7d3243e2eff5aea4f35aaa87bda7f33a66fd", "short columns match the classify archive");
-  assert(shaFile("columns_excluded.txt") === "b7571020a630ffd50c97a1d666d7f161bf8b6774ff0ddd10e6a186ce61ddcb43", "excluded columns match the classify archive");
-  assert(shaFile("columns.json") === "d782fef4bc43104ed7b03ed03fedb920f1bd8ffd6a8b8b25c56736db7ca3a3df", "column record matches the classify archive");
-  assert(shaFile("columns_stats.json") === "166683e8927d6252dea6f247a97542bb9135db5b32e261605a50551fb3be1728", "classify stats are stored beside the field stats");
+  assert(shaFile("columns_full.txt") === "953a80dcd5f4a466447353342f727335bfa169333b771ec6358ce72b2fc59e94", "full columns match the post-processed set");
+  assert(shaFile("columns_short.txt") === "45e70ddbca8744a2bdcadbf0faee851ec395a483bf5620485754565aa074f02f", "short columns match the post-processed set");
+  assert(shaFile("columns.json") === "ad54f9c07469c52da6c94693149c80782a20b8a48da595f6ef85b9fbc8d11846", "column record matches the post-processed set");
+  assert(shaFile("columns_stats.json") === "2db5d47fed8b50514231470d1b876c00c07d3ed8e42e0b29b0fc58f406310162", "post-processed stats are stored beside the field stats");
+  assert(!existsSync(join(dir, "columns_excluded.txt")), "the live sheet no longer hangs the three excluded lines");
+  const prev = join(dir, "previous-cut-classify");
+  const prevSha = (name) => createHash("sha256").update(readFileSync(join(prev, name))).digest("hex");
+  assert(prevSha("columns_full.txt") === "9f6eb0109a2b1af131c8a83325311ee2b9b968b8ca15795b2b1f9d720baae551" && prevSha("columns_excluded.txt") === "b7571020a630ffd50c97a1d666d7f161bf8b6774ff0ddd10e6a186ce61ddcb43", "the previous 10/119/3 classify set stays archived");
   const stats = JSON.parse(readFileSync(join(dir, "columns_stats.json"), "utf8"));
-  assert(stats.inputIsolines === 110 && stats.segments.total === 132 && stats.segments.full === 10 && stats.segments.short === 119 && stats.segments.excluded === 3, "110 isolines become 10 full, 119 short, and 3 excluded");
-  assert(stats.lines.cut === 22 && stats.reasons.unclear_marker === 1 && stats.reasons.singular_face === 2, "22 clean lines were cut, and excluded lines are one unclear plus two singular");
+  assert(stats.counts.full === 12 && stats.counts.short === 154 && stats.counts.excluded === 0 && stats.counts.leftover === 0 && stats.counts.nSegments === 166, "post-processed columns are 12 full and 154 short");
   const record = JSON.parse(readFileSync(join(dir, "columns.json"), "utf8"));
   const shorts = record.segments.filter((seg) => seg.class === "short");
   const full = record.segments.filter((seg) => seg.class === "full");
-  const excluded = record.segments.filter((seg) => seg.class === "excluded");
-  assert(shorts.filter((seg) => seg.cut).length === 44 && full.every((seg) => seg.cut === false), "the 22 clean turns become 44 short pieces and no full column");
-  assert(excluded.some((seg) => seg.sourceLine === 46 && seg.reason === "unclear_marker") && excluded.filter((seg) => seg.reason === "singular_face").length === 2, "excluded columns are isoline 46 and two singular-face lines");
+  assert(!record.segments.some((seg) => seg.class === "excluded") && full.length === 12 && shorts.length === 154, "the live record has no excluded segments");
+  assert(full.some((seg) => seg.id === "L12_S0") && full.some((seg) => seg.id === "L25_S0"), "the two former singular grazes are full columns");
+  assert(shorts.filter((seg) => seg.sourceLine === 46).map((seg) => seg.id).join(",") === "L46_S0,L46_S1", "isoline 46 is cut into two short columns");
   const page = readFileSync(join(root, "index.html"), "utf8");
   const app = readFileSync(join(root, "src", "main.js"), "utf8");
   assert(
@@ -2109,7 +2111,7 @@ async function assertClassifiedStripeColumns() {
   assert(
     app.includes("bunny-exp-open-boundary-stripes/columns_full.txt?url") &&
       app.includes("bunny-exp-open-boundary-stripes/columns_short.txt?url") &&
-      app.includes("bunny-exp-open-boundary-stripes/columns_excluded.txt?url") &&
+      !app.includes("bunny-exp-open-boundary-stripes/columns_excluded.txt?url") &&
       app.includes("bunny-exp-open-boundary-stripes/columns_stats.json?url") &&
       app.includes('viewer.setStripeMode("columns")') &&
       app.includes("sheet === BUNNY_OPEN_BOUNDARY_STRIPE_SHEET") &&

@@ -997,7 +997,7 @@ function addClassifiedColumns(group, bucket, piece) {
   const ribbon = segmentRibbonGeometry(columns.full, 0.72);
   if (ribbon) {
     const mesh = new THREE.Mesh(ribbon, new THREE.MeshBasicMaterial({
-      color: 0x1af0ff,
+      color: 0xf4fffe,
       side: THREE.DoubleSide,
       polygonOffset: true,
       polygonOffsetFactor: -3,

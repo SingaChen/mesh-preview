@@ -1,0 +1,8476 @@
+{
+  "piece": "cut_iteration_0",
+  "unitW": 2.0,
+  "frame": "official native Y-up",
+  "nSegments": 132,
+  "segments": [
+    {
+      "id": "L0_S0",
+      "sourceLine": 0,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        89
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "lower",
+        "cut"
+      ],
+      "nSamples": 90,
+      "arcLength": 66.04240895703985,
+      "hEnds": [
+        1.5627382917832194e-18,
+        0.40737779180259104
+      ],
+      "hMin": 1.5627382917832194e-18,
+      "hMax": 0.40737779180259104,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 0,
+          "index": 89,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.40737779180259104,
+          "h": 0.40737779180259104,
+          "xyz": [
+            4.435184725040854,
+            49.33688555940535,
+            0.3313094966598021
+          ]
+        }
+      ],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          4.5204887,
+          0.352136,
+          -20.794652
+        ],
+        [
+          4.4351847,
+          49.336886,
+          0.3313095
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 3.8511966701459343e-07,
+          "upper": 58.55132507025429,
+          "left": 21.691312880724702,
+          "right": 21.691312880724702
+        },
+        null
+      ],
+      "endRules": [
+        "unique_closest",
+        "clean_extremum"
+      ]
+    },
+    {
+      "id": "L0_S1",
+      "sourceLine": 0,
+      "segmentIndex": 1,
+      "sampleRange": [
+        89,
+        179
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "cut",
+        "lower"
+      ],
+      "nSamples": 91,
+      "arcLength": 62.58705446520982,
+      "hEnds": [
+        0.40737779180259104,
+        0.0
+      ],
+      "hMin": 0.0,
+      "hMax": 0.40737779180259104,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 0,
+          "index": 89,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.40737779180259104,
+          "h": 0.40737779180259104,
+          "xyz": [
+            4.435184725040854,
+            49.33688555940535,
+            0.3313094966598021
+          ]
+        }
+      ],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          4.4351847,
+          49.336886,
+          0.3313095
+        ],
+        [
+          4.803151,
+          0.35214,
+          19.896982
+        ]
+      ],
+      "endSeamDistances": [
+        null,
+        {
+          "lower": 2.738915700059487e-07,
+          "upper": 63.257843561624995,
+          "left": 37.60447479823408,
+          "right": 37.60447479823408
+        }
+      ],
+      "endRules": [
+        "clean_extremum",
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L1_S0",
+      "sourceLine": 1,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        92
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "interior"
+      ],
+      "nSamples": 93,
+      "arcLength": 64.95404510215239,
+      "hEnds": [
+        0.9128442109758139,
+        0.2156634130844342
+      ],
+      "hMin": 0.2156634130844342,
+      "hMax": 0.9128442109758139,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -32.723541,
+          61.675017,
+          -2.3417376
+        ],
+        [
+          -16.795573,
+          13.395467,
+          9.9551042
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 61.63352462748703,
+          "upper": 5.27025145931842,
+          "left": 16.843496620975568,
+          "right": 16.843496620975568
+        },
+        {
+          "lower": 14.65017338331153,
+          "upper": 43.96741479726233,
+          "left": 21.804372077960178,
+          "right": 21.804372077960178
+        }
+      ],
+      "endRules": [
+        null,
+        null
+      ]
+    },
+    {
+      "id": "L2_S0",
+      "sourceLine": 2,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        89
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "lower",
+        "cut"
+      ],
+      "nSamples": 90,
+      "arcLength": 61.178153017334616,
+      "hEnds": [
+        0.0,
+        0.45320059721684675
+      ],
+      "hMin": 0.0,
+      "hMax": 0.45320059721684675,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 2,
+          "index": 89,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.45320059721684675,
+          "h": 0.45320059721684675,
+          "xyz": [
+            0.5825418549292128,
+            48.32402200246805,
+            0.08784964833321937
+          ]
+        }
+      ],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          0.043491778,
+          0.35214,
+          21.618915
+        ],
+        [
+          0.58254185,
+          48.324022,
+          0.087849648
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 3.9784140054791334e-07,
+          "upper": 62.6446240034577,
+          "left": 36.8448930686836,
+          "right": 36.8448930686836
+        },
+        null
+      ],
+      "endRules": [
+        "unique_closest",
+        "clean_extremum"
+      ]
+    },
+    {
+      "id": "L2_S1",
+      "sourceLine": 2,
+      "segmentIndex": 1,
+      "sampleRange": [
+        89,
+        180
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "cut",
+        "lower"
+      ],
+      "nSamples": 92,
+      "arcLength": 65.6456302256905,
+      "hEnds": [
+        0.45320059721684675,
+        2.7875353378442895e-18
+      ],
+      "hMin": 2.7875353378442895e-18,
+      "hMax": 0.45320059721684675,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 2,
+          "index": 89,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.45320059721684675,
+          "h": 0.45320059721684675,
+          "xyz": [
+            0.5825418549292128,
+            48.32402200246805,
+            0.08784964833321937
+          ]
+        }
+      ],
+      "anySing": true,
+      "nSingSamples": 2,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          0.58254185,
+          48.324022,
+          0.087849648
+        ],
+        [
+          2.63913,
+          0.352136,
+          -21.249581
+        ]
+      ],
+      "endSeamDistances": [
+        null,
+        {
+          "lower": 2.150132504626734e-07,
+          "upper": 57.954791511335145,
+          "left": 20.166328290921875,
+          "right": 20.166328290921875
+        }
+      ],
+      "endRules": [
+        "clean_extremum",
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L3_S0",
+      "sourceLine": 3,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        87
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "lower",
+        "cut"
+      ],
+      "nSamples": 88,
+      "arcLength": 64.19546687963391,
+      "hEnds": [
+        0.0,
+        0.38795895183115225
+      ],
+      "hMin": 0.0,
+      "hMax": 0.38795895183115225,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 3,
+          "index": 87,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.38795895183115225,
+          "h": 0.38795895183115225,
+          "xyz": [
+            6.423524386086184,
+            49.7917188303066,
+            -0.4324871179224712
+          ]
+        }
+      ],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          6.7327106,
+          0.35213933,
+          19.343236
+        ],
+        [
+          6.4235244,
+          49.791719,
+          -0.43248712
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 2.895554853977244e-07,
+          "upper": 63.67704048126432,
+          "left": 38.216580004148426,
+          "right": 38.21658000414842
+        },
+        null
+      ],
+      "endRules": [
+        "unique_closest",
+        "clean_extremum"
+      ]
+    },
+    {
+      "id": "L3_S1",
+      "sourceLine": 3,
+      "segmentIndex": 1,
+      "sampleRange": [
+        87,
+        180
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "cut",
+        "lower"
+      ],
+      "nSamples": 94,
+      "arcLength": 65.6352345644798,
+      "hEnds": [
+        0.38795895183115225,
+        2.0462272899894475e-18
+      ],
+      "hMin": 2.0462272899894475e-18,
+      "hMax": 0.38795895183115225,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 3,
+          "index": 87,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.38795895183115225,
+          "h": 0.38795895183115225,
+          "xyz": [
+            6.423524386086184,
+            49.7917188303066,
+            -0.4324871179224712
+          ]
+        }
+      ],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          6.4235244,
+          49.791719,
+          -0.43248712
+        ],
+        [
+          6.3835073,
+          0.35213601,
+          -20.439729
+        ]
+      ],
+      "endSeamDistances": [
+        null,
+        {
+          "lower": 4.588485982855124e-07,
+          "upper": 59.21714616057038,
+          "left": 23.293785074230467,
+          "right": 23.293785074230467
+        }
+      ],
+      "endRules": [
+        "clean_extremum",
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L4_S0",
+      "sourceLine": 4,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        117
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "right",
+        "right"
+      ],
+      "nSamples": 118,
+      "arcLength": 51.95550643219846,
+      "hEnds": [
+        0.03626327039645728,
+        0.9165985460805142
+      ],
+      "hMin": 0.03626327039645728,
+      "hMax": 0.9165985460805142,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -15.341197,
+          3.6963022,
+          -12.187835
+        ],
+        [
+          -20.460475,
+          51.795672,
+          -10.481023
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 3.5162677209781825,
+          "upper": 49.6115312408685,
+          "left": 1.425363540028036e-07,
+          "right": 1.425363539686359e-07
+        },
+        {
+          "lower": 51.455572390431705,
+          "upper": 1.5714487092273093,
+          "left": 3.7162689461784924e-07,
+          "right": 3.7162689461784924e-07
+        }
+      ],
+      "endRules": [
+        "coincident_slit_banks_by_inward_face",
+        "coincident_slit_banks_by_inward_face"
+      ]
+    },
+    {
+      "id": "L5_S0",
+      "sourceLine": 5,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        60
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "interior"
+      ],
+      "nSamples": 61,
+      "arcLength": 43.51545355295182,
+      "hEnds": [
+        0.7969358188832025,
+        0.31579690151041856
+      ],
+      "hMin": 0.31579690151041856,
+      "hMax": 0.7969358188832025,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 2,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -36.181902,
+          51.258213,
+          -3.5272652
+        ],
+        [
+          -25.021119,
+          15.070945,
+          6.3788531
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 51.77557278825318,
+          "upper": 12.138713014231996,
+          "left": 17.189993443382715,
+          "right": 17.189993443382715
+        },
+        {
+          "lower": 14.895447658397602,
+          "upper": 41.619063701641046,
+          "left": 20.987216672717008,
+          "right": 20.987216672717008
+        }
+      ],
+      "endRules": [
+        null,
+        null
+      ]
+    },
+    {
+      "id": "L6_S0",
+      "sourceLine": 6,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        91
+      ],
+      "class": "full",
+      "reason": "lower_to_upper_monotone_no_sing",
+      "endTypes": [
+        "upper",
+        "lower"
+      ],
+      "nSamples": 92,
+      "arcLength": 58.6623116024072,
+      "hEnds": [
+        1.0,
+        4.415450518074025e-18
+      ],
+      "hMin": 4.415450518074025e-18,
+      "hMax": 1.0,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": true,
+      "xyzEnds": [
+        [
+          -21.26803,
+          53.596525,
+          -10.480294
+        ],
+        [
+          -19.635906,
+          0.352137,
+          -11.990427
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 53.250722603538684,
+          "upper": 2.9953528063531873e-07,
+          "left": 0.977457189964859,
+          "right": 0.977457189964859
+        },
+        {
+          "lower": 1.5926722520051317e-07,
+          "upper": 52.89074435768985,
+          "left": 3.5592521531051986,
+          "right": 3.5592521531051986
+        }
+      ],
+      "endRules": [
+        "unique_closest",
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L7_S0",
+      "sourceLine": 7,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        58
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "lower",
+        "interior"
+      ],
+      "nSamples": 59,
+      "arcLength": 37.76739206009646,
+      "hEnds": [
+        0.0,
+        0.16681353788912026
+      ],
+      "hMin": 0.0,
+      "hMax": 0.16681353788912026,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 2,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          29.493701,
+          0.352138,
+          3.3853059
+        ],
+        [
+          35.466113,
+          28.737625,
+          2.2881432
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 8.722319495508189e-08,
+          "upper": 70.87723041514504,
+          "left": 47.395566862917825,
+          "right": 47.395566862917825
+        },
+        {
+          "lower": 28.769390394508545,
+          "upper": 57.34808509696966,
+          "left": 55.267773937308554,
+          "right": 55.267773937308554
+        }
+      ],
+      "endRules": [
+        "unique_closest",
+        null
+      ]
+    },
+    {
+      "id": "L8_S0",
+      "sourceLine": 8,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        82
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "lower",
+        "cut"
+      ],
+      "nSamples": 83,
+      "arcLength": 57.79379437610771,
+      "hEnds": [
+        0.0,
+        0.26343102339724656
+      ],
+      "hMin": 0.0,
+      "hMax": 0.26343102339724656,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 8,
+          "index": 82,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.24756139887044837,
+          "h": 0.26343102339724656,
+          "xyz": [
+            25.089056974803793,
+            46.26583766365151,
+            1.3741512210486178
+          ]
+        }
+      ],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          21.872163,
+          0.352137,
+          -12.270221
+        ],
+        [
+          25.089057,
+          46.265838,
+          1.3741512
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 1.887230046467204e-07,
+          "upper": 65.92771323348985,
+          "left": 37.361099638275526,
+          "right": 37.361099638275526
+        },
+        null
+      ],
+      "endRules": [
+        "unique_closest",
+        "clean_extremum"
+      ]
+    },
+    {
+      "id": "L8_S1",
+      "sourceLine": 8,
+      "segmentIndex": 1,
+      "sampleRange": [
+        82,
+        152
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "cut",
+        "interior"
+      ],
+      "nSamples": 71,
+      "arcLength": 52.92071339408017,
+      "hEnds": [
+        0.26343102339724656,
+        0.0158696245267982
+      ],
+      "hMin": 0.0158696245267982,
+      "hMax": 0.26343102339724656,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 8,
+          "index": 82,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.24756139887044837,
+          "h": 0.26343102339724656,
+          "xyz": [
+            25.089056974803793,
+            46.26583766365151,
+            1.3741512210486178
+          ]
+        }
+      ],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          25.089057,
+          46.265838,
+          1.3741512
+        ],
+        [
+          22.623757,
+          2.0465593,
+          14.84875
+        ]
+      ],
+      "endSeamDistances": [
+        null,
+        {
+          "lower": 1.9139908654853464,
+          "upper": 67.98544420860082,
+          "left": 46.23828559366744,
+          "right": 46.23828559366744
+        }
+      ],
+      "endRules": [
+        "clean_extremum",
+        null
+      ]
+    },
+    {
+      "id": "L9_S0",
+      "sourceLine": 9,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        92
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "lower",
+        "cut"
+      ],
+      "nSamples": 93,
+      "arcLength": 60.61668872712863,
+      "hEnds": [
+        0.0,
+        0.5494484987712882
+      ],
+      "hMin": 0.0,
+      "hMax": 0.5494484987712882,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 9,
+          "index": 92,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.5494484987712882,
+          "h": 0.5494484987712882,
+          "xyz": [
+            -5.326896978956578,
+            47.798353456969856,
+            -1.234894618008692
+          ]
+        }
+      ],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -5.599672,
+          0.35214,
+          19.742552
+        ],
+        [
+          -5.326897,
+          47.798353,
+          -1.2348946
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 2.3275520749345795e-07,
+          "upper": 60.676013356015915,
+          "left": 33.11403465905448,
+          "right": 33.11403465905448
+        },
+        null
+      ],
+      "endRules": [
+        "unique_closest",
+        "clean_extremum"
+      ]
+    },
+    {
+      "id": "L9_S1",
+      "sourceLine": 9,
+      "segmentIndex": 1,
+      "sampleRange": [
+        92,
+        179
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "cut",
+        "lower"
+      ],
+      "nSamples": 88,
+      "arcLength": 60.69637262988387,
+      "hEnds": [
+        0.5494484987712882,
+        0.0
+      ],
+      "hMin": 0.0,
+      "hMax": 0.5494484987712882,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 9,
+          "index": 92,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.5494484987712882,
+          "h": 0.5494484987712882,
+          "xyz": [
+            -5.326896978956578,
+            47.798353456969856,
+            -1.234894618008692
+          ]
+        }
+      ],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -5.326897,
+          47.798353,
+          -1.2348946
+        ],
+        [
+          -3.1006711,
+          0.352136,
+          -22.562344
+        ]
+      ],
+      "endSeamDistances": [
+        null,
+        {
+          "lower": 1.5537866146897826e-07,
+          "upper": 56.48855034189526,
+          "left": 16.022824345796693,
+          "right": 16.022824345796693
+        }
+      ],
+      "endRules": [
+        "clean_extremum",
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L10_S0",
+      "sourceLine": 10,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        87
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "lower",
+        "cut"
+      ],
+      "nSamples": 88,
+      "arcLength": 63.29196973469639,
+      "hEnds": [
+        1.423853204299884e-18,
+        0.35577272077962485
+      ],
+      "hMin": 1.423853204299884e-18,
+      "hMax": 0.35577272077962485,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 10,
+          "index": 87,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.35577272077962485,
+          "h": 0.35577272077962485,
+          "xyz": [
+            10.255830457724326,
+            50.31926648145024,
+            1.1513905063416066
+          ]
+        }
+      ],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          10.486961,
+          0.352139,
+          18.243038
+        ],
+        [
+          10.25583,
+          50.319266,
+          1.1513905
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 2.3149489633757576e-07,
+          "upper": 64.65509576031366,
+          "left": 39.655308510781694,
+          "right": 39.655308510781694
+        },
+        null
+      ],
+      "endRules": [
+        "unique_closest",
+        "clean_extremum"
+      ]
+    },
+    {
+      "id": "L10_S1",
+      "sourceLine": 10,
+      "segmentIndex": 1,
+      "sampleRange": [
+        87,
+        176
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "cut",
+        "lower"
+      ],
+      "nSamples": 90,
+      "arcLength": 66.21981824866722,
+      "hEnds": [
+        0.35577272077962485,
+        0.0
+      ],
+      "hMin": 0.0,
+      "hMax": 0.35577272077962485,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 10,
+          "index": 87,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.35577272077962485,
+          "h": 0.35577272077962485,
+          "xyz": [
+            10.255830457724326,
+            50.31926648145024,
+            1.1513905063416066
+          ]
+        }
+      ],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          10.25583,
+          50.319266,
+          1.1513905
+        ],
+        [
+          11.769068,
+          0.352137,
+          -19.829303
+        ]
+      ],
+      "endSeamDistances": [
+        null,
+        {
+          "lower": 2.64292118464992e-07,
+          "upper": 61.504090780695044,
+          "left": 28.23645677950144,
+          "right": 28.23645677950144
+        }
+      ],
+      "endRules": [
+        "clean_extremum",
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L11_S0",
+      "sourceLine": 11,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        67
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "upper",
+        "interior"
+      ],
+      "nSamples": 68,
+      "arcLength": 46.71535610157538,
+      "hEnds": [
+        1.0,
+        0.30384723204049024
+      ],
+      "hMin": 0.30384723204049024,
+      "hMax": 1.0,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -26.082448,
+          55.74042,
+          -11.245322
+        ],
+        [
+          -23.137743,
+          13.586181,
+          -6.9067744
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 55.43375972141069,
+          "upper": 4.1799236037828543e-07,
+          "left": 6.285199860512073,
+          "right": 6.285199860512073
+        },
+        {
+          "lower": 13.487940142250762,
+          "upper": 39.915498905421856,
+          "left": 9.295324061187694,
+          "right": 9.295324061187694
+        }
+      ],
+      "endRules": [
+        "unique_closest",
+        null
+      ]
+    },
+    {
+      "id": "L12_S0",
+      "sourceLine": 12,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        91
+      ],
+      "class": "excluded",
+      "reason": "singular_face",
+      "endTypes": [
+        "lower",
+        "upper"
+      ],
+      "nSamples": 92,
+      "arcLength": 61.42156678142773,
+      "hEnds": [
+        1.6914962058163276e-18,
+        1.0
+      ],
+      "hMin": 1.6914962058163276e-18,
+      "hMax": 1.0,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": true,
+      "xyzEnds": [
+        [
+          -12.774935,
+          0.352137,
+          -17.292917
+        ],
+        [
+          -17.303714,
+          53.427936,
+          -8.2192227
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 1.482910852262675e-07,
+          "upper": 53.690664634456695,
+          "left": 5.44879648154368,
+          "right": 5.44879648154368
+        },
+        {
+          "lower": 53.253293811991526,
+          "upper": 2.322028821329319e-07,
+          "left": 3.6471054179447426,
+          "right": 3.6471054179447426
+        }
+      ],
+      "endRules": [
+        "unique_closest",
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L13_S0",
+      "sourceLine": 13,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        25
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "interior"
+      ],
+      "nSamples": 26,
+      "arcLength": 18.15745969423158,
+      "hEnds": [
+        0.632780247221838,
+        0.7554683595553535
+      ],
+      "hMin": 0.632780247221838,
+      "hMax": 0.7554683595553535,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -25.773015,
+          41.271839,
+          19.605077
+        ],
+        [
+          -19.815942,
+          54.904369,
+          11.160027
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 41.27856165173395,
+          "upper": 29.24216760030549,
+          "left": 31.690863810330708,
+          "right": 31.690863810330708
+        },
+        {
+          "lower": 54.69176670289916,
+          "upper": 12.876486875662744,
+          "left": 21.416052268697396,
+          "right": 21.416052268697396
+        }
+      ],
+      "endRules": [
+        null,
+        null
+      ]
+    },
+    {
+      "id": "L14_S0",
+      "sourceLine": 14,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        69
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "cut"
+      ],
+      "nSamples": 70,
+      "arcLength": 50.17693825617461,
+      "hEnds": [
+        0.12315296881704899,
+        0.4289681759310777
+      ],
+      "hMin": 0.12315296881704899,
+      "hMax": 0.4289681759310777,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 14,
+          "index": 69,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.30581520711402876,
+          "h": 0.4289681759310777,
+          "xyz": [
+            2.544205371047122,
+            48.83582624644291,
+            -0.33990266963478083
+          ]
+        }
+      ],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          4.1835777,
+          13.880671,
+          -26.134012
+        ],
+        [
+          2.5442054,
+          48.835826,
+          -0.33990267
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 14.465104211577,
+          "upper": 48.21144033040759,
+          "left": 24.016406699563014,
+          "right": 24.016406699563014
+        },
+        null
+      ],
+      "endRules": [
+        null,
+        "clean_extremum"
+      ]
+    },
+    {
+      "id": "L14_S1",
+      "sourceLine": 14,
+      "segmentIndex": 1,
+      "sampleRange": [
+        69,
+        158
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "cut",
+        "lower"
+      ],
+      "nSamples": 90,
+      "arcLength": 62.34888635382045,
+      "hEnds": [
+        0.4289681759310777,
+        2.447421854948266e-18
+      ],
+      "hMin": 2.447421854948266e-18,
+      "hMax": 0.4289681759310777,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 14,
+          "index": 69,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.30581520711402876,
+          "h": 0.4289681759310777,
+          "xyz": [
+            2.544205371047122,
+            48.83582624644291,
+            -0.33990266963478083
+          ]
+        }
+      ],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          2.5442054,
+          48.835826,
+          -0.33990267
+        ],
+        [
+          2.8192277,
+          0.35214,
+          20.602898
+        ]
+      ],
+      "endSeamDistances": [
+        null,
+        {
+          "lower": 1.8841216042397425e-07,
+          "upper": 62.94851418764664,
+          "left": 37.195939779555616,
+          "right": 37.195939779555616
+        }
+      ],
+      "endRules": [
+        "clean_extremum",
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L15_S0",
+      "sourceLine": 15,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        10
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "lower",
+        "interior"
+      ],
+      "nSamples": 11,
+      "arcLength": 4.462194383872699,
+      "hEnds": [
+        2.5174958627939684e-19,
+        0.032617168246964465
+      ],
+      "hMin": 2.5174958627939684e-19,
+      "hMax": 0.032617168246964465,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -19.565259,
+          0.352139,
+          17.479402
+        ],
+        [
+          -19.099794,
+          4.4242041,
+          16.022064
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 5.576420807215016e-07,
+          "upper": 59.007077970324296,
+          "left": 29.715619052255086,
+          "right": 29.715619052255086
+        },
+        {
+          "lower": 4.332991549639815,
+          "upper": 54.7007385476217,
+          "left": 27.54897276149325,
+          "right": 27.54897276149325
+        }
+      ],
+      "endRules": [
+        "unique_closest",
+        null
+      ]
+    },
+    {
+      "id": "L16_S0",
+      "sourceLine": 16,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        84
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "lower",
+        "cut"
+      ],
+      "nSamples": 85,
+      "arcLength": 61.478336691835516,
+      "hEnds": [
+        0.0,
+        0.5134423765605998
+      ],
+      "hMin": 0.0,
+      "hMax": 0.5134423765605998,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 16,
+          "index": 84,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.5134423765605998,
+          "h": 0.5134423765605998,
+          "xyz": [
+            -3.298033490751802,
+            47.47964970096431,
+            -1.3380683431647826
+          ]
+        }
+      ],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -1.1808847,
+          0.352136,
+          -22.179377
+        ],
+        [
+          -3.2980335,
+          47.47965,
+          -1.3380683
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 2.9227886533169173e-07,
+          "upper": 56.92852158054553,
+          "left": 17.327487678917485,
+          "right": 17.327487678917485
+        },
+        null
+      ],
+      "endRules": [
+        "unique_closest",
+        "clean_extremum"
+      ]
+    },
+    {
+      "id": "L16_S1",
+      "sourceLine": 16,
+      "segmentIndex": 1,
+      "sampleRange": [
+        84,
+        169
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "cut",
+        "lower"
+      ],
+      "nSamples": 86,
+      "arcLength": 60.78386076453486,
+      "hEnds": [
+        0.5134423765605998,
+        0.0
+      ],
+      "hMin": 0.0,
+      "hMax": 0.5134423765605998,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 16,
+          "index": 84,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.5134423765605998,
+          "h": 0.5134423765605998,
+          "xyz": [
+            -3.298033490751802,
+            47.47964970096431,
+            -1.3380683431647826
+          ]
+        }
+      ],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -3.2980335,
+          47.47965,
+          -1.3380683
+        ],
+        [
+          -3.973883,
+          0.35214,
+          20.978459
+        ]
+      ],
+      "endSeamDistances": [
+        null,
+        {
+          "lower": 1.406763224560838e-10,
+          "upper": 61.49308928279296,
+          "left": 34.77349632325219,
+          "right": 34.77349632325219
+        }
+      ],
+      "endRules": [
+        "clean_extremum",
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L17_S0",
+      "sourceLine": 17,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        87
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "lower",
+        "interior"
+      ],
+      "nSamples": 88,
+      "arcLength": 63.10572015310545,
+      "hEnds": [
+        0.0,
+        0.9070381790414224
+      ],
+      "hMin": 0.0,
+      "hMax": 0.9070381790414224,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -24.811622,
+          0.352138,
+          -0.88087163
+        ],
+        [
+          -28.072864,
+          52.565856,
+          -10.541215
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 3.3769449427766365e-07,
+          "upper": 53.82993837167199,
+          "left": 14.908368043660118,
+          "right": 14.908368043660118
+        },
+        {
+          "lower": 52.33159480791341,
+          "upper": 3.767023813016903,
+          "left": 7.6494634384462605,
+          "right": 7.6494634384462605
+        }
+      ],
+      "endRules": [
+        "unique_closest",
+        null
+      ]
+    },
+    {
+      "id": "L18_S0",
+      "sourceLine": 18,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        98
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "lower",
+        "interior"
+      ],
+      "nSamples": 99,
+      "arcLength": 67.89219908677153,
+      "hEnds": [
+        6.1395803795086205e-19,
+        0.8131537499287844
+      ],
+      "hMin": 6.1395803795086205e-19,
+      "hMax": 0.8131537499287844,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 2,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -8.2979602,
+          0.352139,
+          16.843247
+        ],
+        [
+          -13.864397,
+          51.203112,
+          -4.7446244
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 3.246979684912382e-07,
+          "upper": 59.11625048780945,
+          "left": 29.65060138975005,
+          "right": 29.650601389750047
+        },
+        {
+          "lower": 51.58443937932886,
+          "upper": 3.769315845659154,
+          "left": 8.719110958323546,
+          "right": 8.719110958323546
+        }
+      ],
+      "endRules": [
+        "unique_closest",
+        null
+      ]
+    },
+    {
+      "id": "L19_S0",
+      "sourceLine": 19,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        60
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "upper",
+        "interior"
+      ],
+      "nSamples": 61,
+      "arcLength": 43.38378037549906,
+      "hEnds": [
+        1.0,
+        0.32701908030491117
+      ],
+      "hMin": 0.32701908030491117,
+      "hMax": 1.0,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -24.471757,
+          54.821709,
+          -11.195175
+        ],
+        [
+          -22.136425,
+          15.021527,
+          -10.178895
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 54.482729221294285,
+          "upper": 2.400823983806544e-07,
+          "left": 4.475085961440963,
+          "right": 4.475085961440963
+        },
+        {
+          "lower": 14.687708443314715,
+          "upper": 38.317328350055824,
+          "left": 6.814884065835494,
+          "right": 6.814884065835494
+        }
+      ],
+      "endRules": [
+        "unique_closest",
+        null
+      ]
+    },
+    {
+      "id": "L20_S0",
+      "sourceLine": 20,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        52
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "lower",
+        "interior"
+      ],
+      "nSamples": 53,
+      "arcLength": 35.680201424367176,
+      "hEnds": [
+        1.2002063902477637e-18,
+        0.1987139191807595
+      ],
+      "hMin": 1.2002063902477637e-18,
+      "hMax": 0.1987139191807595,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          23.914769,
+          0.352139,
+          9.3196757
+        ],
+        [
+          29.988436,
+          33.438679,
+          11.916282
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 7.112280110443416e-08,
+          "upper": 68.56613955930916,
+          "left": 44.620398642766645,
+          "right": 44.620398642766645
+        },
+        {
+          "lower": 33.73181410677708,
+          "upper": 52.38088505229107,
+          "left": 55.28609535156536,
+          "right": 55.28609535156536
+        }
+      ],
+      "endRules": [
+        "unique_closest",
+        null
+      ]
+    },
+    {
+      "id": "L21_S0",
+      "sourceLine": 21,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        41
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "lower",
+        "interior"
+      ],
+      "nSamples": 42,
+      "arcLength": 28.164483154716667,
+      "hEnds": [
+        5.4898417516357415e-18,
+        0.11120114230471342
+      ],
+      "hMin": 5.4898417516357415e-18,
+      "hMax": 0.11120114230471342,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          31.226672,
+          0.352138,
+          -0.46486832
+        ],
+        [
+          39.158513,
+          19.530572,
+          -0.071354212
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 2.6900053947801546e-07,
+          "upper": 71.58328913112324,
+          "left": 48.002736714065044,
+          "right": 48.002736714065044
+        },
+        {
+          "lower": 20.745748877050282,
+          "upper": 65.01209244393348,
+          "left": 56.433955395749024,
+          "right": 56.433955395749024
+        }
+      ],
+      "endRules": [
+        "unique_closest",
+        null
+      ]
+    },
+    {
+      "id": "L22_S0",
+      "sourceLine": 22,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        94
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "interior"
+      ],
+      "nSamples": 95,
+      "arcLength": 65.48837086450199,
+      "hEnds": [
+        0.020858711091502197,
+        0.8506676399103337
+      ],
+      "hMin": 0.020858711091502197,
+      "hMax": 0.8506676399103337,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -20.939132,
+          1.3410026,
+          3.0945219
+        ],
+        [
+          -32.561081,
+          52.173003,
+          -7.7325729
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 1.121487031912714,
+          "upper": 53.240837303810416,
+          "left": 16.257377504606204,
+          "right": 16.257377504606204
+        },
+        {
+          "lower": 52.22212631931136,
+          "upper": 7.416141367537508,
+          "left": 12.414275533822767,
+          "right": 12.414275533822767
+        }
+      ],
+      "endRules": [
+        null,
+        null
+      ]
+    },
+    {
+      "id": "L23_S0",
+      "sourceLine": 23,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        44
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "upper",
+        "interior"
+      ],
+      "nSamples": 45,
+      "arcLength": 29.230692273503657,
+      "hEnds": [
+        0.9999999999999999,
+        0.7048881129270366
+      ],
+      "hMin": 0.7048881129270366,
+      "hMax": 0.9999999999999999,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -22.121599,
+          63.434059,
+          -0.9548591
+        ],
+        [
+          -33.973882,
+          50.205937,
+          18.670452
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 63.124510051947134,
+          "upper": 5.225796444450217e-07,
+          "left": 13.794253882711544,
+          "right": 13.794253882711544
+        },
+        {
+          "lower": 51.24484227536197,
+          "upper": 26.4625506062438,
+          "left": 32.060852700749464,
+          "right": 32.060852700749464
+        }
+      ],
+      "endRules": [
+        "unique_closest",
+        null
+      ]
+    },
+    {
+      "id": "L24_S0",
+      "sourceLine": 24,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        76
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "lower",
+        "cut"
+      ],
+      "nSamples": 77,
+      "arcLength": 52.921367078675324,
+      "hEnds": [
+        0.0,
+        0.24534301963381225
+      ],
+      "hMin": 0.0,
+      "hMax": 0.24534301963381225,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 24,
+          "index": 76,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.179673851192296,
+          "h": 0.24534301963381225,
+          "xyz": [
+            27.863507730155902,
+            43.724257460762104,
+            3.0316961118214527
+          ]
+        }
+      ],
+      "anySing": true,
+      "nSingSamples": 2,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          27.712256,
+          0.352138,
+          -6.3146635
+        ],
+        [
+          27.863508,
+          43.724257,
+          3.0316961
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 8.31361994955798e-08,
+          "upper": 69.11921296566665,
+          "left": 43.53357033953588,
+          "right": 43.53357033953588
+        },
+        null
+      ],
+      "endRules": [
+        "unique_closest",
+        "clean_extremum"
+      ]
+    },
+    {
+      "id": "L24_S1",
+      "sourceLine": 24,
+      "segmentIndex": 1,
+      "sampleRange": [
+        76,
+        131
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "cut",
+        "interior"
+      ],
+      "nSamples": 56,
+      "arcLength": 39.38971260203473,
+      "hEnds": [
+        0.24534301963381225,
+        0.06566916844151624
+      ],
+      "hMin": 0.06566916844151624,
+      "hMax": 0.24534301963381225,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 24,
+          "index": 76,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.179673851192296,
+          "h": 0.24534301963381225,
+          "xyz": [
+            27.863507730155902,
+            43.724257460762104,
+            3.0316961118214527
+          ]
+        }
+      ],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          27.863508,
+          43.724257,
+          3.0316961
+        ],
+        [
+          29.526587,
+          8.6559495,
+          11.428816
+        ]
+      ],
+      "endSeamDistances": [
+        null,
+        {
+          "lower": 10.188814248561323,
+          "upper": 66.4453736740585,
+          "left": 50.214418590709776,
+          "right": 50.214418590709776
+        }
+      ],
+      "endRules": [
+        "clean_extremum",
+        null
+      ]
+    },
+    {
+      "id": "L25_S0",
+      "sourceLine": 25,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        116
+      ],
+      "class": "excluded",
+      "reason": "singular_face",
+      "endTypes": [
+        "upper",
+        "lower"
+      ],
+      "nSamples": 117,
+      "arcLength": 83.88911688918692,
+      "hEnds": [
+        1.0,
+        1.468844559198872e-18
+      ],
+      "hMin": 1.468844559198872e-18,
+      "hMax": 1.0,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 6,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": true,
+      "xyzEnds": [
+        [
+          -29.963951,
+          61.187736,
+          -8.0631756
+        ],
+        [
+          -22.658033,
+          0.352139,
+          14.731775
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 60.96847639528468,
+          "upper": 3.645910895171283e-07,
+          "left": 12.576264237414232,
+          "right": 12.576264237414232
+        },
+        {
+          "lower": 3.986286293807654e-07,
+          "upper": 58.00847013465598,
+          "left": 27.712211010087668,
+          "right": 27.712211010087668
+        }
+      ],
+      "endRules": [
+        "unique_closest",
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L26_S0",
+      "sourceLine": 26,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        88
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "lower",
+        "cut"
+      ],
+      "nSamples": 89,
+      "arcLength": 62.92499292776287,
+      "hEnds": [
+        0.0,
+        0.30482698593395086
+      ],
+      "hMin": 0.0,
+      "hMax": 0.30482698593395086,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 26,
+          "index": 88,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.30482698593395086,
+          "h": 0.30482698593395086,
+          "xyz": [
+            18.093849675961494,
+            49.83360222410857,
+            1.2175047650189705
+          ]
+        }
+      ],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          18.4422,
+          0.352137,
+          -18.26439
+        ],
+        [
+          18.09385,
+          49.833602,
+          1.2175048
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 1.0276127693629205e-07,
+          "upper": 64.73377989286865,
+          "left": 34.41715400098588,
+          "right": 34.41715400098588
+        },
+        null
+      ],
+      "endRules": [
+        "unique_closest",
+        "clean_extremum"
+      ]
+    },
+    {
+      "id": "L26_S1",
+      "sourceLine": 26,
+      "segmentIndex": 1,
+      "sampleRange": [
+        88,
+        171
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "cut",
+        "lower"
+      ],
+      "nSamples": 84,
+      "arcLength": 60.69464622164848,
+      "hEnds": [
+        0.30482698593395086,
+        0.0
+      ],
+      "hMin": 0.0,
+      "hMax": 0.30482698593395086,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 26,
+          "index": 88,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.30482698593395086,
+          "h": 0.30482698593395086,
+          "xyz": [
+            18.093849675961494,
+            49.83360222410857,
+            1.2175047650189705
+          ]
+        }
+      ],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          18.09385,
+          49.833602,
+          1.2175048
+        ],
+        [
+          16.150813,
+          0.352139,
+          17.108507
+        ]
+      ],
+      "endSeamDistances": [
+        null,
+        {
+          "lower": 1.8567276361158853e-07,
+          "upper": 66.72061584666497,
+          "left": 42.77024669561646,
+          "right": 42.77024669561645
+        }
+      ],
+      "endRules": [
+        "clean_extremum",
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L27_S0",
+      "sourceLine": 27,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        70
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "lower"
+      ],
+      "nSamples": 71,
+      "arcLength": 48.12515541857946,
+      "hEnds": [
+        0.23782346736356438,
+        1.9342198457215248e-18
+      ],
+      "hMin": 1.9342198457215248e-18,
+      "hMax": 0.23782346736356438,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          28.60566,
+          42.472389,
+          -5.8060088
+        ],
+        [
+          22.652808,
+          0.352137,
+          -10.252858
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 42.12028447115217,
+          "upper": 45.31186952365481,
+          "left": 49.51051224439438,
+          "right": 49.51051224439438
+        },
+        {
+          "lower": 2.9837577721424786e-07,
+          "upper": 66.21414108898554,
+          "left": 38.18857736528875,
+          "right": 38.18857736528875
+        }
+      ],
+      "endRules": [
+        null,
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L28_S0",
+      "sourceLine": 28,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        61
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "lower"
+      ],
+      "nSamples": 62,
+      "arcLength": 45.71117835997318,
+      "hEnds": [
+        0.5621932956104652,
+        0.0
+      ],
+      "hMin": 0.0,
+      "hMax": 0.5621932956104652,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -17.205656,
+          41.637674,
+          12.020852
+        ],
+        [
+          -15.510811,
+          0.352139,
+          17.546285
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 41.67996251632248,
+          "upper": 21.541362069552786,
+          "left": 23.994997054520372,
+          "right": 23.994997054520372
+        },
+        {
+          "lower": 3.9677200851505633e-07,
+          "upper": 58.96707411907612,
+          "left": 29.498953040653106,
+          "right": 29.498953040653106
+        }
+      ],
+      "endRules": [
+        null,
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L29_S0",
+      "sourceLine": 29,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        80
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "lower",
+        "interior"
+      ],
+      "nSamples": 81,
+      "arcLength": 49.17327643040339,
+      "hEnds": [
+        0.0,
+        0.7886753071136172
+      ],
+      "hMin": 0.0,
+      "hMax": 0.7886753071136172,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -17.670427,
+          0.352137,
+          -12.653356
+        ],
+        [
+          -21.558471,
+          45.253233,
+          -11.718038
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 5.5426401320291885e-08,
+          "upper": 52.91720442676803,
+          "left": 1.485384292703407,
+          "right": 1.485384292703407
+        },
+        {
+          "lower": 44.90321000475268,
+          "upper": 8.287182432015056,
+          "left": 1.0527757386187635,
+          "right": 1.0527757386187635
+        }
+      ],
+      "endRules": [
+        "unique_closest",
+        null
+      ]
+    },
+    {
+      "id": "L30_S0",
+      "sourceLine": 30,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        102
+      ],
+      "class": "full",
+      "reason": "lower_to_upper_monotone_no_sing",
+      "endTypes": [
+        "lower",
+        "upper"
+      ],
+      "nSamples": 103,
+      "arcLength": 65.11317803804546,
+      "hEnds": [
+        0.0,
+        1.0
+      ],
+      "hMin": 0.0,
+      "hMax": 1.0,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": true,
+      "xyzEnds": [
+        [
+          -11.662767,
+          0.352139,
+          16.510531
+        ],
+        [
+          -14.645093,
+          56.003568,
+          -3.9562764
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 1.1590159938043224e-07,
+          "upper": 58.67851007472007,
+          "left": 28.724201233323246,
+          "right": 28.724201233323246
+        },
+        {
+          "lower": 56.40720004447557,
+          "upper": 4.757308739228545e-07,
+          "left": 8.874255598943506,
+          "right": 8.874255598943506
+        }
+      ],
+      "endRules": [
+        "unique_closest",
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L31_S0",
+      "sourceLine": 31,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        69
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "lower",
+        "cut"
+      ],
+      "nSamples": 70,
+      "arcLength": 52.30565357111695,
+      "hEnds": [
+        1.154434243608629e-18,
+        0.25448248207163404
+      ],
+      "hMin": 1.154434243608629e-18,
+      "hMax": 0.25448248207163404,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 31,
+          "index": 69,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.25448248207163404,
+          "h": 0.25448248207163404,
+          "xyz": [
+            26.48763491106421,
+            45.075783736000325,
+            2.30249970019933
+          ]
+        }
+      ],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          22.579399,
+          0.352139,
+          13.05516
+        ],
+        [
+          26.487635,
+          45.075784,
+          2.3024997
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 1.7325163859842166e-07,
+          "upper": 68.75357827573713,
+          "left": 45.36489724091616,
+          "right": 45.36489724091616
+        },
+        null
+      ],
+      "endRules": [
+        "unique_closest",
+        "clean_extremum"
+      ]
+    },
+    {
+      "id": "L31_S1",
+      "sourceLine": 31,
+      "segmentIndex": 1,
+      "sampleRange": [
+        69,
+        149
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "cut",
+        "lower"
+      ],
+      "nSamples": 81,
+      "arcLength": 56.02608182535906,
+      "hEnds": [
+        0.25448248207163404,
+        2.4105933332867975e-19
+      ],
+      "hMin": 2.4105933332867975e-19,
+      "hMax": 0.25448248207163404,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 31,
+          "index": 69,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.25448248207163404,
+          "h": 0.25448248207163404,
+          "xyz": [
+            26.48763491106421,
+            45.075783736000325,
+            2.30249970019933
+          ]
+        }
+      ],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          26.487635,
+          45.075784,
+          2.3024997
+        ],
+        [
+          23.971514,
+          0.352137,
+          -8.2482366
+        ]
+      ],
+      "endSeamDistances": [
+        null,
+        {
+          "lower": 7.214616620518979e-09,
+          "upper": 66.88532694985736,
+          "left": 39.63569389931487,
+          "right": 39.63569389931487
+        }
+      ],
+      "endRules": [
+        "clean_extremum",
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L32_S0",
+      "sourceLine": 32,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        86
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "upper"
+      ],
+      "nSamples": 87,
+      "arcLength": 60.22569158519021,
+      "hEnds": [
+        0.3221732017279305,
+        0.9999999999999999
+      ],
+      "hMin": 0.3221732017279305,
+      "hMax": 0.9999999999999999,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 3,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -23.007508,
+          17.276502,
+          11.65202
+        ],
+        [
+          -29.414765,
+          62.236841,
+          -6.6543914
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 16.939621527883546,
+          "upper": 41.624708642554474,
+          "left": 25.434117528779304,
+          "right": 25.434117528779304
+        },
+        {
+          "lower": 61.96467695933695,
+          "upper": 5.508991974468071e-07,
+          "left": 13.171016585766875,
+          "right": 13.171016585766875
+        }
+      ],
+      "endRules": [
+        null,
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L33_S0",
+      "sourceLine": 33,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        28
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "interior"
+      ],
+      "nSamples": 29,
+      "arcLength": 18.57423511236857,
+      "hEnds": [
+        0.04497764880044746,
+        0.10474378911155376
+      ],
+      "hMin": 0.04497764880044746,
+      "hMax": 0.10474378911155376,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 2,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          37.461721,
+          3.7905597,
+          -2.6400191
+        ],
+        [
+          40.763744,
+          19.105415,
+          -1.6010091
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 7.185372753495094,
+          "upper": 73.24617368456393,
+          "left": 53.42998486252597,
+          "right": 53.42998486252597
+        },
+        {
+          "lower": 20.998874521042286,
+          "upper": 66.46868719850303,
+          "left": 57.63667485641709,
+          "right": 57.63667485641709
+        }
+      ],
+      "endRules": [
+        null,
+        null
+      ]
+    },
+    {
+      "id": "L34_S0",
+      "sourceLine": 34,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        99
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "upper"
+      ],
+      "nSamples": 100,
+      "arcLength": 68.94347290193427,
+      "hEnds": [
+        0.3140815031184933,
+        1.0
+      ],
+      "hMin": 0.3140815031184933,
+      "hMax": 1.0,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 2,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -19.495422,
+          19.053263,
+          14.49738
+        ],
+        [
+          -26.990574,
+          63.268561,
+          -4.1124905
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 18.873736756188816,
+          "upper": 41.08614842892671,
+          "left": 27.748675887167728,
+          "right": 27.748675887167728
+        },
+        {
+          "lower": 62.91689751805156,
+          "upper": 3.256062325530084e-07,
+          "left": 13.392826625705425,
+          "right": 13.392826625705425
+        }
+      ],
+      "endRules": [
+        null,
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L35_S0",
+      "sourceLine": 35,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        87
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "lower",
+        "cut"
+      ],
+      "nSamples": 88,
+      "arcLength": 63.38747624616178,
+      "hEnds": [
+        1.7414327092566686e-18,
+        0.48137974769617703
+      ],
+      "hMin": 1.7414327092566686e-18,
+      "hMax": 0.48137974769617703,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 35,
+          "index": 87,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.48137974769617703,
+          "h": 0.48137974769617703,
+          "xyz": [
+            -1.331289664030766,
+            47.829069181758456,
+            -0.7323272601192162
+          ]
+        }
+      ],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          0.74141688,
+          0.352136,
+          -21.734091
+        ],
+        [
+          -1.3312897,
+          47.829069,
+          -0.73232726
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 2.5768880356807204e-07,
+          "upper": 57.41867866105309,
+          "left": 18.717724616718378,
+          "right": 18.717724616718378
+        },
+        null
+      ],
+      "endRules": [
+        "unique_closest",
+        "clean_extremum"
+      ]
+    },
+    {
+      "id": "L35_S1",
+      "sourceLine": 35,
+      "segmentIndex": 1,
+      "sampleRange": [
+        87,
+        174
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "cut",
+        "lower"
+      ],
+      "nSamples": 88,
+      "arcLength": 60.95023984078831,
+      "hEnds": [
+        0.48137974769617703,
+        0.0
+      ],
+      "hMin": 0.0,
+      "hMax": 0.48137974769617703,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 35,
+          "index": 87,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.48137974769617703,
+          "h": 0.48137974769617703,
+          "xyz": [
+            -1.331289664030766,
+            47.829069181758456,
+            -0.7323272601192162
+          ]
+        }
+      ],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -1.3312897,
+          47.829069,
+          -0.73232726
+        ],
+        [
+          -2.0156732,
+          0.35214,
+          21.464818
+        ]
+      ],
+      "endSeamDistances": [
+        null,
+        {
+          "lower": 1.049690123981901e-07,
+          "upper": 62.100769188869215,
+          "left": 35.90037280901575,
+          "right": 35.90037280901575
+        }
+      ],
+      "endRules": [
+        "clean_extremum",
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L36_S0",
+      "sourceLine": 36,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        98
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "lower",
+        "cut"
+      ],
+      "nSamples": 99,
+      "arcLength": 73.55919942922722,
+      "hEnds": [
+        1.907611202693174e-17,
+        0.9476295345853298
+      ],
+      "hMin": 1.907611202693174e-17,
+      "hMax": 0.9476295345853298,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 36,
+          "index": 98,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.6296048627411205,
+          "h": 0.9476295345853298,
+          "xyz": [
+            -28.753939106042605,
+            55.245551292324706,
+            -9.976735037868137
+          ]
+        }
+      ],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -21.295108,
+          0.352138,
+          4.2578697
+        ],
+        [
+          -28.753939,
+          55.245551,
+          -9.976735
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 3.905324829770993e-07,
+          "upper": 54.4928322583233,
+          "left": 17.697288290002874,
+          "right": 17.697288290002874
+        },
+        null
+      ],
+      "endRules": [
+        "unique_closest",
+        "clean_extremum"
+      ]
+    },
+    {
+      "id": "L36_S1",
+      "sourceLine": 36,
+      "segmentIndex": 1,
+      "sampleRange": [
+        98,
+        166
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "cut",
+        "interior"
+      ],
+      "nSamples": 69,
+      "arcLength": 46.230928933664586,
+      "hEnds": [
+        0.9476295345853298,
+        0.31802467184420935
+      ],
+      "hMin": 0.31802467184420935,
+      "hMax": 0.9476295345853298,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 36,
+          "index": 98,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.6296048627411205,
+          "h": 0.9476295345853298,
+          "xyz": [
+            -28.753939106042605,
+            55.245551292324706,
+            -9.976735037868137
+          ]
+        }
+      ],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -28.753939,
+          55.245551,
+          -9.976735
+        ],
+        [
+          -25.453195,
+          13.749661,
+          -3.1203657
+        ]
+      ],
+      "endSeamDistances": [
+        null,
+        {
+          "lower": 13.429787547136284,
+          "upper": 40.483355906996806,
+          "left": 13.496709208751932,
+          "right": 13.496709208751932
+        }
+      ],
+      "endRules": [
+        "clean_extremum",
+        null
+      ]
+    },
+    {
+      "id": "L37_S0",
+      "sourceLine": 37,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        99
+      ],
+      "class": "full",
+      "reason": "lower_to_upper_monotone_no_sing",
+      "endTypes": [
+        "lower",
+        "upper"
+      ],
+      "nSamples": 100,
+      "arcLength": 57.007551010569564,
+      "hEnds": [
+        0.0,
+        1.0
+      ],
+      "hMin": 0.0,
+      "hMax": 1.0,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": true,
+      "xyzEnds": [
+        [
+          -14.08142,
+          0.352137,
+          -13.704244
+        ],
+        [
+          -18.814635,
+          53.189836,
+          -9.3898511
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 5.5006265788493665e-08,
+          "upper": 53.13598949617706,
+          "left": 2.173809369389489,
+          "right": 2.173809369389489
+        },
+        {
+          "lower": 52.90776997190244,
+          "upper": 1.8329000956548457e-07,
+          "left": 1.7513170722260518,
+          "right": 1.7513170722260518
+        }
+      ],
+      "endRules": [
+        "unique_closest",
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L38_S0",
+      "sourceLine": 38,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        98
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "upper",
+        "interior"
+      ],
+      "nSamples": 99,
+      "arcLength": 68.36669278259859,
+      "hEnds": [
+        1.0,
+        0.2797571789157831
+      ],
+      "hMin": 0.2797571789157831,
+      "hMax": 1.0,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 2,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -28.38511,
+          62.956135,
+          -5.2876083
+        ],
+        [
+          -18.389307,
+          16.874813,
+          12.891914
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 62.63032485139101,
+          "upper": 5.631892526852755e-07,
+          "left": 13.444862634544146,
+          "right": 13.444862634544146
+        },
+        {
+          "lower": 17.12332800236129,
+          "upper": 42.13581931386193,
+          "left": 25.57173839143089,
+          "right": 25.57173839143089
+        }
+      ],
+      "endRules": [
+        "unique_closest",
+        null
+      ]
+    },
+    {
+      "id": "L39_S0",
+      "sourceLine": 39,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        56
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "interior"
+      ],
+      "nSamples": 57,
+      "arcLength": 40.865670414266845,
+      "hEnds": [
+        0.20565913332650337,
+        0.03158059496863508
+      ],
+      "hMin": 0.03158059496863508,
+      "hMax": 0.20565913332650337,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          33.05082,
+          36.887552,
+          -0.52613845
+        ],
+        [
+          34.351857,
+          2.4964359,
+          -5.1778153
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 36.57964332386655,
+          "upper": 51.44442302472258,
+          "left": 54.93514178781322,
+          "right": 54.93514178781322
+        },
+        {
+          "lower": 4.608316847954416,
+          "upper": 71.88585622198822,
+          "left": 50.044933739914214,
+          "right": 50.044933739914214
+        }
+      ],
+      "endRules": [
+        null,
+        null
+      ]
+    },
+    {
+      "id": "L40_S0",
+      "sourceLine": 40,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        110
+      ],
+      "class": "full",
+      "reason": "lower_to_upper_monotone_no_sing",
+      "endTypes": [
+        "lower",
+        "upper"
+      ],
+      "nSamples": 111,
+      "arcLength": 74.17536653311018,
+      "hEnds": [
+        1.2115020468767199e-18,
+        1.0
+      ],
+      "hMin": 1.2115020468767199e-18,
+      "hMax": 1.0,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": true,
+      "xyzEnds": [
+        [
+          -17.548281,
+          0.352139,
+          17.733046
+        ],
+        [
+          -15.067698,
+          59.70925,
+          -0.43020064
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 9.159641778236017e-08,
+          "upper": 59.0789258672824,
+          "left": 29.753460193874552,
+          "right": 29.753460193874552
+        },
+        {
+          "lower": 59.81347552030505,
+          "upper": 2.0815334911809865e-07,
+          "left": 12.80519156763984,
+          "right": 12.80519156763984
+        }
+      ],
+      "endRules": [
+        "unique_closest",
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L41_S0",
+      "sourceLine": 41,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        75
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "lower"
+      ],
+      "nSamples": 76,
+      "arcLength": 50.15418775895817,
+      "hEnds": [
+        0.2639840909931396,
+        2.827623637751107e-18
+      ],
+      "hMin": 2.827623637751107e-18,
+      "hMax": 0.2639840909931396,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          23.882859,
+          45.525727,
+          -7.7972648
+        ],
+        [
+          20.879378,
+          0.352137,
+          -15.968665
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 45.17554215110464,
+          "upper": 40.07380800023251,
+          "left": 44.561967414547134,
+          "right": 44.561967414547134
+        },
+        {
+          "lower": 3.6108342351114116e-07,
+          "upper": 65.82544585060971,
+          "left": 36.53393921781812,
+          "right": 36.53393921781812
+        }
+      ],
+      "endRules": [
+        null,
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L42_S0",
+      "sourceLine": 42,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        78
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "cut"
+      ],
+      "nSamples": 79,
+      "arcLength": 58.01915631562774,
+      "hEnds": [
+        0.02823255869188017,
+        0.31633419546159225
+      ],
+      "hMin": 0.02823255869188017,
+      "hMax": 0.31633419546159225,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 42,
+          "index": 78,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.28810163676971207,
+          "h": 0.31633419546159225,
+          "xyz": [
+            16.159122864226756,
+            50.24830590295688,
+            1.2637003270417801
+          ]
+        }
+      ],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          15.799436,
+          3.5646593,
+          17.405313
+        ],
+        [
+          16.159123,
+          50.248306,
+          1.2637003
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 3.220505257672291,
+          "upper": 64.08287154671692,
+          "left": 42.4431845237796,
+          "right": 42.4431845237796
+        },
+        null
+      ],
+      "endRules": [
+        null,
+        "clean_extremum"
+      ]
+    },
+    {
+      "id": "L42_S1",
+      "sourceLine": 42,
+      "segmentIndex": 1,
+      "sampleRange": [
+        78,
+        166
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "cut",
+        "lower"
+      ],
+      "nSamples": 89,
+      "arcLength": 64.11258119157588,
+      "hEnds": [
+        0.31633419546159225,
+        0.0
+      ],
+      "hMin": 0.0,
+      "hMax": 0.31633419546159225,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 42,
+          "index": 78,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.28810163676971207,
+          "h": 0.31633419546159225,
+          "xyz": [
+            16.159122864226756,
+            50.24830590295688,
+            1.2637003270417801
+          ]
+        }
+      ],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          16.159123,
+          50.248306,
+          1.2637003
+        ],
+        [
+          16.901342,
+          0.352137,
+          -18.83168
+        ]
+      ],
+      "endSeamDistances": [
+        null,
+        {
+          "lower": 8.133987137940485e-09,
+          "upper": 63.969112673251566,
+          "left": 33.00476873578469,
+          "right": 33.00476873578469
+        }
+      ],
+      "endRules": [
+        "clean_extremum",
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L43_S0",
+      "sourceLine": 43,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        48
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "upper",
+        "interior"
+      ],
+      "nSamples": 49,
+      "arcLength": 32.57930660514228,
+      "hEnds": [
+        1.0,
+        0.652867062771769
+      ],
+      "hMin": 0.652867062771769,
+      "hMax": 1.0,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -17.199874,
+          62.400423,
+          1.0101924
+        ],
+        [
+          -27.774521,
+          43.482958,
+          21.014275
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 62.23398920959887,
+          "upper": 3.1563404249019006e-07,
+          "left": 14.752230513858727,
+          "right": 14.752230513858727
+        },
+        {
+          "lower": 43.843939003598365,
+          "upper": 29.493073351547537,
+          "left": 33.121330882387255,
+          "right": 33.121330882387255
+        }
+      ],
+      "endRules": [
+        "unique_closest",
+        null
+      ]
+    },
+    {
+      "id": "L44_S0",
+      "sourceLine": 44,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        77
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "lower",
+        "cut"
+      ],
+      "nSamples": 78,
+      "arcLength": 57.449940685754804,
+      "hEnds": [
+        2.371179620485119e-19,
+        0.2833597020607895
+      ],
+      "hMin": 2.371179620485119e-19,
+      "hMax": 0.2833597020607895,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 44,
+          "index": 77,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.2833597020607895,
+          "h": 0.2833597020607895,
+          "xyz": [
+            21.703510242386685,
+            48.29230978178616,
+            1.554032599133947
+          ]
+        }
+      ],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          20.056726,
+          0.352139,
+          16.052133
+        ],
+        [
+          21.70351,
+          48.29231,
+          1.5540326
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 3.6230738722195484e-07,
+          "upper": 68.30414753363443,
+          "left": 45.05605897530015,
+          "right": 45.05605897530015
+        },
+        null
+      ],
+      "endRules": [
+        "unique_closest",
+        "clean_extremum"
+      ]
+    },
+    {
+      "id": "L44_S1",
+      "sourceLine": 44,
+      "segmentIndex": 1,
+      "sampleRange": [
+        77,
+        162
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "cut",
+        "lower"
+      ],
+      "nSamples": 86,
+      "arcLength": 61.1775450209173,
+      "hEnds": [
+        0.2833597020607895,
+        6.48327864899672e-18
+      ],
+      "hMin": 6.48327864899672e-18,
+      "hMax": 0.2833597020607895,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 44,
+          "index": 77,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.2833597020607895,
+          "h": 0.2833597020607895,
+          "xyz": [
+            21.703510242386685,
+            48.29230978178616,
+            1.554032599133947
+          ]
+        }
+      ],
+      "anySing": true,
+      "nSingSamples": 2,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          21.70351,
+          48.29231,
+          1.5540326
+        ],
+        [
+          19.7689,
+          0.352137,
+          -17.3383
+        ]
+      ],
+      "endSeamDistances": [
+        null,
+        {
+          "lower": 4.301947882099268e-07,
+          "upper": 65.35973631086807,
+          "left": 35.58781754094479,
+          "right": 35.58781754094479
+        }
+      ],
+      "endRules": [
+        "clean_extremum",
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L45_S0",
+      "sourceLine": 45,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        87
+      ],
+      "class": "full",
+      "reason": "lower_to_upper_monotone_no_sing",
+      "endTypes": [
+        "upper",
+        "lower"
+      ],
+      "nSamples": 88,
+      "arcLength": 57.955737509510264,
+      "hEnds": [
+        0.9814803195919153,
+        2.495866378451304e-18
+      ],
+      "hMin": 2.495866378451304e-18,
+      "hMax": 0.9814803195919153,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": true,
+      "xyzEnds": [
+        [
+          -17.432186,
+          52.953765,
+          -8.5778931
+        ],
+        [
+          -13.363912,
+          0.352137,
+          -15.421543
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 52.750753119887904,
+          "upper": 0.3518835990503335,
+          "left": 3.3620155908489835,
+          "right": 3.3620155908489835
+        },
+        {
+          "lower": 3.8855752546869986e-07,
+          "upper": 53.375703224618384,
+          "left": 3.6810508068755814,
+          "right": 3.6810508068755814
+        }
+      ],
+      "endRules": [
+        "unique_closest",
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L46_S0",
+      "sourceLine": 46,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        113
+      ],
+      "class": "excluded",
+      "reason": "unclear_marker",
+      "endTypes": [
+        "upper",
+        "upper"
+      ],
+      "nSamples": 114,
+      "arcLength": 77.29593733694327,
+      "hEnds": [
+        1.0,
+        1.0
+      ],
+      "hMin": 0.5953132766367633,
+      "hMax": 1.0,
+      "cut": false,
+      "lineStatus": "excluded-as-line",
+      "markers": [
+        {
+          "line": 46,
+          "index": 44,
+          "kind": "min",
+          "class": "unclear",
+          "prominence": 0.40468672336323674,
+          "h": 0.5953132766367633,
+          "xyz": [
+            -25.72357139238052,
+            39.49308523205992,
+            15.664114703345609
+          ]
+        }
+      ],
+      "anySing": true,
+      "nSingSamples": 2,
+      "monotone": false,
+      "remainingTurns": [
+        {
+          "index": 44,
+          "kind": "min",
+          "prominence": 0.40468672336323674
+        }
+      ],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -15.853299,
+          61.093257,
+          0.501408
+        ],
+        [
+          -23.778933,
+          63.31043,
+          -2.0984212
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 61.05940175770429,
+          "upper": 4.565208458866306e-07,
+          "left": 13.959257234356597,
+          "right": 13.959257234356597
+        },
+        {
+          "lower": 62.975264941272634,
+          "upper": 1.3954450548390352e-07,
+          "left": 13.28664896378146,
+          "right": 13.28664896378146
+        }
+      ],
+      "endRules": [
+        "unique_closest",
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L47_S0",
+      "sourceLine": 47,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        73
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "lower",
+        "cut"
+      ],
+      "nSamples": 74,
+      "arcLength": 55.760667245412726,
+      "hEnds": [
+        0.0,
+        0.27333571761389325
+      ],
+      "hMin": 0.0,
+      "hMax": 0.27333571761389325,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 47,
+          "index": 73,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.27333571761389325,
+          "h": 0.27333571761389325,
+          "xyz": [
+            23.40713464754983,
+            47.376346228946346,
+            2.0950445412623084
+          ]
+        }
+      ],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          21.491111,
+          0.352139,
+          14.728295
+        ],
+        [
+          23.407135,
+          47.376346,
+          2.0950445
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 1.5581601026002107e-08,
+          "upper": 68.64684520508575,
+          "left": 45.40903781567755,
+          "right": 45.40903781567755
+        },
+        null
+      ],
+      "endRules": [
+        "unique_closest",
+        "clean_extremum"
+      ]
+    },
+    {
+      "id": "L47_S1",
+      "sourceLine": 47,
+      "segmentIndex": 1,
+      "sampleRange": [
+        73,
+        156
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "cut",
+        "lower"
+      ],
+      "nSamples": 84,
+      "arcLength": 59.77362808211662,
+      "hEnds": [
+        0.27333571761389325,
+        6.545211224792994e-18
+      ],
+      "hMin": 6.545211224792994e-18,
+      "hMax": 0.27333571761389325,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 47,
+          "index": 73,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.27333571761389325,
+          "h": 0.27333571761389325,
+          "xyz": [
+            23.40713464754983,
+            47.376346228946346,
+            2.0950445412623084
+          ]
+        }
+      ],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          23.407135,
+          47.376346,
+          2.0950445
+        ],
+        [
+          21.469208,
+          0.352137,
+          -14.229965
+        ]
+      ],
+      "endSeamDistances": [
+        null,
+        {
+          "lower": 9.668678654315108e-08,
+          "upper": 65.9145774816478,
+          "left": 37.00181427474185,
+          "right": 37.00181427474185
+        }
+      ],
+      "endRules": [
+        "clean_extremum",
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L48_S0",
+      "sourceLine": 48,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        83
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "cut"
+      ],
+      "nSamples": 84,
+      "arcLength": 58.80656305014871,
+      "hEnds": [
+        0.025656793641762494,
+        0.293873627357103
+      ],
+      "hMin": 0.025656793641762494,
+      "hMax": 0.293873627357103,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 48,
+          "index": 83,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.2682168337153405,
+          "h": 0.293873627357103,
+          "xyz": [
+            19.92963447702011,
+            49.11732913595465,
+            1.289889078297393
+          ]
+        }
+      ],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          19.845495,
+          3.1933676,
+          -18.971376
+        ],
+        [
+          19.929634,
+          49.117329,
+          1.2898891
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 3.088547030981779,
+          "upper": 63.37359662320988,
+          "left": 35.837780294199916,
+          "right": 35.837780294199916
+        },
+        null
+      ],
+      "endRules": [
+        null,
+        "clean_extremum"
+      ]
+    },
+    {
+      "id": "L48_S1",
+      "sourceLine": 48,
+      "segmentIndex": 1,
+      "sampleRange": [
+        83,
+        164
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "cut",
+        "lower"
+      ],
+      "nSamples": 82,
+      "arcLength": 59.0050518539269,
+      "hEnds": [
+        0.293873627357103,
+        2.9409960720082515e-18
+      ],
+      "hMin": 2.9409960720082515e-18,
+      "hMax": 0.293873627357103,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 48,
+          "index": 83,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.2682168337153405,
+          "h": 0.293873627357103,
+          "xyz": [
+            19.92963447702011,
+            49.11732913595465,
+            1.289889078297393
+          ]
+        }
+      ],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          19.929634,
+          49.117329,
+          1.2898891
+        ],
+        [
+          18.138894,
+          0.352139,
+          16.62307
+        ]
+      ],
+      "endSeamDistances": [
+        null,
+        {
+          "lower": 6.094054587452465e-08,
+          "upper": 67.51850437829363,
+          "left": 43.93544458014529,
+          "right": 43.93544458014529
+        }
+      ],
+      "endRules": [
+        "clean_extremum",
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L49_S0",
+      "sourceLine": 49,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        101
+      ],
+      "class": "full",
+      "reason": "lower_to_upper_monotone_no_sing",
+      "endTypes": [
+        "upper",
+        "lower"
+      ],
+      "nSamples": 102,
+      "arcLength": 65.83190271138199,
+      "hEnds": [
+        0.9999999999999999,
+        1.7037183505591676e-18
+      ],
+      "hMin": 1.7037183505591676e-18,
+      "hMax": 0.9999999999999999,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": true,
+      "xyzEnds": [
+        [
+          -15.277845,
+          54.979894,
+          -5.3903754
+        ],
+        [
+          -9.835411,
+          0.352139,
+          16.018315
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 55.16020415298006,
+          "upper": 2.691569413697172e-07,
+          "left": 7.18847201025756,
+          "right": 7.18847201025756
+        },
+        {
+          "lower": 3.3289291358938283e-07,
+          "upper": 58.63576331434816,
+          "left": 28.534052891793767,
+          "right": 28.534052891793767
+        }
+      ],
+      "endRules": [
+        "unique_closest",
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L50_S0",
+      "sourceLine": 50,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        33
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "lower",
+        "interior"
+      ],
+      "nSamples": 34,
+      "arcLength": 22.9929955675965,
+      "hEnds": [
+        0.0,
+        0.09719404882417809
+      ],
+      "hMin": 0.0,
+      "hMax": 0.09719404882417809,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          31.030914,
+          0.352138,
+          -2.2675492
+        ],
+        [
+          41.877504,
+          17.329971,
+          -3.9971347
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 3.15014724924435e-07,
+          "upper": 71.33716177825862,
+          "left": 47.42899278109849,
+          "right": 47.42899278109849
+        },
+        {
+          "lower": 20.188354548086085,
+          "upper": 68.24336062421892,
+          "left": 58.13042948467392,
+          "right": 58.13042948467392
+        }
+      ],
+      "endRules": [
+        "unique_closest",
+        null
+      ]
+    },
+    {
+      "id": "L51_S0",
+      "sourceLine": 51,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        58
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "upper",
+        "cut"
+      ],
+      "nSamples": 59,
+      "arcLength": 42.95872121176043,
+      "hEnds": [
+        0.9999999999999999,
+        0.6173025471941855
+      ],
+      "hMin": 0.6173025471941855,
+      "hMax": 0.9999999999999999,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 51,
+          "index": 58,
+          "kind": "min",
+          "class": "clean",
+          "prominence": 0.2708373830213141,
+          "h": 0.6173025471941855,
+          "xyz": [
+            -25.600952193049412,
+            40.40482181314636,
+            17.80382390460567
+          ]
+        }
+      ],
+      "anySing": true,
+      "nSingSamples": 2,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -18.76933,
+          63.134007,
+          0.7962419
+        ],
+        [
+          -25.600952,
+          40.404822,
+          17.803824
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 62.886771684974384,
+          "upper": 3.1129030755495913e-07,
+          "left": 14.806229760433894,
+          "right": 14.806229760433894
+        },
+        null
+      ],
+      "endRules": [
+        "unique_closest",
+        "clean_extremum"
+      ]
+    },
+    {
+      "id": "L51_S1",
+      "sourceLine": 51,
+      "segmentIndex": 1,
+      "sampleRange": [
+        58,
+        95
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "cut",
+        "interior"
+      ],
+      "nSamples": 38,
+      "arcLength": 26.378903162397243,
+      "hEnds": [
+        0.6173025471941855,
+        0.8881399302154996
+      ],
+      "hMin": 0.6173025471941855,
+      "hMax": 0.8881399302154996,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 51,
+          "index": 58,
+          "kind": "min",
+          "class": "clean",
+          "prominence": 0.2708373830213141,
+          "h": 0.6173025471941855,
+          "xyz": [
+            -25.600952193049412,
+            40.40482181314636,
+            17.80382390460567
+          ]
+        }
+      ],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -25.600952,
+          40.404822,
+          17.803824
+        ],
+        [
+          -16.664898,
+          59.401826,
+          4.5410194
+        ]
+      ],
+      "endSeamDistances": [
+        null,
+        {
+          "lower": 59.228381406670515,
+          "upper": 4.433306735752935,
+          "left": 16.35631289875203,
+          "right": 16.35631289875203
+        }
+      ],
+      "endRules": [
+        "clean_extremum",
+        null
+      ]
+    },
+    {
+      "id": "L52_S0",
+      "sourceLine": 52,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        88
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "lower",
+        "cut"
+      ],
+      "nSamples": 89,
+      "arcLength": 63.42005902704064,
+      "hEnds": [
+        0.0,
+        0.3709009083693363
+      ],
+      "hMin": 0.0,
+      "hMax": 0.3709009083693363,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 52,
+          "index": 88,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.3709009083693363,
+          "h": 0.3709009083693363,
+          "xyz": [
+            8.300083133751137,
+            50.074192028456814,
+            0.9513421577071486
+          ]
+        }
+      ],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          8.6356233,
+          0.352139,
+          18.800951
+        ],
+        [
+          8.3000831,
+          50.074192,
+          0.95134216
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 2.0219489286200783e-07,
+          "upper": 64.15079513112697,
+          "left": 38.915309234168404,
+          "right": 38.9153092341684
+        },
+        null
+      ],
+      "endRules": [
+        "unique_closest",
+        "clean_extremum"
+      ]
+    },
+    {
+      "id": "L52_S1",
+      "sourceLine": 52,
+      "segmentIndex": 1,
+      "sampleRange": [
+        88,
+        179
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "cut",
+        "lower"
+      ],
+      "nSamples": 92,
+      "arcLength": 66.31703490471286,
+      "hEnds": [
+        0.3709009083693363,
+        9.849997521922894e-19
+      ],
+      "hMin": 9.849997521922894e-19,
+      "hMax": 0.3709009083693363,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 52,
+          "index": 88,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.3709009083693363,
+          "h": 0.3709009083693363,
+          "xyz": [
+            8.300083133751137,
+            50.074192028456814,
+            0.9513421577071486
+          ]
+        }
+      ],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          8.3000831,
+          50.074192,
+          0.95134216
+        ],
+        [
+          10.001687,
+          0.352137,
+          -20.037901
+        ]
+      ],
+      "endSeamDistances": [
+        null,
+        {
+          "lower": 4.387784473273643e-07,
+          "upper": 60.71127778491962,
+          "left": 26.596240575715697,
+          "right": 26.596240575715697
+        }
+      ],
+      "endRules": [
+        "clean_extremum",
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L53_S0",
+      "sourceLine": 53,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        92
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "lower",
+        "cut"
+      ],
+      "nSamples": 93,
+      "arcLength": 65.86594579034427,
+      "hEnds": [
+        9.47058227740162e-19,
+        0.34158055847678204
+      ],
+      "hMin": 9.47058227740162e-19,
+      "hMax": 0.34158055847678204,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 53,
+          "index": 92,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.34158055847678204,
+          "h": 0.34158055847678204,
+          "xyz": [
+            12.234630598881719,
+            50.460364169323114,
+            1.1023494331769337
+          ]
+        }
+      ],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          13.509689,
+          0.352137,
+          -19.53848
+        ],
+        [
+          12.234631,
+          50.460364,
+          1.1023494
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 4.3817223122270127e-07,
+          "upper": 62.31001675016012,
+          "left": 29.847419005260655,
+          "right": 29.847419005260655
+        },
+        null
+      ],
+      "endRules": [
+        "unique_closest",
+        "clean_extremum"
+      ]
+    },
+    {
+      "id": "L53_S1",
+      "sourceLine": 53,
+      "segmentIndex": 1,
+      "sampleRange": [
+        92,
+        179
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "cut",
+        "lower"
+      ],
+      "nSamples": 88,
+      "arcLength": 63.08525835790114,
+      "hEnds": [
+        0.34158055847678204,
+        0.0
+      ],
+      "hMin": 0.0,
+      "hMax": 0.34158055847678204,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 53,
+          "index": 92,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.34158055847678204,
+          "h": 0.34158055847678204,
+          "xyz": [
+            12.234630598881719,
+            50.460364169323114,
+            1.1023494331769337
+          ]
+        }
+      ],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          12.234631,
+          50.460364,
+          1.1023494
+        ],
+        [
+          12.345723,
+          0.352139,
+          17.811119
+        ]
+      ],
+      "endSeamDistances": [
+        null,
+        {
+          "lower": 1.7055157668411192e-08,
+          "upper": 65.26200810259357,
+          "left": 40.57028269879433,
+          "right": 40.57028269879433
+        }
+      ],
+      "endRules": [
+        "clean_extremum",
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L54_S0",
+      "sourceLine": 54,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        31
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "interior"
+      ],
+      "nSamples": 32,
+      "arcLength": 21.896421510553132,
+      "hEnds": [
+        0.24655901665226002,
+        0.08088109029403517
+      ],
+      "hMin": 0.08088109029403517,
+      "hMax": 0.24655901665226002,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          4.2532852,
+          29.113179,
+          22.82658
+        ],
+        [
+          5.3589798,
+          7.9672415,
+          20.004508
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 28.875172495626238,
+          "upper": 42.222370298867766,
+          "left": 43.36991927846592,
+          "right": 43.36991927846592
+        },
+        {
+          "lower": 7.619373927113709,
+          "upper": 57.140189204609605,
+          "left": 37.36538111980123,
+          "right": 37.36538111980123
+        }
+      ],
+      "endRules": [
+        null,
+        null
+      ]
+    },
+    {
+      "id": "L55_S0",
+      "sourceLine": 55,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        63
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "lower"
+      ],
+      "nSamples": 64,
+      "arcLength": 47.49735570412926,
+      "hEnds": [
+        0.5797357873576471,
+        9.20925753501276e-18
+      ],
+      "hMin": 9.20925753501276e-18,
+      "hMax": 0.5797357873576471,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 2,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -35.184117,
+          35.330688,
+          3.4939972
+        ],
+        [
+          -22.133654,
+          0.35213884,
+          5.8840305
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 36.582119857903685,
+          "upper": 26.653790553314984,
+          "left": 23.171293222738793,
+          "right": 23.171293222738793
+        },
+        {
+          "lower": 1.058173132958844e-07,
+          "upper": 54.965818135622555,
+          "left": 19.444626871780272,
+          "right": 19.444626871780272
+        }
+      ],
+      "endRules": [
+        null,
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L56_S0",
+      "sourceLine": 56,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        84
+      ],
+      "class": "full",
+      "reason": "lower_to_upper_monotone_no_sing",
+      "endTypes": [
+        "lower",
+        "upper"
+      ],
+      "nSamples": 85,
+      "arcLength": 60.86513279035272,
+      "hEnds": [
+        4.180575427469595e-18,
+        0.9999999999999999
+      ],
+      "hMin": 4.180575427469595e-18,
+      "hMax": 0.9999999999999999,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": true,
+      "xyzEnds": [
+        [
+          -21.633395,
+          0.352137,
+          -11.218424
+        ],
+        [
+          -22.855843,
+          54.238483,
+          -10.799112
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 4.190174430492872e-07,
+          "upper": 52.941857581703836,
+          "left": 5.698626634276894,
+          "right": 5.698626634276894
+        },
+        {
+          "lower": 53.88652270683333,
+          "upper": 5.136533558819815e-07,
+          "left": 2.7120785735699102,
+          "right": 2.7120785735699102
+        }
+      ],
+      "endRules": [
+        "unique_closest",
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L57_S0",
+      "sourceLine": 57,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        95
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "lower",
+        "cut"
+      ],
+      "nSamples": 96,
+      "arcLength": 65.18657870494941,
+      "hEnds": [
+        0.0,
+        0.3285010411935452
+      ],
+      "hMin": 0.0,
+      "hMax": 0.3285010411935452,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 57,
+          "index": 95,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.3285010411935452,
+          "h": 0.3285010411935452,
+          "xyz": [
+            14.205352382777008,
+            50.493531419033346,
+            1.258644759056254
+          ]
+        }
+      ],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          15.256018,
+          0.352137,
+          -19.264892
+        ],
+        [
+          14.205352,
+          50.493531,
+          1.2586448
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 1.94023591695738e-07,
+          "upper": 63.16081384970192,
+          "left": 31.484098850786214,
+          "right": 31.484098850786214
+        },
+        null
+      ],
+      "endRules": [
+        "unique_closest",
+        "clean_extremum"
+      ]
+    },
+    {
+      "id": "L57_S1",
+      "sourceLine": 57,
+      "segmentIndex": 1,
+      "sampleRange": [
+        95,
+        183
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "cut",
+        "lower"
+      ],
+      "nSamples": 89,
+      "arcLength": 62.25196040495143,
+      "hEnds": [
+        0.3285010411935452,
+        1.0673050506822647e-18
+      ],
+      "hMin": 1.0673050506822647e-18,
+      "hMax": 0.3285010411935452,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 57,
+          "index": 95,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.3285010411935452,
+          "h": 0.3285010411935452,
+          "xyz": [
+            14.205352382777008,
+            50.493531419033346,
+            1.258644759056254
+          ]
+        }
+      ],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          14.205352,
+          50.493531,
+          1.2586448
+        ],
+        [
+          14.21505,
+          0.352139,
+          17.43744
+        ]
+      ],
+      "endSeamDistances": [
+        null,
+        {
+          "lower": 3.0427152334199863e-07,
+          "upper": 65.94407842601612,
+          "left": 41.60079885570192,
+          "right": 41.60079885570192
+        }
+      ],
+      "endRules": [
+        "clean_extremum",
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L58_S0",
+      "sourceLine": 58,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        5
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "lower"
+      ],
+      "nSamples": 6,
+      "arcLength": 3.777268002087316,
+      "hEnds": [
+        0.031652913668576796,
+        0.0
+      ],
+      "hMin": 0.0,
+      "hMax": 0.031652913668576796,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -24.660379,
+          3.4353145,
+          -4.9082388
+        ],
+        [
+          -26.692053,
+          0.352138,
+          -4.5741153
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 3.6159666006588975,
+          "upper": 50.293581298857326,
+          "left": 11.689084915670932,
+          "right": 11.689084915670932
+        },
+        {
+          "lower": 3.5065662178645994e-07,
+          "upper": 53.63173785348144,
+          "left": 13.471859683393118,
+          "right": 13.471859683393118
+        }
+      ],
+      "endRules": [
+        null,
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L59_S0",
+      "sourceLine": 59,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        74
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "upper"
+      ],
+      "nSamples": 75,
+      "arcLength": 54.950256421330614,
+      "hEnds": [
+        0.30876743916291505,
+        1.0
+      ],
+      "hMin": 0.30876743916291505,
+      "hMax": 1.0,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 2,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -24.92193,
+          14.355175,
+          4.9680145
+        ],
+        [
+          -29.059868,
+          58.313954,
+          -10.44391
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 14.282050438975954,
+          "upper": 41.770289503178226,
+          "left": 19.595253613463285,
+          "right": 19.595253613463285
+        },
+        {
+          "lower": 58.12038730304677,
+          "upper": 6.035821913964211e-07,
+          "left": 10.015863961434032,
+          "right": 10.015863961434032
+        }
+      ],
+      "endRules": [
+        null,
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L60_S0",
+      "sourceLine": 60,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        49
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "interior"
+      ],
+      "nSamples": 50,
+      "arcLength": 31.9662158790346,
+      "hEnds": [
+        0.6371341587228716,
+        0.9467044246171884
+      ],
+      "hMin": 0.6371341587228716,
+      "hMax": 0.9467044246171884,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -27.442499,
+          41.288707,
+          19.75845
+        ],
+        [
+          -16.720804,
+          61.239567,
+          2.7619671
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 41.5044454619897,
+          "upper": 29.955032774628187,
+          "left": 32.15195494936079,
+          "right": 32.15195494936079
+        },
+        {
+          "lower": 61.065393387321755,
+          "upper": 2.0620615361984522,
+          "left": 15.605168536799196,
+          "right": 15.605168536799196
+        }
+      ],
+      "endRules": [
+        null,
+        null
+      ]
+    },
+    {
+      "id": "L61_S0",
+      "sourceLine": 61,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        29
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "interior"
+      ],
+      "nSamples": 30,
+      "arcLength": 19.574133124337592,
+      "hEnds": [
+        0.02204746933557035,
+        0.09264585628674897
+      ],
+      "hMin": 0.02204746933557035,
+      "hMax": 0.09264585628674897,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 2,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          33.795948,
+          1.682334,
+          1.0392645
+        ],
+        [
+          43.562566,
+          16.080673,
+          0.83843203
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 3.0567099537112594,
+          "upper": 72.4394967493826,
+          "left": 50.72362069312922,
+          "right": 50.72362069312922
+        },
+        {
+          "lower": 20.02727678773715,
+          "upper": 70.6440773392471,
+          "left": 60.45595303369551,
+          "right": 60.45595303369551
+        }
+      ],
+      "endRules": [
+        null,
+        null
+      ]
+    },
+    {
+      "id": "L62_S0",
+      "sourceLine": 62,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        60
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "lower"
+      ],
+      "nSamples": 61,
+      "arcLength": 40.99577661311197,
+      "hEnds": [
+        0.19651008780223295,
+        0.0
+      ],
+      "hMin": 0.0,
+      "hMax": 0.19651008780223295,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          33.957959,
+          35.105665,
+          -1.3525443
+        ],
+        [
+          30.378389,
+          0.352138,
+          -3.9358889
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 34.85356077725904,
+          "upper": 52.92405308077204,
+          "left": 54.90123270329528,
+          "right": 54.90123270329528
+        },
+        {
+          "lower": 1.2284445540206168e-07,
+          "upper": 70.84435796201295,
+          "left": 46.49204537581141,
+          "right": 46.49204537581141
+        }
+      ],
+      "endRules": [
+        null,
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L63_S0",
+      "sourceLine": 63,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        42
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "interior"
+      ],
+      "nSamples": 43,
+      "arcLength": 31.18002941642349,
+      "hEnds": [
+        0.9180995535004223,
+        0.6487680760048641
+      ],
+      "hMin": 0.6487680760048641,
+      "hMax": 0.9180995535004223,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 2,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -19.344492,
+          62.806556,
+          4.6206143
+        ],
+        [
+          -28.993789,
+          42.561539,
+          20.207876
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 62.485485173746454,
+          "upper": 3.766925422981291,
+          "left": 17.60896411563778,
+          "right": 17.60896411563778
+        },
+        {
+          "lower": 43.02808356325251,
+          "upper": 30.020108707439487,
+          "left": 32.750180295561755,
+          "right": 32.750180295561755
+        }
+      ],
+      "endRules": [
+        null,
+        null
+      ]
+    },
+    {
+      "id": "L64_S0",
+      "sourceLine": 64,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        42
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "upper"
+      ],
+      "nSamples": 43,
+      "arcLength": 30.821611326550496,
+      "hEnds": [
+        0.688203334408793,
+        1.0
+      ],
+      "hMin": 0.688203334408793,
+      "hMax": 1.0,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -31.5132,
+          48.414106,
+          20.786184
+        ],
+        [
+          -20.452538,
+          63.428396,
+          0.063823211
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 49.242402538815604,
+          "upper": 27.856563894186053,
+          "left": 33.28739229844003,
+          "right": 33.28739229844003
+        },
+        {
+          "lower": 63.14038652272847,
+          "upper": 1.9688377068213066e-07,
+          "left": 14.386202958468674,
+          "right": 14.386202958468674
+        }
+      ],
+      "endRules": [
+        null,
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L65_S0",
+      "sourceLine": 65,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        56
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "upper"
+      ],
+      "nSamples": 57,
+      "arcLength": 36.69958429573283,
+      "hEnds": [
+        0.659278064508799,
+        1.0
+      ],
+      "hMin": 0.659278064508799,
+      "hMax": 1.0,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -34.394061,
+          42.44377,
+          17.841587
+        ],
+        [
+          -25.432234,
+          63.297311,
+          -3.1266143
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 43.764832058008814,
+          "upper": 30.724321368018078,
+          "left": 32.42124485877734,
+          "right": 32.42124485877734
+        },
+        {
+          "lower": 62.95232113511345,
+          "upper": 2.2508109151944604e-07,
+          "left": 13.217141100783062,
+          "right": 13.217141100783062
+        }
+      ],
+      "endRules": [
+        null,
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L66_S0",
+      "sourceLine": 66,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        94
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "lower",
+        "cut"
+      ],
+      "nSamples": 95,
+      "arcLength": 59.95998093605966,
+      "hEnds": [
+        0.0,
+        0.591895326095808
+      ],
+      "hMin": 0.0,
+      "hMax": 0.591895326095808,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 66,
+          "index": 94,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.591895326095808,
+          "h": 0.591895326095808,
+          "xyz": [
+            -7.304336295923129,
+            48.32804776513632,
+            -2.3592778413297957
+          ]
+        }
+      ],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -5.0229427,
+          0.352136,
+          -22.858405
+        ],
+        [
+          -7.3043363,
+          48.328048,
+          -2.3592778
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 6.953895151751927e-08,
+          "upper": 56.09112224188975,
+          "left": 14.782452430424614,
+          "right": 14.782452430424614
+        },
+        null
+      ],
+      "endRules": [
+        "unique_closest",
+        "clean_extremum"
+      ]
+    },
+    {
+      "id": "L66_S1",
+      "sourceLine": 66,
+      "segmentIndex": 1,
+      "sampleRange": [
+        94,
+        187
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "cut",
+        "lower"
+      ],
+      "nSamples": 94,
+      "arcLength": 61.2852241745471,
+      "hEnds": [
+        0.591895326095808,
+        3.7531801688531193e-19
+      ],
+      "hMin": 3.7531801688531193e-19,
+      "hMax": 0.591895326095808,
+      "cut": true,
+      "lineStatus": "cut",
+      "markers": [
+        {
+          "line": 66,
+          "index": 94,
+          "kind": "max",
+          "class": "clean",
+          "prominence": 0.591895326095808,
+          "h": 0.591895326095808,
+          "xyz": [
+            -7.304336295923129,
+            48.32804776513632,
+            -2.3592778413297957
+          ]
+        }
+      ],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -7.3043363,
+          48.328048,
+          -2.3592778
+        ],
+        [
+          -7.0062201,
+          0.352139,
+          18.321199
+        ]
+      ],
+      "endSeamDistances": [
+        null,
+        {
+          "lower": 3.0272389294048893e-07,
+          "upper": 59.87191989327334,
+          "left": 31.379536725839372,
+          "right": 31.379536725839372
+        }
+      ],
+      "endRules": [
+        "clean_extremum",
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L67_S0",
+      "sourceLine": 67,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        64
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "lower"
+      ],
+      "nSamples": 65,
+      "arcLength": 41.55578817282195,
+      "hEnds": [
+        0.2158183847530919,
+        0.0
+      ],
+      "hMin": 0.0,
+      "hMax": 0.2158183847530919,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          31.314198,
+          38.315292,
+          6.2326692
+        ],
+        [
+          25.050099,
+          0.352139,
+          7.5190142
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 38.10307477835584,
+          "upper": 50.201590293388875,
+          "left": 55.2319167232249,
+          "right": 55.2319167232249
+        },
+        {
+          "lower": 3.974156214918042e-07,
+          "upper": 68.8452979810156,
+          "left": 44.824753964078276,
+          "right": 44.824753964078276
+        }
+      ],
+      "endRules": [
+        null,
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L68_S0",
+      "sourceLine": 68,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        86
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "lower"
+      ],
+      "nSamples": 87,
+      "arcLength": 64.13686853458309,
+      "hEnds": [
+        0.8460742887934063,
+        0.0
+      ],
+      "hMin": 0.0,
+      "hMax": 0.8460742887934063,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -31.657741,
+          51.139395,
+          -8.8336177
+        ],
+        [
+          -22.210585,
+          0.352138,
+          2.3756707
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 51.124881257525516,
+          "upper": 7.290109396076076,
+          "left": 11.271718342861508,
+          "right": 11.271718342861508
+        },
+        {
+          "lower": 3.7425260512513136e-07,
+          "upper": 54.13734938150374,
+          "left": 16.396667369895333,
+          "right": 16.396667369895333
+        }
+      ],
+      "endRules": [
+        null,
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L69_S0",
+      "sourceLine": 69,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        70
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "interior"
+      ],
+      "nSamples": 71,
+      "arcLength": 50.718958208807756,
+      "hEnds": [
+        0.3660841872044933,
+        0.929764886879107
+      ],
+      "hMin": 0.3660841872044933,
+      "hMax": 0.929764886879107,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -26.146861,
+          19.474999,
+          12.037464
+        ],
+        [
+          -32.286111,
+          59.743206,
+          -5.3995699
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 19.276637956891754,
+          "upper": 40.47315136910586,
+          "left": 27.28323104048729,
+          "right": 27.28323104048729
+        },
+        {
+          "lower": 59.657607484635385,
+          "upper": 3.7640294946173,
+          "left": 14.351228931776859,
+          "right": 14.351228931776859
+        }
+      ],
+      "endRules": [
+        null,
+        null
+      ]
+    },
+    {
+      "id": "L70_S0",
+      "sourceLine": 70,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        65
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "lower",
+        "interior"
+      ],
+      "nSamples": 66,
+      "arcLength": 44.96864056540085,
+      "hEnds": [
+        0.0,
+        0.22421506191747542
+      ],
+      "hMin": 0.0,
+      "hMax": 0.22421506191747542,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          25.932375,
+          0.35213768,
+          -7.1236786
+        ],
+        [
+          30.639716,
+          40.273528,
+          -4.2845081
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 1.1452359939393995e-08,
+          "upper": 68.03114845751524,
+          "left": 41.68578875546995,
+          "right": 41.68578875546995
+        },
+        {
+          "lower": 39.92361395995025,
+          "upper": 47.894165620995,
+          "left": 51.861041649142024,
+          "right": 51.861041649142024
+        }
+      ],
+      "endRules": [
+        "unique_closest",
+        null
+      ]
+    },
+    {
+      "id": "L71_S0",
+      "sourceLine": 71,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        112
+      ],
+      "class": "full",
+      "reason": "lower_to_upper_monotone_no_sing",
+      "endTypes": [
+        "upper",
+        "lower"
+      ],
+      "nSamples": 113,
+      "arcLength": 79.94354561368698,
+      "hEnds": [
+        1.0,
+        0.0
+      ],
+      "hMin": 0.0,
+      "hMax": 1.0,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": true,
+      "xyzEnds": [
+        [
+          -29.757341,
+          59.77878,
+          -9.3756513
+        ],
+        [
+          -22.956112,
+          0.352139,
+          7.3640891
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 59.5839611316989,
+          "upper": 4.630975928552135e-07,
+          "left": 11.412552914671021,
+          "right": 11.412552914671021
+        },
+        {
+          "lower": 2.2000014017262054e-07,
+          "upper": 55.450747197532785,
+          "left": 21.06362353942988,
+          "right": 21.06362353942988
+        }
+      ],
+      "endRules": [
+        "unique_closest",
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L72_S0",
+      "sourceLine": 72,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        56
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "interior"
+      ],
+      "nSamples": 57,
+      "arcLength": 37.318412463968954,
+      "hEnds": [
+        0.6179919721636056,
+        0.0806860671576346
+      ],
+      "hMin": 0.0806860671576346,
+      "hMax": 0.6179919721636056,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -28.488585,
+          35.82237,
+          -12.335531
+        ],
+        [
+          -21.247465,
+          5.4193501,
+          -5.7711528
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 35.796997837951636,
+          "upper": 19.2232850260965,
+          "left": 8.999353541717115,
+          "right": 8.999353541717115
+        },
+        {
+          "lower": 6.986004452275774,
+          "upper": 47.93371232291256,
+          "left": 8.071063531687262,
+          "right": 8.071063531687262
+        }
+      ],
+      "endRules": [
+        null,
+        null
+      ]
+    },
+    {
+      "id": "L73_S0",
+      "sourceLine": 73,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        71
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "lower",
+        "interior"
+      ],
+      "nSamples": 72,
+      "arcLength": 47.92292238117196,
+      "hEnds": [
+        0.0,
+        0.23216085216387378
+      ],
+      "hMin": 0.0,
+      "hMax": 0.23216085216387378,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          29.269806,
+          0.352138,
+          -5.3176423
+        ],
+        [
+          29.822095,
+          41.68266,
+          0.36752741
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 2.4327857194034426e-07,
+          "upper": 70.10476156885844,
+          "left": 45.1955552896313,
+          "right": 45.1955552896313
+        },
+        {
+          "lower": 41.34949290560155,
+          "upper": 46.84334109551454,
+          "left": 51.86191006930155,
+          "right": 51.86191006930155
+        }
+      ],
+      "endRules": [
+        "unique_closest",
+        null
+      ]
+    },
+    {
+      "id": "L74_S0",
+      "sourceLine": 74,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        92
+      ],
+      "class": "full",
+      "reason": "lower_to_upper_monotone_no_sing",
+      "endTypes": [
+        "upper",
+        "lower"
+      ],
+      "nSamples": 93,
+      "arcLength": 66.1200468895788,
+      "hEnds": [
+        0.9999999999999999,
+        0.0
+      ],
+      "hMin": 0.0,
+      "hMax": 0.9999999999999999,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": true,
+      "xyzEnds": [
+        [
+          -14.467823,
+          57.155268,
+          -2.6709708
+        ],
+        [
+          -13.525648,
+          0.352139,
+          17.140508
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 57.536127257045756,
+          "upper": 2.75142169029281e-07,
+          "left": 10.293524624940236,
+          "right": 10.293524624940236
+        },
+        {
+          "lower": 4.569473124290259e-07,
+          "upper": 58.835259135856326,
+          "left": 29.16258150164495,
+          "right": 29.16258150164495
+        }
+      ],
+      "endRules": [
+        "unique_closest",
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L75_S0",
+      "sourceLine": 75,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        59
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "upper"
+      ],
+      "nSamples": 60,
+      "arcLength": 44.10833301615171,
+      "hEnds": [
+        0.3391532209819016,
+        1.0
+      ],
+      "hMin": 0.3391532209819016,
+      "hMax": 1.0,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -17.534333,
+          22.776838,
+          16.593798
+        ],
+        [
+          -14.490999,
+          58.349769,
+          -1.4649757
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 22.453610277912578,
+          "upper": 38.95154014569617,
+          "left": 30.527966396329816,
+          "right": 30.527966396329816
+        },
+        {
+          "lower": 58.60552341575686,
+          "upper": 2.1480938227601173e-07,
+          "left": 11.65418407828592,
+          "right": 11.65418407828592
+        }
+      ],
+      "endRules": [
+        null,
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L76_S0",
+      "sourceLine": 76,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        71
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "lower",
+        "interior"
+      ],
+      "nSamples": 72,
+      "arcLength": 47.01431309666923,
+      "hEnds": [
+        0.0,
+        0.23552178406406157
+      ],
+      "hMin": 0.0,
+      "hMax": 0.23552178406406157,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          26.476758,
+          0.3521384,
+          5.8933868
+        ],
+        [
+          29.253143,
+          42.135836,
+          3.6587819
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 1.5520662031751193e-07,
+          "upper": 69.39428008020259,
+          "left": 45.462751446001874,
+          "right": 45.462751446001874
+        },
+        {
+          "lower": 41.78369800052737,
+          "upper": 46.57261811103112,
+          "left": 52.173214055094846,
+          "right": 52.173214055094846
+        }
+      ],
+      "endRules": [
+        "unique_closest",
+        null
+      ]
+    },
+    {
+      "id": "L77_S0",
+      "sourceLine": 77,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        40
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "interior"
+      ],
+      "nSamples": 41,
+      "arcLength": 27.91477717889096,
+      "hEnds": [
+        0.07598781164243476,
+        0.20784109464730555
+      ],
+      "hMin": 0.07598781164243476,
+      "hMax": 0.20784109464730555,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 2,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          32.0882,
+          10.748243,
+          -10.009578
+        ],
+        [
+          32.44276,
+          37.225518,
+          -5.3809759
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 11.747850939842946,
+          "upper": 64.60635608596667,
+          "left": 47.42039069142362,
+          "right": 47.42039069142362
+        },
+        {
+          "lower": 36.95907592426267,
+          "upper": 50.68136325000065,
+          "left": 53.53383381274446,
+          "right": 53.53383381274446
+        }
+      ],
+      "endRules": [
+        null,
+        null
+      ]
+    },
+    {
+      "id": "L78_S0",
+      "sourceLine": 78,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        66
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "lower",
+        "interior"
+      ],
+      "nSamples": 67,
+      "arcLength": 46.54811339633274,
+      "hEnds": [
+        0.0,
+        0.23866653464400125
+      ],
+      "hMin": 0.0,
+      "hMax": 0.23866653464400125,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          23.299717,
+          0.352139,
+          11.250405
+        ],
+        [
+          28.390447,
+          42.321542,
+          6.3589497
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 1.638674669418347e-07,
+          "upper": 68.67677272012523,
+          "left": 45.02729131438566,
+          "right": 45.02729131438566
+        },
+        {
+          "lower": 41.9972263235059,
+          "upper": 46.21900208443154,
+          "left": 52.19307706850001,
+          "right": 52.19307706850001
+        }
+      ],
+      "endRules": [
+        "unique_closest",
+        null
+      ]
+    },
+    {
+      "id": "L79_S0",
+      "sourceLine": 79,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        96
+      ],
+      "class": "full",
+      "reason": "lower_to_upper_monotone_no_sing",
+      "endTypes": [
+        "lower",
+        "upper"
+      ],
+      "nSamples": 97,
+      "arcLength": 65.10827821960699,
+      "hEnds": [
+        6.714336084156416e-19,
+        1.0
+      ],
+      "hMin": 6.714336084156416e-19,
+      "hMax": 1.0,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": true,
+      "xyzEnds": [
+        [
+          -12.002162,
+          0.352137,
+          -19.220064
+        ],
+        [
+          -16.001872,
+          54.126249,
+          -6.7068065
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 3.8374159946730416e-07,
+          "upper": 54.105187600412755,
+          "left": 7.459930135479569,
+          "right": 7.459930135479569
+        },
+        {
+          "lower": 54.12738332138705,
+          "upper": 3.3243341465878534e-07,
+          "left": 5.643115124450348,
+          "right": 5.643115124450348
+        }
+      ],
+      "endRules": [
+        "unique_closest",
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L80_S0",
+      "sourceLine": 80,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        44
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "interior"
+      ],
+      "nSamples": 45,
+      "arcLength": 31.741122188721015,
+      "hEnds": [
+        0.939983852357176,
+        0.66754892873066
+      ],
+      "hMin": 0.66754892873066,
+      "hMax": 0.939983852357176,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -22.874605,
+          63.601913,
+          2.5064863
+        ],
+        [
+          -32.50632,
+          44.584335,
+          19.37542
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 63.25249056665046,
+          "upper": 3.337456791399674,
+          "left": 16.517476076883973,
+          "right": 16.517476076883973
+        },
+        {
+          "lower": 45.53405462296334,
+          "upper": 29.551539956294885,
+          "left": 32.812680961265045,
+          "right": 32.812680961265045
+        }
+      ],
+      "endRules": [
+        null,
+        null
+      ]
+    },
+    {
+      "id": "L81_S0",
+      "sourceLine": 81,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        23
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "interior"
+      ],
+      "nSamples": 24,
+      "arcLength": 16.937784010351272,
+      "hEnds": [
+        0.09659873646296692,
+        0.04282795094148299
+      ],
+      "hMin": 0.04282795094148299,
+      "hMax": 0.09659873646296692,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 3,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          42.573886,
+          17.291165,
+          2.8198624
+        ],
+        [
+          36.931762,
+          3.4262657,
+          2.0882447
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 20.589175549758718,
+          "upper": 69.39041554009633,
+          "left": 60.07140239934367,
+          "right": 60.07140239934367
+        },
+        {
+          "lower": 6.769705599751186,
+          "upper": 73.49187981621431,
+          "left": 53.91656505797609,
+          "right": 53.91656505797609
+        }
+      ],
+      "endRules": [
+        null,
+        null
+      ]
+    },
+    {
+      "id": "L82_S0",
+      "sourceLine": 82,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        31
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "interior"
+      ],
+      "nSamples": 32,
+      "arcLength": 23.067146766409977,
+      "hEnds": [
+        0.06699945235247678,
+        0.2342627527190249
+      ],
+      "hMin": 0.06699945235247678,
+      "hMax": 0.2342627527190249,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          2.1980659,
+          7.1430549,
+          -23.097381
+        ],
+        [
+          0.4859242,
+          28.880102,
+          -25.785696
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 6.9904488742713475,
+          "upper": 52.147908840540666,
+          "left": 20.923828277518016,
+          "right": 20.923828277518016
+        },
+        {
+          "lower": 28.791883526934576,
+          "upper": 34.795657069011256,
+          "left": 20.958301728426825,
+          "right": 20.958301728426825
+        }
+      ],
+      "endRules": [
+        null,
+        null
+      ]
+    },
+    {
+      "id": "L83_S0",
+      "sourceLine": 83,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        32
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "interior"
+      ],
+      "nSamples": 33,
+      "arcLength": 22.734118102310497,
+      "hEnds": [
+        0.09989013486616713,
+        0.012470470390878613
+      ],
+      "hMin": 0.012470470390878613,
+      "hMax": 0.09989013486616713,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 3,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          41.405835,
+          18.027847,
+          4.0968741
+        ],
+        [
+          32.394096,
+          1.075002,
+          1.3319539
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 20.760621254435392,
+          "upper": 68.15638978640129,
+          "left": 59.36557748296619,
+          "right": 59.36557748296619
+        },
+        {
+          "lower": 1.6464948794179723,
+          "upper": 71.97335810298925,
+          "left": 49.497411986713594,
+          "right": 49.497411986713594
+        }
+      ],
+      "endRules": [
+        null,
+        null
+      ]
+    },
+    {
+      "id": "L84_S0",
+      "sourceLine": 84,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        46
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "left",
+        "left"
+      ],
+      "nSamples": 47,
+      "arcLength": 17.92073406704634,
+      "hEnds": [
+        0.33629130869802,
+        0.5672750262076078
+      ],
+      "hMin": 0.33629130869802,
+      "hMax": 0.5672750262076078,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -16.355012,
+          16.614355,
+          -13.988796
+        ],
+        [
+          -19.918444,
+          33.029628,
+          -17.141548
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 16.287272114821004,
+          "upper": 36.90730528828293,
+          "left": 2.0212020548811273e-07,
+          "right": 2.0212020548811273e-07
+        },
+        {
+          "lower": 33.05061016277935,
+          "upper": 21.460664020022513,
+          "left": 3.587516268803035e-07,
+          "right": 3.587516268803035e-07
+        }
+      ],
+      "endRules": [
+        "coincident_slit_banks_by_inward_face",
+        "coincident_slit_banks_by_inward_face"
+      ]
+    },
+    {
+      "id": "L85_S0",
+      "sourceLine": 85,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        43
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "lower"
+      ],
+      "nSamples": 44,
+      "arcLength": 30.4794954186938,
+      "hEnds": [
+        0.2166348491989919,
+        2.3037281542343083e-18
+      ],
+      "hMin": 2.3037281542343083e-18,
+      "hMax": 0.2166348491989919,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          9.6884502,
+          29.376915,
+          -25.285155
+        ],
+        [
+          8.2112116,
+          0.3521368,
+          -20.221958
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 29.48723269510983,
+          "upper": 39.90064868907907,
+          "left": 29.503375440180733,
+          "right": 29.503375440180733
+        },
+        {
+          "lower": 7.467865814225273e-08,
+          "upper": 59.946118860362596,
+          "left": 24.94571509467885,
+          "right": 24.94571509467885
+        }
+      ],
+      "endRules": [
+        null,
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L86_S0",
+      "sourceLine": 86,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        47
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "interior"
+      ],
+      "nSamples": 48,
+      "arcLength": 36.146153382969864,
+      "hEnds": [
+        0.9507132909349643,
+        0.6449858766602325
+      ],
+      "hMin": 0.6449858766602325,
+      "hMax": 0.9507132909349643,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 4,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -28.382425,
+          63.275862,
+          -1.4812442
+        ],
+        [
+          -33.17611,
+          40.794809,
+          17.182268
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 62.96521448138596,
+          "upper": 2.952423532148232,
+          "left": 15.452959106930786,
+          "right": 15.452959106930786
+        },
+        {
+          "lower": 41.81510611078067,
+          "upper": 31.04257937590535,
+          "left": 31.604873799226723,
+          "right": 31.604873799226723
+        }
+      ],
+      "endRules": [
+        null,
+        null
+      ]
+    },
+    {
+      "id": "L87_S0",
+      "sourceLine": 87,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        13
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "lower"
+      ],
+      "nSamples": 14,
+      "arcLength": 7.79651702874503,
+      "hEnds": [
+        0.06441297632890278,
+        2.4677651093045934e-18
+      ],
+      "hMin": 2.4677651093045934e-18,
+      "hMax": 0.06441297632890278,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 2,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -19.30314,
+          5.8782865,
+          10.462378
+        ],
+        [
+          -23.699981,
+          0.352139,
+          10.735888
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 7.043076529361367,
+          "upper": 51.06821945398889,
+          "left": 21.983599038657477,
+          "right": 21.983599038657477
+        },
+        {
+          "lower": 4.913323234612635e-07,
+          "upper": 56.60078561533424,
+          "left": 24.350624409206407,
+          "right": 24.350624409206407
+        }
+      ],
+      "endRules": [
+        null,
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L88_S0",
+      "sourceLine": 88,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        46
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "lower"
+      ],
+      "nSamples": 47,
+      "arcLength": 30.12134374426027,
+      "hEnds": [
+        0.12129166211991628,
+        0.0
+      ],
+      "hMin": 0.0,
+      "hMax": 0.12129166211991628,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 2,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          36.796887,
+          19.811389,
+          1.2855497
+        ],
+        [
+          30.611607,
+          0.352138,
+          1.5482812
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 20.293371172779015,
+          "upper": 63.03265524902067,
+          "left": 54.50814524882354,
+          "right": 54.50814524882354
+        },
+        {
+          "lower": 5.726456780056205e-09,
+          "upper": 71.37101558748692,
+          "left": 47.91773467412921,
+          "right": 47.91773467412921
+        }
+      ],
+      "endRules": [
+        null,
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L89_S0",
+      "sourceLine": 89,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        6
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "interior"
+      ],
+      "nSamples": 7,
+      "arcLength": 3.69999150562786,
+      "hEnds": [
+        0.10801658032488837,
+        0.09779843865649171
+      ],
+      "hMin": 0.09779843865649171,
+      "hMax": 0.10801658032488837,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          39.834759,
+          19.469744,
+          1.6376551
+        ],
+        [
+          42.642577,
+          17.800945,
+          1.4100305
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 21.052321287387926,
+          "upper": 65.79119695195608,
+          "left": 57.45803525303246,
+          "right": 57.45803525303246
+        },
+        {
+          "lower": 20.933675736005682,
+          "upper": 69.00984765265252,
+          "left": 59.879182748210845,
+          "right": 59.879182748210845
+        }
+      ],
+      "endRules": [
+        null,
+        null
+      ]
+    },
+    {
+      "id": "L90_S0",
+      "sourceLine": 90,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        86
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "lower"
+      ],
+      "nSamples": 87,
+      "arcLength": 60.21033208795456,
+      "hEnds": [
+        0.6397713896746096,
+        6.757470875020454e-19
+      ],
+      "hMin": 6.757470875020454e-19,
+      "hMax": 0.6397713896746096,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -9.303696,
+          48.83085,
+          -3.3984774
+        ],
+        [
+          -9.0111775,
+          0.352136,
+          -22.185652
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 49.78022223051463,
+          "upper": 8.663144133524595,
+          "left": 13.510693667653957,
+          "right": 13.510693667653957
+        },
+        {
+          "lower": 4.3443237955713503e-07,
+          "upper": 55.15003741566689,
+          "left": 11.61519368091338,
+          "right": 11.61519368091338
+        }
+      ],
+      "endRules": [
+        null,
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L91_S0",
+      "sourceLine": 91,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        56
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "interior"
+      ],
+      "nSamples": 57,
+      "arcLength": 40.01090029828166,
+      "hEnds": [
+        0.21644324891475525,
+        0.035687619380702036
+      ],
+      "hMin": 0.035687619380702036,
+      "hMax": 0.21644324891475525,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          31.707992,
+          38.772788,
+          2.8441201
+        ],
+        [
+          32.762845,
+          3.0520763,
+          7.1665719
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 38.45366942276517,
+          "upper": 49.84306294662828,
+          "left": 54.53911326696219,
+          "right": 54.53911326696219
+        },
+        {
+          "lower": 5.640817775695018,
+          "upper": 71.61769639536534,
+          "left": 51.53155398906776,
+          "right": 51.53155398906776
+        }
+      ],
+      "endRules": [
+        null,
+        null
+      ]
+    },
+    {
+      "id": "L92_S0",
+      "sourceLine": 92,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        33
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "interior"
+      ],
+      "nSamples": 34,
+      "arcLength": 24.24887150653514,
+      "hEnds": [
+        0.3250037543065175,
+        0.594382926792407
+      ],
+      "hMin": 0.3250037543065175,
+      "hMax": 0.594382926792407,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -26.394365,
+          14.155397,
+          0.055373964
+        ],
+        [
+          -34.521667,
+          34.769347,
+          -4.3890415
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 13.923242663508875,
+          "upper": 40.8659013872681,
+          "left": 16.451674134534418,
+          "right": 16.451674134534418
+        },
+        {
+          "lower": 35.280872797473535,
+          "upper": 23.429641483630157,
+          "left": 18.236217131268557,
+          "right": 18.236217131268557
+        }
+      ],
+      "endRules": [
+        null,
+        null
+      ]
+    },
+    {
+      "id": "L93_S0",
+      "sourceLine": 93,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        88
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "lower"
+      ],
+      "nSamples": 89,
+      "arcLength": 62.398231386176356,
+      "hEnds": [
+        0.7864946840285674,
+        0.0
+      ],
+      "hMin": 0.0,
+      "hMax": 0.7864946840285674,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -13.421081,
+          50.710887,
+          -4.9399508
+        ],
+        [
+          -10.643571,
+          0.35213639,
+          -20.839507
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 51.08494185596197,
+          "upper": 4.31884289263852,
+          "left": 9.016089109244126,
+          "right": 9.016089109244126
+        },
+        {
+          "lower": 1.821675503497584e-08,
+          "upper": 54.601143715099205,
+          "left": 9.56438424612745,
+          "right": 9.56438424612745
+        }
+      ],
+      "endRules": [
+        null,
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L94_S0",
+      "sourceLine": 94,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        18
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "interior"
+      ],
+      "nSamples": 19,
+      "arcLength": 12.207268190762202,
+      "hEnds": [
+        0.09220582354057204,
+        0.05512457802414158
+      ],
+      "hMin": 0.05512457802414158,
+      "hMax": 0.09220582354057204,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          43.53315,
+          15.899986,
+          2.3683963
+        ],
+        [
+          39.289195,
+          5.0538219,
+          1.8377688
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 19.999524378212136,
+          "upper": 70.88353354472167,
+          "left": 60.74257472572862,
+          "right": 60.74257472572862
+        },
+        {
+          "lower": 9.541778825486338,
+          "upper": 74.06803463416865,
+          "left": 56.10099043834661,
+          "right": 56.10099043834661
+        }
+      ],
+      "endRules": [
+        null,
+        null
+      ]
+    },
+    {
+      "id": "L95_S0",
+      "sourceLine": 95,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        53
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "lower",
+        "interior"
+      ],
+      "nSamples": 54,
+      "arcLength": 38.88783243701355,
+      "hEnds": [
+        2.999310442516363e-18,
+        0.19375688505829622
+      ],
+      "hMin": 2.999310442516363e-18,
+      "hMax": 0.19375688505829622,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          28.108406,
+          0.352138,
+          4.6590241
+        ],
+        [
+          33.551529,
+          34.104345,
+          4.7422863
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 2.849341654404178e-07,
+          "upper": 70.19151905108752,
+          "left": 46.519264665381556,
+          "right": 46.519264665381556
+        },
+        {
+          "lower": 34.004378668524545,
+          "upper": 53.58137699027485,
+          "left": 55.80899950924774,
+          "right": 55.80899950924774
+        }
+      ],
+      "endRules": [
+        "unique_closest",
+        null
+      ]
+    },
+    {
+      "id": "L96_S0",
+      "sourceLine": 96,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        34
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "interior"
+      ],
+      "nSamples": 35,
+      "arcLength": 19.131002508443903,
+      "hEnds": [
+        0.38773534946598387,
+        0.5981844812658678
+      ],
+      "hMin": 0.38773534946598387,
+      "hMax": 0.5981844812658678,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -21.598267,
+          25.004213,
+          16.603897
+        ],
+        [
+          -21.620244,
+          42.274625,
+          14.629241
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 24.654758753528927,
+          "upper": 37.62662255233596,
+          "left": 31.657621528028745,
+          "right": 31.657621528028745
+        },
+        {
+          "lower": 41.93198256023876,
+          "upper": 23.832036477570565,
+          "left": 26.205962410497776,
+          "right": 26.205962410497776
+        }
+      ],
+      "endRules": [
+        null,
+        null
+      ]
+    },
+    {
+      "id": "L97_S0",
+      "sourceLine": 97,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        70
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "interior"
+      ],
+      "nSamples": 71,
+      "arcLength": 47.58159637000285,
+      "hEnds": [
+        0.2358591196334448,
+        0.04052983214073746
+      ],
+      "hMin": 0.04052983214073746,
+      "hMax": 0.2358591196334448,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 3,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          29.304339,
+          42.273884,
+          2.083913
+        ],
+        [
+          35.853479,
+          3.4355952,
+          -5.0094611
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 41.93082200749581,
+          "upper": 46.3557822745708,
+          "left": 51.76924461572073,
+          "right": 51.76924461572073
+        },
+        {
+          "lower": 6.2553467328285,
+          "upper": 72.27018419046779,
+          "left": 51.50604157514343,
+          "right": 51.50604157514343
+        }
+      ],
+      "endRules": [
+        null,
+        null
+      ]
+    },
+    {
+      "id": "L98_S0",
+      "sourceLine": 98,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        10
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "lower",
+        "interior"
+      ],
+      "nSamples": 11,
+      "arcLength": 7.055360396927863,
+      "hEnds": [
+        5.319055740592133e-19,
+        0.053515399236114855
+      ],
+      "hMin": 5.319055740592133e-19,
+      "hMax": 0.053515399236114855,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -21.323753,
+          0.352139,
+          16.3481
+        ],
+        [
+          -18.542988,
+          5.7583402,
+          13.781884
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 7.377572302191036e-08,
+          "upper": 58.58947750821626,
+          "left": 28.929531530761167,
+          "right": 28.929531530761167
+        },
+        {
+          "lower": 6.531192430746185,
+          "upper": 52.50594478833194,
+          "left": 25.15754112946193,
+          "right": 25.15754112946193
+        }
+      ],
+      "endRules": [
+        "unique_closest",
+        null
+      ]
+    },
+    {
+      "id": "L99_S0",
+      "sourceLine": 99,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        9
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "interior"
+      ],
+      "nSamples": 10,
+      "arcLength": 3.4646884952159818,
+      "hEnds": [
+        0.08213407372724336,
+        0.10473671198171751
+      ],
+      "hMin": 0.08213407372724336,
+      "hMax": 0.10473671198171751,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -6.0268156,
+          7.7424885,
+          -14.281598
+        ],
+        [
+          -5.5959372,
+          10.886804,
+          -13.914446
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 10.419043006119976,
+          "upper": 47.214455871137176,
+          "left": 9.799196181598651,
+          "right": 9.799196181598651
+        },
+        {
+          "lower": 13.154258620583652,
+          "upper": 44.273658867909745,
+          "left": 9.999346118100638,
+          "right": 9.999346118100638
+        }
+      ],
+      "endRules": [
+        null,
+        null
+      ]
+    },
+    {
+      "id": "L100_S0",
+      "sourceLine": 100,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        9
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "lower"
+      ],
+      "nSamples": 10,
+      "arcLength": 6.83549713628741,
+      "hEnds": [
+        0.07338709874544604,
+        0.0
+      ],
+      "hMin": 0.0,
+      "hMax": 0.07338709874544604,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 2,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -21.251177,
+          4.9932803,
+          -6.8495119
+        ],
+        [
+          -25.073214,
+          0.352137,
+          -8.7161335
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 6.203640694259292,
+          "upper": 48.29865535559895,
+          "left": 7.511107530870435,
+          "right": 7.511107530870435
+        },
+        {
+          "lower": 3.856089048523959e-07,
+          "upper": 53.1945338733497,
+          "left": 9.846405284362017,
+          "right": 9.846405284362017
+        }
+      ],
+      "endRules": [
+        null,
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L101_S0",
+      "sourceLine": 101,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        64
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "lower"
+      ],
+      "nSamples": 65,
+      "arcLength": 45.734120233957725,
+      "hEnds": [
+        0.6069762966566654,
+        6.823011944504314e-18
+      ],
+      "hMin": 6.823011944504314e-18,
+      "hMax": 0.6069762966566654,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -32.07144,
+          35.2593,
+          -9.1215423
+        ],
+        [
+          -23.666872,
+          0.352138,
+          0.80799068
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 35.47995811585772,
+          "upper": 21.085752787399233,
+          "left": 13.639452106511738,
+          "right": 13.639452106511738
+        },
+        {
+          "lower": 3.549986851719439e-07,
+          "upper": 53.9721044726229,
+          "left": 15.74460068688343,
+          "right": 15.74460068688343
+        }
+      ],
+      "endRules": [
+        null,
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L102_S0",
+      "sourceLine": 102,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        17
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "lower",
+        "interior"
+      ],
+      "nSamples": 18,
+      "arcLength": 7.22702806079941,
+      "hEnds": [
+        0.0,
+        0.07203555667942926
+      ],
+      "hMin": 0.0,
+      "hMax": 0.07203555667942926,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -26.128465,
+          0.352138,
+          -2.4727755
+        ],
+        [
+          -21.876869,
+          5.3194994,
+          -4.1486285
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 1.77022747481014e-07,
+          "upper": 53.784384665709936,
+          "left": 14.499048578566947,
+          "right": 14.499048578566947
+        },
+        {
+          "lower": 6.525803373290341,
+          "upper": 48.212917796250075,
+          "left": 9.655306095877943,
+          "right": 9.655306095877943
+        }
+      ],
+      "endRules": [
+        "unique_closest",
+        null
+      ]
+    },
+    {
+      "id": "L103_S0",
+      "sourceLine": 103,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        10
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "lower"
+      ],
+      "nSamples": 11,
+      "arcLength": 5.180877786165956,
+      "hEnds": [
+        0.04958777844272315,
+        4.990371580083347e-19
+      ],
+      "hMin": 4.990371580083347e-19,
+      "hMax": 0.04958777844272315,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -23.251108,
+          4.4465917,
+          -5.9769426
+        ],
+        [
+          -26.153282,
+          0.352138,
+          -6.7210073
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 5.073515675146507,
+          "upper": 49.05265283325301,
+          "left": 9.716354449534114,
+          "right": 9.716354449534114
+        },
+        {
+          "lower": 4.315763896352219e-07,
+          "upper": 53.39439502173882,
+          "left": 11.772565737001731,
+          "right": 11.772565737001731
+        }
+      ],
+      "endRules": [
+        null,
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L104_S0",
+      "sourceLine": 104,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        7
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "lower"
+      ],
+      "nSamples": 8,
+      "arcLength": 4.912476391551303,
+      "hEnds": [
+        0.03644798341630936,
+        0.0
+      ],
+      "hMin": 0.0,
+      "hMax": 0.03644798341630936,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -21.62385,
+          4.6216814,
+          11.565323
+        ],
+        [
+          -23.422106,
+          0.352139,
+          12.79417
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 4.748425838514442,
+          "upper": 52.766593715909345,
+          "left": 23.666680892913153,
+          "right": 23.666680892913153
+        },
+        {
+          "lower": 3.0671518832339506e-07,
+          "upper": 57.31769329269148,
+          "left": 26.133341782295545,
+          "right": 26.133341782295545
+        }
+      ],
+      "endRules": [
+        null,
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L105_S0",
+      "sourceLine": 105,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        3
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "lower",
+        "interior"
+      ],
+      "nSamples": 4,
+      "arcLength": 0.9123903447263931,
+      "hEnds": [
+        0.0,
+        0.007751040837839698
+      ],
+      "hMin": 0.0,
+      "hMax": 0.007751040837839698,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -23.554503,
+          0.352139,
+          8.7714173
+        ],
+        [
+          -23.274278,
+          1.2060493,
+          8.8685099
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 3.91776208967657e-07,
+          "upper": 55.936411437549445,
+          "left": 22.536784190516016,
+          "right": 22.536784190516016
+        },
+        {
+          "lower": 0.9026891023864553,
+          "upper": 55.13416132244603,
+          "left": 22.29546287501102,
+          "right": 22.29546287501102
+        }
+      ],
+      "endRules": [
+        "unique_closest",
+        null
+      ]
+    },
+    {
+      "id": "L106_S0",
+      "sourceLine": 106,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        7
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "lower"
+      ],
+      "nSamples": 8,
+      "arcLength": 3.963208249305276,
+      "hEnds": [
+        0.02808952179686989,
+        0.0
+      ],
+      "hMin": 0.0,
+      "hMax": 0.02808952179686989,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -6.0243461,
+          3.8860002,
+          -21.691918
+        ],
+        [
+          -7.0285798,
+          0.352136,
+          -22.949136
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 3.74050300945654,
+          "upper": 52.24635510936106,
+          "left": 13.156413981222386,
+          "right": 13.156413981222386
+        },
+        {
+          "lower": 2.3666753113665869e-07,
+          "upper": 55.690172017117305,
+          "left": 13.4616877524069,
+          "right": 13.4616877524069
+        }
+      ],
+      "endRules": [
+        null,
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L107_S0",
+      "sourceLine": 107,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        4
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "interior",
+        "lower"
+      ],
+      "nSamples": 5,
+      "arcLength": 2.2680401496777343,
+      "hEnds": [
+        0.0239881288644,
+        0.0
+      ],
+      "hMin": 0.0,
+      "hMax": 0.0239881288644,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -22.897416,
+          2.3785017,
+          -9.5823384
+        ],
+        [
+          -23.596277,
+          0.352137,
+          -10.288344
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 2.233627996043449,
+          "upper": 50.97545859725096,
+          "left": 7.774567192107996,
+          "right": 7.774567192107996
+        },
+        {
+          "lower": 2.5344393818462355e-07,
+          "upper": 53.05555779660042,
+          "left": 7.861413780961922,
+          "right": 7.861413780961922
+        }
+      ],
+      "endRules": [
+        null,
+        "unique_closest"
+      ]
+    },
+    {
+      "id": "L108_S0",
+      "sourceLine": 108,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        6
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "upper",
+        "interior"
+      ],
+      "nSamples": 7,
+      "arcLength": 2.393097000604966,
+      "hEnds": [
+        1.0,
+        0.946780619103796
+      ],
+      "hMin": 0.946780619103796,
+      "hMax": 1.0,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": false,
+      "nSingSamples": 0,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -27.824721,
+          56.922225,
+          -11.107473
+        ],
+        [
+          -28.955479,
+          55.376127,
+          -9.8777584
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 56.68488183590755,
+          "upper": 4.827867437875776e-07,
+          "left": 8.32126454247562,
+          "right": 8.32126454247562
+        },
+        {
+          "lower": 55.161884534014064,
+          "upper": 2.2741080911197926,
+          "left": 8.829082170659346,
+          "right": 8.829082170659346
+        }
+      ],
+      "endRules": [
+        "unique_closest",
+        null
+      ]
+    },
+    {
+      "id": "L109_S0",
+      "sourceLine": 109,
+      "segmentIndex": 0,
+      "sampleRange": [
+        0,
+        1
+      ],
+      "class": "short",
+      "reason": "monotone_not_lower_to_upper",
+      "endTypes": [
+        "right",
+        "left"
+      ],
+      "nSamples": 2,
+      "arcLength": 1.5023692055760356,
+      "hEnds": [
+        0.035924423367693296,
+        0.005273941609463179
+      ],
+      "hMin": 0.005273941609463179,
+      "hMax": 0.035924423367693296,
+      "cut": false,
+      "lineStatus": "not-cut",
+      "markers": [],
+      "anySing": true,
+      "nSingSamples": 1,
+      "monotone": true,
+      "remainingTurns": [],
+      "diagnosticFullIfSingIgnored": false,
+      "xyzEnds": [
+        [
+          -15.548423,
+          2.277893,
+          -12.652873
+        ],
+        [
+          -15.668407,
+          0.84063423,
+          -13.073592
+        ]
+      ],
+      "endSeamDistances": [
+        {
+          "lower": 2.0128663293772258,
+          "upper": 51.04791748414968,
+          "left": 2.9530531296904524e-07,
+          "right": 2.9530531296904524e-07
+        },
+        {
+          "lower": 0.5105940589152349,
+          "upper": 52.50697773695203,
+          "left": 0.39864233068335775,
+          "right": 0.39864233068335775
+        }
+      ],
+      "endRules": [
+        "coincident_slit_banks_by_inward_face",
+        "coincident_slit_banks_by_inward_face"
+      ]
+    }
+  ]
+}

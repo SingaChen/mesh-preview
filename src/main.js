@@ -25,7 +25,6 @@ import bodySeamUrl from "../experiments/bunny-exp-open-boundary-stripes/cut_iter
 import bodyTurnUrl from "../experiments/bunny-exp-open-boundary-stripes/cut_iteration_0_turns.json?url";
 import columnFullUrl from "../experiments/bunny-exp-open-boundary-stripes/columns_full.txt?url";
 import columnShortUrl from "../experiments/bunny-exp-open-boundary-stripes/columns_short.txt?url";
-import columnExcludedUrl from "../experiments/bunny-exp-open-boundary-stripes/columns_excluded.txt?url";
 import columnStatsUrl from "../experiments/bunny-exp-open-boundary-stripes/columns_stats.json?url";
 import denseStripeMeshUrl from "../experiments/bunny-exp-open-boundary-stripes-dense/cut_iteration_0_mesh.txt?url";
 import denseStripeIsoUrl from "../experiments/bunny-exp-open-boundary-stripes-dense/cut_iteration_0_isolines.txt?url";
@@ -206,7 +205,7 @@ const BUNNY_OPEN_BOUNDARY_STRIPE_LABEL = "Bunny 四边界条纹（实验）";
 const BUNNY_OPEN_BOUNDARY_STRIPE_MENU_TITLE = "实验四边界 2-RoSy 条纹，不是官方抽列，也不是官方 Bunny";
 const BUNNY_OPEN_BOUNDARY_STRIPE_BANNER = "实验 · 四边界条纹 · 不是官方 Bunny";
 const BUNNY_OPEN_BOUNDARY_STRIPE_STATUS =
-  "Bunny 四边界条纹（实验） · 官方 cut_iteration_0 · Y-up · 耳朵还在 · 分支面 7 · 满列 10 · 短列 119 · 排除 3 · 不是官方抽列";
+  "Bunny 四边界条纹（实验） · 官方 cut_iteration_0 · Y-up · 耳朵还在 · 分支面 7 · 满列 12 · 短列 154 · 不是官方抽列";
 const OPEN_BOUNDARY_STRIPE_PIECES = [
   ["cut_iteration_0", "官方切口", bodyStripeTexUrl, bodyStripeMeshUrl, bodyStripeIsoUrl],
 ];
@@ -267,6 +266,8 @@ const stripeColumnsBtn = document.querySelector("#stripe-columns");
 const stripeIsolinesBtn = document.querySelector("#stripe-isolines");
 const stripeTurnsBtn = document.querySelector("#stripe-turns");
 const stripeClassLegend = document.querySelector("#stripe-class-legend");
+const stripeClassExcluded = document.querySelector("#stripe-class-excluded");
+let openBoundaryColumnCounts = null;
 const slider = document.querySelector("#mesh-slider");
 const meshRow = document.querySelector("#mesh-row");
 const colsRow = document.querySelector("#cols-row");
@@ -1663,6 +1664,7 @@ function syncStripeModeChrome() {
   if (stripeIsolinesBtn) stripeIsolinesBtn.hidden = !on;
   if (stripeTurnsBtn) stripeTurnsBtn.hidden = !turns;
   if (stripeClassLegend) stripeClassLegend.hidden = !(columns && mode === "columns");
+  if (stripeClassExcluded) stripeClassExcluded.hidden = !(openBoundaryColumnCounts?.excluded > 0);
   if (!on) return;
   if (texture) pressed(stripeTextureBtn, mode === "texture");
   if (columns && stripeColumnsBtn) pressed(stripeColumnsBtn, mode === "columns");
@@ -1715,17 +1717,23 @@ async function loadBunnyOpenBoundaryStripes(spec) {
       let columnCounts = null;
       if (sheet === BUNNY_OPEN_BOUNDARY_STRIPE_SHEET) {
         try {
-          const [full, short, excluded, statsText] = await Promise.all([
+          const [full, short, statsText] = await Promise.all([
             parseStripeResource(columnFullUrl, "segments"),
             parseStripeResource(columnShortUrl, "segments"),
-            parseStripeResource(columnExcludedUrl, "segments"),
             readStripeText(columnStatsUrl),
           ]);
-          columns = { full, short, excluded };
-          columnCounts = JSON.parse(statsText).segments;
+          const counts = JSON.parse(statsText).counts || {};
+          columns = { full, short, excluded: null };
+          columnCounts = {
+            full: counts.full,
+            short: counts.short,
+            excluded: counts.excluded || 0,
+          };
+          openBoundaryColumnCounts = columnCounts;
         } catch {
           columns = null;
           columnCounts = null;
+          openBoundaryColumnCounts = null;
         }
       }
       pieces.push({
@@ -1783,7 +1791,8 @@ async function loadBunnyOpenBoundaryStripes(spec) {
         }
         const mark = turns ? ` · 掉头 ${turns.markers}（干净 ${turns.clean}）` : "";
         const cols = piece.columnCounts;
-        const colMark = cols ? ` · 满列 ${cols.full} · 短列 ${cols.short} · 排除 ${cols.excluded}` : "";
+        const excluded = Number(cols?.excluded) || 0;
+        const colMark = cols ? ` · 满列 ${cols.full} · 短列 ${cols.short}${excluded ? ` · 排除 ${excluded}` : ""}` : "";
         return `${piece.name} ${piece.texture.triangleCount} tris${mark}${colMark}`;
       })
       .join(" · ");
