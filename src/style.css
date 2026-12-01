@@ -807,6 +807,10 @@ body.narrow-split.show-3d .map-pane:not([hidden]) {
   gap: 4px;
 }
 
+.stripe-class-legend span[hidden] {
+  display: none;
+}
+
 .stripe-class-legend i {
   width: 14px;
   height: 4px;
@@ -814,7 +818,7 @@ body.narrow-split.show-3d .map-pane:not([hidden]) {
 }
 
 .stripe-class-legend .full {
-  background: #1af0ff;
+  background: #f4fffe;
 }
 
 .stripe-class-legend .short {

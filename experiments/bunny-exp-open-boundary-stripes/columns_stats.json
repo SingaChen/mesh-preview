@@ -2,176 +2,346 @@
   "piece": "cut_iteration_0",
   "unitW": 2.0,
   "frame": "official native Y-up",
-  "source": {
-    "isolines": "/workspace/cut-iteration-stripes/output/cut_iteration_0_isolines.txt",
-    "turns": "/workspace/cut-iteration-stripes/output/cut_iteration_0_turns.json",
-    "seams": "/workspace/cut-iteration-stripes/output/cut_iteration_0_seams.json",
-    "sha256": {
-      "cut_iteration_0_isolines.txt": "806c181f1a4233131a3a1197992f7bce86e682c5975224820744dad96e425fd9",
-      "cut_iteration_0_turns.json": "f1d813e098af94f3445cad4f9bd6bad383bc064b534647bda125130031966653",
-      "cut_iteration_0_seams.json": "c21b2612eac55b4b5007b514233bfafebd27226e8abc5026fad498a50058c398",
-      "chains.json": "bd3613983538ac95aba41f67b85aca5f399f6eb5eced599d4994e57302635ac2",
-      "cut_iteration_0.obj": "57c203cd218bc90d29aec109f714e857081ec1153ed9e20458950a9839514114"
-    }
-  },
-  "inputIsolines": 110,
-  "lines": {
-    "cut": 22,
-    "notCut": 87,
-    "excludedAsLines": 1
-  },
-  "segments": {
-    "full": 10,
-    "short": 119,
-    "excluded": 3,
-    "total": 132
-  },
-  "reasons": {
-    "monotone_not_lower_to_upper": 119,
-    "lower_to_upper_monotone_no_sing": 10,
-    "singular_face": 2,
-    "unclear_marker": 1
-  },
-  "shortEndPairs": {
-    "lower+cut": 18,
-    "cut+lower": 18,
-    "interior+interior": 25,
-    "right+right": 1,
-    "lower+interior": 16,
-    "cut+interior": 4,
-    "upper+interior": 6,
-    "interior+cut": 3,
-    "interior+lower": 19,
-    "interior+upper": 6,
-    "upper+cut": 1,
-    "left+left": 1,
-    "right+left": 1
-  },
-  "rules": {
-    "cutAt": "already-identified clean height extrema only (turns.json marker.index)",
-    "prominence": 0.02,
-    "endpointThreshold": 0.5,
-    "endpointThresholdNote": "0.5 length units = 0.25 * unitW, as suggested. A point is on a seam if its distance to that seam polyline is <= 0.5. Cut ends (clean extrema) are labelled cut, not a rim. Left and right banks are coincident in XYZ; when both lie within threshold and are tied within 1e-8, the bank is chosen by the mesh face closest to the adjacent inward sample.",
-    "full": "one end lower, the other upper; monotone in recorded h (no remaining turn of prominence > 0.02); no sample with sing!=0",
-    "short": "monotone, but not lower-to-upper",
-    "excluded": "unclear/multiple/flat lines kept whole; still non-monotone pieces; otherwise-full pieces that pass through a branch or stripe-singular face"
-  },
-  "diagnostic": {
-    "fullIfSingularGrazesIgnored": 12,
-    "officialFull": 10,
-    "singularGrazesOtherwiseFull": 2,
-    "singularOtherwiseFullIds": [
-      "L12_S0",
+  "counts": {
+    "inputIsolines": 110,
+    "identifiedExtremaCut": 23,
+    "linesCut": 23,
+    "linesNotCut": 87,
+    "nSegments": 166,
+    "full": 12,
+    "short": 154,
+    "leftover": 0,
+    "excluded": 0,
+    "previousClassify": {
+      "full": 10,
+      "short": 119,
+      "excluded": 3
+    },
+    "cornerHeightRuleUsed": 0,
+    "slitBankDisambiguations": 6,
+    "linesSplitAtInteriorSingular": [
+      0,
+      2,
+      5,
+      7,
+      11,
+      17,
+      18,
+      24,
+      26,
+      32,
+      33,
+      34,
+      36,
+      38,
+      39,
+      44,
+      50,
+      51,
+      55,
+      59,
+      61,
+      63,
+      72,
+      78,
+      81,
+      83,
+      86,
+      87,
+      88,
+      97
+    ],
+    "nLinesSplitAtInteriorSingular": 30,
+    "fullByDroppingInteriorSing": [
       "L25_S0"
     ],
-    "note": "Diagnostic only. Counts segments that meet every official full rule except the no-sing requirement. Not the official full count."
+    "endpointNeighborhoodDrop": [
+      "L46_S1",
+      "L100_S0"
+    ],
+    "salvagedSingularEndpoints": [
+      "L36_S1",
+      "L72_S1",
+      "L83_S1"
+    ],
+    "leftoverStubs": []
   },
-  "endpointNotes": {
-    "cornerHeightDisambiguations": 0,
-    "slitBankDisambiguations": [
-      {
-        "sourceLine": 4,
-        "segmentIndex": 0,
-        "end": "start",
-        "label": "right",
-        "bankFaceDistance": {
-          "left": 0.18889916640786628,
-          "right": 1.8777151010968197e-07
-        },
-        "seamDistances": {
-          "lower": 3.5162677209781825,
-          "upper": 49.6115312408685,
-          "left": 1.425363540028036e-07,
-          "right": 1.425363539686359e-07
-        }
-      },
-      {
-        "sourceLine": 4,
-        "segmentIndex": 0,
-        "end": "end",
-        "label": "right",
-        "bankFaceDistance": {
-          "left": 0.11408832104138288,
-          "right": 4.440836435699017e-08
-        },
-        "seamDistances": {
-          "lower": 51.455572390431705,
-          "upper": 1.5714487092273093,
-          "left": 3.7162689461784924e-07,
-          "right": 3.7162689461784924e-07
-        }
-      },
-      {
-        "sourceLine": 84,
-        "segmentIndex": 0,
-        "end": "start",
-        "label": "left",
-        "bankFaceDistance": {
-          "left": 2.6971329680589387e-07,
-          "right": 0.01731158547396286
-        },
-        "seamDistances": {
-          "lower": 16.287272114821004,
-          "upper": 36.90730528828293,
-          "left": 2.0212020548811273e-07,
-          "right": 2.0212020548811273e-07
-        }
-      },
-      {
-        "sourceLine": 84,
-        "segmentIndex": 0,
-        "end": "end",
-        "label": "left",
-        "bankFaceDistance": {
-          "left": 2.424055428351383e-07,
-          "right": 0.000462637504604316
-        },
-        "seamDistances": {
-          "lower": 33.05061016277935,
-          "upper": 21.460664020022513,
-          "left": 3.587516268803035e-07,
-          "right": 3.587516268803035e-07
-        }
-      },
-      {
-        "sourceLine": 109,
-        "segmentIndex": 0,
-        "end": "start",
-        "label": "right",
-        "bankFaceDistance": {
-          "left": 0.3986423306833573,
-          "right": 5.963636007003973e-08
-        },
-        "seamDistances": {
-          "lower": 2.0128663293772258,
-          "upper": 51.04791748414968,
-          "left": 2.9530531296904524e-07,
-          "right": 2.9530531296904524e-07
-        }
-      },
-      {
-        "sourceLine": 109,
-        "segmentIndex": 0,
-        "end": "end",
-        "label": "left",
-        "bankFaceDistance": {
-          "left": 1.1452597692269487e-07,
-          "right": 2.953053128260644e-07
-        },
-        "seamDistances": {
-          "lower": 0.5105940589152349,
-          "upper": 52.50697773695203,
-          "left": 0.39864233068335775,
-          "right": 0.39864233068335775
-        }
-      }
-    ]
+  "reasonCounts": {
+    "split_at_interior_singular": 61,
+    "monotone_not_lower_to_upper": 88,
+    "lower_to_upper_monotone_no_interior_sing": 11,
+    "drop_interior_sing_still_lower_to_upper": 1,
+    "split_at_interior_singular_salvage": 3,
+    "endpoint_neighborhood_drop": 2
   },
-  "characterization": {
-    "uncutAlreadyFull": 10,
-    "cutPiecesFull": 0,
-    "shortFromCutLines": 44,
-    "shortFromUncutLines": 75,
-    "nonMonotoneAfterCut": 0
-  }
+  "knitTypeCounts": {
+    "SHORT_BEGIN": 71,
+    "SHORT_INNER": 68,
+    "FULL": 12,
+    "SHORT_END": 15
+  },
+  "treatmentCounts": {
+    "split_stop_at_interior_singular": 64,
+    "keep_as_one_endpoint_neighborhood_ok": 90,
+    "keep_as_one_no_interior_sing": 11,
+    "drop_interior_sing_stitch_one_full": 1
+  },
+  "shortEndPairs": {
+    "lower+singular": 14,
+    "singular+cut": 5,
+    "cut+lower": 15,
+    "singular+interior": 18,
+    "lower+cut": 15,
+    "cut+singular": 5,
+    "singular+singular": 18,
+    "singular+lower": 13,
+    "right+right": 1,
+    "cut+interior": 2,
+    "upper+singular": 4,
+    "interior+cut": 2,
+    "upper+interior": 3,
+    "lower+interior": 5,
+    "interior+singular": 14,
+    "interior+lower": 9,
+    "singular+upper": 6,
+    "upper+cut": 1,
+    "cut+upper": 1,
+    "left+left": 1,
+    "interior+interior": 1,
+    "right+left": 1
+  },
+  "fullSourceLines": [
+    6,
+    12,
+    25,
+    30,
+    37,
+    40,
+    45,
+    49,
+    56,
+    71,
+    74,
+    79
+  ],
+  "fullIds": [
+    "L6_S0",
+    "L12_S0",
+    "L25_S0",
+    "L30_S0",
+    "L37_S0",
+    "L40_S0",
+    "L45_S0",
+    "L49_S0",
+    "L56_S0",
+    "L71_S0",
+    "L74_S0",
+    "L79_S0"
+  ],
+  "formerExcluded": {
+    "L12_S0": {
+      "previousClass": "excluded",
+      "previousReason": "singular_face",
+      "now": "full",
+      "id": "L12_S0",
+      "treatment": "keep_as_one_no_interior_sing",
+      "reason": "lower_to_upper_monotone_no_interior_sing",
+      "nSamples": 92,
+      "endpointSing": [
+        91
+      ],
+      "note": "The only singular sample is the upper-rim endpoint (index 91, h=1, 2.32e-07 from the upper rim). A column may end at a singular/branch face, so the endpoint is kept. Dropping it would leave sample 90 at 0.597319 from the upper rim, which the locked 0.5 threshold would not accept as upper. No interior singular sample remains."
+    },
+    "L25_S0": {
+      "previousClass": "excluded",
+      "previousReason": "singular_face",
+      "now": "full",
+      "id": "L25_S0",
+      "treatment": "drop_interior_sing_stitch_one_full",
+      "reason": "drop_interior_sing_still_lower_to_upper",
+      "nSamples": 111,
+      "droppedInteriorSing": [
+        8,
+        80,
+        81,
+        90,
+        101,
+        102
+      ],
+      "note": "Six interior singular samples in four brief clusters ([8], [80, 81], [90], [101, 102]) were dropped and the neighbors stitched. The remaining 111-sample polyline is monotone and still upper-to-lower at the rims."
+    },
+    "L46_S0": {
+      "previousClass": "excluded",
+      "previousReason": "unclear_marker",
+      "now": "two short pieces",
+      "ids": [
+        "L46_S0",
+        "L46_S1"
+      ],
+      "cutIndex": 44,
+      "cutXyz": [
+        -25.72357139238052,
+        39.49308523205992,
+        15.664114703345609
+      ],
+      "note": "The previously uncut unclear height minimum (prominence 0.4047, endDist 30.89, xyz \u2248 [-25.724, 39.493, 15.664], on a singular face) was cut. The two legs are monotone shorts, upper\u2194cut and cut\u2194upper, and meet at sample 44. Sample 45, the other singular sample in the same neighborhood as the cut, was dropped from the right piece so that piece does not travel through the interior of the singular face.",
+      "prominence": 0.40468672336323674,
+      "endDist": 30.885381844405572,
+      "pieces": [
+        {
+          "id": "L46_S0",
+          "endTypes": [
+            "upper",
+            "cut"
+          ],
+          "keptSamplesHeadTail": [
+            [
+              0,
+              1
+            ],
+            [
+              43,
+              44
+            ]
+          ],
+          "nSamples": 45,
+          "droppedEndpointNeighborhoodSing": []
+        },
+        {
+          "id": "L46_S1",
+          "endTypes": [
+            "cut",
+            "upper"
+          ],
+          "keptSamplesHeadTail": [
+            [
+              44,
+              46
+            ],
+            [
+              112,
+              113
+            ]
+          ],
+          "nSamples": 69,
+          "droppedEndpointNeighborhoodSing": [
+            45
+          ]
+        }
+      ]
+    }
+  },
+  "slitBankDisambiguations": [
+    {
+      "sample": 0,
+      "label": "right",
+      "bankFaceDistance": {
+        "left": 0.18889916640786628,
+        "right": 1.8777151010968197e-07
+      },
+      "seamDistances": {
+        "lower": 3.5162677209781825,
+        "upper": 49.6115312408685,
+        "left": 1.425363540028036e-07,
+        "right": 1.425363539686359e-07
+      },
+      "sourceLine": 4,
+      "segmentIndex": 0,
+      "end": "start"
+    },
+    {
+      "sample": 117,
+      "label": "right",
+      "bankFaceDistance": {
+        "left": 0.11408832104138288,
+        "right": 4.440836435699017e-08
+      },
+      "seamDistances": {
+        "lower": 51.455572390431705,
+        "upper": 1.5714487092273093,
+        "left": 3.7162689461784924e-07,
+        "right": 3.7162689461784924e-07
+      },
+      "sourceLine": 4,
+      "segmentIndex": 0,
+      "end": "end"
+    },
+    {
+      "sample": 0,
+      "label": "left",
+      "bankFaceDistance": {
+        "left": 2.6971329680589387e-07,
+        "right": 0.01731158547396286
+      },
+      "seamDistances": {
+        "lower": 16.287272114821004,
+        "upper": 36.90730528828293,
+        "left": 2.0212020548811273e-07,
+        "right": 2.0212020548811273e-07
+      },
+      "sourceLine": 84,
+      "segmentIndex": 0,
+      "end": "start"
+    },
+    {
+      "sample": 46,
+      "label": "left",
+      "bankFaceDistance": {
+        "left": 2.424055428351383e-07,
+        "right": 0.000462637504604316
+      },
+      "seamDistances": {
+        "lower": 33.05061016277935,
+        "upper": 21.460664020022513,
+        "left": 3.587516268803035e-07,
+        "right": 3.587516268803035e-07
+      },
+      "sourceLine": 84,
+      "segmentIndex": 0,
+      "end": "end"
+    },
+    {
+      "sample": 0,
+      "label": "right",
+      "bankFaceDistance": {
+        "left": 0.3986423306833573,
+        "right": 5.963636007003973e-08
+      },
+      "seamDistances": {
+        "lower": 2.0128663293772258,
+        "upper": 51.04791748414968,
+        "left": 2.9530531296904524e-07,
+        "right": 2.9530531296904524e-07
+      },
+      "sourceLine": 109,
+      "segmentIndex": 0,
+      "end": "start"
+    },
+    {
+      "sample": 1,
+      "label": "left",
+      "bankFaceDistance": {
+        "left": 1.1452597692269487e-07,
+        "right": 2.953053128260644e-07
+      },
+      "seamDistances": {
+        "lower": 0.5105940589152349,
+        "upper": 52.50697773695203,
+        "left": 0.39864233068335775,
+        "right": 0.39864233068335775
+      },
+      "sourceLine": 109,
+      "segmentIndex": 0,
+      "end": "end"
+    }
+  ],
+  "sourceHashes": {
+    "cut_iteration_0_isolines.txt": "806c181f1a4233131a3a1197992f7bce86e682c5975224820744dad96e425fd9",
+    "cut_iteration_0_turns.json": "f1d813e098af94f3445cad4f9bd6bad383bc064b534647bda125130031966653",
+    "cut_iteration_0_seams.json": "c21b2612eac55b4b5007b514233bfafebd27226e8abc5026fad498a50058c398",
+    "chains.json": "bd3613983538ac95aba41f67b85aca5f399f6eb5eced599d4994e57302635ac2",
+    "cut_iteration_0.obj": "57c203cd218bc90d29aec109f714e857081ec1153ed9e20458950a9839514114",
+    "previous_columns.json": "d782fef4bc43104ed7b03ed03fedb920f1bd8ffd6a8b8b25c56736db7ca3a3df"
+  },
+  "officialFilesUnchanged": true
 }
