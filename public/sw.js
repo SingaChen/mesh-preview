@@ -24,10 +24,11 @@ function shouldBypassHttpCache(request, url) {
   return !isHashedAsset(url);
 }
 
-/** Body stripe geometry is fetched in ranges. Caching or cloning the 51MB body fails phones. */
+/** Stripe geometry is fetched in ranges. Both the unitW=2 sheet and the unitW=0.2 sheet use these names. */
 function isDirectStripeGeometry(url) {
   const path = url.pathname;
   return (
+    path.includes("bunny-exp-open-boundary-stripes-dense/") ||
     path.includes("cut_iteration_0_stripe_texture") ||
     path.includes("cut_iteration_0_mesh") ||
     path.includes("cut_iteration_0_isolines") ||

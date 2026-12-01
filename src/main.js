@@ -23,6 +23,10 @@ import bodyStripeMeshUrl from "../experiments/bunny-exp-open-boundary-stripes/cu
 import bodyStripeIsoUrl from "../experiments/bunny-exp-open-boundary-stripes/cut_iteration_0_isolines.txt?url";
 import bodySeamUrl from "../experiments/bunny-exp-open-boundary-stripes/cut_iteration_0_seams.json?url";
 import bodyTurnUrl from "../experiments/bunny-exp-open-boundary-stripes/cut_iteration_0_turns.json?url";
+import denseStripeMeshUrl from "../experiments/bunny-exp-open-boundary-stripes-dense/cut_iteration_0_mesh.txt?url";
+import denseStripeIsoUrl from "../experiments/bunny-exp-open-boundary-stripes-dense/cut_iteration_0_isolines.txt?url";
+import denseSeamUrl from "../experiments/bunny-exp-open-boundary-stripes-dense/cut_iteration_0_seams.json?url";
+import denseTurnUrl from "../experiments/bunny-exp-open-boundary-stripes-dense/cut_iteration_0_turns.json?url";
 import { parseStripeResource, readStripeText } from "./stripe-field.js";
 import { NEW_SCHEDULE_ASSETS } from "./row-schedule-assets.js";
 import {
@@ -202,11 +206,25 @@ const BUNNY_OPEN_BOUNDARY_STRIPE_STATUS =
 const OPEN_BOUNDARY_STRIPE_PIECES = [
   ["cut_iteration_0", "官方切口", bodyStripeTexUrl, bodyStripeMeshUrl, bodyStripeIsoUrl],
 ];
+const BUNNY_DENSE_STRIPE_SHEET = "bunny-exp-open-boundary-stripes-dense";
+const BUNNY_DENSE_STRIPE_LABEL = "Bunny 四边界条纹 1/10 间距（实验）";
+const BUNNY_DENSE_STRIPE_MENU_TITLE = "实验四边界 2-RoSy 条纹，unitW=0.2，是 unitW=2 的十分之一，只画等值线，不是官方抽列，也不是官方 Bunny";
+const BUNNY_DENSE_STRIPE_BANNER = "实验 · 四边界条纹 · unitW=0.2 · 无纹理 · 不是官方 Bunny";
+const BUNNY_DENSE_STRIPE_STATUS =
+  "Bunny 四边界条纹 · 1/10 间距 · unitW=0.2 · 官方 cut_iteration_0 · Y-up · 1240 条等值线 · 掉头 490（干净 214，不清楚 227，多转 49） · 分支面 7 · 无纹理 · 不是官方抽列";
+const DENSE_OPEN_BOUNDARY_STRIPE_PIECES = [
+  ["cut_iteration_0", "官方切口", null, denseStripeMeshUrl, denseStripeIsoUrl],
+];
 const bunnyCorridorBtn = document.querySelector("#load-bunny-corridor-field-swallow");
 const bunnyOpenBoundaryStripeBtn = document.querySelector("#load-bunny-exp-open-boundary-stripes");
 if (bunnyOpenBoundaryStripeBtn) {
   bunnyOpenBoundaryStripeBtn.textContent = BUNNY_OPEN_BOUNDARY_STRIPE_LABEL;
   bunnyOpenBoundaryStripeBtn.title = BUNNY_OPEN_BOUNDARY_STRIPE_MENU_TITLE;
+}
+const bunnyDenseStripeBtn = document.querySelector("#load-bunny-exp-open-boundary-stripes-dense");
+if (bunnyDenseStripeBtn) {
+  bunnyDenseStripeBtn.textContent = BUNNY_DENSE_STRIPE_LABEL;
+  bunnyDenseStripeBtn.title = BUNNY_DENSE_STRIPE_MENU_TITLE;
 }
 const bunnySideNeumannBtn = document.querySelector("#load-bunny-exp-side-neumann-swallow");
 const bunnySideNeumannUniformBtn = document.querySelector("#load-bunny-exp-side-neumann-uniform-swallow");
@@ -1616,46 +1634,69 @@ function isBunnyOpenBoundaryStripeSheet(sheet = sheetQuery()) {
   return String(sheet || "").trim().toLowerCase() === BUNNY_OPEN_BOUNDARY_STRIPE_SHEET;
 }
 
+function isBunnyDenseStripeSheet(sheet = sheetQuery()) {
+  return String(sheet || "").trim().toLowerCase() === BUNNY_DENSE_STRIPE_SHEET;
+}
+
+function isAnyOpenBoundaryStripeSheet(sheet = sheetQuery()) {
+  return isBunnyOpenBoundaryStripeSheet(sheet) || isBunnyDenseStripeSheet(sheet);
+}
+
+function activeStripeStatus() {
+  return isBunnyDenseStripeSheet() ? BUNNY_DENSE_STRIPE_STATUS : BUNNY_OPEN_BOUNDARY_STRIPE_STATUS;
+}
+
 function syncStripeModeChrome() {
-  const on = isBunnyOpenBoundaryStripeSheet();
+  const on = isAnyOpenBoundaryStripeSheet();
+  const texture = isBunnyOpenBoundaryStripeSheet();
   const turns = on && viewer.hasTurnMarkers();
-  if (stripeTextureBtn) stripeTextureBtn.hidden = !on;
+  if (stripeTextureBtn) stripeTextureBtn.hidden = !texture;
   if (stripeIsolinesBtn) stripeIsolinesBtn.hidden = !on;
   if (stripeTurnsBtn) stripeTurnsBtn.hidden = !turns;
   if (!on) return;
-  const isolines = viewer.stripeMode() === "isolines";
-  pressed(stripeTextureBtn, !isolines);
+  const isolines = !texture || viewer.stripeMode() === "isolines";
+  if (texture) pressed(stripeTextureBtn, !isolines);
   pressed(stripeIsolinesBtn, isolines);
   if (turns && stripeTurnsBtn) pressed(stripeTurnsBtn, viewer.turnMarkersVisible());
 }
 
-async function loadBunnyOpenBoundaryStripes() {
-  if (!isBunnyOpenBoundaryStripeSheet()) setSheetQuery(BUNNY_OPEN_BOUNDARY_STRIPE_SHEET);
-  setStatus(`加载 ${BUNNY_OPEN_BOUNDARY_STRIPE_LABEL}…`);
+async function loadBunnyOpenBoundaryStripes(spec) {
+  const sheet = spec?.sheet || BUNNY_OPEN_BOUNDARY_STRIPE_SHEET;
+  const label = spec?.label || BUNNY_OPEN_BOUNDARY_STRIPE_LABEL;
+  const banner = spec?.banner || BUNNY_OPEN_BOUNDARY_STRIPE_BANNER;
+  const status = spec?.status || BUNNY_OPEN_BOUNDARY_STRIPE_STATUS;
+  const pieceList = spec?.pieces || OPEN_BOUNDARY_STRIPE_PIECES;
+  const seamUrl = spec?.seamUrl || bodySeamUrl;
+  const turnUrl = spec?.turnUrl || bodyTurnUrl;
+  const allowTexture = spec?.allowTexture !== false;
+  if (String(sheetQuery() || "").trim().toLowerCase() !== sheet) setSheetQuery(sheet);
+  setStatus(`加载 ${label}…`);
   await new Promise((resolve) => setTimeout(resolve, 0));
   try {
     geomCache.clear();
     textCache.clear();
     const pieces = [];
-    for (const [name, , texUrl, meshUrl, isoUrl] of OPEN_BOUNDARY_STRIPE_PIECES) {
-      setStatus(`加载 ${BUNNY_OPEN_BOUNDARY_STRIPE_LABEL} · ${name}…`);
+    for (const [name, , texUrl, meshUrl, isoUrl] of pieceList) {
+      setStatus(`加载 ${label} · ${name}…`);
       const body = await parseStripeResource(meshUrl, "triangles");
       const isolines = await parseStripeResource(isoUrl, "segments");
       let texture = null;
-      try {
-        texture = await parseStripeResource(texUrl, "triangles");
-      } catch {
-        texture = null;
+      if (allowTexture && texUrl) {
+        try {
+          texture = await parseStripeResource(texUrl, "triangles");
+        } catch {
+          texture = null;
+        }
       }
       let seams = null;
       let turns = null;
       try {
-        seams = JSON.parse(await readStripeText(bodySeamUrl));
+        seams = JSON.parse(await readStripeText(seamUrl));
       } catch {
         seams = null;
       }
       try {
-        turns = JSON.parse(await readStripeText(bodyTurnUrl));
+        turns = JSON.parse(await readStripeText(turnUrl));
       } catch {
         turns = null;
       }
@@ -1676,13 +1717,13 @@ async function loadBunnyOpenBoundaryStripes() {
     if (pieces.some((piece) => piece.showTexture === false)) viewer.setStripeMode("isolines");
     syncViewportAfterLayout(() => viewer.frameCutSeams());
     project = {
-      name: BUNNY_OPEN_BOUNDARY_STRIPE_LABEL,
-      banner: BUNNY_OPEN_BOUNDARY_STRIPE_BANNER,
+      name: label,
+      banner,
       source: "manifest",
       warnings: [],
       outputs: [
         {
-          label: BUNNY_OPEN_BOUNDARY_STRIPE_LABEL,
+          label,
           meshFile: null,
           overlayFile: null,
           stitchFile: null,
@@ -1707,11 +1748,14 @@ async function loadBunnyOpenBoundaryStripes() {
     statsEl.textContent = pieces
       .map((piece) => {
         const turns = piece.turns?.counts;
+        if (sheet === BUNNY_DENSE_STRIPE_SHEET && turns) {
+          return `${piece.name} · ${turns.isolines} 条等值线 · 掉头 ${turns.markers}（干净 ${turns.clean}，不清楚 ${turns.unclear}，多转 ${turns.multiple}） · 无纹理`;
+        }
         const mark = turns ? ` · 掉头 ${turns.markers}（干净 ${turns.clean}）` : "";
         return `${piece.name} ${piece.texture.triangleCount} tris${mark}`;
       })
       .join(" · ");
-    if (!statusEl.classList.contains("error")) setStatus(BUNNY_OPEN_BOUNDARY_STRIPE_STATUS);
+    if (!statusEl.classList.contains("error")) setStatus(status);
   } catch (err) {
     statsEl.textContent = "";
     scene = null;
@@ -1719,6 +1763,19 @@ async function loadBunnyOpenBoundaryStripes() {
     updateChrome();
     setStatus(err.message || String(err), true);
   }
+}
+
+function loadBunnyDenseOpenBoundaryStripes() {
+  return loadBunnyOpenBoundaryStripes({
+    sheet: BUNNY_DENSE_STRIPE_SHEET,
+    label: BUNNY_DENSE_STRIPE_LABEL,
+    banner: BUNNY_DENSE_STRIPE_BANNER,
+    status: BUNNY_DENSE_STRIPE_STATUS,
+    pieces: DENSE_OPEN_BOUNDARY_STRIPE_PIECES,
+    seamUrl: denseSeamUrl,
+    turnUrl: denseTurnUrl,
+    allowTexture: false,
+  });
 }
 
 async function loadSample(sheet = sheetQuery()) {
@@ -1856,6 +1913,11 @@ bunnyOpenBoundaryStripeBtn?.addEventListener("click", () => {
   setSheetQuery(BUNNY_OPEN_BOUNDARY_STRIPE_SHEET);
   loadBunnyOpenBoundaryStripes();
 });
+bunnyDenseStripeBtn?.addEventListener("click", () => {
+  setOpenMenu(false);
+  setSheetQuery(BUNNY_DENSE_STRIPE_SHEET);
+  loadBunnyDenseOpenBoundaryStripes();
+});
 stripeTextureBtn?.addEventListener("click", () => {
   if (!isBunnyOpenBoundaryStripeSheet()) return;
   viewer.setStripeMode("texture");
@@ -1863,13 +1925,13 @@ stripeTextureBtn?.addEventListener("click", () => {
   setStatus(`${BUNNY_OPEN_BOUNDARY_STRIPE_STATUS} · 条纹纹理`);
 });
 stripeIsolinesBtn?.addEventListener("click", () => {
-  if (!isBunnyOpenBoundaryStripeSheet()) return;
+  if (!isAnyOpenBoundaryStripeSheet()) return;
   viewer.setStripeMode("isolines");
   syncStripeModeChrome();
-  setStatus(`${BUNNY_OPEN_BOUNDARY_STRIPE_STATUS} · 零等值线`);
+  setStatus(`${activeStripeStatus()} · 零等值线`);
 });
 stripeTurnsBtn?.addEventListener("click", () => {
-  if (!isBunnyOpenBoundaryStripeSheet() || !viewer.hasTurnMarkers()) return;
+  if (!isAnyOpenBoundaryStripeSheet() || !viewer.hasTurnMarkers()) return;
   viewer.setTurnMarkersVisible(!viewer.turnMarkersVisible());
   syncStripeModeChrome();
 });
@@ -2676,6 +2738,7 @@ else if (isBunnySideNeumannWeightedSheet(sheetQuery())) loadBunnySideNeumannWeig
 else if (isBunnySideNeumannUniformSheet(sheetQuery())) loadBunnySideNeumannUniformSwallow();
 else if (isBunnySideNeumannSheet(sheetQuery())) loadBunnySideNeumannSwallow();
 else if (isBunnyCorridorSheet(sheetQuery())) loadBunnyCorridorFieldSwallow();
+else if (isBunnyDenseStripeSheet(sheetQuery())) loadBunnyDenseOpenBoundaryStripes();
 else if (isBunnyOpenBoundaryStripeSheet(sheetQuery())) loadBunnyOpenBoundaryStripes();
 else if (isDenseBunny4SplitSheet(sheetQuery())) loadDenseBunny4Split();
 else if (isDenseBunnyLeSheet(sheetQuery())) loadDenseBunnyLe();

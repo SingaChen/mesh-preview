@@ -1,0 +1,162 @@
+{
+  "piece": "cut_iteration_0",
+  "mesh_sha256": "57c203cd218bc90d29aec109f714e857081ec1153ed9e20458950a9839514114",
+  "vertices": 5228,
+  "faces": 10137,
+  "boundary_loop": 317,
+  "boundary_lengths": {
+    "left": 49,
+    "right": 51,
+    "upper": 45,
+    "lower": 176
+  },
+  "field_energy": 0.026284241333865074,
+  "field_residual": 6.079403428578446e-14,
+  "field_solver": "Dirichlet minimizer of the connection Laplacian, L_II x = -L_IB g, SuperLU; boundary values kept",
+  "corners": [
+    {
+      "vertex": 751,
+      "agreement": 1.2246467991473532e-16,
+      "used_seam_normal": true
+    },
+    {
+      "vertex": 2010,
+      "agreement": 1.2246467991473532e-16,
+      "used_seam_normal": true
+    },
+    {
+      "vertex": 2134,
+      "agreement": 1.2246467991473532e-16,
+      "used_seam_normal": true
+    },
+    {
+      "vertex": 2181,
+      "agreement": 1.2246467991473532e-16,
+      "used_seam_normal": true
+    }
+  ],
+  "eigenvalue": -0.020692853234561267,
+  "residual": 5.534118296155534e-05,
+  "iterations": 20,
+  "branch_nonzero": 7,
+  "stripe_nonzero": 1306,
+  "match_failures": 0,
+  "connector_failures": 1,
+  "polylines": 1240,
+  "solver": "20-step inverse iteration, SuperLU stand-in for PositiveDefiniteSolver; seed 0 uniform[-1,1]",
+  "turns": {
+    "markers": 490,
+    "clean": 214,
+    "multiple": 49,
+    "flat": 0,
+    "unclear": 227,
+    "linesWithMarkers": 399,
+    "isolines": 1240
+  },
+  "height_residual": 2.1825141105438693e-13,
+  "unitW": 0.2,
+  "cycles_per_length": 5.0,
+  "frame": "official native Y-up",
+  "residual_20": 5.534118296155534e-05,
+  "residual_final": 5.534118296155534e-05,
+  "iteration_schedule": [
+    20
+  ],
+  "iteration_residuals": {
+    "20": 5.534118296155534e-05
+  },
+  "residual_worsen_threshold": 0.0010379199014867052,
+  "spacing_tolerance": 0.008,
+  "cluster_gap": 0.020000000000000004,
+  "texture": {
+    "decision": "skipped",
+    "reason": "same bake (samples_per_period=6, period=UNIT_W) is estimated 156554699 bytes per file, above the ~50MB cap; a 10x-period bake would also exceed the cap even at samples_per_period=1 (~85MB). Isolines are still written.",
+    "estimate": {
+      "period": 0.2,
+      "samples_per_period": 6,
+      "step": 0.03333333333333333,
+      "vertices": 1546578,
+      "faces": 2587413,
+      "estimated_bytes_per_file": 156554699,
+      "n_div_histogram": {
+        "1": 10,
+        "2": 3,
+        "3": 1,
+        "5": 2,
+        "6": 2,
+        "8": 2,
+        "9": 6,
+        "10": 4,
+        "11": 2,
+        "12": 2,
+        "13": 4,
+        "14": 3,
+        "15": 4,
+        "16": 10092
+      },
+      "size_limit_bytes": 52428800
+    },
+    "written_files": []
+  },
+  "flat_sanity": {
+    "unitW": 0.2,
+    "crest_spacing": [
+      0.20008851523792073,
+      0.20001643054355933,
+      0.20007620331348785,
+      0.20002215738608786,
+      0.200016684046866,
+      0.2000131804039591,
+      0.20002244382711032,
+      0.20001999061610043,
+      0.20001913667739357,
+      0.20001570482628184,
+      0.20001023181451494,
+      0.2000102318145145,
+      0.20000574862154963,
+      0.20000516902629162,
+      0.20000415636780922,
+      0.20000254272269924,
+      0.20000254272270013,
+      0.2000013992733063,
+      0.2000012515866585,
+      0.20000102021264166,
+      0.2000006515979278,
+      0.20000065159792868,
+      0.20000044429172892,
+      0.20000041752257935,
+      0.20000041752258024,
+      0.20000041752257935,
+      0.20000041752257935,
+      0.2000006248312216,
+      0.20000065159792868,
+      0.20000088298798158,
+      0.20000125158665938,
+      0.2000012515866585,
+      0.2000023951109613,
+      0.20000254272270013,
+      0.20000355570050043,
+      0.20000516902629162,
+      0.20000516902629162,
+      0.20000965348903943,
+      0.20001023181451494,
+      0.20001366817673372,
+      0.20001913667739402,
+      0.20001913667739224,
+      0.20002560522540946,
+      0.20001282635406525,
+      0.200009936636949,
+      0.200023431945608,
+      0.20001319492559944,
+      0.20011085024716913,
+      0.20006309184010007
+    ],
+    "median_spacing": 0.20000574862154963,
+    "spacing_tolerance": 0.008,
+    "cluster_gap": 0.020000000000000004,
+    "branch_nonzero": 2,
+    "stripe_eigenvalue": 0.01499370140077964,
+    "field_energy": 0.2388059757910445,
+    "field_residual": 5.478475358467051e-15
+  }
+}
