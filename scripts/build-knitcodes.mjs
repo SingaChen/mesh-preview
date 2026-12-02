@@ -11,10 +11,10 @@
  * Live official tables (`--experiments`) keep the first stitch after a
  * ccw↔cw turn as 1 or 2, and write tuck 11/12 in the previous needle along
  * that row's travel only when that needle already holds a loop. Those tables
- * also insert code 16 yarn-feeder rows around a 移针 when the feeder stops in
- * the fabric and would block that transfer. The frozen sample builders still
- * mark that first stitch itself and do not add feeder rows, so those files
- * stay reproducible. The opening is the locked width adapter (W = the first
+ * also insert code 16 yarn-feeder rows around a 移针 when the feeder rests
+ * one needle past the last stitch and that rest blocks the transfer. The frozen
+ * sample builders still mark that first stitch itself and do not add feeder
+ * rows, so those files stay reproducible. The opening is the locked width adapter (W = the first
  * body row's needle count), left-aligned on needle 0. Body color 13 sits tight
  * against that row's knitted span. Standrad Cylinder is not rewritten.
  */
@@ -1396,9 +1396,10 @@ function needleSpanText(bed, values) {
 
 /**
  * Stop of one knit row. Tokens are in carriage order, so the last token is
- * the needle where the feeder rests. Travel comes from winding plus bed:
- * ccw front goes right, ccw back goes left, clockwise the other way.
- * Residual yarn is the side not yet knitted, which is that travel direction.
+ * the last knitted stitch. The feeder rests one needle past that stitch, in
+ * this row's travel direction. Travel comes from winding plus bed: ccw front
+ * goes right, ccw back goes left, clockwise the other way. Residual yarn is
+ * the side not yet knitted, which is that same travel direction.
  */
 function feederFromKnit(visual) {
   const last = visual.tokens[visual.tokens.length - 1];
@@ -1410,7 +1411,8 @@ function feederFromKnit(visual) {
       `knit bed row ${visual.bedRow} last needle ${visual.bed}${last?.phys} is not the travel end ${visual.bed}${extreme}`,
     );
   }
-  return { stop: last.phys, bed: visual.bed, residualRight: toRight, bedRow: visual.bedRow };
+  const stop = extreme + (toRight ? 1 : -1);
+  return { stop, bed: visual.bed, residualRight: toRight, bedRow: visual.bedRow };
 }
 
 /** A one-needle move hits the feeder when its source or landing is on the feeder or the residual-yarn side. */
@@ -1561,7 +1563,7 @@ function expandBodyTransfers(sequence) {
 }
 
 const FEEDER_RULE =
-  "纱嘴停在上一织行的最后一针。上一织行从左织来时，左边已经没有残纱，只挡住停针和它右边；从右织来则挡住停针和它左边。停针取上一行 1/2/11/12 里沿行进方向的最后一针。逆时针前床向右、后床向左，顺时针相反。" +
+  "纱嘴停在上一织行最后一针沿行进方向的下一针。上一织行从左织来时，左边已经没有残纱，只挡住停针和它右边；从右织来则挡住停针和它左边。停针取上一行 1/2/11/12 里沿行进方向的最后一针，再沿同一方向跨过一针。逆时针前床向右、后床向左，顺时针相反。" +
   "离开残留纱的移针：先移没被挡住的线圈，再插一行 16 把纱嘴挪到安全侧、而且不会被剩下的移针碰到的位置，然后移剩下的线圈，再插一行 16 把纱嘴移回停针。若没有可先移的线圈，就先插 16，再移全部线圈，再插 16 移回。往残留纱方向移时也是先插 16，再整行移针，再插 16 移回，这一行不拆开，避免先移的线圈落到还没移的线圈上。纱嘴不挡任何线圈时不插 16，也不拆行。平衡、整床横移和回座同样处理。翻针格子不动。" +
   "主体 16 行沿用起针 block16：13 夹住纱嘴走过的区间，区间里每一格是 16（#51FFDE），包含停针和停靠针。不另加功能行，这些行的 function_rails 仍是空的。16 行是操作行，没有方向。移回之后纱嘴仍停在上一织行的停针，直到下一织行或下一次 16。";
 
@@ -1573,31 +1575,31 @@ function nonzeroCells(row) {
   return parts.join(",");
 }
 
-/** Acceptance site: Decrease course 2, feeder stops at F4, then the front and back leftward racks. */
+/** Acceptance site: Decrease course 2, feeder rests at F5, then the front and back leftward racks. */
 function assertDecreaseFeederSite(doc) {
   const labels = doc.row_labels;
   const at = labels.findIndex((label) => label.startsWith("第3环 前床  F0→F4（床图 row 2 /"));
   if (at !== 38) throw new Error(`Decrease feeder example knit is at ${at}, expected 38`);
   const expectLabels = [
-    "移针  前床左移 6 · F3（床图 row 3 / course 2 X，操作行，无方向）",
-    "纱嘴移动  16 · 停针 F4 移到 F2（床图 row 3 / course 2 X，操作行，无方向）",
-    "移针  前床左移 6 · F4…F11（床图 row 3 / course 2 X，操作行，无方向）",
-    "纱嘴移动  16 · 回到停针 F4（床图 row 3 / course 2 X，操作行，无方向）",
-    "移针  后床左移 8 · B1…B3（床图 row 4 / course 2 X，平衡，操作行，无方向）",
-    "纱嘴移动  16 · 停针 F4 移到 F2（床图 row 4 / course 2 X，操作行，无方向）",
-    "移针  后床左移 8 · B4…B11（床图 row 4 / course 2 X，平衡，操作行，无方向）",
-    "纱嘴移动  16 · 回到停针 F4（床图 row 4 / course 2 X，操作行，无方向）",
+    "移针  前床左移 6 · F3…F4（床图 row 3 / course 2 X，操作行，无方向）",
+    "纱嘴移动  16 · 停针 F5 移到 F3（床图 row 3 / course 2 X，操作行，无方向）",
+    "移针  前床左移 6 · F5…F11（床图 row 3 / course 2 X，操作行，无方向）",
+    "纱嘴移动  16 · 回到停针 F5（床图 row 3 / course 2 X，操作行，无方向）",
+    "移针  后床左移 8 · B1…B4（床图 row 4 / course 2 X，平衡，操作行，无方向）",
+    "纱嘴移动  16 · 停针 F5 移到 F3（床图 row 4 / course 2 X，操作行，无方向）",
+    "移针  后床左移 8 · B5…B11（床图 row 4 / course 2 X，平衡，操作行，无方向）",
+    "纱嘴移动  16 · 回到停针 F5（床图 row 4 / course 2 X，操作行，无方向）",
   ];
   const expectCells = [
     "2=13,3=1,4=1,5=1,6=1,7=1,8=13",
-    "6=6",
-    "4=13,5=16,6=16,7=16,8=13",
-    "7=6,8=6,9=6,10=6,11=6,12=6,13=6,14=6",
-    "4=13,5=16,6=16,7=16,8=13",
-    "4=8,5=8,6=8",
-    "4=13,5=16,6=16,7=16,8=13",
-    "7=8,8=8,9=8,10=8,11=8,12=8,13=8,14=8",
-    "4=13,5=16,6=16,7=16,8=13",
+    "6=6,7=6",
+    "5=13,6=16,7=16,8=16,9=13",
+    "8=6,9=6,10=6,11=6,12=6,13=6,14=6",
+    "5=13,6=16,7=16,8=16,9=13",
+    "4=8,5=8,6=8,7=8",
+    "5=13,6=16,7=16,8=16,9=13",
+    "8=8,9=8,10=8,11=8,12=8,13=8,14=8",
+    "5=13,6=16,7=16,8=16,9=13",
   ];
   for (let index = 0; index < expectLabels.length; index += 1) {
     if (labels[at + 1 + index] !== expectLabels[index]) {
