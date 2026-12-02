@@ -2155,16 +2155,28 @@ function assertExperimentOperationTables() {
     const raw = JSON.parse(readFileSync(join(root, "experiments", dir, "exp-knitcode.json"), "utf8"));
     assert(raw.model === model, `${sheet} model`);
     assert(raw.n_opening_rows === 34 && raw.n_transfer_rows_omitted === 0, `${sheet} opening or omitted transfers`);
-    const wholeBedLabels = raw.row_labels.filter(
-      (label) => String(label).startsWith("移针  ") && (String(label).includes("，整床横移") || String(label).includes("，回座")),
-    ).length;
+    const wholeBedLabels = new Set(
+      raw.row_labels
+        .filter(
+          (label) =>
+            String(label).startsWith("移针  ") &&
+            (String(label).includes("，整床横移") || String(label).includes("，回座")),
+        )
+        .map((label) => String(label).match(/床图 row (\d+)/)?.[1] || label),
+    ).size;
+    const feederRows = raw.n_feeder_rows || 0;
     assert(
       raw.n_rows ===
-        34 + raw.n_knit_rows + raw.n_flip_rows + raw.n_transfer_pairs + (raw.n_ending_rows || 0) &&
+        34 + raw.n_knit_rows + raw.n_flip_rows + raw.n_transfer_segments + feederRows + (raw.n_ending_rows || 0) &&
+        raw.n_transfer_segments === raw.n_transfer_pairs + raw.n_transfer_splits &&
+        feederRows === 2 * (raw.n_transfer_splits + raw.n_transfer_wrapped) &&
+        raw.n_transfer_clear + raw.n_transfer_splits + raw.n_transfer_wrapped === raw.n_transfer_pairs &&
         raw.n_two_row_pairs === 0 &&
         !raw.row_labels.some((label) => String(label).startsWith("移针回翻")) &&
         raw.n_transfer_pairs === raw.n_loop_move_pairs + raw.n_balance_pairs + (raw.n_step_pairs || 0) &&
-        wholeBedLabels <= raw.n_balance_pairs,
+        wholeBedLabels <= raw.n_balance_pairs &&
+        String(raw.rules.feeder_rows || "").includes("16") &&
+        String(raw.rules.transfer_rows).includes("移针段本身不加 13"),
       `${sheet} row equation`,
     );
     assert(
@@ -2274,9 +2286,58 @@ function assertExperimentOperationTables() {
         } else {
           assert(false, `${sheet} bed row ${row.bedRow} is still a two-row rack (${code})`);
         }
+      } else if (row.role === "feeder") {
+        const marks = [];
+        row.cells.forEach((code, index) => {
+          if (code !== 0) marks.push([index, code]);
+        });
+        const left = marks[0];
+        const right = marks[marks.length - 1];
+        assert(
+          row.winding === "none" &&
+            row.bind === false &&
+            row.functionRails == null &&
+            row.label.startsWith("纱嘴移动  16 · ") &&
+            row.label.includes("操作行，无方向") &&
+            left?.[1] === 13 &&
+            right?.[1] === 13 &&
+            marks.length >= 4 &&
+            right[0] - left[0] + 1 === marks.length &&
+            marks.slice(1, -1).every(([, code]) => code === 16),
+          `${sheet} feeder row ${row.index} is not 16 between two 13s`,
+        );
+      } else if (row.role !== "ending" && (row.cells || []).includes(16)) {
+        assert(false, `${sheet} row ${row.index} has code 16 without a feeder role`);
       }
     }
   }
+  const decrease = JSON.parse(
+    readFileSync(join(root, "experiments/official-decrease-readable-row-schedule/exp-knitcode.json"), "utf8"),
+  );
+  const decreaseAt = decrease.row_labels.findIndex((label) => label.startsWith("第3环 前床  F0→F4（床图 row 2 /"));
+  const decreaseCells = (row) => {
+    const parts = [];
+    row.forEach((code, col) => {
+      if (code) parts.push(`${col}=${code}`);
+    });
+    return parts.join(",");
+  };
+  assert(
+    decreaseAt === 38 &&
+      decrease.row_labels[39] === "移针  前床左移 6 · F3（床图 row 3 / course 2 X，操作行，无方向）" &&
+      decrease.row_labels[40] === "纱嘴移动  16 · 停针 F4 移到 F2（床图 row 3 / course 2 X，操作行，无方向）" &&
+      decrease.row_labels[41] === "移针  前床左移 6 · F4…F11（床图 row 3 / course 2 X，操作行，无方向）" &&
+      decrease.row_labels[42] === "纱嘴移动  16 · 回到停针 F4（床图 row 3 / course 2 X，操作行，无方向）" &&
+      decreaseCells(decrease.matrix[38]) === "2=13,3=1,4=1,5=1,6=1,7=1,8=13" &&
+      decreaseCells(decrease.matrix[39]) === "6=6" &&
+      decreaseCells(decrease.matrix[40]) === "4=13,5=16,6=16,7=16,8=13" &&
+      decreaseCells(decrease.matrix[41]) === "7=6,8=6,9=6,10=6,11=6,12=6,13=6,14=6" &&
+      decreaseCells(decrease.matrix[42]) === "4=13,5=16,6=16,7=16,8=13" &&
+      decrease.row_role[40] === "feeder" &&
+      decrease.row_winding[40] === "none" &&
+      decrease.function_rails[40] == null,
+    "Decrease course 2 moves F3 before the feeder, then F4…F11, and returns the feeder to F4",
+  );
   const unlabeledBalance = [
     ["official-fat-readable-row-schedule", 19, 8, "后床左移", 11, 10],
     ["official-fat-readable-row-schedule", 26, 8, "后床左移", 12, 11],
