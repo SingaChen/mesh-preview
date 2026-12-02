@@ -95,9 +95,36 @@ const OFFICIAL_KNIT_MODELS = new Set([
   "Dense Fat Cylinder",
 ]);
 
-/** Official Bunny draws true flips, loop-move transfers, and balance rows as the same two-row transfer. */
+/** Legacy tables still draw shaping 移针 as a shift row plus a return transfer. */
 export const BUNNY_FLIP_NOTE =
   "翻针已画：前床翻后床 20，后床翻前床 30。移针已画成两行：前床左移 21、前床右移 24、后床左移 31、后床右移 34，下一行是顺着移针方向错一针的回翻（前床移针后为 30，后床移针后为 20）。平衡、整床横移和回座用同样的两行。操作行无方向，不加 13。没有另写结尾。";
+
+/** Live tables draw shaping 移针 as one row. Balance stays the two-row form. */
+export const SINGLE_ROW_RACK_NOTE =
+  "翻针已画：前床翻后床 20，后床翻前床 30。移针已画成一行：前床左移 6、前床右移 7、后床左移 8、后床右移 9，不再另画回翻。平衡、整床横移和回座仍是两行：前床左移 21、前床右移 24、后床左移 31、后床右移 34，下一行是顺着方向错一针的回翻（前床之后为 30，后床之后为 20）。操作行无方向，不加 13。没有另写结尾。";
+
+const RACK_CODE_NAMES = {
+  6: "6 前床左移",
+  7: "7 前床右移",
+  8: "8 后床左移",
+  9: "9 后床右移",
+};
+
+function isBalanceTransferLabel(label) {
+  return label.includes("，平衡") || label.includes("，整床横移") || label.includes("，回座");
+}
+
+/** A shaping 移针 row, not a balance / whole-bed rack / reseat row. */
+function isShapingRackRow(row) {
+  const label = String(row?.label || "");
+  return label.startsWith("移针  ") && !isBalanceTransferLabel(label);
+}
+
+function shapingRackIsSingleRow(knit) {
+  return (knit?.rows || []).some(
+    (row) => isShapingRackRow(row) && (row.cells || []).some((code) => code === 6 || code === 7 || code === 8 || code === 9),
+  );
+}
 
 /** Standrad opening sits under the body. Rails on those rows are a template copy. */
 export const KNIT_OPENING_NOTE =
@@ -120,7 +147,8 @@ export function knitCodeCaption(knit) {
     caption = `${BED_CLAUSE}；空位为 0。列是物理针 ${span}。`;
   }
   if (OFFICIAL_KNIT_MODELS.has(knit?.model) || String(knit?.model || "").includes("实验")) {
-    caption += BUNNY_FLIP_NOTE;
+    const liveSchedule = String(knit?.model || "").includes("实验") || shapingRackIsSingleRow(knit);
+    caption += liveSchedule ? SINGLE_ROW_RACK_NOTE : BUNNY_FLIP_NOTE;
   }
   if (hasCopiedOpening(knit)) caption += KNIT_OPENING_NOTE;
   if (hasEnding(knit)) caption += KNIT_ENDING_NOTE;
@@ -138,8 +166,19 @@ function codesPresent(knit) {
 /** Legend for the codes this table actually uses. Dense has no empty B0. */
 export function knitCodeLegend(knit) {
   const found = codesPresent(knit);
+  const rack = new Set();
+  for (const row of knit?.rows || []) {
+    if (!isShapingRackRow(row)) continue;
+    for (const code of row.cells || []) {
+      if (code === 6 || code === 7 || code === 8 || code === 9) rack.add(code);
+    }
+  }
   const items = [];
-  for (const code of [1, 11, 2, 12, 20, 21, 24, 30, 31, 34]) {
+  for (const code of [1, 11, 2, 12, 6, 7, 8, 9, 20, 21, 24, 30, 31, 34]) {
+    if (code >= 6 && code <= 9) {
+      if (rack.has(code)) items.push({ code, name: RACK_CODE_NAMES[code] });
+      continue;
+    }
     if (found.has(code)) items.push({ code, name: CODE_NAMES[code] });
   }
   if (!found.has(0)) return items;
@@ -746,7 +785,7 @@ export function describeKnitCell(knit, rowIndex, needleIndex) {
   const code = row.cells[needleIndex];
   const column = knit.columns?.[needleIndex];
   const needle = column ? column.needle : knit.needles?.[needleIndex];
-  const named = CODE_NAMES[code];
+  const named = (isShapingRackRow(row) && RACK_CODE_NAMES[code]) || CODE_NAMES[code];
   const value = code === 0 ? "0 空针" : named || String(code);
   if (!Number.isInteger(needle)) {
     const place = column?.kind === "frame" ? "边框" : "空位";
@@ -826,10 +865,11 @@ const RAIL_BLANK = { text: "", fill: null };
  * Only the cells named below change; every other indicator stays empty.
  * L1 and R1 share the row direction: 向右 is 6, 向左 is 7, no direction is 1.
  * L13 follows the bed on knit rows. A true flip (winding none, with a 20 or 30,
- * and not a transfer companion) writes a visible 0 in the L13 indicator and in
- * the R3 indicator. A transfer pair writes 81 on both rows when the loops move
- * on the front bed, and 82 when they move on the back bed. R3 is 6 only while
- * a knit row has knitting. R5 is 1 only when the row has no knitting.
+ * and not a transfer row) writes a visible 0 in the L13 indicator and in
+ * the R3 indicator. A shaping 移针 row, and both rows of a balance pair, write
+ * 81 when the loops move on the front bed and 82 when they move on the back
+ * bed. R3 is 6 only while a knit row has knitting. R5 is 1 only when the row
+ * has no knitting.
  */
 function isFlipOperationRow(row) {
   if (row?.role === "transfer-front" || row?.role === "transfer-back") return false;
