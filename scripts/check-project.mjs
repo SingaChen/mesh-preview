@@ -2151,7 +2151,8 @@ function assertExperimentOperationTables() {
     assert(raw.model === model, `${sheet} model`);
     assert(raw.n_opening_rows === 34 && raw.n_transfer_rows_omitted === 0, `${sheet} opening or omitted transfers`);
     assert(
-      raw.n_rows === 34 + raw.n_knit_rows + raw.n_flip_rows + raw.n_transfer_pairs * 2 &&
+      raw.n_rows ===
+        34 + raw.n_knit_rows + raw.n_flip_rows + raw.n_transfer_pairs * 2 + (raw.n_ending_rows || 0) &&
         raw.n_transfer_pairs === raw.n_loop_move_pairs + raw.n_balance_pairs,
       `${sheet} row equation`,
     );
@@ -2168,6 +2169,29 @@ function assertExperimentOperationTables() {
     assert(dat?.filename === `${sheet}.dat` && existsSync(join(root, "public", dat.path)), `${sheet} dat download`);
     if (hasOps) assert(raw.n_flip_rows + raw.n_transfer_pairs > 0, `${sheet} drew no bed operations`);
     else assert(raw.n_flip_rows === 0 && raw.n_transfer_pairs === 0, `${sheet} drew operations the bed does not have`);
+    if (dir === "official-bunny-readable-row-schedule") {
+      assert(
+        raw.n_ending_rows === 209 &&
+          raw.n_ending_part1 === 96 &&
+          raw.n_ending_part2 === 113 &&
+          raw.ending?.bottom_first === true &&
+          raw.ending?.part1_loops === 9 &&
+          raw.ending?.part2_loops === 8 &&
+          raw.ending?.native_width === 12 &&
+          raw.ending?.target_width === 19 &&
+          raw.row_labels[271].includes("B3→B0") &&
+          raw.row_winding[271] === "ccw" &&
+          raw.row_labels[272].startsWith("收尾 part1 引入") &&
+          raw.row_winding[272] === "ccw" &&
+          raw.row_bind[272] === false &&
+          raw.function_rails[272] != null &&
+          raw.function_rails.slice(34, 272).every((rails) => rails == null) &&
+          raw.row_labels.filter((label) => String(label).startsWith("收尾 part2")).length === 113,
+        "Bunny bind-off follows the back-bed-left finish and leaves the body rails alone",
+      );
+    } else {
+      assert(raw.n_ending_rows == null, `${sheet} does not grow a Bunny ending`);
+    }
     for (let index = 34; index < knit.rows.length; index += 1) {
       const row = knit.rows[index];
       const next = knit.rows[index + 1];
