@@ -349,6 +349,7 @@ let mapMode = "readable";
 let knitScale = 1;
 let knitPinGeneration = 0;
 let knitPan = null;
+let knitPinch = null;
 let knitSwallowClick = false;
 let knitRenderKey = null;
 let knitDir = null;
@@ -2333,6 +2334,41 @@ function highlightKnitCodeForPick(prefer) {
   });
 }
 
+function zoomKnitAroundCenter(factor) {
+  const scroller = knitScroll;
+  if (!scroller) return;
+  const rect = scroller.getBoundingClientRect();
+  const headBottom = scroller.querySelector("thead")?.getBoundingClientRect().bottom ?? rect.top;
+  const descRight = scroller.querySelector(".desc")?.getBoundingClientRect().right ?? rect.left;
+  const x = Math.min(rect.right - 4, Math.max(rect.left + 4, descRight + 8));
+  const y = Math.min(rect.bottom - 4, Math.max(rect.top + 4, headBottom + 8));
+  zoomKnitToward(knitScale * factor, x, y, document.elementFromPoint(x, y));
+}
+
+function onKnitTouchMove(ev) {
+  if (!knitScroll || ev.touches.length < 2) {
+    knitPinch = null;
+    return;
+  }
+  ev.preventDefault();
+  const a = ev.touches[0];
+  const b = ev.touches[1];
+  const dist = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+  const x = (a.clientX + b.clientX) / 2;
+  const y = (a.clientY + b.clientY) / 2;
+  if (!knitPinch) {
+    knitPinch = { dist, scale: knitScale };
+    return;
+  }
+  knitSwallowClick = true;
+  const next = knitPinch.scale * (dist / Math.max(1, knitPinch.dist));
+  zoomKnitToward(next, x, y, document.elementFromPoint(x, y));
+}
+
+function onKnitTouchEnd() {
+  knitPinch = null;
+}
+
 function syncKnitScaleLabel() {
   const knit = scene?.knitCode;
   if (!mapMeta || mapMode !== "knit" || !knit?.rows?.length) return;
@@ -2471,7 +2507,9 @@ function paintMapChrome() {
   mapPane?.classList.toggle("show-knit-code", showingKnit);
   if (knitCodeEl) knitCodeEl.hidden = !showingKnit;
   if (!showingKnit) hideKnitTravel();
-  for (const btn of [mapZoomIn, mapZoomOut, mapFitBtn, mapPhysBtn]) {
+  if (mapZoomIn) mapZoomIn.disabled = false;
+  if (mapZoomOut) mapZoomOut.disabled = false;
+  for (const btn of [mapFitBtn, mapPhysBtn]) {
     if (btn) btn.disabled = showingKnit;
   }
   if (mapHeading) {
@@ -2632,9 +2670,17 @@ fitBtn.addEventListener("click", () => {
 });
 
 mapZoomIn?.addEventListener("click", () => {
+  if (mapMode === "knit" && scene?.knitCode?.rows?.length) {
+    zoomKnitAroundCenter(1.2);
+    return;
+  }
   mapView?.zoomBy(1.2, (mapView._cssW || 1) / 2, (mapView._cssH || 1) / 2);
 });
 mapZoomOut?.addEventListener("click", () => {
+  if (mapMode === "knit" && scene?.knitCode?.rows?.length) {
+    zoomKnitAroundCenter(1 / 1.2);
+    return;
+  }
   mapView?.zoomBy(1 / 1.2, (mapView._cssW || 1) / 2, (mapView._cssH || 1) / 2);
 });
 mapFitBtn?.addEventListener("click", () => {
@@ -2650,6 +2696,9 @@ knitScroll?.addEventListener(
   { passive: true },
 );
 knitScroll?.addEventListener("wheel", onKnitWheel, { passive: false });
+knitScroll?.addEventListener("touchmove", onKnitTouchMove, { passive: false });
+knitScroll?.addEventListener("touchend", onKnitTouchEnd);
+knitScroll?.addEventListener("touchcancel", onKnitTouchEnd);
 knitScroll?.addEventListener("pointerdown", onKnitPointerDown);
 knitScroll?.addEventListener("pointermove", onKnitPointerMove);
 knitScroll?.addEventListener("pointerup", onKnitPointerEnd);
