@@ -2155,16 +2155,27 @@ function assertExperimentOperationTables() {
     const raw = JSON.parse(readFileSync(join(root, "experiments", dir, "exp-knitcode.json"), "utf8"));
     assert(raw.model === model, `${sheet} model`);
     assert(raw.n_opening_rows === 34 && raw.n_transfer_rows_omitted === 0, `${sheet} opening or omitted transfers`);
+    const twoRowLabels = raw.row_labels.filter(
+      (label) => String(label).startsWith("移针  ") && (String(label).includes("，整床横移") || String(label).includes("，回座")),
+    ).length;
     assert(
       raw.n_rows ===
         34 +
           raw.n_knit_rows +
           raw.n_flip_rows +
-          raw.n_loop_move_pairs +
-          (raw.n_balance_pairs + (raw.n_step_pairs || 0)) * 2 +
+          raw.n_transfer_pairs +
+          twoRowLabels +
           (raw.n_ending_rows || 0) &&
+        raw.n_two_row_pairs === twoRowLabels &&
         raw.n_transfer_pairs === raw.n_loop_move_pairs + raw.n_balance_pairs + (raw.n_step_pairs || 0),
       `${sheet} row equation`,
+    );
+    assert(
+      String(raw.rules.transfer_rows).includes("平衡用同样的一行") &&
+        String(raw.rules.transfer_rows).includes("整床横移和回座仍是两行") &&
+        !String(raw.rules.transfer_rows).includes("平衡、整床横移和回座仍是两行") &&
+        !String(raw.rules.transfer_rows).includes("也保持这两行"),
+      `${sheet} rules draw balance as one row and keep whole-bed rack and reseat as two`,
     );
     assert(!raw.row_labels.some((label) => String(label).includes("花色")), `${sheet} invented an ending`);
     assert(
@@ -2215,13 +2226,13 @@ function assertExperimentOperationTables() {
           raw.ending?.part2_loops === 8 &&
           raw.ending?.native_width === 12 &&
           raw.ending?.target_width === 19 &&
-          raw.row_labels[238].includes("B3→B0") &&
-          raw.row_winding[238] === "ccw" &&
-          raw.row_labels[239].startsWith("收尾 part1 引入") &&
-          raw.row_winding[239] === "ccw" &&
-          raw.row_bind[239] === false &&
-          raw.function_rails[239] != null &&
-          raw.function_rails.slice(34, 239).every((rails) => rails == null) &&
+          raw.row_labels[raw.n_rows - raw.n_ending_rows - 1].includes("B3→B0") &&
+          raw.row_winding[raw.n_rows - raw.n_ending_rows - 1] === "ccw" &&
+          raw.row_labels[raw.n_rows - raw.n_ending_rows].startsWith("收尾 part1 引入") &&
+          raw.row_winding[raw.n_rows - raw.n_ending_rows] === "ccw" &&
+          raw.row_bind[raw.n_rows - raw.n_ending_rows] === false &&
+          raw.function_rails[raw.n_rows - raw.n_ending_rows] != null &&
+          raw.function_rails.slice(34, raw.n_rows - raw.n_ending_rows).every((rails) => rails == null) &&
           raw.row_labels.filter((label) => String(label).startsWith("收尾 part2")).length === 117,
         "Bunny bind-off follows the back-bed-left finish and leaves the body rails alone",
       );
@@ -2252,26 +2263,26 @@ function assertExperimentOperationTables() {
         assert(knitFunctionValue(mark("R", 1, "number"), row).text === "1", `${sheet} transfer R1`);
         assert(knitFunctionValue(mark("R", 3, "mark"), row).text === "0", `${sheet} transfer R3`);
         assert(knitFunctionValue(mark("R", 5, "mark"), row).text === "1", `${sheet} transfer R5`);
-        const balanceLabel = row.label.includes("，平衡") || row.label.includes("，整床横移") || row.label.includes("，回座");
+        const twoRowLabel = row.label.includes("，整床横移") || row.label.includes("，回座");
         if (code === 6 || code === 7 || code === 8 || code === 9) {
           const front = code === 6 || code === 7;
           const left = code === 6 || code === 8;
           assert(
-            !balanceLabel &&
+            !twoRowLabel &&
               row.label.startsWith("移针  ") &&
               row.label.includes(left ? "左移" : "右移") &&
               (front ? row.role === "transfer-front" : row.role === "transfer-back") &&
               !(next && next.bedRow === row.bedRow && String(next.label).startsWith("移针回翻")),
-            `${sheet} shaping rack bed row ${row.bedRow} is one ${code} and keeps the shift-row rails`,
+            `${sheet} rack bed row ${row.bedRow} is one ${code} and keeps the shift-row rails`,
           );
         } else {
           const companion = next && next.bedRow === row.bedRow && next.role === row.role;
-          const companionBalance = Boolean(
-            next && (next.label.includes("，平衡") || next.label.includes("，整床横移") || next.label.includes("，回座")),
+          const companionTwoRow = Boolean(
+            next && (next.label.includes("，整床横移") || next.label.includes("，回座")),
           );
           assert(
-            companion && balanceLabel === companionBalance,
-            `${sheet} kept two-row bed row ${row.bedRow} is not a shift plus its return transfer`,
+            companion && twoRowLabel && companionTwoRow && !row.label.includes("，平衡") && !next.label.includes("，平衡"),
+            `${sheet} kept two-row bed row ${row.bedRow} is not a whole-bed rack or reseat plus its return`,
           );
           assert(knitFunctionValue(mark("L", 13, "mark"), next).text === l13, `${sheet} companion L13`);
           const delta = code === 21 || code === 31 ? -1 : 1;
@@ -2289,12 +2300,36 @@ function assertExperimentOperationTables() {
               sources.length === landed.length &&
               landed.every((col, at) => col === sources[at] + delta) &&
               next.cells.every((value) => value === 0 || value === want),
-            `${sheet} balance bed row ${row.bedRow} is not one needle then the companion`,
+            `${sheet} whole-bed rack or reseat bed row ${row.bedRow} is not one needle then the companion`,
           );
           index += 1;
         }
       }
     }
+  }
+  const unlabeledBalance = [
+    ["official-fat-readable-row-schedule", 19, 8, "后床左移", 11, 10],
+    ["official-fat-readable-row-schedule", 26, 8, "后床左移", 12, 11],
+    ["official-dense-increase-readable-row-schedule", 26, 8, "后床左移", 19, 18],
+    ["official-dense-decrease-readable-row-schedule", 92, 6, "前床左移", 17, 16],
+  ];
+  for (const [dir, bedRow, code, name, from, to] of unlabeledBalance) {
+    const raw = JSON.parse(readFileSync(join(root, "experiments", dir, "exp-knitcode.json"), "utf8"));
+    const knit = parseKnitCode(raw);
+    const rows = knit.rows.filter((row) => row.bedRow === bedRow);
+    const row = rows[0];
+    const at = (needle) => row.cells[knit.columns.find((col) => col.needle === needle).needleIndex];
+    assert(
+      rows.length === 1 &&
+        row.label.startsWith(`移针  ${name} ${code}`) &&
+        !row.label.includes("，平衡") &&
+        !row.label.includes("，整床横移") &&
+        !row.label.includes("，回座") &&
+        at(from) === code &&
+        at(to) === 0 &&
+        row.role === (code === 6 ? "transfer-front" : "transfer-back"),
+      `${dir} bed row ${bedRow} keeps the unlabeled balance step as one ${code}`,
+    );
   }
   assert(
     createHash("sha256").update(readFileSync(join(cylDir, "faces_ring0_knitcode.json"))).digest("hex") ===
