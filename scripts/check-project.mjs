@@ -898,7 +898,12 @@ if (!facesOut.stitchMapBindFile) throw new Error("expected stitch_map_bind.json"
       cssText.includes("--knit-hair:") &&
       cssText.includes("--knit-idx: calc(40px * var(--knit-fit))") &&
       cssText.includes("font-size: calc(13px * var(--knit-fit))") &&
-      cssText.includes("left: var(--knit-idx)"),
+      cssText.includes("left: var(--knit-idx)") &&
+      cssText.includes("@media (max-width: 719px)") &&
+      cssText.includes("--knit-fit: var(--knit-scale)") &&
+      cssText.includes("max-width: calc(100vw - var(--knit-idx) - 128px)") &&
+      mainText.includes("onKnitTouchMove") &&
+      mainText.includes("zoomKnitAroundCenter"),
     "knitting-code wheel zoom stays between 0.05× and 3× and anchors on the cursor",
   );
 }

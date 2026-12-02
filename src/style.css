@@ -424,7 +424,9 @@ input {
   --knit-scale: 1;
   /* Gutter width and label type stay 1× while zooming in, and follow the
      cells while zooming out. Layout borders cannot be thinner than 1 device
-     pixel, so below 1× the grid is a hairline shadow instead of a border. */
+     pixel, so below 1× the grid is a hairline shadow instead of a border.
+     A narrow viewport overrides --knit-fit below so the frozen gutter
+     follows the stitches while zooming in too. */
   --knit-fit: min(1, var(--knit-scale));
   --knit-line: calc(1px * var(--knit-fit));
   --knit-border: calc(1px * clamp(0, (var(--knit-fit) - 0.999) * 1000, 1));
@@ -436,6 +438,9 @@ input {
   overflow: auto;
   padding: 0 12px 12px;
   overscroll-behavior: contain;
+  /* One finger pans the table. Pinch is handled in script so the gutter
+     and the header scale with the cells instead of the page. */
+  touch-action: pan-x pan-y;
 }
 
 .knit-scroll.is-panning,
@@ -549,6 +554,34 @@ input {
   text-align: left;
   padding: calc(4px * var(--knit-fit)) calc(10px * var(--knit-fit));
   white-space: pre;
+}
+
+/* The phone pane is narrower than a row label. The 1× gutter cap that keeps
+   a desktop zoom-in from covering stitches freezes that label on top of the
+   grid, and the legend leaves the sticky header taller than the scrollport.
+   Follow the stitch scale — the same idea as --knit-row — and keep two
+   stitches inside the scrollport. */
+@media (max-width: 719px) {
+  .knit-head {
+    max-height: min(34%, 168px);
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .knit-scroll {
+    --knit-fit: var(--knit-scale);
+  }
+
+  .knit-grid .desc {
+    /* Preferred width tracks the stitch scale. The cap does not: a long
+       label stays wider than the phone even while zoomed out, and a
+       scale-sized cap would grow back over the stitches. */
+    width: calc(180px * var(--knit-scale));
+    min-width: 0;
+    max-width: calc(100vw - var(--knit-idx) - 128px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }
 
 .knit-grid thead .desc {
