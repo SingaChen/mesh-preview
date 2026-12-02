@@ -306,9 +306,14 @@ input {
   min-width: var(--touch);
 }
 
-.map-zoom #map-phys {
+.map-zoom #map-phys,
+.map-zoom #knit-guide {
   padding: 0 10px;
   font-size: 12px;
+}
+
+.map-zoom .fit[hidden] {
+  display: none;
 }
 
 .map-zoom .fit[aria-pressed="true"] {
@@ -586,6 +591,47 @@ input {
 
 .knit-grid thead .desc {
   padding: 0 calc(10px * var(--knit-fit));
+}
+
+/* One toggle hides the frozen row gutter and the function-description chrome.
+   The selection line and the stitch grid, including its needle header, stay. */
+.knit-code.guide-hidden .knit-title-row,
+.knit-code.guide-hidden #knit-note,
+.knit-code.guide-hidden #knit-rail-note,
+.knit-code.guide-hidden #knit-legend {
+  display: none;
+}
+
+.knit-code.guide-hidden .knit-head {
+  max-height: none;
+  overflow: visible;
+  padding: 4px 12px 2px;
+}
+
+.knit-code.guide-hidden .knit-detail {
+  margin: 0;
+}
+
+.knit-code.guide-hidden .knit-grid .idx,
+.knit-code.guide-hidden .knit-grid .desc {
+  display: none;
+}
+
+.knit-code.guide-hidden .knit-grid tr > .desc + td {
+  border-left-width: var(--knit-border);
+  box-shadow:
+    inset var(--knit-hair) 0 0 var(--grid-ink),
+    inset calc(-1 * var(--knit-hair)) 0 0 var(--grid-ink),
+    inset 0 calc(-1 * var(--knit-hair)) 0 var(--grid-ink);
+}
+
+.knit-code.guide-hidden .knit-grid thead tr > .desc + th {
+  border-left-width: var(--knit-border);
+  box-shadow:
+    inset var(--knit-hair) 0 0 var(--grid-ink),
+    inset calc(-1 * var(--knit-hair)) 0 0 var(--grid-ink),
+    inset 0 var(--knit-hair) 0 var(--grid-ink),
+    inset 0 calc(-1 * var(--knit-hair)) 0 var(--grid-ink);
 }
 
 .knit-grid .knit-cell,

@@ -316,6 +316,7 @@ const pane3dBtn = document.querySelector("#pane-3d");
 const paneMapBtn = document.querySelector("#pane-map");
 const mapZoomIn = document.querySelector("#map-zoom-in");
 const mapZoomOut = document.querySelector("#map-zoom-out");
+const knitGuideBtn = document.querySelector("#knit-guide");
 const mapFitBtn = document.querySelector("#map-fit");
 const mapPhysBtn = document.querySelector("#map-phys");
 const mapHeading = document.querySelector("#map-heading");
@@ -347,6 +348,7 @@ let showPhysNeedle = false;
 let physPickKeys = null;
 let mapMode = "readable";
 let knitScale = 1;
+let knitGuideVisible = true;
 let knitPinGeneration = 0;
 let knitPan = null;
 let knitPinch = null;
@@ -2303,14 +2305,13 @@ function scrollKnitCellIntoView(button) {
     if (scRect.height < 1 || elRect.height < 1) return;
     const head = scroller.querySelector("thead");
     const headBottom = head ? head.getBoundingClientRect().bottom : scRect.top;
-    const desc = button.closest("tr")?.querySelector(".desc");
-    const descRight = desc ? desc.getBoundingClientRect().right : scRect.left;
+    const stitchLeft = knitStitchLeft(scroller);
     let dx = 0;
     let dy = 0;
     const margin = 6;
     if (elRect.top < headBottom + margin) dy -= headBottom + margin - elRect.top;
     if (elRect.bottom > scRect.bottom - margin) dy += elRect.bottom - (scRect.bottom - margin);
-    if (elRect.left < descRight + margin) dx -= descRight + margin - elRect.left;
+    if (elRect.left < stitchLeft + margin) dx -= stitchLeft + margin - elRect.left;
     if (elRect.right > scRect.right - margin) dx += elRect.right - (scRect.right - margin);
     if (dx === 0 && dy === 0) return;
     scroller.scrollTop += dy;
@@ -2334,13 +2335,36 @@ function highlightKnitCodeForPick(prefer) {
   });
 }
 
+function knitStitchLeft(scroller) {
+  const rect = scroller.getBoundingClientRect();
+  if (!knitGuideVisible) return rect.left;
+  const desc = scroller.querySelector("tbody td.desc");
+  if (!desc || desc.getClientRects().length === 0) return rect.left;
+  return desc.getBoundingClientRect().right;
+}
+
+function applyKnitGuide() {
+  knitCodeEl?.classList.toggle("guide-hidden", !knitGuideVisible);
+  if (!knitGuideBtn) return;
+  const showingKnit = mapMode === "knit" && Boolean(scene?.knitCode?.rows?.length);
+  knitGuideBtn.hidden = !showingKnit;
+  pressed(knitGuideBtn, knitGuideVisible);
+  knitGuideBtn.title = knitGuideVisible ? "隐藏左栏和上方功能说明" : "显示左栏和上方功能说明";
+}
+
+function setKnitGuideVisible(visible) {
+  knitGuideVisible = visible;
+  applyKnitGuide();
+  if (knitTravelAnchor?.isConnected) placeKnitTravel(knitTravelAnchor);
+}
+
 function zoomKnitAroundCenter(factor) {
   const scroller = knitScroll;
   if (!scroller) return;
   const rect = scroller.getBoundingClientRect();
   const headBottom = scroller.querySelector("thead")?.getBoundingClientRect().bottom ?? rect.top;
-  const descRight = scroller.querySelector(".desc")?.getBoundingClientRect().right ?? rect.left;
-  const x = Math.min(rect.right - 4, Math.max(rect.left + 4, descRight + 8));
+  const stitchLeft = knitStitchLeft(scroller);
+  const x = Math.min(rect.right - 4, Math.max(rect.left + 4, stitchLeft + 8));
   const y = Math.min(rect.bottom - 4, Math.max(rect.top + 4, headBottom + 8));
   zoomKnitToward(knitScale * factor, x, y, document.elementFromPoint(x, y));
 }
@@ -2483,9 +2507,8 @@ function pinKnitCodeScroll() {
     const pattern =
       knitScroll.querySelector('tbody td.pattern[data-needle="0"]') ||
       knitScroll.querySelector("tbody td.pattern");
-    const desc = knitScroll.querySelector("tbody td.desc");
-    if (!pattern || !desc) return;
-    const delta = pattern.getBoundingClientRect().left - desc.getBoundingClientRect().right;
+    if (!pattern) return;
+    const delta = pattern.getBoundingClientRect().left - knitStitchLeft(knitScroll);
     if (Math.abs(delta) > 1) knitScroll.scrollLeft += delta;
   };
   pin();
@@ -2526,6 +2549,7 @@ function paintMapChrome() {
     }
   }
   syncKnitDatButton();
+  applyKnitGuide();
   if (showingKnit) {
     if (knitRenderKey !== knit) renderKnitCode(knit);
     const first = knit.needles[0];
@@ -2682,6 +2706,9 @@ mapZoomOut?.addEventListener("click", () => {
     return;
   }
   mapView?.zoomBy(1 / 1.2, (mapView._cssW || 1) / 2, (mapView._cssH || 1) / 2);
+});
+knitGuideBtn?.addEventListener("click", () => {
+  setKnitGuideVisible(!knitGuideVisible);
 });
 mapFitBtn?.addEventListener("click", () => {
   mapView?.resize();

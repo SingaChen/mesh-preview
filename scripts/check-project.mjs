@@ -4377,6 +4377,22 @@ assert(
   "gaps stay gray and function number colors are not a fixed knit-code 0 fill",
 );
 assert(css.includes("#map-phys") && css.includes('.map-zoom .fit[aria-pressed="true"]'), "physical-needle toggle has a pressed state");
+assert(
+  html.includes('id="knit-guide"') &&
+    html.includes("说明") &&
+    /id="knit-guide"[^>]*hidden/.test(html) &&
+    /id="knit-guide"[^>]*aria-pressed="true"/.test(html) &&
+    mainSrc.includes("setKnitGuideVisible") &&
+    mainSrc.includes("knitGuideVisible = true") &&
+    mainSrc.includes("guide-hidden") &&
+    css.includes(".knit-code.guide-hidden .knit-head") &&
+    css.includes(".knit-code.guide-hidden #knit-legend") &&
+    css.includes(".knit-code.guide-hidden .knit-grid .idx") &&
+    css.includes(".knit-code.guide-hidden .knit-grid .desc") &&
+    css.includes("--knit-fit: min(1, var(--knit-scale))") &&
+    css.includes("--knit-fit: var(--knit-scale)"),
+  "knitting code can hide the left gutter and the function notes together, and the phone zoom scale stays",
+);
 
 assert(aspectFromSize(800, 400) === 2, "wide stage is aspect 2, not the constructor default 1");
 assert(aspectFromSize(390, 844) === 390 / 844, "phone portrait uses true canvas aspect");
