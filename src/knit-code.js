@@ -99,9 +99,9 @@ const OFFICIAL_KNIT_MODELS = new Set([
 export const BUNNY_FLIP_NOTE =
   "翻针已画：前床翻后床 20，后床翻前床 30。移针已画成两行：前床左移 21、前床右移 24、后床左移 31、后床右移 34，下一行是顺着移针方向错一针的回翻（前床移针后为 30，后床移针后为 20）。平衡、整床横移和回座用同样的两行。操作行无方向，不加 13。没有另写结尾。";
 
-/** Live tables draw shaping 移针 as one row. Balance stays the two-row form. */
+/** Live tables draw shaping 移针, balance, whole-bed rack, and reseat as one row. */
 export const SINGLE_ROW_RACK_NOTE =
-  "翻针已画：前床翻后床 20，后床翻前床 30。移针已画成一行：前床左移 6、前床右移 7、后床左移 8、后床右移 9，不再另画回翻。平衡、整床横移和回座仍是两行：前床左移 21、前床右移 24、后床左移 31、后床右移 34，下一行是顺着方向错一针的回翻（前床之后为 30，后床之后为 20）。操作行无方向，不加 13。没有另写结尾。";
+  "翻针已画：前床翻后床 20，后床翻前床 30。移针已画成一行：前床左移 6、前床右移 7、后床左移 8、后床右移 9，不再另画回翻。平衡、整床横移和回座用同样的一行。操作行无方向，不加 13。没有另写结尾。";
 
 const RACK_CODE_NAMES = {
   6: "6 前床左移",
@@ -866,10 +866,9 @@ const RAIL_BLANK = { text: "", fill: null };
  * L1 and R1 share the row direction: 向右 is 6, 向左 is 7, no direction is 1.
  * L13 follows the bed on knit rows. A true flip (winding none, with a 20 or 30,
  * and not a transfer row) writes a visible 0 in the L13 indicator and in
- * the R3 indicator. A shaping 移针 row, and both rows of a balance pair, write
- * 81 when the loops move on the front bed and 82 when they move on the back
- * bed. R3 is 6 only while a knit row has knitting. R5 is 1 only when the row
- * has no knitting.
+ * the R3 indicator. A transfer row writes 81 when the loops move on the front
+ * bed and 82 when they move on the back bed. R3 is 6 only while a knit row has
+ * knitting. R5 is 1 only when the row has no knitting.
  */
 function isFlipOperationRow(row) {
   if (row?.role === "transfer-front" || row?.role === "transfer-back") return false;

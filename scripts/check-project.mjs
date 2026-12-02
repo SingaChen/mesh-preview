@@ -2155,27 +2155,23 @@ function assertExperimentOperationTables() {
     const raw = JSON.parse(readFileSync(join(root, "experiments", dir, "exp-knitcode.json"), "utf8"));
     assert(raw.model === model, `${sheet} model`);
     assert(raw.n_opening_rows === 34 && raw.n_transfer_rows_omitted === 0, `${sheet} opening or omitted transfers`);
-    const twoRowLabels = raw.row_labels.filter(
+    const wholeBedLabels = raw.row_labels.filter(
       (label) => String(label).startsWith("移针  ") && (String(label).includes("，整床横移") || String(label).includes("，回座")),
     ).length;
     assert(
       raw.n_rows ===
-        34 +
-          raw.n_knit_rows +
-          raw.n_flip_rows +
-          raw.n_transfer_pairs +
-          twoRowLabels +
-          (raw.n_ending_rows || 0) &&
-        raw.n_two_row_pairs === twoRowLabels &&
-        raw.n_transfer_pairs === raw.n_loop_move_pairs + raw.n_balance_pairs + (raw.n_step_pairs || 0),
+        34 + raw.n_knit_rows + raw.n_flip_rows + raw.n_transfer_pairs + (raw.n_ending_rows || 0) &&
+        raw.n_two_row_pairs === 0 &&
+        !raw.row_labels.some((label) => String(label).startsWith("移针回翻")) &&
+        raw.n_transfer_pairs === raw.n_loop_move_pairs + raw.n_balance_pairs + (raw.n_step_pairs || 0) &&
+        wholeBedLabels <= raw.n_balance_pairs,
       `${sheet} row equation`,
     );
     assert(
-      String(raw.rules.transfer_rows).includes("平衡用同样的一行") &&
-        String(raw.rules.transfer_rows).includes("整床横移和回座仍是两行") &&
-        !String(raw.rules.transfer_rows).includes("平衡、整床横移和回座仍是两行") &&
+      String(raw.rules.transfer_rows).includes("平衡、整床横移和回座用同样的一行") &&
+        !String(raw.rules.transfer_rows).includes("仍是两行") &&
         !String(raw.rules.transfer_rows).includes("也保持这两行"),
-      `${sheet} rules draw balance as one row and keep whole-bed rack and reseat as two`,
+      `${sheet} rules draw balance, whole-bed rack, and reseat as one row`,
     );
     assert(!raw.row_labels.some((label) => String(label).includes("花色")), `${sheet} invented an ending`);
     assert(
@@ -2187,7 +2183,9 @@ function assertExperimentOperationTables() {
     const caption = knitCodeCaption(knit);
     assert(
       caption.includes("翻针已画") &&
-        (caption.includes("平衡、整床横移和回座用同样的两行") || caption.includes("平衡、整床横移和回座仍是两行")) &&
+        caption.includes("平衡、整床横移和回座用同样的一行") &&
+        !caption.includes("仍是两行") &&
+        !caption.includes("用同样的两行") &&
         !caption.includes("移针/翻针未画") &&
         caption.includes("移针已画成一行") &&
         caption.includes("前床左移 6") &&
@@ -2263,46 +2261,18 @@ function assertExperimentOperationTables() {
         assert(knitFunctionValue(mark("R", 1, "number"), row).text === "1", `${sheet} transfer R1`);
         assert(knitFunctionValue(mark("R", 3, "mark"), row).text === "0", `${sheet} transfer R3`);
         assert(knitFunctionValue(mark("R", 5, "mark"), row).text === "1", `${sheet} transfer R5`);
-        const twoRowLabel = row.label.includes("，整床横移") || row.label.includes("，回座");
         if (code === 6 || code === 7 || code === 8 || code === 9) {
           const front = code === 6 || code === 7;
           const left = code === 6 || code === 8;
           assert(
-            !twoRowLabel &&
-              row.label.startsWith("移针  ") &&
+            row.label.startsWith("移针  ") &&
               row.label.includes(left ? "左移" : "右移") &&
               (front ? row.role === "transfer-front" : row.role === "transfer-back") &&
               !(next && next.bedRow === row.bedRow && String(next.label).startsWith("移针回翻")),
             `${sheet} rack bed row ${row.bedRow} is one ${code} and keeps the shift-row rails`,
           );
         } else {
-          const companion = next && next.bedRow === row.bedRow && next.role === row.role;
-          const companionTwoRow = Boolean(
-            next && (next.label.includes("，整床横移") || next.label.includes("，回座")),
-          );
-          assert(
-            companion && twoRowLabel && companionTwoRow && !row.label.includes("，平衡") && !next.label.includes("，平衡"),
-            `${sheet} kept two-row bed row ${row.bedRow} is not a whole-bed rack or reseat plus its return`,
-          );
-          assert(knitFunctionValue(mark("L", 13, "mark"), next).text === l13, `${sheet} companion L13`);
-          const delta = code === 21 || code === 31 ? -1 : 1;
-          const want = row.role === "transfer-front" ? 30 : 20;
-          const sources = [];
-          row.cells.forEach((value, col) => {
-            if (value !== 0) sources.push(col);
-          });
-          const landed = [];
-          next.cells.forEach((value, col) => {
-            if (value !== 0) landed.push(col);
-          });
-          assert(
-            (code === 21 || code === 24 || code === 31 || code === 34) &&
-              sources.length === landed.length &&
-              landed.every((col, at) => col === sources[at] + delta) &&
-              next.cells.every((value) => value === 0 || value === want),
-            `${sheet} whole-bed rack or reseat bed row ${row.bedRow} is not one needle then the companion`,
-          );
-          index += 1;
+          assert(false, `${sheet} bed row ${row.bedRow} is still a two-row rack (${code})`);
         }
       }
     }
