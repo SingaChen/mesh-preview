@@ -8,10 +8,13 @@
  * `--experiments` draws the eleven live official tables from each new-schedule
  * bed. A shaping 移针, a balance, a whole-bed rack, and a front reseat are one
  * row (6/7/8/9). It does not rewrite sample tables, beds, or experiment beds.
- * 11/12 mark only the first stitch of the first visual row after a ccw↔cw
- * turn. The opening is the locked width adapter (W = the first body row's
- * needle count), left-aligned on needle 0. Body color 13 sits tight against
- * that row's knitted span. Standrad Cylinder is not rewritten.
+ * Live official tables (`--experiments`) keep the first stitch after a
+ * ccw↔cw turn as 1 or 2, and write tuck 11/12 in the previous needle along
+ * that row's travel only when that needle already holds a loop. The frozen
+ * sample builders still mark that first stitch itself, so those files stay
+ * reproducible. The opening is the locked width adapter (W = the first body
+ * row's needle count), left-aligned on needle 0. Body color 13 sits tight
+ * against that row's knitted span. Standrad Cylinder is not rewritten.
  */
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -139,15 +142,115 @@ function visualRows(bed) {
         winding,
         bed: run.bed,
         turn,
-        tokens: run.tokens.map((token, tokenIndex) => ({
+        tokens: run.tokens.map((token) => ({
           ...token,
-          code: run.bed === "F" ? (turn && tokenIndex === 0 ? 11 : 1) : turn && tokenIndex === 0 ? 12 : 2,
+          code: run.bed === "F" ? 1 : 2,
         })),
       });
     });
     prev = winding;
   }
   return visual;
+}
+
+/** Frozen sample tables still rewrite the first post-turn stitch. Live tables do not. */
+function markLegacyTurns(visual) {
+  for (const row of visual) {
+    if (!row.turn || !row.tokens.length) continue;
+    row.tokens[0].code = row.bed === "F" ? 11 : 12;
+  }
+}
+
+function moveDelta(token) {
+  const match = String(token).match(/[←→](\d+)?$/);
+  if (!match) return null;
+  const step = match[1] ? Number(match[1]) : 1;
+  return String(token).includes("←") ? -step : step;
+}
+
+/**
+ * Loops sitting on each bed before a sheet row.
+ * A knit leaves a loop. A transfer or flip moves that loop; a stacked move
+ * drops it onto a needle that already has one. An increase hole is recorded
+ * on the transfer, but it is not a loop until a later knit uses that id.
+ */
+function loopsBeforeRows(sheet) {
+  const stitches = new Map();
+  const ever = { F: new Set(), B: new Set() };
+  const before = new Map();
+  for (let index = 0; index < sheet.length; index += 1) {
+    const row = sheet[index];
+    const occ = { F: new Set(), B: new Set() };
+    for (const st of stitches.values()) occ[st.bed].add(st.phys);
+    before.set(index, {
+      occ,
+      ever: { F: new Set(ever.F), B: new Set(ever.B) },
+    });
+    const remember = () => {
+      for (const st of stitches.values()) ever[st.bed].add(st.phys);
+    };
+    if (row.dir === "R" || row.dir === "L") {
+      for (const cell of row.cells) {
+        if ((cell.bed !== "F" && cell.bed !== "B") || !Number.isInteger(cell.id) || !Number.isInteger(cell.phys)) {
+          continue;
+        }
+        stitches.set(cell.id, { bed: cell.bed, phys: cell.phys });
+      }
+      remember();
+      continue;
+    }
+    if (row.dir === "X" || row.dir === "X+") {
+      const next = new Map(stitches);
+      for (const cell of row.cells) {
+        const known = stitches.get(cell.id);
+        if (!known) continue;
+        const delta = moveDelta(cell.token);
+        if (delta == null || known.bed !== cell.bed || known.phys !== cell.phys) {
+          throw new Error(`sheet row ${index} cannot move ${cell.token}@${cell.bed}${cell.phys}`);
+        }
+        if (cell.stacked) next.delete(cell.id);
+        else next.set(cell.id, { bed: cell.bed, phys: cell.phys + delta });
+      }
+      stitches.clear();
+      for (const [id, st] of next) stitches.set(id, st);
+      remember();
+      continue;
+    }
+    if (row.dir === "Flip") {
+      const next = new Map(stitches);
+      for (const cell of row.cells) {
+        const known = stitches.get(cell.id);
+        if (!known) continue;
+        const toBed = cell.token === "⬆" ? "B" : cell.token === "⬇" ? "F" : null;
+        if (!toBed || known.bed !== cell.bed || known.phys !== cell.phys) {
+          throw new Error(`sheet row ${index} cannot flip ${cell.token}@${cell.bed}${cell.phys}`);
+        }
+        if (cell.stacked) next.delete(cell.id);
+        else next.set(cell.id, { bed: toBed, phys: cell.phys });
+      }
+      stitches.clear();
+      for (const [id, st] of next) stitches.set(id, st);
+      remember();
+      continue;
+    }
+    throw new Error(`sheet row ${index} dir ${row.dir}`);
+  }
+  return before;
+}
+
+function loadLoopState(bedPath, bed) {
+  const sheetPath = bedPath.replace(/\.txt$/, ".json");
+  const sheetDoc = JSON.parse(readFileSync(sheetPath, "utf8"));
+  const sheet = sheetDoc.sheet;
+  if (!Array.isArray(sheet) || sheet.length !== bed.rows.length) {
+    throw new Error(`${bedPath} sheet rows ${sheet?.length ?? 0} != bed rows ${bed.rows.length}`);
+  }
+  sheet.forEach((row, index) => {
+    if (row.dir !== bed.rows[index].dir) {
+      throw new Error(`${bedPath} sheet row ${index} ${row.dir} != bed ${bed.rows[index].dir}`);
+    }
+  });
+  return loopsBeforeRows(sheet);
 }
 
 function geometry(W) {
@@ -312,9 +415,14 @@ function garmentSlice(row, needle0Col, minP, maxP) {
 
 function rulesFor(spec, info) {
   const plain = info.turns === 0;
+  const liveTuck = Boolean(spec.experiment);
   const rowTurn = plain
-    ? "本表主体每一行都是 ccw，没有短行折返。前后床分成两行只是视觉换行，不是掉头，所以主体没有 11 或 12。调色板仍保留 11（前床 #FF67BD）和 12（后床 #906CB4）：它们只标短行折返后、新绕向第一行沿行进方向的第一个非空格。开头行不含 11/12。"
-    : "11 和 12 只标短行折返后的第一针。短行折返是 row_winding 在 ccw 与 cw 之间反向（床图 R ↔ L），不从颜色推断绕向。前后床换行仍各画一行，但绕向相同，不是折返。反向之后，只改新绕向第一行沿该行行进方向的第一个非空格：前床 1→11，后床 2→12；空位 0 跳过。同一折返课后面的行，以及下一环沿同一绕向继续的行，仍是 1 或 2。逆时针前床向右、后床向左；顺时针相反。";
+    ? liveTuck
+      ? "本表主体每一行都是 ccw，没有短行折返。前后床分成两行只是视觉换行，不是掉头，所以主体没有 11 或 12。调色板仍保留 11（前床 #FF67BD）和 12（后床 #906CB4）：它们是短行折返后写在新绕向第一针沿行进方向前一格的吊目，而且该针必须已经有线圈。开头行不含 11/12。"
+      : "本表主体每一行都是 ccw，没有短行折返。前后床分成两行只是视觉换行，不是掉头，所以主体没有 11 或 12。调色板仍保留 11（前床 #FF67BD）和 12（后床 #906CB4）：它们只标短行折返后、新绕向第一行沿行进方向的第一个非空格。开头行不含 11/12。"
+    : liveTuck
+      ? "11 和 12 是吊目，不改短行折返后的第一针。短行折返是 row_winding 在 ccw 与 cw 之间反向（床图 R ↔ L），不从颜色推断绕向。前后床换行仍各画一行，但绕向相同，不是折返。反向之后，新绕向第一行沿行进方向的第一针仍是前床 1 或后床 2。吊目写在这一针沿行进方向的前一格：前床 11，后床 12。这一格在本行本来是空的。只有该针在更早的行已经留有线圈时才写入；针床或织物边缘上没有线圈的针不写 11/12。同一折返后面的行，以及下一环沿同一绕向继续的行，仍是 1 或 2。逆时针前床向右、后床向左；顺时针相反。"
+      : "11 和 12 只标短行折返后的第一针。短行折返是 row_winding 在 ccw 与 cw 之间反向（床图 R ↔ L），不从颜色推断绕向。前后床换行仍各画一行，但绕向相同，不是折返。反向之后，只改新绕向第一行沿该行行进方向的第一个非空格：前床 1→11，后床 2→12；空位 0 跳过。同一折返课后面的行，以及下一环沿同一绕向继续的行，仍是 1 或 2。逆时针前床向右、后床向左；顺时针相反。";
   const rules = {
     start: "F0 front left",
     front_direction: "a front-bed knit is one knitting-code row; counterclockwise front goes right, clockwise front goes left",
@@ -343,10 +451,12 @@ function rulesFor(spec, info) {
         : "由当前床图按编织顺序画出，未生成 .dat / .k",
   };
   if (!plain) {
-    rules.short_row_turns =
-      "短行折返（床图绕向 R↔L，对应 row_winding 的 ccw↔cw）之后，只把新绕向第一行沿行进方向的第一个非空格标成 11（前床）或 12（后床）。不是这一格的短行织针，包括同行其余织针、同一绕向的前后床换行，仍是普通平针 1 或 2。11 与 12 是 DAT 已有代号。";
-    rules.decreases =
-      "减针格（如 F-R1 / B-R1 / B-L1 及其后的 F· / B·）仍是织针，按所在床普通平针 1 或 2 绘制。只有当减针格恰好是短行折返后新绕向第一行的第一个非空格时，才改为 11 或 12。其后的移针/翻针不画。";
+    rules.short_row_turns = liveTuck
+      ? "短行折返（床图绕向 R↔L，对应 row_winding 的 ccw↔cw）之后，新绕向第一行的第一针保持 1（前床）或 2（后床）。沿该行行进方向的前一格，若该针已有更早织下的线圈，则写入 11（前床）或 12（后床）；若该针没有线圈（织物边缘或空针），则不写。同行其余织针、同一绕向的前后床换行，仍是普通平针 1 或 2。11 与 12 是 DAT 已有代号。"
+      : "短行折返（床图绕向 R↔L，对应 row_winding 的 ccw↔cw）之后，只把新绕向第一行沿行进方向的第一个非空格标成 11（前床）或 12（后床）。不是这一格的短行织针，包括同行其余织针、同一绕向的前后床换行，仍是普通平针 1 或 2。11 与 12 是 DAT 已有代号。";
+    rules.decreases = liveTuck
+      ? "减针格（如 F-R1 / B-R1 / B-L1 及其后的 F· / B·）仍是织针，按所在床普通平针 1 或 2 绘制。短行折返不把减针格改成 11 或 12。吊目只写在折返后第一针沿行进方向的前一格，且该针必须已有线圈。其后的移针/翻针不画。"
+      : "减针格（如 F-R1 / B-R1 / B-L1 及其后的 F· / B·）仍是织针，按所在床普通平针 1 或 2 绘制。只有当减针格恰好是短行折返后新绕向第一行的第一个非空格时，才改为 11 或 12。其后的移针/翻针不画。";
   }
   if (info.stopped) rules.bed_stop = info.stopped;
   if (spec.draft) {
@@ -377,6 +487,7 @@ function buildModel(spec, standradOpening) {
   const bedText = readFileSync(paths.bedPath, "utf8");
   const bed = parseBedTxt(bedText);
   const visual = visualRows(bed);
+  markLegacyTurns(visual);
   if (!visual.length) throw new Error(`${spec.model} has no knit rows`);
   const W = visual[0].tokens.length;
   const firstPhys = visual[0].tokens.map((token) => token.phys);
@@ -884,11 +995,30 @@ function buildExperiments() {
       rings: built.doc.n_rings,
       bindCells: built.bound.knitCells,
       closeCalls: built.closeCalls,
+      reversals: built.tuckNotes.filter((note) => note.action).length,
+      converted: built.tuckNotes.filter((note) => note.action === "convert").length,
+      skipped: built.tuckNotes.filter((note) => note.action === "skip").map((note) => ({
+        bedRow: note.bedRow,
+        course: note.course,
+        bed: note.bed,
+        first: note.first.phys,
+        prev: note.prev,
+        travel: note.travel,
+        reason: note.reason,
+      })),
     });
     console.log(
       `${sheetId}: opening 34 + knit ${built.knitRows} + flip ${built.flipCount} + rack ${built.loopMoves} + step ${built.stepPairs} + balance ${words.平衡} + whole-bed ${words.整床横移} + reseat ${words.回座} = ${built.doc.n_rows}; omitted ${built.transfersOmitted}; needles ${built.minP}..${built.maxP}; axis ${axisExtended ? "extended" : "inside 0.." + (built.W - 1)}; cols ${built.canvas}; rings ${built.doc.n_rings}`,
     );
     if (built.closeCalls.length) console.log(built.closeCalls.map((line) => `  ${line}`).join("\n"));
+    const converted = built.tuckNotes.filter((note) => note.action === "convert").length;
+    const skipped = built.tuckNotes.filter((note) => note.action === "skip");
+    console.log(`  short-row turns ${built.tuckNotes.length}: convert ${converted}, skip ${skipped.length}`);
+    for (const note of skipped) {
+      console.log(
+        `  skip bed row ${note.bedRow} course ${note.course} ${note.bed}${note.first.phys} prev ${note.bed}${note.prev} ${note.travel}: ${note.reason}`,
+      );
+    }
   }
   assertUntouched(kept);
   if (sha256(readFileSync(standradPath)) !== sha256(standradBefore)) {
@@ -1256,6 +1386,9 @@ function buildOperationTable(standrad, spec) {
   const bed = parseBedTxt(bedText);
   if (spec.forbidStopped && bed.stopped) throw new Error(`${spec.model} bed is unfinished: ${bed.stopped}`);
   const visual = visualRows(bed);
+  const loopState = spec.experiment ? loadLoopState(bedPath, bed) : null;
+  if (!spec.experiment) markLegacyTurns(visual);
+  const tuckNotes = [];
   if (!visual.length) throw new Error(`${spec.model} has no knit rows`);
   const xls = parseExcelReadableMap(xlsBytes);
   if (xls.rows.length !== bed.rows.length) {
@@ -1461,6 +1594,38 @@ function buildOperationTable(standrad, spec) {
       row.tokens.forEach((token) => {
         line[needle0Col + token.phys] = token.code;
       });
+      if (spec.experiment && row.turn) {
+        const first = row.tokens[0];
+        const toRight = row.winding === "ccw" ? row.bed === "F" : row.bed === "B";
+        const prev = toRight ? first.phys - 1 : first.phys + 1;
+        const code = row.bed === "F" ? 11 : 12;
+        const state = loopState.get(row.bedRow);
+        if (!state) throw new Error(`${spec.model} bed row ${row.bedRow} has no loop state`);
+        const col = needle0Col + prev;
+        const note = {
+          bedRow: row.bedRow,
+          course: row.course,
+          label: row.label,
+          bed: row.bed,
+          first,
+          prev,
+          travel: toRight ? "向右" : "向左",
+          code,
+        };
+        const hasLoop = state.occ[row.bed].has(prev);
+        if (hasLoop) {
+          if (col < 0 || col >= line.length || line[col] !== 0) {
+            throw new Error(`${spec.model} bed row ${row.bedRow} cannot hang ${code} on ${row.bed}${prev}`);
+          }
+          line[col] = code;
+          tuckNotes.push({ ...note, action: "convert" });
+        } else {
+          const reason = state.ever[row.bed].has(prev)
+            ? "这支针从前有过线圈，但线圈已经移走，现在没有线圈"
+            : "这支针从未有过线圈（织物或针床边缘）";
+          tuckNotes.push({ ...note, action: "skip", reason });
+        }
+      }
       const knitCols = [];
       line.forEach((code, col) => {
         if (code === 1 || code === 2 || code === 11 || code === 12) knitCols.push(col);
@@ -1500,9 +1665,19 @@ function buildOperationTable(standrad, spec) {
     }
     pushRow(companionLine, item.labelCompanion, "none", false, item.bedRow, role);
   }
-  const turns11 = visual.reduce((sum, row) => sum + row.tokens.filter((token) => token.code === 11).length, 0);
-  const turns12 = visual.reduce((sum, row) => sum + row.tokens.filter((token) => token.code === 12).length, 0);
-  const info = { bedSha: sha256(bedText), turns: turns11 + turns12, stopped: bed.stopped };
+  const placedTucks = tuckNotes.filter((note) => note.action === "convert");
+  const reversals = visual.filter((row) => row.turn).length;
+  const turns11 = spec.experiment
+    ? placedTucks.filter((note) => note.code === 11).length
+    : visual.reduce((sum, row) => sum + row.tokens.filter((token) => token.code === 11).length, 0);
+  const turns12 = spec.experiment
+    ? placedTucks.filter((note) => note.code === 12).length
+    : visual.reduce((sum, row) => sum + row.tokens.filter((token) => token.code === 12).length, 0);
+  const info = {
+    bedSha: sha256(bedText),
+    turns: spec.experiment ? reversals : turns11 + turns12,
+    stopped: bed.stopped,
+  };
   const rules = rulesFor(spec, info);
   rules.operations_omitted =
     "床图 X / X+ 行全部画出，包括加针开口、移圈减针、平衡、整床横移和回座。没有省略的移针行。翻针（床图 Flip 行）画成一行操作。";
@@ -1572,10 +1747,46 @@ function buildOperationTable(standrad, spec) {
   };
   const knit = parseKnitCode(doc);
   const bound = bindKnitCodeStitches(knit, xls, null, null);
-  if (bound.unmatched.length || bound.knitCells !== bound.bedTokens || bound.byKey.size !== bound.knitCells) {
+  const placedKeys = new Set(placedTucks.map((note) => `${note.bedRow},${note.bed},${note.prev}`));
+  const stray = bound.unmatched.filter((cell) => {
+    const bedRow = knit.rows[cell.rowIndex]?.bedRow;
+    return !placedKeys.has(`${bedRow},${cell.bed},${cell.phys}`);
+  });
+  if (
+    stray.length ||
+    bound.byKey.size !== bound.bedTokens ||
+    bound.knitCells !== bound.bedTokens + placedTucks.length ||
+    bound.unmatched.length !== placedTucks.length
+  ) {
     throw new Error(
-      `${spec.model} bind ${bound.byKey.size}/${bound.knitCells} tokens ${bound.bedTokens} unmatched ${JSON.stringify(bound.unmatched.slice(0, 6))}`,
+      `${spec.model} bind ${bound.byKey.size}/${bound.knitCells} tokens ${bound.bedTokens} unmatched ${JSON.stringify(stray.slice(0, 6))}`,
     );
+  }
+  if (spec.experiment) {
+    const found = [];
+    for (let index = 34; index < matrix.length; index += 1) {
+      matrix[index].forEach((code, col) => {
+        if (code === 11 || code === 12) found.push({ col, code, bedRow: bedRows[index] });
+      });
+    }
+    if (found.length !== placedTucks.length) {
+      throw new Error(`${spec.model} wrote ${found.length} tucks, expected ${placedTucks.length}`);
+    }
+    for (const note of placedTucks) {
+      const hit = found.find(
+        (item) => item.bedRow === note.bedRow && item.col === needle0Col + note.prev && item.code === note.code,
+      );
+      if (!hit) throw new Error(`${spec.model} missing tuck ${note.bed}${note.prev} on bed row ${note.bedRow}`);
+    }
+    for (const row of visual) {
+      if (!row.turn) continue;
+      if (row.tokens[0].code !== (row.bed === "F" ? 1 : 2)) {
+        throw new Error(`${spec.model} turn bed row ${row.bedRow} rewrote its first stitch`);
+      }
+    }
+    if (matrix.slice(0, 34).some((row) => row.includes(11) || row.includes(12))) {
+      throw new Error(`${spec.model} opening gained a tuck`);
+    }
   }
   const xlsTokens = bedKnitTokens(xls).length;
   if (bound.bedTokens !== xlsTokens) throw new Error(`${spec.model} token count`);
@@ -1644,6 +1855,7 @@ function buildOperationTable(standrad, spec) {
     bound,
     closeCalls,
     canvas,
+    tuckNotes,
   };
 }
 
