@@ -103,6 +103,14 @@ export const BUNNY_FLIP_NOTE =
 export const KNIT_OPENING_NOTE =
   "主体下方是按幅宽适配的开头；开头功能行抄自模板，主体功能行不变。";
 
+/** Bind-off sits above the body. Its rails are a template copy, repeated by needle anchor. */
+export const KNIT_ENDING_NOTE =
+  "主体上方接按幅宽重复的收尾；收尾功能行按针位抄自模板，不随幅宽拉长。收尾行不绑定针迹网格。";
+
+function hasEnding(knit) {
+  return Boolean(knit?.rows?.some((row) => String(row.label || "").startsWith("收尾")));
+}
+
 /** Caption for this table. Standrad keeps the accepted 0–12 / empty-B0 wording. */
 export function knitCodeCaption(knit) {
   const span = needleSpan(knit);
@@ -115,6 +123,7 @@ export function knitCodeCaption(knit) {
     caption += BUNNY_FLIP_NOTE;
   }
   if (hasCopiedOpening(knit)) caption += KNIT_OPENING_NOTE;
+  if (hasEnding(knit)) caption += KNIT_ENDING_NOTE;
   return caption;
 }
 
