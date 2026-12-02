@@ -10,10 +10,12 @@
  * row (6/7/8/9). It does not rewrite sample tables, beds, or experiment beds.
  * Live official tables (`--experiments`) keep the first stitch after a
  * ccw↔cw turn as 1 or 2, and write tuck 11/12 in the previous needle along
- * that row's travel only when that needle already holds a loop. The frozen
- * sample builders still mark that first stitch itself, so those files stay
- * reproducible. The opening is the locked width adapter (W = the first body
- * row's needle count), left-aligned on needle 0. Body color 13 sits tight
+ * that row's travel only when that needle already holds a loop. Those tables
+ * also insert code 16 yarn-feeder rows around a 移针 when the feeder stops in
+ * the fabric and would block that transfer. The frozen sample builders still
+ * mark that first stitch itself and do not add feeder rows, so those files
+ * stay reproducible. The opening is the locked width adapter (W = the first
+ * body row's needle count), left-aligned on needle 0. Body color 13 sits tight
  * against that row's knitted span. Standrad Cylinder is not rewritten.
  */
 import { createHash } from "node:crypto";
@@ -903,13 +905,23 @@ function assertUntouched(kept) {
 
 function balanceWords(labels) {
   const words = { 平衡: 0, 整床横移: 0, 回座: 0, loop: 0 };
+  const seen = new Map();
   for (const label of labels) {
     if (!label.startsWith("移针  ")) continue;
-    if (label.includes("，回座")) words.回座 += 1;
-    else if (label.includes("，整床横移")) words.整床横移 += 1;
-    else if (label.includes("，平衡")) words.平衡 += 1;
-    else words.loop += 1;
+    const bedRow = label.match(/床图 row (\d+)/);
+    const key = bedRow ? bedRow[1] : label;
+    const kind = label.includes("，回座")
+      ? "回座"
+      : label.includes("，整床横移")
+        ? "整床横移"
+        : label.includes("，平衡")
+          ? "平衡"
+          : "loop";
+    const prev = seen.get(key);
+    if (prev && prev !== kind) throw new Error(`bed row ${key} mixes ${prev} and ${kind}`);
+    seen.set(key, kind);
   }
+  for (const kind of seen.values()) words[kind] += 1;
   return words;
 }
 
@@ -948,8 +960,8 @@ function buildExperiments() {
     if (built.doc.row_labels.some((label) => label.includes("花色"))) {
       throw new Error(`${sheetId} invented an ending`);
     }
-    const transferRows = built.loopMoves + built.stepPairs + built.balances + built.twoRowPairs;
-    if (built.doc.n_rows !== 34 + built.knitRows + built.flipCount + transferRows) {
+    const transferRows = built.transferSegments;
+    if (built.doc.n_rows !== 34 + built.knitRows + built.flipCount + transferRows + built.feederRows) {
       throw new Error(`${sheetId} row count drifted`);
     }
     const words = balanceWords(built.doc.row_labels);
@@ -986,6 +998,9 @@ function buildExperiments() {
       balancePairs: built.balances,
       balanceWords: { 平衡: words.平衡, 整床横移: words.整床横移, 回座: words.回座 },
       transferPairs: built.transfersDrawn,
+      transferSegments: built.transferSegments,
+      feederRows: built.feederRows,
+      feeder: built.doc.feeder,
       omitted: built.transfersOmitted,
       rows: built.doc.n_rows,
       needles: `${built.minP}..${built.maxP}`,
@@ -1007,9 +1022,17 @@ function buildExperiments() {
         reason: note.reason,
       })),
     });
+    const feeder = built.feederStats;
     console.log(
-      `${sheetId}: opening 34 + knit ${built.knitRows} + flip ${built.flipCount} + rack ${built.loopMoves} + step ${built.stepPairs} + balance ${words.平衡} + whole-bed ${words.整床横移} + reseat ${words.回座} = ${built.doc.n_rows}; omitted ${built.transfersOmitted}; needles ${built.minP}..${built.maxP}; axis ${axisExtended ? "extended" : "inside 0.." + (built.W - 1)}; cols ${built.canvas}; rings ${built.doc.n_rings}`,
+      `${sheetId}: opening 34 + knit ${built.knitRows} + flip ${built.flipCount} + transfer segments ${built.transferSegments} + feeder ${built.feederRows} = ${built.doc.n_rows}; actions rack ${built.loopMoves} step ${built.stepPairs} balance ${words.平衡} whole-bed ${words.整床横移} reseat ${words.回座}; split ${feeder.split} wrapped-all ${feeder.wrappedAll} wrapped-toward ${feeder.wrappedToward} clear ${feeder.clear}; axis shift ${built.doc.feeder.axis_shift}; needles ${built.minP}..${built.maxP}; cols ${built.canvas}; rings ${built.doc.n_rings}`,
     );
+    if (feeder.toward.length) {
+      console.log(
+        feeder.toward
+          .map((item) => `  toward bed row ${item.bedRow} ${item.bed} code ${item.code} stop ${item.stop} park ${item.park} free ${item.free} blocked ${item.blocked}`)
+          .join("\n"),
+      );
+    }
     if (built.closeCalls.length) console.log(built.closeCalls.map((line) => `  ${line}`).join("\n"));
     const converted = built.tuckNotes.filter((note) => note.action === "convert").length;
     const skipped = built.tuckNotes.filter((note) => note.action === "skip");
@@ -1357,6 +1380,7 @@ function transferAction(sheetRow, block, nextBlock) {
     sources,
     dests,
     course: note.course,
+    word,
     labelShift: `移针  ${drawn.name} ${drawn.code} · ${spanText(sources)}（床图 row ${sheetRow.row} / course ${note.course} ${sheetRow.dir}${clause}，操作行，无方向）`,
     labelCompanion: single
       ? null
@@ -1364,10 +1388,235 @@ function transferAction(sheetRow, block, nextBlock) {
   };
 }
 
+function needleSpanText(bed, values) {
+  const lo = Math.min(...values);
+  const hi = Math.max(...values);
+  return lo === hi ? `${bed}${lo}` : `${bed}${lo}…${bed}${hi}`;
+}
+
+/**
+ * Stop of one knit row. Tokens are in carriage order, so the last token is
+ * the needle where the feeder rests. Travel comes from winding plus bed:
+ * ccw front goes right, ccw back goes left, clockwise the other way.
+ * Residual yarn is the side not yet knitted, which is that travel direction.
+ */
+function feederFromKnit(visual) {
+  const last = visual.tokens[visual.tokens.length - 1];
+  const toRight = visual.winding === "ccw" ? visual.bed === "F" : visual.bed === "B";
+  const phys = visual.tokens.map((token) => token.phys);
+  const extreme = toRight ? Math.max(...phys) : Math.min(...phys);
+  if (!last || last.phys !== extreme) {
+    throw new Error(
+      `knit bed row ${visual.bedRow} last needle ${visual.bed}${last?.phys} is not the travel end ${visual.bed}${extreme}`,
+    );
+  }
+  return { stop: last.phys, bed: visual.bed, residualRight: toRight, bedRow: visual.bedRow };
+}
+
+/** A one-needle move hits the feeder when its source or landing is on the feeder or the residual-yarn side. */
+function moveHitsFeeder(source, delta, feeder) {
+  const dest = source + delta;
+  const blocked = (needle) => (feeder.residualRight ? needle >= feeder.stop : needle <= feeder.stop);
+  return blocked(source) || blocked(dest);
+}
+
+/**
+ * Park on the already-knitted side, on the near side of every needle this
+ * move still has to touch. Residual on the right means park to the left.
+ */
+function parkClearOf(feeder, avoid) {
+  if (feeder.residualRight) {
+    const safeHits = avoid.filter((needle) => needle < feeder.stop);
+    const boundary = safeHits.length ? Math.min(...safeHits) : feeder.stop;
+    return boundary - 1;
+  }
+  const safeHits = avoid.filter((needle) => needle > feeder.stop);
+  const boundary = safeHits.length ? Math.max(...safeHits) : feeder.stop;
+  return boundary + 1;
+}
+
+function transferPiece(item, sources) {
+  const clause = item.word ? `，${item.word}` : "";
+  return {
+    ...item,
+    sources,
+    dests: sources.map((needle) => needle + item.shift.delta),
+    labelShift: `移针  ${item.shift.name} ${item.shift.code} · ${needleSpanText(item.shift.bed, sources)}（床图 row ${item.bedRow} / course ${item.course} ${item.dir}${clause}，操作行，无方向）`,
+  };
+}
+
+function feederPiece(item, feeder, park, returning) {
+  const lo = Math.min(feeder.stop, park);
+  const hi = Math.max(feeder.stop, park);
+  const motion = returning
+    ? `回到停针 ${feeder.bed}${feeder.stop}`
+    : `停针 ${feeder.bed}${feeder.stop} 移到 ${feeder.bed}${park}`;
+  return {
+    kind: "feeder",
+    bedRow: item.bedRow,
+    from: feeder.stop,
+    park,
+    returning,
+    feederBed: feeder.bed,
+    lo,
+    hi,
+    label: `纱嘴移动  16 · ${motion}（床图 row ${item.bedRow} / course ${item.course} ${item.dir}，操作行，无方向）`,
+  };
+}
+
+function sameNeedles(left, right) {
+  return [...left].sort((a, b) => a - b).join(",") === [...right].sort((a, b) => a - b).join(",");
+}
+
+/**
+ * Split or wrap one 移针 so no loop travels through the feeder or its
+ * residual yarn. Away from the residual side: unaffected coils first, then
+ * 16, then the blocked coils, then 16 back. Toward the residual side: 16
+ * first (so an early coil does not land on a coil that still has to move),
+ * then the whole transfer, then 16 back. A clear feeder stays one row.
+ */
+function planTransfer(item, feeder, stats) {
+  const delta = item.shift.delta;
+  if (delta !== 1 && delta !== -1) {
+    throw new Error(`bed row ${item.bedRow} shifts by ${delta}; feeder avoidance is a one-needle move`);
+  }
+  const movingToward = feeder.residualRight ? delta > 0 : delta < 0;
+  const free = [];
+  const blocked = [];
+  for (const source of item.sources) {
+    if (moveHitsFeeder(source, delta, feeder)) blocked.push(source);
+    else free.push(source);
+  }
+  if (!blocked.length) {
+    stats.clear += 1;
+    return [item];
+  }
+  const touched = (sources) => sources.flatMap((source) => [source, source + delta]);
+  let park;
+  let parts;
+  if (!movingToward && free.length) {
+    for (const source of free) {
+      if (blocked.includes(source + delta)) {
+        throw new Error(`bed row ${item.bedRow} free ${item.shift.bed}${source} lands on a coil that still has to move`);
+      }
+    }
+    park = parkClearOf(feeder, touched(blocked));
+    stats.split += 1;
+    parts = [
+      transferPiece(item, free),
+      feederPiece(item, feeder, park, false),
+      transferPiece(item, blocked),
+      feederPiece(item, feeder, park, true),
+    ];
+  } else {
+    park = parkClearOf(feeder, touched(item.sources));
+    if (movingToward && free.length) stats.wrappedToward += 1;
+    else stats.wrappedAll += 1;
+    parts = [feederPiece(item, feeder, park, false), transferPiece(item, item.sources), feederPiece(item, feeder, park, true)];
+    if (movingToward && free.length) {
+      stats.toward.push({
+        bedRow: item.bedRow,
+        bed: item.shift.bed,
+        code: item.shift.code,
+        stop: `${feeder.bed}${feeder.stop}`,
+        park: `${feeder.bed}${park}`,
+        free: needleSpanText(item.shift.bed, free),
+        blocked: needleSpanText(item.shift.bed, blocked),
+      });
+    }
+  }
+  const onSafe = feeder.residualRight ? park < feeder.stop : park > feeder.stop;
+  const avoid = new Set(movingToward || !free.length ? touched(item.sources) : touched(blocked));
+  if (!onSafe || avoid.has(park) || park === feeder.stop) {
+    throw new Error(
+      `bed row ${item.bedRow} parks the feeder at ${park} from ${feeder.bed}${feeder.stop}, which the remaining transfer still touches`,
+    );
+  }
+  const drawn = parts.filter((part) => part.kind === "transfer").flatMap((part) => part.sources);
+  if (!sameNeedles(drawn, item.sources)) {
+    throw new Error(`bed row ${item.bedRow} feeder split dropped a needle`);
+  }
+  return parts;
+}
+
+/** Live tables only. Frozen sample builders keep one transfer row and no code 16 in the body. */
+function expandBodyTransfers(sequence) {
+  const rows = [];
+  const stats = { split: 0, wrappedAll: 0, wrappedToward: 0, clear: 0, toward: [] };
+  let feeder = null;
+  for (const item of sequence) {
+    if (item.kind === "knit") {
+      feeder = feederFromKnit(item.visual);
+      rows.push(item);
+      continue;
+    }
+    if (item.kind !== "transfer") {
+      rows.push(item);
+      continue;
+    }
+    if (!feeder) throw new Error(`transfer bed row ${item.bedRow} has no previous knit to place the feeder`);
+    rows.push(...planTransfer(item, feeder, stats));
+  }
+  return { rows, stats };
+}
+
+const FEEDER_RULE =
+  "纱嘴停在上一织行的最后一针。上一织行从左织来时，左边已经没有残纱，只挡住停针和它右边；从右织来则挡住停针和它左边。停针取上一行 1/2/11/12 里沿行进方向的最后一针。逆时针前床向右、后床向左，顺时针相反。" +
+  "离开残留纱的移针：先移没被挡住的线圈，再插一行 16 把纱嘴挪到安全侧、而且不会被剩下的移针碰到的位置，然后移剩下的线圈，再插一行 16 把纱嘴移回停针。若没有可先移的线圈，就先插 16，再移全部线圈，再插 16 移回。往残留纱方向移时也是先插 16，再整行移针，再插 16 移回，这一行不拆开，避免先移的线圈落到还没移的线圈上。纱嘴不挡任何线圈时不插 16，也不拆行。平衡、整床横移和回座同样处理。翻针格子不动。" +
+  "主体 16 行沿用起针 block16：13 夹住纱嘴走过的区间，区间里每一格是 16（#51FFDE），包含停针和停靠针。不另加功能行，这些行的 function_rails 仍是空的。16 行是操作行，没有方向。移回之后纱嘴仍停在上一织行的停针，直到下一织行或下一次 16。";
+
+function nonzeroCells(row) {
+  const parts = [];
+  row.forEach((code, col) => {
+    if (code) parts.push(`${col}=${code}`);
+  });
+  return parts.join(",");
+}
+
+/** Acceptance site: Decrease course 2, feeder stops at F4, then the front and back leftward racks. */
+function assertDecreaseFeederSite(doc) {
+  const labels = doc.row_labels;
+  const at = labels.findIndex((label) => label.startsWith("第3环 前床  F0→F4（床图 row 2 /"));
+  if (at !== 38) throw new Error(`Decrease feeder example knit is at ${at}, expected 38`);
+  const expectLabels = [
+    "移针  前床左移 6 · F3（床图 row 3 / course 2 X，操作行，无方向）",
+    "纱嘴移动  16 · 停针 F4 移到 F2（床图 row 3 / course 2 X，操作行，无方向）",
+    "移针  前床左移 6 · F4…F11（床图 row 3 / course 2 X，操作行，无方向）",
+    "纱嘴移动  16 · 回到停针 F4（床图 row 3 / course 2 X，操作行，无方向）",
+    "移针  后床左移 8 · B1…B3（床图 row 4 / course 2 X，平衡，操作行，无方向）",
+    "纱嘴移动  16 · 停针 F4 移到 F2（床图 row 4 / course 2 X，操作行，无方向）",
+    "移针  后床左移 8 · B4…B11（床图 row 4 / course 2 X，平衡，操作行，无方向）",
+    "纱嘴移动  16 · 回到停针 F4（床图 row 4 / course 2 X，操作行，无方向）",
+  ];
+  const expectCells = [
+    "2=13,3=1,4=1,5=1,6=1,7=1,8=13",
+    "6=6",
+    "4=13,5=16,6=16,7=16,8=13",
+    "7=6,8=6,9=6,10=6,11=6,12=6,13=6,14=6",
+    "4=13,5=16,6=16,7=16,8=13",
+    "4=8,5=8,6=8",
+    "4=13,5=16,6=16,7=16,8=13",
+    "7=8,8=8,9=8,10=8,11=8,12=8,13=8,14=8",
+    "4=13,5=16,6=16,7=16,8=13",
+  ];
+  for (let index = 0; index < expectLabels.length; index += 1) {
+    if (labels[at + 1 + index] !== expectLabels[index]) {
+      throw new Error(`Decrease row ${at + 1 + index} is「${labels[at + 1 + index]}」, expected「${expectLabels[index]}」`);
+    }
+  }
+  for (let index = 0; index < expectCells.length; index += 1) {
+    const got = nonzeroCells(doc.matrix[at + index]);
+    if (got !== expectCells[index]) {
+      throw new Error(`Decrease cells at ${at + index} are ${got}, expected ${expectCells[index]}`);
+    }
+  }
+}
+
 /**
  * Stripe-path table. Knit rows and the opening stay on the locked builder.
  * True flips stay one row. A shaping 移针, a balance, a whole-bed rack, and a
  * front reseat are one row of 6/7/8/9 in the old shift row's place.
+ * On a live table, code 16 rows move the yarn feeder around a blocked 移针.
  */
 function bedAsset(spec, relKey) {
   const base = spec.baseDir || sampleDir;
@@ -1477,6 +1726,8 @@ function buildOperationTable(standrad, spec) {
         single: action.single,
         bedRow: sheetRow.row,
         dir: sheetRow.dir,
+        course: action.course,
+        word: action.word,
         shift: action.shift,
         sources: action.sources,
         dests: action.dests,
@@ -1530,23 +1781,33 @@ function buildOperationTable(standrad, spec) {
   } else if (transfersOmitted !== 0) {
     throw new Error(`${spec.model} omitted ${transfersOmitted} transfer rows`);
   }
-  if (sequence[0]?.kind !== "knit") throw new Error(`${spec.model} knitting code does not start with a knit row`);
-  const W = sequence[0].visual.tokens.length;
-  const firstPhys = sequence[0].visual.tokens.map((token) => token.phys);
+  const expanded = spec.experiment ? expandBodyTransfers(sequence) : { rows: sequence, stats: null };
+  const draw = expanded.rows;
+  const feederStats = expanded.stats;
+  if (draw[0]?.kind !== "knit") throw new Error(`${spec.model} knitting code does not start with a knit row`);
+  const W = draw[0].visual.tokens.length;
+  const firstPhys = draw[0].visual.tokens.map((token) => token.phys);
   if (firstPhys.some((phys, index) => phys !== index)) {
     throw new Error(`${spec.model} first row is not needles 0..${W - 1}: ${firstPhys.join(",")}`);
   }
   const phys = [];
-  for (const item of sequence) {
+  for (const item of draw) {
     if (item.kind === "knit") phys.push(...item.visual.tokens.map((token) => token.phys));
     else if (item.kind === "flip") phys.push(item.token.phys);
-    else phys.push(...item.sources, ...item.dests);
+    else if (item.kind === "transfer") phys.push(...item.sources, ...item.dests);
   }
   const minP = Math.min(0, ...phys);
   const maxP = Math.max(0, ...phys);
-  const needle0Col = Math.max(3, 1 - minP);
+  let edgeLo = minP;
+  let edgeHi = maxP;
+  for (const item of draw) {
+    if (item.kind !== "feeder") continue;
+    edgeLo = Math.min(edgeLo, item.lo - 1);
+    edgeHi = Math.max(edgeHi, item.hi + 1);
+  }
+  const needle0Col = Math.max(3, 1 - minP, -edgeLo);
   const origin = needle0Col - 3;
-  const canvas = Math.max(origin + (W + 10), needle0Col + maxP + 2);
+  const canvas = Math.max(origin + (W + 10), needle0Col + maxP + 2, needle0Col + edgeHi + 1);
   const opening = buildOpeningMatrix(W);
   const roles = [];
   const needles = [];
@@ -1587,7 +1848,7 @@ function buildOperationTable(standrad, spec) {
     rails.push(null);
     rowRoles.push(role);
   };
-  for (const item of sequence) {
+  for (const item of draw) {
     if (item.kind === "knit") {
       const line = Array(canvas).fill(0);
       const row = item.visual;
@@ -1649,6 +1910,23 @@ function buildOperationTable(standrad, spec) {
       pushRow(line, item.label, "none", false, item.bedRow, "flip");
       continue;
     }
+    if (item.kind === "feeder") {
+      const line = Array(canvas).fill(0);
+      const left = needle0Col + item.lo - 1;
+      const right = needle0Col + item.hi + 1;
+      if (left < 0 || right >= canvas || left >= right) {
+        throw new Error(`${spec.model} feeder row ${item.bedRow} span ${item.lo}..${item.hi} does not fit`);
+      }
+      line[left] = 13;
+      line[right] = 13;
+      for (let needle = item.lo; needle <= item.hi; needle += 1) line[needle0Col + needle] = 16;
+      const live = line.filter((code) => code !== 0);
+      if (live.some((code) => code !== 13 && code !== 16) || line.filter((code) => code === 13).length !== 2) {
+        throw new Error(`${spec.model} feeder row ${item.bedRow} is not 16 between two 13s`);
+      }
+      pushRow(line, item.label, "none", false, item.bedRow, "feeder");
+      continue;
+    }
     const shiftLine = Array(canvas).fill(0);
     for (const needle of item.sources) shiftLine[needle0Col + needle] = item.shift.code;
     const only = (line, code) => line.every((value) => value === 0 || value === code) && line.includes(code);
@@ -1695,6 +1973,13 @@ function buildOperationTable(standrad, spec) {
     "床图 Flip 行画成一行操作。⬆@F 是前床翻后床，格子为 20。⬇@B 是后床翻前床，格子为 30。前后床翻针不拆行，也没有行进方向。空针保持 0，不加 13。没有收针结尾。";
   rules.transfer_rows =
     "移针是一行。前床左移 6，前床右移 7，后床左移 8，后床右移 9。左/右是编织码针号变高或变低（针号小在左），不是生长图箭头，也不是床图上的 ←/→ 记号本身。这一行占原来移针行的位置，不再另画回翻。平衡、整床横移和回座用同样的一行，功能行沿用原来那一格移针行。注记写明是平衡、而且是 only … steps to … 的单针步进，也改成这一行。操作行无方向、不加 13。";
+  if (spec.experiment) {
+    rules.codes.yarn_feeder = 16;
+    rules.transfer_rows +=
+      " 纱嘴挡住线圈时，离开残留纱的方向把这一行拆成两段 6/7/8/9，中间和末尾各加一行 16；往残留纱方向则先加 16，整行移完，再加 16。纱嘴不挡时仍是一行。移针段本身不加 13。";
+    rules.feeder_rows = FEEDER_RULE;
+    rules.knit_frames += " 纱嘴移动行的 13 只夹住 16 的行程，和起针里的 16 相同。";
+  }
   rules.flip_palette =
     "颜色是 DATFile.getDefaultPalette(img_order=True) 的全部 256 色。6 为 #00FFFF，7 为 #FFFFFF，8 为 #4A8999，9 为 #6C2490。20 为 #B276B2，21 为 #FCB46C，22 为 #FC9463，24 为 #FCD8FC，30 为 #7373B2，31 为 #90D848，34 为 #EBEBAC。真翻针的 30 用 #7373B2。";
   rules.flip_rails =
@@ -1734,6 +2019,23 @@ function buildOperationTable(standrad, spec) {
     n_balance_pairs: balances,
     n_two_row_pairs: twoRowPairs,
     n_transfer_rows_omitted: transfersOmitted,
+    ...(feederStats
+      ? {
+          n_transfer_segments: loopMoves + stepPairs + balances + twoRowPairs + feederStats.split,
+          n_feeder_rows: 2 * (feederStats.split + feederStats.wrappedAll + feederStats.wrappedToward),
+          n_transfer_splits: feederStats.split,
+          n_transfer_wrapped: feederStats.wrappedAll + feederStats.wrappedToward,
+          n_transfer_clear: feederStats.clear,
+          feeder: {
+            split: feederStats.split,
+            wrapped_all_blocked: feederStats.wrappedAll,
+            wrapped_toward: feederStats.wrappedToward,
+            clear: feederStats.clear,
+            axis_shift: needle0Col - Math.max(3, 1 - minP),
+            toward: feederStats.toward,
+          },
+        }
+      : {}),
     n_body_rows: matrix.length - 34,
     n_rows: matrix.length,
     n_cols: canvas,
@@ -1811,8 +2113,38 @@ function buildOperationTable(standrad, spec) {
     }
   }
   const transferRows = knit.rows.filter((row) => row.role === "transfer-front" || row.role === "transfer-back");
-  if (transferRows.length !== loopMoves + stepPairs + balances + twoRowPairs) {
-    throw new Error(`${spec.model} transfer row count drifted`);
+  const feederDrawn = knit.rows.filter((row) => row.role === "feeder");
+  const actions = loopMoves + stepPairs + balances + twoRowPairs;
+  const extraSegments = feederStats ? feederStats.split : 0;
+  if (transferRows.length !== actions + extraSegments) {
+    throw new Error(`${spec.model} transfer segments ${transferRows.length} drifted from ${actions} actions plus ${extraSegments} splits`);
+  }
+  if (feederStats) {
+    const wraps = feederStats.wrappedAll + feederStats.wrappedToward;
+    if (feederDrawn.length !== 2 * (feederStats.split + wraps)) {
+      throw new Error(`${spec.model} feeder rows ${feederDrawn.length} do not match the splits and wraps`);
+    }
+    if (feederStats.clear + feederStats.split + wraps !== actions) {
+      throw new Error(`${spec.model} feeder classes do not cover every transfer`);
+    }
+    if (
+      doc.n_transfer_segments !== transferRows.length ||
+      doc.n_feeder_rows !== feederDrawn.length ||
+      doc.n_transfer_splits !== feederStats.split ||
+      doc.n_transfer_wrapped !== wraps ||
+      doc.n_transfer_clear !== feederStats.clear
+    ) {
+      throw new Error(`${spec.model} feeder counts do not match the drawn rows`);
+    }
+    for (let index = 34; index < matrix.length; index += 1) {
+      const has16 = matrix[index].includes(16);
+      if (has16 !== (rowRoles[index] === "feeder")) {
+        throw new Error(`${spec.model} row ${index} code 16 and feeder role disagree`);
+      }
+    }
+    if (spec.sheetId === "decrease-exp-readable-row-schedule") assertDecreaseFeederSite(doc);
+  } else if (feederDrawn.length) {
+    throw new Error(`${spec.model} frozen table grew feeder rows`);
   }
   let transferCursor = 0;
   while (transferCursor < transferRows.length) {
@@ -1844,6 +2176,9 @@ function buildOperationTable(standrad, spec) {
     flipCount,
     transfersDrawn,
     transfersOmitted,
+    transferSegments: transferRows.length,
+    feederRows: feederDrawn.length,
+    feederStats,
     loopMoves,
     stepPairs,
     balances,
