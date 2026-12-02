@@ -335,7 +335,7 @@
       "254": "#646464",
       "255": "#007D00"
     },
-    "row_turn": "本表主体每一行都是 ccw，没有短行折返。前后床分成两行只是视觉换行，不是掉头，所以主体没有 11 或 12。调色板仍保留 11（前床 #FF67BD）和 12（后床 #906CB4）：它们只标短行折返后、新绕向第一行沿行进方向的第一个非空格。开头行不含 11/12。",
+    "row_turn": "本表主体每一行都是 ccw，没有短行折返。前后床分成两行只是视觉换行，不是掉头，所以主体没有 11 或 12。调色板仍保留 11（前床 #FF67BD）和 12（后床 #906CB4）：它们是短行折返后写在新绕向第一针沿行进方向前一格的吊目，而且该针必须已经有线圈。开头行不含 11/12。",
     "palette_source": "SingaLab single-knitting-compiler dependence/datfile.py DATFile.getDefaultPalette(img_order=True): the full 256-colour display table, after the even/odd byte swap",
     "source_bed": "experiments/official-dense-standrad-readable-row-schedule/exp-readable-map.txt sha256 b6fbdb20413b7053e6e7f4e9ab6f73cbf2a1abf69f788b9e7dfdf9d7dba739fd",
     "operations_omitted": "床图 X / X+ 行全部画出，包括加针开口、移圈减针、平衡、整床横移和回座。没有省略的移针行。翻针（床图 Flip 行）画成一行操作。",
