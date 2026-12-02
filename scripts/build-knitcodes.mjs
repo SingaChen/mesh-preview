@@ -2,12 +2,12 @@
  * Build knitting-code tables from the live bed reports.
  *
  * Body rows walk each bed in knitting order. One bed segment is one visual row.
- * `node scripts/build-knitcodes.mjs --official` draws the ten official
- * stripe-path tables with the same flips, transfers, and balance rows as
- * Official Bunny. `--bunny` rewrites only the Bunny table.
- * `--experiments` draws the eleven new-schedule experiment tables from each
- * experiment bed, using that same operation path. It does not rewrite official
- * tables, official beds, or the experiment beds themselves.
+ * `node scripts/build-knitcodes.mjs --official` draws the ten stripe-path
+ * tables. `--bunny` rewrites only the Bunny sample table. Both refuse to
+ * overwrite the frozen previous-official sample when the bytes would change.
+ * `--experiments` draws the eleven live official tables from each new-schedule
+ * bed. A shaping 移针 is one row (6/7/8/9). Balance, whole-bed rack, and reseat
+ * stay two rows. It does not rewrite sample tables, beds, or experiment beds.
  * 11/12 mark only the first stitch of the first visual row after a ccw↔cw
  * turn. The opening is the locked width adapter (W = the first body row's
  * needle count), left-aligned on needle 0. Body color 13 sits tight against
@@ -837,12 +837,13 @@ function buildExperiments() {
     if (built.doc.row_labels.some((label) => label.includes("花色"))) {
       throw new Error(`${sheetId} invented an ending`);
     }
-    if (built.doc.n_rows !== 34 + built.knitRows + built.flipCount + built.transfersDrawn * 2) {
+    const transferRows = built.loopMoves + (built.balances + built.stepPairs) * 2;
+    if (built.doc.n_rows !== 34 + built.knitRows + built.flipCount + transferRows) {
       throw new Error(`${sheetId} row count drifted`);
     }
     const words = balanceWords(built.doc.row_labels);
     const namedBalance = words.平衡 + words.整床横移 + words.回座;
-    if (words.loop !== built.loopMoves || namedBalance !== built.balances) {
+    if (words.loop !== built.loopMoves + built.stepPairs || namedBalance !== built.balances) {
       throw new Error(`${sheetId} balance labels ${namedBalance} loop labels ${words.loop} do not match the pairs`);
     }
     const text = `${JSON.stringify(built.doc, null, 2)}\n`;
@@ -871,7 +872,7 @@ function buildExperiments() {
       closeCalls: built.closeCalls,
     });
     console.log(
-      `${sheetId}: opening 34 + knit ${built.knitRows} + flip ${built.flipCount} + transfer ${built.transfersDrawn * 2} = ${built.doc.n_rows}; loop ${built.loopMoves} balance ${built.balances} (平衡 ${words.平衡} 整床 ${words.整床横移} 回座 ${words.回座}) omitted ${built.transfersOmitted}; needles ${built.minP}..${built.maxP}; axis ${axisExtended ? "extended" : "inside 0.." + (built.W - 1)}; cols ${built.canvas}; rings ${built.doc.n_rings}`,
+      `${sheetId}: opening 34 + knit ${built.knitRows} + flip ${built.flipCount} + rack ${built.loopMoves} + step ${built.stepPairs * 2} + balance ${built.balances * 2} = ${built.doc.n_rows}; loop ${built.loopMoves} step ${built.stepPairs} balance ${built.balances} (平衡 ${words.平衡} 整床 ${words.整床横移} 回座 ${words.回座}) omitted ${built.transfersOmitted}; needles ${built.minP}..${built.maxP}; axis ${axisExtended ? "extended" : "inside 0.." + (built.W - 1)}; cols ${built.canvas}; rings ${built.doc.n_rings}`,
     );
     if (built.closeCalls.length) console.log(built.closeCalls.map((line) => `  ${line}`).join("\n"));
   }
@@ -937,6 +938,20 @@ const SHIFT = {
   "B←": { code: 31, companion: 20, delta: -1, bed: "B", name: "后床左移" },
   "B→": { code: 34, companion: 20, delta: 1, bed: "B", name: "后床右移" },
 };
+
+/** Shaping 移针 is one cell. Balance rows keep the two-row codes above. */
+const RACK_CODE = {
+  "F-1": 6,
+  F1: 7,
+  "B-1": 8,
+  B1: 9,
+};
+
+function rackCodeFor(shift) {
+  const code = RACK_CODE[`${shift.bed}${shift.delta}`];
+  if (!code) throw new Error(`no single-row rack code for ${shift.bed} by ${shift.delta}`);
+  return code;
+}
 
 function courseNote(block, row) {
   const line = String(block || "").split("\n").find((item) => /course \d+:/.test(item));
@@ -1064,8 +1079,9 @@ function balanceFromWindow(sheetRow, block, nextBlock, noteLine) {
 
 /**
  * A drawn transfer moves loops one needle. An increase opening (X+) and a
- * decrease whose note says 移圈 / 套到 keep the earlier loop-move reading.
- * A balance, whole-bed rack, or front reseat is the same two-row transfer,
+ * decrease whose note says 移圈 / 套到 keep the loop-move reading and become
+ * one row: 6 front-left, 7 front-right, 8 back-left, 9 back-right.
+ * A balance, whole-bed rack, or front reseat stays the two-row transfer,
  * with left/right taken from the needle-index change of its window.
  */
 function transferAction(sheetRow, block, nextBlock) {
@@ -1179,25 +1195,33 @@ function transferAction(sheetRow, block, nextBlock) {
     const hi = Math.max(...values);
     return lo === hi ? `${drawn.bed}${lo}` : `${drawn.bed}${lo}…${drawn.bed}${hi}`;
   };
+  // "only N steps to M" is a balance note. Keep that pair as the old two rows.
+  const stepPair = Boolean(step && !move && !increase);
+  const single = !word && !stepPair;
+  if (single) drawn = { ...drawn, code: rackCodeFor(drawn) };
   const clause = word ? `，${word}` : "";
   return {
     draw: true,
     balance: Boolean(word),
+    stepPair,
+    single,
     close,
     shift: drawn,
     sources,
     dests,
     course: note.course,
     labelShift: `移针  ${drawn.name} ${drawn.code} · ${spanText(sources)}（床图 row ${sheetRow.row} / course ${note.course} ${sheetRow.dir}${clause}，操作行，无方向）`,
-    labelCompanion: `移针回翻  ${drawn.companion === 30 ? "后床翻前床" : "前床翻后床"} ${drawn.companion} · 落在 ${spanText(dests)}（床图 row ${sheetRow.row} / course ${note.course} ${sheetRow.dir}${clause}，操作行，无方向）`,
+    labelCompanion: single
+      ? null
+      : `移针回翻  ${drawn.companion === 30 ? "后床翻前床" : "前床翻后床"} ${drawn.companion} · 落在 ${spanText(dests)}（床图 row ${sheetRow.row} / course ${note.course} ${sheetRow.dir}${clause}，操作行，无方向）`,
   };
 }
 
 /**
- * Official stripe-path table. Knit rows and the opening stay on the locked
- * builder. True flips stay one row. Every X / X+ row, including a balance, a
- * whole-bed rack, and a front reseat, becomes the shift row and the companion
- * flip. Official Bunny is this same path with its bed pinned.
+ * Stripe-path table. Knit rows and the opening stay on the locked builder.
+ * True flips stay one row. A shaping 移针 is one row of 6/7/8/9 in the old
+ * shift row's place. Balance, whole-bed rack, and front reseat stay the shift
+ * row plus the companion flip.
  */
 function bedAsset(spec, relKey) {
   const base = spec.baseDir || sampleDir;
@@ -1269,6 +1293,7 @@ function buildOperationTable(standrad, spec) {
   let transfersDrawn = 0;
   let transfersOmitted = 0;
   let loopMoves = 0;
+  let stepPairs = 0;
   let balances = 0;
   for (const sheetRow of bed.rows) {
     if (sheetRow.dir === "R" || sheetRow.dir === "L") {
@@ -1284,6 +1309,7 @@ function buildOperationTable(standrad, spec) {
         continue;
       }
       if (action.balance) balances += 1;
+      else if (action.stepPair) stepPairs += 1;
       else loopMoves += 1;
       if (action.close) closeCalls.push(action.close);
       const occupied = xls.rows[sheetRow.row].cells.filter(
@@ -1297,6 +1323,7 @@ function buildOperationTable(standrad, spec) {
       transfersDrawn += 1;
       sequence.push({
         kind: "transfer",
+        single: action.single,
         bedRow: sheetRow.row,
         dir: sheetRow.dir,
         shift: action.shift,
@@ -1440,15 +1467,19 @@ function buildOperationTable(standrad, spec) {
       continue;
     }
     const shiftLine = Array(canvas).fill(0);
-    const companionLine = Array(canvas).fill(0);
     for (const needle of item.sources) shiftLine[needle0Col + needle] = item.shift.code;
-    for (const needle of item.dests) companionLine[needle0Col + needle] = item.shift.companion;
     const only = (line, code) => line.every((value) => value === 0 || value === code) && line.includes(code);
-    if (!only(shiftLine, item.shift.code) || !only(companionLine, item.shift.companion)) {
+    if (!only(shiftLine, item.shift.code)) {
       throw new Error(`${spec.model} transfer row ${item.bedRow} did not land on its own needles`);
     }
     const role = item.shift.bed === "F" ? "transfer-front" : "transfer-back";
     pushRow(shiftLine, item.labelShift, "none", false, item.bedRow, role);
+    if (item.single) continue;
+    const companionLine = Array(canvas).fill(0);
+    for (const needle of item.dests) companionLine[needle0Col + needle] = item.shift.companion;
+    if (!only(companionLine, item.shift.companion)) {
+      throw new Error(`${spec.model} transfer row ${item.bedRow} companion did not land on its own needles`);
+    }
     pushRow(companionLine, item.labelCompanion, "none", false, item.bedRow, role);
   }
   const turns11 = visual.reduce((sum, row) => sum + row.tokens.filter((token) => token.code === 11).length, 0);
@@ -1459,6 +1490,10 @@ function buildOperationTable(standrad, spec) {
     "床图 X / X+ 行全部画出，包括加针开口、移圈减针、平衡、整床横移和回座。没有省略的移针行。翻针（床图 Flip 行）画成一行操作。";
   rules.codes.front_to_back = 20;
   rules.codes.back_to_front = 30;
+  rules.codes.front_rack_left = 6;
+  rules.codes.front_rack_right = 7;
+  rules.codes.back_rack_left = 8;
+  rules.codes.back_rack_right = 9;
   rules.codes.front_shift_left = 21;
   rules.codes.front_shift_right = 24;
   rules.codes.back_shift_left = 31;
@@ -1466,11 +1501,11 @@ function buildOperationTable(standrad, spec) {
   rules.flip_rows =
     "床图 Flip 行画成一行操作。⬆@F 是前床翻后床，格子为 20。⬇@B 是后床翻前床，格子为 30。前后床翻针不拆行，也没有行进方向。空针保持 0，不加 13。没有收针结尾。";
   rules.transfer_rows =
-    "移针是两行。第一行是移动本身：前床左移 21，前床右移 24，后床左移 31，后床右移 34。左/右是编织码针号变高或变低（针号小在左），不是生长图箭头，也不是床图上的 ←/→ 记号本身。第二行是回翻，不是床图 Flip 行：前床移针之后为 30，后床移针之后为 20，并且每个源针沿移动方向错一针。平衡、整床横移和回座用同样的两行，方向取这一行窗到下一行窗的针号变化。两行都无方向、不加 13。";
+    "移针是一行。前床左移 6，前床右移 7，后床左移 8，后床右移 9。左/右是编织码针号变高或变低（针号小在左），不是生长图箭头，也不是床图上的 ←/→ 记号本身。这一行占原来移针行的位置，不再另画回翻。平衡、整床横移和回座仍是两行：第一行前床左移 21、前床右移 24、后床左移 31、后床右移 34，第二行是回翻，不是床图 Flip 行：前床移针之后为 30，后床移针之后为 20，并且每个源针沿移动方向错一针，方向取这一行窗到下一行窗的针号变化。注记写明是平衡、而且是 only … steps to … 的单针步进，也保持这两行，不改成 6/7/8/9。操作行无方向、不加 13。";
   rules.flip_palette =
-    "颜色是 DATFile.getDefaultPalette(img_order=True) 的全部 256 色。20 为 #B276B2，21 为 #FCB46C，22 为 #FC9463，24 为 #FCD8FC，30 为 #7373B2，31 为 #90D848，34 为 #EBEBAC。真翻针和移针回翻的 30 都用 #7373B2。";
+    "颜色是 DATFile.getDefaultPalette(img_order=True) 的全部 256 色。6 为 #00FFFF，7 为 #FFFFFF，8 为 #4A8999，9 为 #6C2490。20 为 #B276B2，21 为 #FCB46C，22 为 #FC9463，24 为 #FCD8FC，30 为 #7373B2，31 为 #90D848，34 为 #EBEBAC。真翻针和平衡回翻的 30 都用 #7373B2。";
   rules.flip_rails =
-    "真翻针行沿用织行功能轨，只改五处：L13 指示为 0，L1 本体为 1，R1 本体为 1，R3 指示为 0，R5 指示为 1。移针的两行同样，但 L13 指示按床位为 81（前床）或 82（后床）。0 是功能指示，不是空针。未指定的问号仍空。织行的 L13 仍是 81/82，L1/R1 仍按方向为 6 或 7，有编织时 R3 为 6、R5 为空。";
+    "真翻针行沿用织行功能轨，只改五处：L13 指示为 0，L1 本体为 1，R1 本体为 1，R3 指示为 0，R5 指示为 1。移针的一行和平衡的两行同样，但 L13 指示按床位为 81（前床）或 82（后床）。0 是功能指示，不是空针。未指定的问号仍空。织行的 L13 仍是 81/82，L1/R1 仍按方向为 6 或 7，有编织时 R3 为 6、R5 为空。";
   rules.knit_frames += " 翻针行和移针行不加 13。";
   if (spec.model !== "Bunny" && rules.decreases) {
     rules.decreases = rules.decreases.replace("其后的移针/翻针不画。", "其后的移针和翻针画成操作行。");
@@ -1502,6 +1537,7 @@ function buildOperationTable(standrad, spec) {
     n_flip_rows: flipCount,
     n_transfer_pairs: transfersDrawn,
     n_loop_move_pairs: loopMoves,
+    n_step_pairs: stepPairs,
     n_balance_pairs: balances,
     n_transfer_rows_omitted: transfersOmitted,
     n_body_rows: matrix.length - 34,
@@ -1545,25 +1581,53 @@ function buildOperationTable(standrad, spec) {
     }
   }
   const transferRows = knit.rows.filter((row) => row.role === "transfer-front" || row.role === "transfer-back");
-  if (transferRows.length !== transfersDrawn * 2) throw new Error(`${spec.model} transfer row count drifted`);
-  for (let index = 0; index < transferRows.length; index += 2) {
-    const shiftRow = transferRows[index];
-    const companionRow = transferRows[index + 1];
-    const shiftCodes = new Set(shiftRow.cells.filter((code) => code !== 0));
-    const companionCodes = new Set(companionRow.cells.filter((code) => code !== 0));
+  if (transferRows.length !== loopMoves + (balances + stepPairs) * 2) {
+    throw new Error(`${spec.model} transfer row count drifted`);
+  }
+  const balanceWordIn = (label) => label.includes("，平衡") || label.includes("，整床横移") || label.includes("，回座");
+  let transferCursor = 0;
+  while (transferCursor < transferRows.length) {
+    const shiftRow = transferRows[transferCursor];
+    const shiftCodes = [...new Set(shiftRow.cells.filter((code) => code !== 0))];
     if (
-      shiftRow.bedRow !== companionRow.bedRow ||
       shiftRow.winding !== "none" ||
-      companionRow.winding !== "none" ||
       shiftRow.bind !== false ||
-      companionRow.bind !== false ||
-      shiftCodes.size !== 1 ||
-      companionCodes.size !== 1 ||
-      shiftRow.cells.includes(13) ||
-      companionRow.cells.includes(13)
+      shiftCodes.length !== 1 ||
+      shiftRow.cells.includes(13)
     ) {
-      throw new Error(`${spec.model} transfer bed row ${shiftRow.bedRow} is not a two-row pair`);
+      throw new Error(`${spec.model} transfer bed row ${shiftRow.bedRow} is not one operation code`);
     }
+    const code = shiftCodes[0];
+    const single = code === 6 || code === 7 || code === 8 || code === 9;
+    if (single) {
+      const front = code === 6 || code === 7;
+      if (
+        (front && shiftRow.role !== "transfer-front") ||
+        (!front && shiftRow.role !== "transfer-back") ||
+        balanceWordIn(shiftRow.label) ||
+        !shiftRow.label.startsWith("移针  ")
+      ) {
+        throw new Error(`${spec.model} rack bed row ${shiftRow.bedRow} is not a single 6/7/8/9 row`);
+      }
+      transferCursor += 1;
+      continue;
+    }
+    const companionRow = transferRows[transferCursor + 1];
+    const companionCodes = companionRow ? [...new Set(companionRow.cells.filter((value) => value !== 0))] : [];
+    const shiftBalance = balanceWordIn(shiftRow.label);
+    if (
+      !companionRow ||
+      shiftRow.bedRow !== companionRow.bedRow ||
+      companionRow.winding !== "none" ||
+      companionRow.bind !== false ||
+      companionCodes.length !== 1 ||
+      companionRow.cells.includes(13) ||
+      shiftBalance !== balanceWordIn(companionRow.label) ||
+      (code !== 21 && code !== 24 && code !== 31 && code !== 34)
+    ) {
+      throw new Error(`${spec.model} balance bed row ${shiftRow.bedRow} is not a two-row pair`);
+    }
+    transferCursor += 2;
   }
   return {
     doc,
@@ -1571,6 +1635,7 @@ function buildOperationTable(standrad, spec) {
     transfersDrawn,
     transfersOmitted,
     loopMoves,
+    stepPairs,
     balances,
     knitRows: visual.length,
     W,
@@ -1671,7 +1736,7 @@ function writeOfficial() {
     const text = `${JSON.stringify(built.doc, null, 2)}\n`;
     writeFileSync(join(sampleDir, spec.dir, `${spec.prefix}_knitcode.json`), text);
     console.log(
-      `${spec.model}: opening 34 + knit ${built.knitRows} + flip ${built.flipCount} + transfer ${built.transfersDrawn * 2} = ${built.doc.n_rows}; loop ${built.loopMoves} balance ${built.balances} omitted ${built.transfersOmitted}; needles ${built.minP}..${built.maxP}; cols ${built.canvas}; rings ${built.doc.n_rings}`,
+      `${spec.model}: opening 34 + knit ${built.knitRows} + flip ${built.flipCount} + rack ${built.loopMoves} + balance ${built.balances * 2} = ${built.doc.n_rows}; loop ${built.loopMoves} balance ${built.balances} omitted ${built.transfersOmitted}; needles ${built.minP}..${built.maxP}; cols ${built.canvas}; rings ${built.doc.n_rings}`,
     );
     if (built.closeCalls.length) console.log(built.closeCalls.map((line) => `  ${line}`).join("\n"));
   }
