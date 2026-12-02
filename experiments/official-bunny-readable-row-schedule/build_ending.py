@@ -22,9 +22,11 @@ Loop counts, each iteration a 10-row motif that steps 2 needles:
       (right to left; the left edge after that is the fixed lead-out)
 
 For the native sheet, W = 12, so part 1 repeats the loop 6 times (66 rows =
-6 lead-in + 6*10) and part 2 repeats it 5 times (83 rows = 10 lead-in +
-5*10 + 23 lead-out). Bunny's opening target width is 19, so part 1 uses 9
-loops and part 2 uses 8.
+6 lead-in + 6*10) and part 2 repeats it 5 times (83 railed rows = 10
+lead-in + 5*10 + 23 lead-out). After that lead-out, part 2 still has the
+four no-rail rows at the top of the sheet (Excel 4, then 3, then 2, then 1).
+Bunny's opening target width is 19, so part 1 uses 9 loops and part 2 uses
+8, then those same four rows.
 
 Work-area stitches are placed on the opening geometry: needle 0 is
 ``opening.needle0_column``, needle -1 is the left frame, needle W is the
@@ -69,6 +71,7 @@ NATIVE_W = 12
 PART1_LEADIN = 6
 PART2_LEADIN = 10
 PART2_LEADOUT = 23
+PART2_CAP = 4
 # Middle full iteration used when an anchor is not in the native template.
 PART1_CANON_ANCHOR = 4
 PART2_CANON_ANCHOR = 8
@@ -166,10 +169,60 @@ def part1_template():
 
 
 def part2_template():
-    # Knit rows are Excel 6..88. Header marks are Excel row 4.
+    # Railed knit rows are Excel 6..88. Excel row 4 is also the 214 needle mark.
     if "part2" not in _TEMPLATES:
         _TEMPLATES["part2"] = parse_part(PART2_XLSX, 3, 6, 88)
     return _TEMPLATES["part2"]
+
+
+def empty_rails():
+    blank = {str(pair): None for pair in range(1, 21)}
+    return {"L_body": dict(blank), "L_ind": dict(blank), "R_body": dict(blank), "R_ind": dict(blank)}
+
+
+def part2_cap_native():
+    """Excel rows 4, 3, 2, 1 in knit order. They have stitches and no rails.
+
+    Row 5 is empty, so these sit after the railed sheet (Excel 88..6) once
+    the sheet is read bottom-first. Needle 0 is the first 214 on Excel row 4.
+    """
+    if "part2-cap" not in _TEMPLATES:
+        sheet = load_rows(PART2_XLSX)
+        needle0 = work_needle0(sheet, 3)
+        parsed = []
+        for excel_row in (4, 3, 2, 1):
+            cells = {}
+            for index, value in enumerate(sheet[excel_row - 1]):
+                code = as_int(value)
+                if code is None:
+                    continue
+                cells[index - needle0] = code
+            parsed.append({"cells": cells, "rails": empty_rails(), "excel_row": excel_row})
+        _TEMPLATES["part2-cap"] = parsed
+    return _TEMPLATES["part2-cap"]
+
+
+def part2_cap_cells(index, width):
+    """Scale the four no-rail rows. Full-width courses grow; local motifs do not.
+
+    Excel 4: two 248 marks, twelve 214s, two 248 marks. The 214s tile across
+    0..W-1 and the two marks stay on each side (-2, -1 and W, W+1).
+    Excel 3: 4 across that same span, so it tiles from -2 through W+1.
+    Excel 2: 1 only on needles 3 and 4.
+    Excel 1: 10 only on needles 3..7.
+    """
+    if index == 0:
+        cells = {needle: 214 for needle in range(width)}
+        for needle in (-2, -1, width, width + 1):
+            cells[needle] = 248
+        return cells
+    if index == 1:
+        return {needle: 4 for needle in range(-2, width + 2)}
+    if index == 2:
+        return {needle: 1 for needle in (3, 4) if 0 <= needle < width}
+    if index == 3:
+        return {needle: 10 for needle in range(3, 8) if 0 <= needle < width}
+    raise IndexError(index)
 
 
 def part1_anchors(width: int):
@@ -390,6 +443,19 @@ def build_part2(width: int):
                 "phase": None,
             }
         )
+    # Excel 4, 3, 2, 1. No rails. They follow the lead-out because the sheet
+    # is bottom-first and row 5 is empty.
+    for index in range(PART2_CAP):
+        rows.append(
+            {
+                "part": 2,
+                "section": "cap",
+                "cells": part2_cap_cells(index, width),
+                "rails": empty_rails(),
+                "loop": None,
+                "phase": None,
+            }
+        )
     return rows
 
 
@@ -397,7 +463,7 @@ def build_ending(width: int):
     return build_part1(width) + build_part2(width)
 
 
-SECTION_NAME = {"lead-in": "引入", "loop": "循环", "lead-out": "引出"}
+SECTION_NAME = {"lead-in": "引入", "loop": "循环", "lead-out": "引出", "cap": "无轨"}
 
 
 def row_label(row, section_index, section_count):
@@ -409,6 +475,8 @@ def row_label(row, section_index, section_count):
 
 
 def winding_of(rails):
+    if not rails:
+        return "none"
     code = rails["L_ind"].get("1")
     return {6: "ccw", 7: "cw", 1: "none"}.get(code, "none")
 
@@ -436,11 +504,19 @@ def place_on_canvas(cells, needle0, n_cols):
     return row
 
 
+def rails_are_empty(rails):
+    return rails is not None and all(value is None for bag in rails.values() for value in bag.values())
+
+
 def roundtrip_native():
-    for name, template, built in (
+    part2_built = build_part2(NATIVE_W)
+    part2_railed = part2_template()
+    part2_cap = part2_cap_native()
+    checks = (
         ("part1", part1_template(), build_part1(NATIVE_W)),
-        ("part2", part2_template(), build_part2(NATIVE_W)),
-    ):
+        ("part2", part2_railed + part2_cap, part2_built),
+    )
+    for name, template, built in checks:
         if len(template) != len(built):
             raise SystemExit(f"{name} generated {len(built)} rows, template has {len(template)}")
         for index, (src, out) in enumerate(zip(template, built)):
@@ -448,6 +524,10 @@ def roundtrip_native():
                 raise SystemExit(f"{name} row {index} pattern\n  template {src['cells']}\n  built    {out['cells']}")
             if src["rails"] != out["rails"]:
                 raise SystemExit(f"{name} row {index} rails differ")
+    if len(part2_cap) != PART2_CAP or part2_built[-PART2_CAP:][0]["section"] != "cap":
+        raise SystemExit("part 2 cap is not the last four rows")
+    if any(not rails_are_empty(row["rails"]) or winding_of(row["rails"]) != "none" for row in part2_built[-PART2_CAP:]):
+        raise SystemExit("part 2 cap rows must have empty rails and no winding")
     part1_loops = len(part1_anchors(19))
     part2_loops = len(part2_anchors(19))
     if part1_loops != 19 // 2 or part2_loops != (19 - 2) // 2:
@@ -468,7 +548,8 @@ def roundtrip_native():
         raise SystemExit(f"part 2 lead-in does not meet the right edge, max needle {right}")
     print(
         f"native roundtrip ok; W=19 part1 loops {part1_loops} ({PART1_LEADIN + part1_loops * 10} rows), "
-        f"part2 loops {part2_loops} ({PART2_LEADIN + part2_loops * 10 + PART2_LEADOUT} rows)"
+        f"part2 loops {part2_loops} "
+        f"({PART2_LEADIN + part2_loops * 10 + PART2_LEADOUT + PART2_CAP} rows, including {PART2_CAP} no-rail rows)"
     )
 
 
@@ -541,8 +622,11 @@ def apply_to_knitcode(width: int, knit_path: Path):
         "part1_leadin_rows": PART1_LEADIN,
         "part2_leadin_rows": PART2_LEADIN,
         "part2_leadout_rows": PART2_LEADOUT,
+        "part2_cap_rows": PART2_CAP,
         "native_part1_rows": 66,
-        "native_part2_rows": 83,
+        "native_part2_rows": 87,
+        "part2_cap": "After the 23-row lead-out, Excel rows 4, 3, 2, 1 in that order. No function rails (every rail cell is null, so the preview does not invent body rails) and winding none. Excel 4 tiles 214 across 0..W-1 with 248 on needles -2, -1, W, and W+1. Excel 3 tiles 4 from -2 through W+1. Excel 2 keeps 1 on needles 3 and 4. Excel 1 keeps 10 on needles 3..7.",
+        "part1_cap_not_inserted": "Part 1 Excel rows 5-8 are a similar no-rail block and are not inserted, so part 1 stays contiguous with part 2. Side marks are 247 rather than 248. The 4s and 214s cover the same -2..W+1 span. The two 1s sit on needles 5 and 6, and there are four 10s on needles 3..6.",
         "rails": "copied from the template row at the same needle anchor when the placed motif still matches; otherwise the middle full iteration (part1 anchor 4, part2 anchor 8). Not scaled with width.",
         "bind": "row_bind is false on every ending row, same as the opening. Ending rows are not on the stitch mesh; binding knit-like 1/2 cells would look for bed-chart stitches that do not exist. Body operation rows are unbound for the same reason.",
         "winding": "L1 indicator 6=ccw, 7=cw, 1=none, matching the opening's L1 codes. The template leaves L1 body empty and writes that code on the L1 indicator; R1 body carries the same code except in part 2's lead-out, where R1 body stays 1.",
@@ -558,7 +642,7 @@ def apply_to_knitcode(width: int, knit_path: Path):
     print(
         f"wrote {knit_path.name}: ending {len(rows)} rows "
         f"(part1 {part_rows[1]} = lead-in {PART1_LEADIN} + {part1_loops} loops, "
-        f"part2 {part_rows[2]} = lead-in {PART2_LEADIN} + {part2_loops} loops + lead-out {PART2_LEADOUT}); "
+        f"part2 {part_rows[2]} = lead-in {PART2_LEADIN} + {part2_loops} loops + lead-out {PART2_LEADOUT} + cap {PART2_CAP}); "
         f"total {doc['n_rows']}"
     )
 

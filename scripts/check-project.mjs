@@ -2171,9 +2171,27 @@ function assertExperimentOperationTables() {
     else assert(raw.n_flip_rows === 0 && raw.n_transfer_pairs === 0, `${sheet} drew operations the bed does not have`);
     if (dir === "official-bunny-readable-row-schedule") {
       assert(
-        raw.n_ending_rows === 209 &&
+        raw.n_ending_rows === 213 &&
           raw.n_ending_part1 === 96 &&
-          raw.n_ending_part2 === 113 &&
+          raw.n_ending_part2 === 117 &&
+          raw.ending?.part2_cap_rows === 4 &&
+          raw.row_labels.at(-1) === "收尾 part2 无轨 4/4" &&
+          raw.row_winding.at(-1) === "none" &&
+          raw.row_bind.at(-1) === false &&
+          raw.function_rails.at(-1) != null &&
+          raw.function_rails.at(-1).L_body["1"] == null &&
+          raw.function_rails.at(-4) != null &&
+          raw.function_rails.at(-4).L_ind["20"] == null &&
+          raw.matrix.at(-1)[6] === 10 &&
+          raw.matrix.at(-1)[10] === 10 &&
+          raw.matrix.at(-2)[6] === 1 &&
+          raw.matrix.at(-2)[7] === 1 &&
+          raw.matrix.at(-3)[1] === 4 &&
+          raw.matrix.at(-3)[23] === 4 &&
+          raw.matrix.at(-4)[1] === 248 &&
+          raw.matrix.at(-4)[3] === 214 &&
+          raw.matrix.at(-4)[21] === 214 &&
+          raw.matrix.at(-4)[23] === 248 &&
           raw.ending?.bottom_first === true &&
           raw.ending?.part1_loops === 9 &&
           raw.ending?.part2_loops === 8 &&
@@ -2186,7 +2204,7 @@ function assertExperimentOperationTables() {
           raw.row_bind[272] === false &&
           raw.function_rails[272] != null &&
           raw.function_rails.slice(34, 272).every((rails) => rails == null) &&
-          raw.row_labels.filter((label) => String(label).startsWith("收尾 part2")).length === 113,
+          raw.row_labels.filter((label) => String(label).startsWith("收尾 part2")).length === 117,
         "Bunny bind-off follows the back-bed-left finish and leaves the body rails alone",
       );
     } else {
