@@ -555,7 +555,29 @@ def roundtrip_native():
 
 BUNNY_TAIL = "第6环 后床  B3→B0（床图 row 147 / course 61 R，逆时针向左）"
 DECREASE_TAIL = "移针  后床左移 8 · B1…B7（床图 row 37 / course 14 X，平衡，操作行，无方向）"
+DENSE_THIN_TAIL = "第24环 后床  B11→B1（床图 row 265 / course 147 R，逆时针向左）"
 DECREASE_KNIT = HERE.parent / "official-decrease-readable-row-schedule" / "exp-knitcode.json"
+DENSE_THIN_KNIT = HERE.parent / "official-dense-thin-readable-row-schedule" / "exp-knitcode.json"
+BUNNY_CONNECTION = (
+    "Last body row is 第6环 后床 B3→B0, ccw, carriage at the back-bed left. "
+    "Part 1 row 1 is the full-width left-anchored course, L1 indicator 6 (ccw, 向右). "
+    "Part 1 walks to the right edge. Part 2 begins with an operation row (code 1, no direction) "
+    "whose following lead-in sits on that same right edge, then walks back to the left."
+)
+DECREASE_CONNECTION = (
+    "Appended after the saved Decrease body. The last body row stays the back-bed balance "
+    "移针 后床左移 8 · B1…B7 (bed row 37) and is not rewritten. The last knit course before those "
+    "trailing transfers is 第5环 后床 B8→B0, ccw, carriage on the back-bed left, the same side part 1 "
+    "was written to follow. Part 1 row 1 is the full-width left-anchored course, L1 indicator 6 "
+    "(ccw, 向右). Part 1 walks to the right edge. Part 2 begins with an operation row (code 1, no "
+    "direction) whose following lead-in sits on that same right edge, then walks back to the left."
+)
+DENSE_THIN_CONNECTION = (
+    "Appended after the saved Dense Thin body. The last body row stays 第24环 后床 B11→B1, ccw, "
+    "carriage on the back-bed left, and is not rewritten. Part 1 row 1 is the full-width left-anchored "
+    "course, L1 indicator 6 (ccw, 向右). Part 1 walks to the right edge. Part 2 begins with an operation "
+    "row (code 1, no direction) whose following lead-in sits on that same right edge, then walks back to the left."
+)
 
 
 def copy_kelvin_opening(doc, bunny_path: Path):
@@ -660,18 +682,11 @@ def apply_to_knitcode(width: int, knit_path: Path, *, expect_tail: str | None = 
         "rails": "copied from the template row at the same needle anchor when the placed motif still matches; otherwise the middle full iteration (part1 anchor 4, part2 anchor 8). Not scaled with width.",
         "bind": "row_bind is false on every ending row, same as the opening. Ending rows are not on the stitch mesh; binding knit-like 1/2 cells would look for bed-chart stitches that do not exist. Body operation rows are unbound for the same reason.",
         "winding": "L1 indicator 6=ccw, 7=cw, 1=none, matching the opening's L1 codes. The template leaves L1 body empty and writes that code on the L1 indicator; R1 body carries the same code except in part 2's lead-out, where R1 body stays 1.",
-        "connection": (
-            "Last body row is 第6环 后床 B3→B0, ccw, carriage at the back-bed left. Part 1 row 1 is the full-width left-anchored course, L1 indicator 6 (ccw, 向右). Part 1 walks to the right edge. Part 2 begins with an operation row (code 1, no direction) whose following lead-in sits on that same right edge, then walks back to the left."
-            if expect_tail == BUNNY_TAIL
-            else (
-                "Appended after the saved Decrease body. The last body row stays the back-bed balance "
-                "移针 后床左移 8 · B1…B7 (bed row 37) and is not rewritten. The last knit course before those "
-                "trailing transfers is 第5环 后床 B8→B0, ccw, carriage on the back-bed left, the same side part 1 "
-                "was written to follow. Part 1 row 1 is the full-width left-anchored course, L1 indicator 6 "
-                "(ccw, 向右). Part 1 walks to the right edge. Part 2 begins with an operation row (code 1, no "
-                "direction) whose following lead-in sits on that same right edge, then walks back to the left."
-            )
-        ),
+        "connection": {
+            BUNNY_TAIL: BUNNY_CONNECTION,
+            DECREASE_TAIL: DECREASE_CONNECTION,
+            DENSE_THIN_TAIL: DENSE_THIN_CONNECTION,
+        }[expect_tail],
     }
     if json.dumps(doc["matrix"][:34], ensure_ascii=False) != opening_matrix:
         raise SystemExit("opening stitch pattern changed")
@@ -697,13 +712,16 @@ def main():
     parser.add_argument("--width", type=int, default=19)
     parser.add_argument("--check", action="store_true", help="round-trip the native templates and stop")
     parser.add_argument("--knit", type=Path, default=KNIT_PATH)
-    parser.add_argument("--profile", choices=("bunny", "decrease"), default=None)
+    parser.add_argument("--profile", choices=("bunny", "decrease", "dense-thin"), default=None)
     args = parser.parse_args()
     roundtrip_native()
     if args.check:
         return
     if args.profile == "decrease":
         apply_to_knitcode(12, DECREASE_KNIT, expect_tail=DECREASE_TAIL, kelvin_opening=KNIT_PATH)
+        return
+    if args.profile == "dense-thin":
+        apply_to_knitcode(24, DENSE_THIN_KNIT, expect_tail=DENSE_THIN_TAIL, kelvin_opening=KNIT_PATH)
         return
     apply_to_knitcode(args.width, args.knit)
 

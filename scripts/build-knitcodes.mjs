@@ -1045,6 +1045,14 @@ function buildExperiments() {
       if (!sameOpening) throw new Error("Decrease opening matrix changed; not copying Kelvin rails");
       for (let index = 0; index < 34; index += 1) built.doc.function_rails[index] = kelvinRails[index];
     }
+    if (sheetId === "dense-thin-exp-readable-row-schedule") {
+      // Width-24 cast-on stays on Dense Thin's needles. Kelvin's rails are not scaled.
+      const sameOpening = built.doc.matrix
+        .slice(0, 34)
+        .every((row, index) => row.join(",") === priorKnit.matrix[index].join(","));
+      if (!sameOpening) throw new Error("Dense Thin opening matrix changed; not copying Kelvin rails");
+      for (let index = 0; index < 34; index += 1) built.doc.function_rails[index] = kelvinRails[index];
+    }
     if (priorKnit.n_cols !== built.canvas) {
       throw new Error(`${sheetId} columns changed from ${priorKnit.n_cols} to ${built.canvas}`);
     }
@@ -1055,7 +1063,11 @@ function buildExperiments() {
       throw new Error(`${sheetId} axis shift is ${built.doc.feeder?.axis_shift}`);
     }
     const bodyRows = built.doc.n_rows;
-    if (sheetId === "bunny-exp-readable-row-schedule" || sheetId === "decrease-exp-readable-row-schedule") {
+    if (
+      sheetId === "bunny-exp-readable-row-schedule" ||
+      sheetId === "decrease-exp-readable-row-schedule" ||
+      sheetId === "dense-thin-exp-readable-row-schedule"
+    ) {
       reattachSavedEnding(built.doc, priorKnit, sheetId);
     }
     const text = `${JSON.stringify(built.doc, null, 2)}\n`;

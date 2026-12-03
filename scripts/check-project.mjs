@@ -2356,6 +2356,89 @@ function assertExperimentOperationTables() {
           bunnyRaw.opening.target_width === 19,
         "Decrease keeps its mid-body, copies Kelvin's opening rails, and adds the width-12 bind-off",
       );
+    } else if (dir === "official-dense-thin-readable-row-schedule") {
+      const bunnyRaw = JSON.parse(
+        readFileSync(join(root, "experiments/official-bunny-readable-row-schedule/exp-knitcode.json"), "utf8"),
+      );
+      const decreaseRaw = JSON.parse(
+        readFileSync(join(root, "experiments/official-decrease-readable-row-schedule/exp-knitcode.json"), "utf8"),
+      );
+      const bodyEnd = raw.n_rows - raw.n_ending_rows;
+      const bodyLock = JSON.stringify({
+        matrix: raw.matrix.slice(34, bodyEnd),
+        labels: raw.row_labels.slice(34, bodyEnd),
+        winding: raw.row_winding.slice(34, bodyEnd),
+        bind: raw.row_bind.slice(34, bodyEnd),
+        role: raw.row_role.slice(34, bodyEnd),
+        bed: raw.bed_row.slice(34, bodyEnd),
+        rails: raw.function_rails.slice(34, bodyEnd),
+      });
+      const capRailsEmpty = raw.function_rails.slice(-4).every(
+        (rails) =>
+          rails != null &&
+          Object.values(rails).every((bag) => Object.values(bag).every((value) => value == null)),
+      );
+      assert(
+        raw.n_rows === 708 &&
+          raw.n_body_rows === 401 &&
+          bodyEnd === 435 &&
+          raw.n_ending_rows === 273 &&
+          raw.n_ending_part1 === 126 &&
+          raw.n_ending_part2 === 147 &&
+          raw.ending?.part1_loops === 12 &&
+          raw.ending?.part2_loops === 11 &&
+          raw.ending?.native_width === 12 &&
+          raw.ending?.target_width === 24 &&
+          raw.ending?.part2_cap_rows === 4 &&
+          raw.ending?.bottom_first === true &&
+          raw.opening.target_width === 24 &&
+          raw.opening.needle0_column === 3 &&
+          createHash("sha256").update(JSON.stringify(raw.matrix.slice(0, 34))).digest("hex") ===
+            "d6866b309e5f0e0b5d4f696f6d9eeccc5244753976cae98f36192542fc936a65" &&
+          createHash("sha256").update(bodyLock).digest("hex") ===
+            "34f621adb912da17c46cd649082b147715c4381725508cc6650aee64b7505c11" &&
+          JSON.stringify(raw.function_rails.slice(0, 34)) === JSON.stringify(bunnyRaw.function_rails.slice(0, 34)) &&
+          raw.function_rails[0].L_ind["20"] === 6 &&
+          raw.function_rails[1].L_ind["20"] === 6 &&
+          raw.function_rails[16].L_ind["9"] == null &&
+          raw.function_rails[17].L_ind["9"] === 1 &&
+          raw.row_labels[434] === "第24环 后床  B11→B1（床图 row 265 / course 147 R，逆时针向左）" &&
+          raw.row_winding[434] === "ccw" &&
+          raw.row_labels[435].startsWith("收尾 part1 引入") &&
+          raw.row_winding[435] === "ccw" &&
+          raw.row_bind[435] === false &&
+          raw.function_rails[435] != null &&
+          raw.matrix[435][2] === 13 &&
+          raw.matrix[435][3] === 16 &&
+          raw.matrix[435][26] === 16 &&
+          raw.matrix[435][27] === 13 &&
+          raw.row_labels.at(-1) === "收尾 part2 无轨 4/4" &&
+          raw.row_winding.at(-1) === "none" &&
+          raw.row_bind.at(-1) === false &&
+          capRailsEmpty &&
+          raw.matrix.at(-1)[6] === 10 &&
+          raw.matrix.at(-1)[10] === 10 &&
+          raw.matrix.at(-2)[6] === 1 &&
+          raw.matrix.at(-2)[7] === 1 &&
+          raw.matrix.at(-3)[1] === 4 &&
+          raw.matrix.at(-3)[28] === 4 &&
+          raw.matrix.at(-4)[1] === 248 &&
+          raw.matrix.at(-4)[3] === 214 &&
+          raw.matrix.at(-4)[26] === 214 &&
+          raw.matrix.at(-4)[28] === 248 &&
+          !raw.row_labels.some((label) => String(label).startsWith("收尾 part1 无轨")) &&
+          raw.row_labels.filter((label) => String(label).startsWith("收尾 part2")).length === 147 &&
+          raw.function_rails.slice(34, bodyEnd).every((rails, offset) => {
+            const role = raw.row_role[34 + offset];
+            return role === "feeder" ? rails != null : rails == null;
+          }) &&
+          bunnyRaw.n_ending_rows === 213 &&
+          bunnyRaw.opening.target_width === 19 &&
+          decreaseRaw.n_rows === 252 &&
+          decreaseRaw.n_ending_rows === 153 &&
+          decreaseRaw.opening.target_width === 12,
+        "Dense Thin keeps its mid-body, copies Kelvin's opening rails, and adds the width-24 bind-off",
+      );
     } else {
       assert(raw.n_ending_rows == null, `${sheet} does not grow a Bunny ending`);
     }
