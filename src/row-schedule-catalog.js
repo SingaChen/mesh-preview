@@ -210,8 +210,9 @@ export const PROMOTED_SCHEDULES = [
 ];
 
 /**
- * Optimized variants sit beside the official sheet. They are not promoted,
- * so their query does not open the official table.
+ * Optimized knitting-code files. They are not preview sheets and are not
+ * promoted, so a query for one does not replace the official table. Official
+ * Dense Thin can show the file from the button beside 编织码.
  */
 export const OPTIMIZED_SCHEDULES = [
   {

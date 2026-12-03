@@ -48,7 +48,7 @@ export const NEW_SCHEDULE_ASSETS = {
   "dense-fat-cylinder": { xlsUrl: denseFatXls, txtUrl: denseFatTxt, knitUrl: denseFatKnit },
 };
 
-/** Optimized variants keep the official bed chart and swap in a shorter knitting code. */
+/** Optimized knitting code for the official bed. The bed chart is not replaced. */
 export const OPTIMIZED_SCHEDULE_ASSETS = {
-  "dense-thin-optimized": { xlsUrl: denseThinXls, txtUrl: denseThinTxt, knitUrl: denseThinOptimizedKnit },
+  "dense-thin-optimized": { knitUrl: denseThinOptimizedKnit },
 };

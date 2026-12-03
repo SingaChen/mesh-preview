@@ -126,7 +126,7 @@ import {
 import { aspectFromSize, displayedSize, drawingMatchesDisplay, needsViewportSync } from "../src/viewport.js";
 import { applyBaseChoice, defaultBaseLayers, hiddenBaseLayers, isBaseHidden, normalizeBaseLayers } from "../src/display.js";
 import { NO_DAT_TITLE, datForSheet } from "../src/sheet-dat.js";
-import { datForKnitSheet, knitDatCatalog } from "../src/knitcode-dat.js";
+import { datForKnitSheet, datForKnitView, knitDatCatalog } from "../src/knitcode-dat.js";
 import {
   PROMOTED_SCHEDULES,
   canonicalSheetId,
@@ -2867,17 +2867,69 @@ function assertDenseThinOptimized() {
   const page = readFileSync(join(root, "index.html"), "utf8");
   const app = readFileSync(join(root, "src/main.js"), "utf8");
   assert(official.n_rows === 712 && optimized.n_rows === 629, "Dense Thin optimized row count drifted");
-  assert(canonicalSheetId("dense-thin-optimized") === "dense-thin-optimized", "optimized sheet must not open the official table");
-  assert(page.includes('id="load-dense-thin-optimized"'), "Open menu lists Dense Thin optimized");
-  assert(app.includes("loadDenseThinOptimized") && app.includes("load-dense-thin-optimized"), "optimized sheet has a loader");
+  assert(canonicalSheetId("dense-thin-cylinder") === "dense-thin-cylinder", "official Dense Thin stays the official sheet");
+  assert(canonicalSheetId("dense-thin-optimized") === "dense-thin-optimized", "optimized id is not promoted over the official sheet");
+  assert(!page.includes('id="load-dense-thin-optimized"'), "Open menu does not list a separate optimized sheet");
+  assert(!app.includes("loadDenseThinOptimized"), "optimized knitcode is not a separate sheet loader");
+  assert(
+    app.includes('if (pendingOptimizedKnit) setSheetQuery("dense-thin-cylinder")'),
+    "an optimized query returns to the official Dense Thin sheet",
+  );
+  const modeGroup = page.slice(page.indexOf('<div class="map-mode"'), page.indexOf("</div>", page.indexOf('<div class="map-mode"')));
+  const knitAt = modeGroup.indexOf('id="map-mode-knit"');
+  const optAt = modeGroup.indexOf('id="knit-variant-optimized"');
+  const nextButton = modeGroup.indexOf("<button", modeGroup.indexOf(">", knitAt));
+  assert(knitAt >= 0 && optAt > knitAt && modeGroup.includes("优化编织码"), "优化编织码 sits in the right-hand mode group");
+  assert(nextButton === modeGroup.lastIndexOf("<button"), "优化编织码 is the next button after 编织码");
+  assert(/id="knit-variant-optimized"[^>]*\shidden\b/.test(modeGroup), "优化编织码 starts hidden until official Dense Thin is open");
+  const showFn = app.slice(app.indexOf("async function showOutput"), app.indexOf("async function openEntries"));
+  assert(showFn.includes('knitVariant = "official"') && showFn.includes('mapMode = "readable"'), "opening a sheet shows the official knitcode, not the optimized one");
+  const loadFn = app.slice(app.indexOf("async function loadDenseThinCylinder"), app.indexOf("async function loadDenseFatCylinder"));
+  assert(
+    loadFn.includes('manifest: "dense-thin-cylinder.json"') && !loadFn.includes("setSheetQuery"),
+    "official Dense Thin still loads the official sheet",
+  );
+  const switchFn = app.slice(app.indexOf("async function setKnitVariant"), app.indexOf("function paintMapChrome"));
+  assert(
+    switchFn.includes('knitVariant = "official"') &&
+      switchFn.includes('knitVariant = "optimized"') &&
+      !switchFn.includes("setSheetQuery") &&
+      !switchFn.includes("openEntries") &&
+      !switchFn.includes("openPublishedSample") &&
+      !switchFn.includes("scene.knitCode =") &&
+      !switchFn.includes("readableMap ="),
+    "switching knitcode stays on the official sheet and does not reload the bed",
+  );
+  assert(
+    app.includes("datForKnitView(sheetQuery(), preparedKnitVariant())"),
+    "the download follows the knitcode on screen",
+  );
   const dat = datForKnitSheet("dense-thin-optimized");
+  const officialDat = datForKnitSheet("dense-thin-cylinder");
   assert(
     dat?.filename === "dense-thin-optimized.dat" &&
       dat.source === "experiments/dense-thin-optimized/exp-knitcode.json" &&
       existsSync(join(root, "public", dat.path)),
     "optimized Dense Thin dat is downloadable",
   );
-  assert(datForKnitSheet("dense-thin-cylinder").source.endsWith("official-dense-thin-readable-row-schedule/exp-knitcode.json"), "official Dense Thin dat source stayed");
+  assert(
+    officialDat?.filename === "dense-thin-cylinder.dat" &&
+      officialDat.source.endsWith("official-dense-thin-readable-row-schedule/exp-knitcode.json"),
+    "official Dense Thin dat source stayed",
+  );
+  assert(datForKnitView("dense-thin-cylinder") === officialDat, "the default view downloads the official dat");
+  assert(datForKnitView("dense-thin-cylinder", "official") === officialDat, "official view keeps the official dat");
+  assert(datForKnitView("dense-thin", "official") === officialDat, "the dense-thin alias keeps the official dat");
+  assert(
+    datForKnitView("dense-thin-cylinder", "optimized") === dat &&
+      datForKnitView("dense-thin", "optimized") === dat,
+    "optimized view downloads dense-thin-optimized.dat",
+  );
+  assert(datForKnitSheet("dense-thin-cylinder") === officialDat, "reading the optimized view does not retarget the official dat");
+  assert(
+    datForKnitView("faces-ring0", "optimized") === datForKnitSheet("faces-ring0"),
+    "the optimized variant does not retarget any other sheet",
+  );
   const sameRows = (left, right) => left.length === right.length && left.every((row, index) => row.join(",") === right[index].join(","));
   assert(sameRows(official.matrix.slice(0, 34), optimized.matrix.slice(0, 34)), "optimized opening differs from official");
   const officialEnd = official.n_rows - official.n_ending_rows;
@@ -5768,7 +5820,7 @@ assertDenseCylinderSample({
     const knitAt = html.indexOf('id="knit-dat"');
     assert(knitAt > html.indexOf('id="knit-title"') && knitAt < html.indexOf('id="knit-note"'), "DAT download sits in the knitting-code title row");
     assert(/id="knit-dat"[^>]*\shidden\b/.test(html), "knitting-code DAT download starts hidden");
-    assert(mainSrc.includes("syncKnitDatButton") && mainSrc.includes("downloadKnitDat") && mainSrc.includes("datForKnitSheet"), "main downloads the dat for the knitting code on screen");
+    assert(mainSrc.includes("syncKnitDatButton") && mainSrc.includes("downloadKnitDat") && mainSrc.includes("datForKnitView"), "main downloads the dat for the knitting code on screen");
     assert(/\.knit-dat\[hidden\]\s*\{[^}]*display:\s*none/.test(css), "a knitting code without a dat hides the download");
     const paletteHash = "bcd2ff0bd9d1f52f1c0d6e95bcaf169671b0f7a5bed23d780c07aaa4f5dacf74";
     const displayedDatColor = (palette, code) => {
