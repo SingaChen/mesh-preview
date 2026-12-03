@@ -13,8 +13,11 @@
  * that row's travel only when that needle already holds a loop. Those tables
  * also insert code 16 yarn-feeder rows around a 移针 when the feeder rests
  * one needle past the last stitch and that rest blocks a source needle.
- * Each of those rows is one 16 on the feeder's current needle only, meaning
- * one step to a neighbor. Outbound steps go toward the already-knitted side.
+ * Each of those rows is one 16 on the feeder's current needle, one step to a
+ * neighbor, with a 13 in each adjacent cell that already exists. The row
+ * copies an ordinary knit row's function rails: L1 and R1 bodies are 6 when
+ * that step goes right and 7 when it goes left, and the L13 indicator is 81.
+ * Outbound steps go toward the already-knitted side.
  * If that first step still sits on or among the following same-bed sources,
  * the next transfer keeps only the side the feeder just left. The feeder then
  * steps back onto that cleared side — the fewest one-cell 16s that leave every
@@ -937,6 +940,38 @@ function balanceWords(labels) {
   return words;
 }
 
+/** Put Bunny's saved 收尾 back after the body is regenerated. The ending rows themselves stay the prior bytes. */
+function reattachBunnyEnding(doc, prior) {
+  const start = prior.row_labels.findIndex((label) => String(label).startsWith("收尾"));
+  if (start < 0 || prior.n_ending_rows !== prior.row_labels.length - start) {
+    throw new Error("Bunny ending is missing");
+  }
+  if (doc.row_labels.length !== start || doc.row_labels.at(-1) !== prior.row_labels[start - 1]) {
+    throw new Error(`Bunny body tail changed to ${doc.row_labels.at(-1)}`);
+  }
+  if (doc.n_cols !== prior.n_cols || doc.opening?.needle0_column !== prior.opening?.needle0_column) {
+    throw new Error("Bunny canvas changed; not reattaching the ending");
+  }
+  for (const key of ["matrix", "row_labels", "row_winding", "row_bind", "row_role", "bed_row", "function_rails"]) {
+    doc[key].push(...prior[key].slice(start));
+  }
+  doc.n_rows = doc.matrix.length;
+  doc.n_ending_rows = prior.n_ending_rows;
+  doc.n_ending_part1 = prior.n_ending_part1;
+  doc.n_ending_part2 = prior.n_ending_part2;
+  doc.ending = prior.ending;
+  const note = "收尾接在主体最后一行之后，不改开头和主体针码。";
+  if (doc.rules.flip_rows.includes("没有收针结尾。")) {
+    doc.rules.flip_rows = doc.rules.flip_rows.replace("没有收针结尾。", note);
+  }
+  if (doc.rules.flip_rows !== prior.rules.flip_rows) {
+    throw new Error("Bunny flip_rows note did not match the saved ending");
+  }
+  if (doc.n_rows !== prior.n_rows || doc.n_body_rows !== prior.n_body_rows) {
+    throw new Error(`Bunny row counts drifted: body ${doc.n_body_rows} total ${doc.n_rows}`);
+  }
+}
+
 function buildExperiments() {
   const standradPath = join(sampleDir, "cylinder/standrad_cylinder_knitcode.json");
   const standradBefore = readFileSync(standradPath);
@@ -1005,6 +1040,8 @@ function buildExperiments() {
     if (built.doc.feeder?.axis_shift !== 0) {
       throw new Error(`${sheetId} axis shift is ${built.doc.feeder?.axis_shift}`);
     }
+    const bodyRows = built.doc.n_rows;
+    if (sheetId === "bunny-exp-readable-row-schedule") reattachBunnyEnding(built.doc, priorKnit);
     const text = `${JSON.stringify(built.doc, null, 2)}\n`;
     writeFileSync(join(root, "experiments", dirName, "exp-knitcode.json"), text);
     const axisExtended = built.minP < 0 || built.maxP >= built.W;
@@ -1024,7 +1061,7 @@ function buildExperiments() {
       feederRows: built.feederRows,
       feeder: built.doc.feeder,
       omitted: built.transfersOmitted,
-      rows: built.doc.n_rows,
+      rows: bodyRows,
       needles: `${built.minP}..${built.maxP}`,
       axisExtended,
       openingShifted: built.doc.opening.placed_at_column !== 0,
@@ -1046,7 +1083,7 @@ function buildExperiments() {
     });
     const feeder = built.feederStats;
     console.log(
-      `${sheetId}: opening 34 + knit ${built.knitRows} + flip ${built.flipCount} + transfer segments ${built.transferSegments} + feeder ${built.feederRows} = ${built.doc.n_rows}; actions rack ${built.loopMoves} step ${built.stepPairs} balance ${words.平衡} whole-bed ${words.整床横移} reseat ${words.回座}; split ${feeder.split} wrapped-all ${feeder.wrappedAll} wrapped-toward ${feeder.wrappedToward} clear ${feeder.clear} step-back ${feeder.walk} (+${feeder.walks.reduce((sum, site) => sum + site.addedFeederRows, 0)} feeder rows, +${feeder.walks.reduce((sum, site) => sum + site.addedTransfers, 0)} transfers); axis shift ${built.doc.feeder.axis_shift}; needles ${built.minP}..${built.maxP}; cols ${built.canvas}; rings ${built.doc.n_rings}`,
+      `${sheetId}: opening 34 + knit ${built.knitRows} + flip ${built.flipCount} + transfer segments ${built.transferSegments} + feeder ${built.feederRows} = ${bodyRows}; actions rack ${built.loopMoves} step ${built.stepPairs} balance ${words.平衡} whole-bed ${words.整床横移} reseat ${words.回座}; split ${feeder.split} wrapped-all ${feeder.wrappedAll} wrapped-toward ${feeder.wrappedToward} clear ${feeder.clear} step-back ${feeder.walk} (+${feeder.walks.reduce((sum, site) => sum + site.addedFeederRows, 0)} feeder rows, +${feeder.walks.reduce((sum, site) => sum + site.addedTransfers, 0)} transfers); axis shift ${built.doc.feeder.axis_shift}; needles ${built.minP}..${built.maxP}; cols ${built.canvas}; rings ${built.doc.n_rings}`,
     );
     if (feeder.toward.length) {
       console.log(
@@ -1752,11 +1789,76 @@ function expandBodyTransfers(sequence) {
   return { rows, stats };
 }
 
+/**
+ * Function rails of one yarn-feeder step.
+ * `L_body` / `R_body` are 本体, `L_ind` / `R_ind` are 指示.
+ *
+ * An ordinary knit row leaves `function_rails` null. `knitFunctionValue` then
+ * paints L1 and R1 bodies 6 (向右) or 7 (向左), bodies 2–20 as the pair number,
+ * L7/L10/L11 indicators 12/4/14, L13 indicator 81 on the front bed and 82 on
+ * the back, R3 indicator 6 and R5 empty while the row has knitting, and R6/R11
+ * indicators 5/1. Decrease idx 38 (front, 向右) is that layout with L13 81;
+ * idx 63 (back, 向左) is the same layout with L13 82.
+ *
+ * A feeder row has no knit stitch and winding `none`, so the null-rail
+ * fallback would draw L1/R1 as 1 and leave L13 empty. The step's own direction
+ * sets both L1 and R1 bodies. L13's indicator stays 81 on either bed. L13's
+ * body stays the pair number 13.
+ */
+function feederFunctionRails(toRight) {
+  const direction = toRight ? 6 : 7;
+  const body = () => {
+    const bag = {};
+    for (let pair = 1; pair <= 20; pair += 1) bag[String(pair)] = pair === 1 ? direction : pair;
+    return bag;
+  };
+  const marks = () => {
+    const bag = {};
+    for (let pair = 1; pair <= 20; pair += 1) bag[String(pair)] = null;
+    return bag;
+  };
+  const lInd = marks();
+  const rInd = marks();
+  lInd["7"] = 12;
+  lInd["10"] = 4;
+  lInd["11"] = 14;
+  lInd["13"] = 81;
+  rInd["3"] = 6;
+  rInd["6"] = 5;
+  rInd["11"] = 1;
+  return { L_body: body(), L_ind: lInd, R_body: body(), R_ind: rInd };
+}
+
+/** True when the only nonzero cells are one 16 and a 13 on each in-canvas side. */
+function feederFramesFit(line, at) {
+  if (!Number.isInteger(at) || at < 0 || at >= line.length || line[at] !== 16) return false;
+  if (line.filter((code) => code === 16).length !== 1) return false;
+  for (let col = 0; col < line.length; col += 1) {
+    const code = line[col];
+    if (code === 0 || col === at) continue;
+    if (code === 13 && (col === at - 1 || col === at + 1)) continue;
+    return false;
+  }
+  if (at > 0 && line[at - 1] !== 13) return false;
+  if (at + 1 < line.length && line[at + 1] !== 13) return false;
+  return true;
+}
+
+/** 13s tight against a 16. A side that is already off this canvas is skipped. */
+function paintFeederFrames(line, at) {
+  for (const col of [at - 1, at + 1]) {
+    if (col < 0 || col >= line.length) continue;
+    if (line[col] !== 0) return false;
+    line[col] = 13;
+  }
+  return feederFramesFit(line, at);
+}
+
 const FEEDER_RULE =
   "纱嘴停在上一织行最后一针沿行进方向的下一针。上一织行从左织来时，左边已经没有残纱，只挡住停针和它右边；从右织来则挡住停针和它左边。停针取上一行 1/2/11/12 里沿行进方向的最后一针，再沿同一方向跨过一针。逆时针前床向右、后床向左，顺时针相反。冲突只算这一行真正被移走的源针；落点针不算挡住，也不能单独让这一行插入 16，或把纱嘴再挪远。" +
   "离开残留纱的移针：先移源针没被挡住的线圈，再插一行 16，把纱嘴往已织的安全侧挪一针。然后移剩下的线圈，再插一行 16 把纱嘴移回停针。若没有可先移的线圈，就先插 16，再移全部线圈，再插 16 移回。往残留纱方向移时也是先插 16，再移针，再插 16 移回，避免先移的线圈落到还没移的线圈上。第一步永远只走相邻的一针，朝已经织过、没有残纱的那一侧。这一步可以落在落点针上。没有任何源针被挡住时不插 16，也不拆行。平衡、整床横移和回座同样处理。翻针格子不动。" +
   "若这一步之后，纱嘴停在同一床、紧接着要移的源针上，或停在这些源针最小号和最大号之间，随后那一段不再整段移完。先只移纱嘴刚离开的那一侧：严格在纱嘴现在这一针的反方向，不含纱嘴脚下，也不含还在前进方向上的源针。然后往回、朝已经移完的这一侧，用最少的一格 16 把纱嘴挪离还没移的源针，让剩下的源针全部落在纱嘴另一侧，再把剩下的源针一次移完。这一步若已经回到原来的停针，就不再走；否则再以一格 16 走回停针。不要沿着还没移的源针走到最外侧再原路走回。一步已经让纱嘴离开随后全部源针时，不加这些退回，也不再拆行。跨床不按这个规则拆。离开残留纱时，一步之后剩下的源针通常已经离开纱嘴；只有仍撞上时才同样拆开。" +
-  "移针前后的纱嘴移动行只在纱嘴当前这一针写一格 16（#51FFDE）。每一格都表示往相邻针走一步，不沿路径铺 16，也不加 13。出去的第一格写在停针。退回已清空侧时，每一格写在纱嘴现在的针上；回到停针的那一格写在相邻针。不另加功能行，这些行的 function_rails 仍是空的。16 行是操作行，没有方向。移回之后纱嘴仍停在上一织行的停针，直到下一织行或下一次 16。起针里的 16 仍用 block16，由 13 夹住那段行程。";
+  "移针前后的纱嘴移动行只在纱嘴当前这一针写一格 16（#51FFDE），并在这一格左右、还在现有画布里的空格各写一格 13，跟普通编织行紧贴编织段的 13 一样。画布外面的那一侧不写，也不加宽、不改 axis_shift。每一格 16 都表示往相邻针走一步，不沿路径铺 16。出去的第一格写在停针。退回已清空侧时，每一格写在纱嘴现在的针上；回到停针的那一格写在相邻针。功能行跟普通编织行一样写进 function_rails：L_body 与 R_body 的 1 是这一步的本体，右移 6、左移 7，2 到 20 仍是序号；L_ind 的 7/10/11 仍是 12/4/14，13 恒为 81（不按后床写成 82），L_body 的 13 仍是 13；R_ind 的 3/6/11 仍是 6/5/1，5 仍空。16 行的 row_winding 仍是 none。移回之后纱嘴仍停在上一织行的停针，直到下一织行或下一次 16。起针里的 16 仍用 block16，由 13 夹住那段行程，不改成这种一格 16。";
 
 function nonzeroCells(row) {
   const parts = [];
@@ -1787,13 +1889,13 @@ function assertDecreaseFeederSite(doc) {
   const expectCells = [
     "2=13,3=1,4=1,5=1,6=1,7=1,8=13",
     "6=6,7=6",
-    "8=16",
+    "7=13,8=16,9=13",
     "8=6,9=6,10=6,11=6,12=6,13=6,14=6",
-    "7=16",
+    "6=13,7=16,8=13",
     "4=8,5=8,6=8,7=8",
-    "8=16",
+    "7=13,8=16,9=13",
     "8=8,9=8,10=8,11=8,12=8,13=8,14=8",
-    "7=16",
+    "6=13,7=16,8=13",
   ];
   for (let index = 0; index < expectLabels.length; index += 1) {
     if (labels[at + 1 + index] !== expectLabels[index]) {
@@ -1818,9 +1920,9 @@ function assertDecreaseFeederSite(doc) {
   const expectBackCells = [
     "10=13,11=2,12=2,13=2,14=13",
     "11=6,12=6,13=6",
-    "10=16",
+    "9=13,10=16,11=13",
     "4=8,5=8,6=8,7=8,8=8,9=8,10=8",
-    "11=16",
+    "10=13,11=16,12=13",
     "11=8,12=8,13=8",
   ];
   for (let index = 0; index < expectBack.length; index += 1) {
@@ -1845,9 +1947,9 @@ function assertDecreaseFeederSite(doc) {
     "移针  后床右移 9 · B0…B6（床图 row 20 / course 11 X，整床横移，操作行，无方向）",
   ];
   const expectRightCells = [
-    "10=16",
+    "9=13,10=16,11=13",
     "10=9,11=9",
-    "9=16",
+    "8=13,9=16,10=13",
     "3=9,4=9,5=9,6=9,7=9,8=9,9=9",
   ];
   if (right < 0) throw new Error("Decrease bed row 20 lost its one-step 16");
@@ -1862,6 +1964,19 @@ function assertDecreaseFeederSite(doc) {
       throw new Error(`Decrease cells at ${right + index} are ${got}, expected ${expectRightCells[index]}`);
     }
   }
+  const railsOf = (index, toRight) => {
+    const got = JSON.stringify(doc.function_rails[index]);
+    const want = JSON.stringify(feederFunctionRails(toRight));
+    if (got !== want) {
+      throw new Error(`Decrease row ${index} rails are not the ${toRight ? "right" : "left"} knit-row copy`);
+    }
+  };
+  railsOf(at + 2, false);
+  railsOf(at + 4, true);
+  railsOf(back + 2, true);
+  railsOf(back + 4, false);
+  railsOf(right, false);
+  railsOf(right + 2, true);
 }
 
 /**
@@ -2091,13 +2206,13 @@ function buildOperationTable(standrad, spec) {
     rails.push(standrad.function_rails[index]);
     rowRoles.push(null);
   });
-  const pushRow = (line, label, winding, bind, bedRow, role) => {
+  const pushRow = (line, label, winding, bind, bedRow, role, rowRails = null) => {
     matrix.push(line);
     rowLabels.push(label);
     windings.push(winding);
     binds.push(bind);
     bedRows.push(bedRow);
-    rails.push(null);
+    rails.push(rowRails);
     rowRoles.push(role);
   };
   for (const item of draw) {
@@ -2181,11 +2296,10 @@ function buildOperationTable(standrad, spec) {
         throw new Error(`${spec.model} feeder row ${item.bedRow} leaves the rest needle without saying so`);
       }
       line[at] = 16;
-      const live = line.filter((code) => code !== 0);
-      if (live.length !== 1 || live[0] !== 16 || line.includes(13)) {
-        throw new Error(`${spec.model} feeder row ${item.bedRow} is not a single 16`);
+      if (!paintFeederFrames(line, at)) {
+        throw new Error(`${spec.model} feeder row ${item.bedRow} 13 frames are not tight against the 16`);
       }
-      pushRow(line, item.label, "none", false, item.bedRow, "feeder");
+      pushRow(line, item.label, "none", false, item.bedRow, "feeder", feederFunctionRails(item.park > item.from));
       continue;
     }
     const shiftLine = Array(canvas).fill(0);
@@ -2239,12 +2353,12 @@ function buildOperationTable(standrad, spec) {
     rules.transfer_rows +=
       " 纱嘴只看源针：源针落在停针或残纱一侧才算被挡住，落点不算。离开残留纱的方向把这一行拆成两段 6/7/8/9，中间和末尾各加一行 16；往残留纱方向则先加 16，再移针，再加 16。一步 16 若仍停在随后同一床源针的范围内，随后那一段再拆开：先移已经离开的一侧，再用最少的一格 16 退回已清空侧，让剩下的源针都在另一侧，然后一次移完。退回若已经停在原停针上就不再走回。不要走到源针外侧再原路返回。一步已经离开全部源针时不另拆。没有任何源针被挡住时仍是一行。移针段本身不加 13。";
     rules.feeder_rows = FEEDER_RULE;
-    rules.knit_frames += " 移针前后的纱嘴移动行只有一格 16，不加 13。起针里的 16 仍由 13 夹住。";
+    rules.knit_frames += " 移针前后的纱嘴移动行在 16 左右、画布内的空格紧贴 13，跟编织行一样；画布外不写、不加宽。起针里的 16 仍由 13 夹住。";
   }
   rules.flip_palette =
     "颜色是 DATFile.getDefaultPalette(img_order=True) 的全部 256 色。6 为 #00FFFF，7 为 #FFFFFF，8 为 #4A8999，9 为 #6C2490。20 为 #B276B2，21 为 #FCB46C，22 为 #FC9463，24 为 #FCD8FC，30 为 #7373B2，31 为 #90D848，34 为 #EBEBAC。真翻针的 30 用 #7373B2。";
   rules.flip_rails =
-    "真翻针行沿用织行功能轨，只改五处：L13 指示为 0，L1 本体为 1，R1 本体为 1，R3 指示为 0，R5 指示为 1。移针的一行（含平衡、整床横移和回座）同样，但 L13 指示按床位为 81（前床）或 82（后床）。0 是功能指示，不是空针。未指定的问号仍空。织行的 L13 仍是 81/82，L1/R1 仍按方向为 6 或 7，有编织时 R3 为 6、R5 为空。";
+    "真翻针行沿用织行功能轨，只改五处：L13 指示为 0，L1 本体为 1，R1 本体为 1，R3 指示为 0，R5 指示为 1。移针的一行（含平衡、整床横移和回座）同样，但 L13 指示按床位为 81（前床）或 82（后床）。0 是功能指示，不是空针。未指定的问号仍空。织行的 L13 仍是 81/82，L1/R1 仍按方向为 6 或 7，有编织时 R3 为 6、R5 为空。纱嘴移动行沿用这套织行功能轨并写入 function_rails：L1 与 R1 的本体按这一步右移为 6、左移为 7，L13 指示恒为 81。";
   rules.knit_frames += " 翻针行和移针行不加 13。";
   if (spec.model !== "Bunny" && rules.decreases) {
     rules.decreases = rules.decreases.replace("其后的移针/翻针不画。", "其后的移针和翻针画成操作行。");
@@ -2416,8 +2530,18 @@ function buildOperationTable(standrad, spec) {
       if (has16 !== (rowRoles[index] === "feeder")) {
         throw new Error(`${spec.model} row ${index} code 16 and feeder role disagree`);
       }
-      if (rowRoles[index] === "feeder" && (sixteens !== 1 || matrix[index].includes(13))) {
-        throw new Error(`${spec.model} row ${index} feeder is not a single 16`);
+      if (rowRoles[index] === "feeder") {
+        const at = matrix[index].indexOf(16);
+        const rails = doc.function_rails[index];
+        const body = rails?.L_body?.["1"];
+        if (
+          sixteens !== 1 ||
+          !feederFramesFit(matrix[index], at) ||
+          (body !== 6 && body !== 7) ||
+          JSON.stringify(rails) !== JSON.stringify(feederFunctionRails(body === 6))
+        ) {
+          throw new Error(`${spec.model} row ${index} feeder is not a framed 16 with knit-row rails`);
+        }
       }
     }
     if (spec.sheetId === "decrease-exp-readable-row-schedule") assertDecreaseFeederSite(doc);
