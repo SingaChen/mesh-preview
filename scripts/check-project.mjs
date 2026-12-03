@@ -2322,32 +2322,40 @@ function assertExperimentOperationTables() {
     });
     return parts.join(",");
   };
+  const decreaseBack = decrease.row_labels.findIndex((label) => label.startsWith("第3环 后床  B10→B8（床图 row 13 /"));
   assert(
     decreaseAt === 38 &&
       decrease.row_labels[39] === "移针  前床左移 6 · F3…F4（床图 row 3 / course 2 X，操作行，无方向）" &&
-      decrease.row_labels[40] === "纱嘴移动  16 · 停针 F5 移到 F3（床图 row 3 / course 2 X，操作行，无方向）" &&
+      decrease.row_labels[40] === "纱嘴移动  16 · 停针 F5 移到 F4（床图 row 3 / course 2 X，操作行，无方向）" &&
       decrease.row_labels[41] === "移针  前床左移 6 · F5…F11（床图 row 3 / course 2 X，操作行，无方向）" &&
       decrease.row_labels[42] === "纱嘴移动  16 · 回到停针 F5（床图 row 3 / course 2 X，操作行，无方向）" &&
       decrease.row_labels[43] === "移针  后床左移 8 · B1…B4（床图 row 4 / course 2 X，平衡，操作行，无方向）" &&
-      decrease.row_labels[44] === "纱嘴移动  16 · 停针 F5 移到 F3（床图 row 4 / course 2 X，操作行，无方向）" &&
+      decrease.row_labels[44] === "纱嘴移动  16 · 停针 F5 移到 F4（床图 row 4 / course 2 X，操作行，无方向）" &&
       decrease.row_labels[45] === "移针  后床左移 8 · B5…B11（床图 row 4 / course 2 X，平衡，操作行，无方向）" &&
       decrease.row_labels[46] === "纱嘴移动  16 · 回到停针 F5（床图 row 4 / course 2 X，操作行，无方向）" &&
       decreaseCells(decrease.matrix[38]) === "2=13,3=1,4=1,5=1,6=1,7=1,8=13" &&
       decreaseCells(decrease.matrix[39]) === "6=6,7=6" &&
-      decreaseCells(decrease.matrix[40]) === "5=13,6=16,7=16,8=16,9=13" &&
+      decreaseCells(decrease.matrix[40]) === "6=13,7=16,8=16,9=13" &&
       decreaseCells(decrease.matrix[41]) === "8=6,9=6,10=6,11=6,12=6,13=6,14=6" &&
-      decreaseCells(decrease.matrix[42]) === "5=13,6=16,7=16,8=16,9=13" &&
+      decreaseCells(decrease.matrix[42]) === "6=13,7=16,8=16,9=13" &&
       decreaseCells(decrease.matrix[43]) === "4=8,5=8,6=8,7=8" &&
-      decreaseCells(decrease.matrix[44]) === "5=13,6=16,7=16,8=16,9=13" &&
+      decreaseCells(decrease.matrix[44]) === "6=13,7=16,8=16,9=13" &&
       decreaseCells(decrease.matrix[45]) === "8=8,9=8,10=8,11=8,12=8,13=8,14=8" &&
-      decreaseCells(decrease.matrix[46]) === "5=13,6=16,7=16,8=16,9=13" &&
+      decreaseCells(decrease.matrix[46]) === "6=13,7=16,8=16,9=13" &&
       decrease.opening.needle0_column === 3 &&
       decrease.row_role[40] === "feeder" &&
       decrease.row_role[44] === "feeder" &&
       decrease.row_winding[40] === "none" &&
       decrease.function_rails[40] == null &&
-      decrease.function_rails[44] == null,
-    "Decrease course 2 moves F3 and F4 before the feeder, then F5…F11, and returns the feeder to F5",
+      decrease.function_rails[44] == null &&
+      decreaseBack === 63 &&
+      decrease.row_labels[64] === "移针  前床左移 6 · F8…F10（床图 row 14 / course 8 X，操作行，无方向）" &&
+      decrease.row_role[64] === "transfer-front" &&
+      decreaseCells(decrease.matrix[63]) === "10=13,11=2,12=2,13=2,14=13" &&
+      decreaseCells(decrease.matrix[64]) === "11=6,12=6,13=6" &&
+      decrease.row_labels[65] === "纱嘴移动  16 · 停针 B7 移到 B11（床图 row 15 / course 8 X，操作行，无方向）" &&
+      !decrease.row_labels.some((label) => String(label).startsWith("纱嘴") && String(label).includes("床图 row 14 /")),
+    "Decrease course 2 parks the feeder on F4, and course 8 does not move it for F8…F10",
   );
   const unlabeledBalance = [
     ["official-fat-readable-row-schedule", 19, 8, "后床左移", 11, 10],

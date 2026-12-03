@@ -12,7 +12,8 @@
  * ccw↔cw turn as 1 or 2, and write tuck 11/12 in the previous needle along
  * that row's travel only when that needle already holds a loop. Those tables
  * also insert code 16 yarn-feeder rows around a 移针 when the feeder rests
- * one needle past the last stitch and that rest blocks the transfer. The frozen
+ * one needle past the last stitch and that rest blocks a source needle.
+ * Landing needles are not a conflict. The frozen
  * sample builders still mark that first stitch itself and do not add feeder
  * rows, so those files stay reproducible. The opening is the locked width adapter (W = the first
  * body row's needle count), left-aligned on needle 0. Body color 13 sits tight
@@ -1415,26 +1416,22 @@ function feederFromKnit(visual) {
   return { stop, bed: visual.bed, residualRight: toRight, bedRow: visual.bedRow };
 }
 
-/** A one-needle move hits the feeder when its source or landing is on the feeder or the residual-yarn side. */
-function moveHitsFeeder(source, delta, feeder) {
-  const dest = source + delta;
-  const blocked = (needle) => (feeder.residualRight ? needle >= feeder.stop : needle <= feeder.stop);
-  return blocked(source) || blocked(dest);
+/** A source is blocked when it is the feeder rest or on the residual-yarn side. Landings are not blocked. */
+function sourceBlocked(source, feeder) {
+  return feeder.residualRight ? source >= feeder.stop : source <= feeder.stop;
 }
 
 /**
- * Park on the already-knitted side, on the near side of every needle this
- * move still has to touch. Residual on the right means park to the left.
+ * Shortest park on the already-knitted side. One step leaves the residual
+ * zone. Keep walking only while that needle is still a source that has to
+ * move. A landing needle is a valid park.
  */
-function parkClearOf(feeder, avoid) {
-  if (feeder.residualRight) {
-    const safeHits = avoid.filter((needle) => needle < feeder.stop);
-    const boundary = safeHits.length ? Math.min(...safeHits) : feeder.stop;
-    return boundary - 1;
-  }
-  const safeHits = avoid.filter((needle) => needle > feeder.stop);
-  const boundary = safeHits.length ? Math.max(...safeHits) : feeder.stop;
-  return boundary + 1;
+function parkClearOf(feeder, sources) {
+  const waiting = new Set(sources);
+  const step = feeder.residualRight ? -1 : 1;
+  let park = feeder.stop + step;
+  while (waiting.has(park)) park += step;
+  return park;
 }
 
 function transferPiece(item, sources) {
@@ -1471,11 +1468,12 @@ function sameNeedles(left, right) {
 }
 
 /**
- * Split or wrap one 移针 so no loop travels through the feeder or its
- * residual yarn. Away from the residual side: unaffected coils first, then
- * 16, then the blocked coils, then 16 back. Toward the residual side: 16
- * first (so an early coil does not land on a coil that still has to move),
- * then the whole transfer, then 16 back. A clear feeder stays one row.
+ * Split or wrap one 移针 so no source sits on the feeder or its residual
+ * yarn. Landings do not count. Away from the residual side: unaffected
+ * coils first, then 16, then the blocked coils, then 16 back. Toward the
+ * residual side: 16 first (so an early coil does not land on a coil that
+ * still has to move), then the whole transfer, then 16 back. A row whose
+ * sources are all clear stays one row.
  */
 function planTransfer(item, feeder, stats) {
   const delta = item.shift.delta;
@@ -1486,14 +1484,14 @@ function planTransfer(item, feeder, stats) {
   const free = [];
   const blocked = [];
   for (const source of item.sources) {
-    if (moveHitsFeeder(source, delta, feeder)) blocked.push(source);
+    if (sourceBlocked(source, feeder)) blocked.push(source);
     else free.push(source);
   }
   if (!blocked.length) {
     stats.clear += 1;
     return [item];
   }
-  const touched = (sources) => sources.flatMap((source) => [source, source + delta]);
+  const remaining = !movingToward && free.length ? blocked : item.sources;
   let park;
   let parts;
   if (!movingToward && free.length) {
@@ -1502,7 +1500,7 @@ function planTransfer(item, feeder, stats) {
         throw new Error(`bed row ${item.bedRow} free ${item.shift.bed}${source} lands on a coil that still has to move`);
       }
     }
-    park = parkClearOf(feeder, touched(blocked));
+    park = parkClearOf(feeder, remaining);
     stats.split += 1;
     parts = [
       transferPiece(item, free),
@@ -1511,7 +1509,7 @@ function planTransfer(item, feeder, stats) {
       feederPiece(item, feeder, park, true),
     ];
   } else {
-    park = parkClearOf(feeder, touched(item.sources));
+    park = parkClearOf(feeder, remaining);
     if (movingToward && free.length) stats.wrappedToward += 1;
     else stats.wrappedAll += 1;
     parts = [feederPiece(item, feeder, park, false), transferPiece(item, item.sources), feederPiece(item, feeder, park, true)];
@@ -1528,10 +1526,10 @@ function planTransfer(item, feeder, stats) {
     }
   }
   const onSafe = feeder.residualRight ? park < feeder.stop : park > feeder.stop;
-  const avoid = new Set(movingToward || !free.length ? touched(item.sources) : touched(blocked));
+  const avoid = new Set(remaining);
   if (!onSafe || avoid.has(park) || park === feeder.stop) {
     throw new Error(
-      `bed row ${item.bedRow} parks the feeder at ${park} from ${feeder.bed}${feeder.stop}, which the remaining transfer still touches`,
+      `bed row ${item.bedRow} parks the feeder at ${park} from ${feeder.bed}${feeder.stop}, still on a source or inside the residual zone`,
     );
   }
   const drawn = parts.filter((part) => part.kind === "transfer").flatMap((part) => part.sources);
@@ -1563,8 +1561,8 @@ function expandBodyTransfers(sequence) {
 }
 
 const FEEDER_RULE =
-  "纱嘴停在上一织行最后一针沿行进方向的下一针。上一织行从左织来时，左边已经没有残纱，只挡住停针和它右边；从右织来则挡住停针和它左边。停针取上一行 1/2/11/12 里沿行进方向的最后一针，再沿同一方向跨过一针。逆时针前床向右、后床向左，顺时针相反。" +
-  "离开残留纱的移针：先移没被挡住的线圈，再插一行 16 把纱嘴挪到安全侧、而且不会被剩下的移针碰到的位置，然后移剩下的线圈，再插一行 16 把纱嘴移回停针。若没有可先移的线圈，就先插 16，再移全部线圈，再插 16 移回。往残留纱方向移时也是先插 16，再整行移针，再插 16 移回，这一行不拆开，避免先移的线圈落到还没移的线圈上。纱嘴不挡任何线圈时不插 16，也不拆行。平衡、整床横移和回座同样处理。翻针格子不动。" +
+  "纱嘴停在上一织行最后一针沿行进方向的下一针。上一织行从左织来时，左边已经没有残纱，只挡住停针和它右边；从右织来则挡住停针和它左边。停针取上一行 1/2/11/12 里沿行进方向的最后一针，再沿同一方向跨过一针。逆时针前床向右、后床向左，顺时针相反。冲突只算这一行真正被移走的源针；落点针不算挡住，也不能单独让这一行插入 16，或把纱嘴再挪远。" +
+  "离开残留纱的移针：先移源针没被挡住的线圈，再插一行 16，把纱嘴挪到已织的安全侧。停靠针不在还没移的源针上，也不在残纱挡住的区域里，但可以停在落点针上，并且取最短的一步，够一针就只移一针。然后移剩下的线圈，再插一行 16 把纱嘴移回停针。若没有可先移的线圈，就先插 16，再移全部线圈，再插 16 移回。往残留纱方向移时也是先插 16，再整行移针，再插 16 移回，这一行不拆开，避免先移的线圈落到还没移的线圈上。没有任何源针被挡住时不插 16，也不拆行。平衡、整床横移和回座同样处理。翻针格子不动。" +
   "主体 16 行沿用起针 block16：13 夹住纱嘴走过的区间，区间里每一格是 16（#51FFDE），包含停针和停靠针。不另加功能行，这些行的 function_rails 仍是空的。16 行是操作行，没有方向。移回之后纱嘴仍停在上一织行的停针，直到下一织行或下一次 16。";
 
 function nonzeroCells(row) {
@@ -1575,31 +1573,31 @@ function nonzeroCells(row) {
   return parts.join(",");
 }
 
-/** Acceptance site: Decrease course 2, feeder rests at F5, then the front and back leftward racks. */
+/** Acceptance sites on Decrease: course 2 parks one needle onto a landing, and course 8 leaves an unblocked transfer alone. */
 function assertDecreaseFeederSite(doc) {
   const labels = doc.row_labels;
   const at = labels.findIndex((label) => label.startsWith("第3环 前床  F0→F4（床图 row 2 /"));
   if (at !== 38) throw new Error(`Decrease feeder example knit is at ${at}, expected 38`);
   const expectLabels = [
     "移针  前床左移 6 · F3…F4（床图 row 3 / course 2 X，操作行，无方向）",
-    "纱嘴移动  16 · 停针 F5 移到 F3（床图 row 3 / course 2 X，操作行，无方向）",
+    "纱嘴移动  16 · 停针 F5 移到 F4（床图 row 3 / course 2 X，操作行，无方向）",
     "移针  前床左移 6 · F5…F11（床图 row 3 / course 2 X，操作行，无方向）",
     "纱嘴移动  16 · 回到停针 F5（床图 row 3 / course 2 X，操作行，无方向）",
     "移针  后床左移 8 · B1…B4（床图 row 4 / course 2 X，平衡，操作行，无方向）",
-    "纱嘴移动  16 · 停针 F5 移到 F3（床图 row 4 / course 2 X，操作行，无方向）",
+    "纱嘴移动  16 · 停针 F5 移到 F4（床图 row 4 / course 2 X，操作行，无方向）",
     "移针  后床左移 8 · B5…B11（床图 row 4 / course 2 X，平衡，操作行，无方向）",
     "纱嘴移动  16 · 回到停针 F5（床图 row 4 / course 2 X，操作行，无方向）",
   ];
   const expectCells = [
     "2=13,3=1,4=1,5=1,6=1,7=1,8=13",
     "6=6,7=6",
-    "5=13,6=16,7=16,8=16,9=13",
+    "6=13,7=16,8=16,9=13",
     "8=6,9=6,10=6,11=6,12=6,13=6,14=6",
-    "5=13,6=16,7=16,8=16,9=13",
+    "6=13,7=16,8=16,9=13",
     "4=8,5=8,6=8,7=8",
-    "5=13,6=16,7=16,8=16,9=13",
+    "6=13,7=16,8=16,9=13",
     "8=8,9=8,10=8,11=8,12=8,13=8,14=8",
-    "5=13,6=16,7=16,8=16,9=13",
+    "6=13,7=16,8=16,9=13",
   ];
   for (let index = 0; index < expectLabels.length; index += 1) {
     if (labels[at + 1 + index] !== expectLabels[index]) {
@@ -1611,6 +1609,35 @@ function assertDecreaseFeederSite(doc) {
     if (got !== expectCells[index]) {
       throw new Error(`Decrease cells at ${at + index} are ${got}, expected ${expectCells[index]}`);
     }
+  }
+  const back = labels.findIndex((label) => label.startsWith("第3环 后床  B10→B8（床图 row 13 /"));
+  if (back !== 63) throw new Error(`Decrease feeder example back knit is at ${back}, expected 63`);
+  const expectBack = [
+    "移针  前床左移 6 · F8…F10（床图 row 14 / course 8 X，操作行，无方向）",
+    "纱嘴移动  16 · 停针 B7 移到 B11（床图 row 15 / course 8 X，操作行，无方向）",
+    "移针  后床左移 8 · B1…B10（床图 row 15 / course 8 X，平衡，操作行，无方向）",
+    "纱嘴移动  16 · 回到停针 B7（床图 row 15 / course 8 X，操作行，无方向）",
+  ];
+  const expectBackCells = [
+    "10=13,11=2,12=2,13=2,14=13",
+    "11=6,12=6,13=6",
+    "9=13,10=16,11=16,12=16,13=16,14=16,15=13",
+    "4=8,5=8,6=8,7=8,8=8,9=8,10=8,11=8,12=8,13=8",
+    "9=13,10=16,11=16,12=16,13=16,14=16,15=13",
+  ];
+  for (let index = 0; index < expectBack.length; index += 1) {
+    if (labels[back + 1 + index] !== expectBack[index]) {
+      throw new Error(`Decrease row ${back + 1 + index} is「${labels[back + 1 + index]}」, expected「${expectBack[index]}」`);
+    }
+  }
+  for (let index = 0; index < expectBackCells.length; index += 1) {
+    const got = nonzeroCells(doc.matrix[back + index]);
+    if (got !== expectBackCells[index]) {
+      throw new Error(`Decrease cells at ${back + index} are ${got}, expected ${expectBackCells[index]}`);
+    }
+  }
+  if (labels.some((label) => label.startsWith("纱嘴") && label.includes("床图 row 14 /"))) {
+    throw new Error("Decrease bed row 14 inserted a feeder row for a landing-only conflict");
   }
 }
 
@@ -1978,7 +2005,7 @@ function buildOperationTable(standrad, spec) {
   if (spec.experiment) {
     rules.codes.yarn_feeder = 16;
     rules.transfer_rows +=
-      " 纱嘴挡住线圈时，离开残留纱的方向把这一行拆成两段 6/7/8/9，中间和末尾各加一行 16；往残留纱方向则先加 16，整行移完，再加 16。纱嘴不挡时仍是一行。移针段本身不加 13。";
+      " 纱嘴只看源针：源针落在停针或残纱一侧才算被挡住，落点不算。离开残留纱的方向把这一行拆成两段 6/7/8/9，中间和末尾各加一行 16；往残留纱方向则先加 16，整行移完，再加 16。没有任何源针被挡住时仍是一行。移针段本身不加 13。";
     rules.feeder_rows = FEEDER_RULE;
     rules.knit_frames += " 纱嘴移动行的 13 只夹住 16 的行程，和起针里的 16 相同。";
   }
