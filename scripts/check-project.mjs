@@ -2168,9 +2168,11 @@ function assertExperimentOperationTables() {
     assert(
       raw.n_rows ===
         34 + raw.n_knit_rows + raw.n_flip_rows + raw.n_transfer_segments + feederRows + (raw.n_ending_rows || 0) &&
-        raw.n_transfer_segments === raw.n_transfer_pairs + raw.n_transfer_splits &&
-        feederRows === 2 * (raw.n_transfer_splits + raw.n_transfer_wrapped) &&
-        raw.n_transfer_clear + raw.n_transfer_splits + raw.n_transfer_wrapped === raw.n_transfer_pairs &&
+        raw.n_transfer_segments ===
+          raw.n_transfer_pairs + raw.n_transfer_splits + (raw.n_transfer_walk_extra_segments || 0) &&
+        feederRows === 2 * (raw.n_transfer_splits + raw.n_transfer_wrapped) + (raw.n_feeder_walk_rows || 0) &&
+        raw.n_transfer_clear + raw.n_transfer_splits + raw.n_transfer_wrapped + (raw.n_transfer_walks || 0) ===
+          raw.n_transfer_pairs &&
         raw.n_two_row_pairs === 0 &&
         !raw.row_labels.some((label) => String(label).startsWith("移针回翻")) &&
         raw.n_transfer_pairs === raw.n_loop_move_pairs + raw.n_balance_pairs + (raw.n_step_pairs || 0) &&
@@ -2294,30 +2296,66 @@ function assertExperimentOperationTables() {
         row.cells.forEach((code, col) => {
           if (code !== 0) marks.push([col, code]);
         });
-        const needle = marks.length === 1 ? knit.columns[marks[0][0]]?.needle : null;
-        const outbound = String(row.label).match(/停针 ([FB])(-?\d+) 移到 \1(-?\d+)/);
-        const inbound = String(row.label).match(/回到停针 ([FB])(-?\d+)/);
+        const needle0 = raw.opening?.needle0_column;
+        const marked = marks.length === 1 ? knit.columns[marks[0][0]] : null;
+        const needle =
+          marks.length !== 1
+            ? null
+            : Number.isInteger(marked?.needle)
+              ? marked.needle
+              : Number.isInteger(needle0)
+                ? marks[0][0] - needle0
+                : null;
+        const label = String(row.label);
+        const outbound = label.match(/停针 ([FB])(-?\d+) 移到 \1(-?\d+)/);
+        const inbound = label.match(/回到停针 ([FB])(-?\d+)/);
+        const hop = label.match(/纱嘴移动  16 · ([FB])(-?\d+) 移到 \1(-?\d+)/);
         assert(
           row.winding === "none" &&
             row.bind === false &&
             row.functionRails == null &&
-            row.label.startsWith("纱嘴移动  16 · ") &&
-            row.label.includes("操作行，无方向") &&
+            label.startsWith("纱嘴移动  16 · ") &&
+            label.includes("操作行，无方向") &&
             !row.cells.includes(13) &&
             marks.length === 1 &&
             marks[0][1] === 16 &&
             Number.isInteger(needle) &&
-            ((outbound && !String(row.label).includes("回到")) || (inbound && !String(row.label).includes("移到"))),
+            (outbound || inbound || (hop && !label.includes("停针") && !label.includes("回到"))),
           `${sheet} feeder row ${row.index} is not a single 16 on the current needle`,
         );
         if (outbound) {
           const stop = Number(outbound[2]);
           const park = Number(outbound[3]);
           assert(
-            pendingFeeder == null && Math.abs(park - stop) === 1 && needle === stop,
+            pendingFeeder == null && Math.abs(park - stop) === 1 && needle === stop && !label.includes("回到"),
             `${sheet} feeder row ${row.index} outbound is not one step from the rest needle`,
           );
-          pendingFeeder = { bed: outbound[1], stop, park, bedRow: row.bedRow };
+          pendingFeeder = {
+            bed: outbound[1],
+            stop,
+            pos: park,
+            dir: Math.sign(park - stop),
+            bedRow: row.bedRow,
+            returning: false,
+          };
+        } else if (hop && !label.includes("停针") && !label.includes("回到")) {
+          const from = Number(hop[2]);
+          const to = Number(hop[3]);
+          const moving = Math.sign(to - from);
+          assert(
+            pendingFeeder &&
+              pendingFeeder.bed === hop[1] &&
+              pendingFeeder.bedRow === row.bedRow &&
+              from === pendingFeeder.pos &&
+              Math.abs(to - from) === 1 &&
+              needle === from &&
+              (pendingFeeder.returning
+                ? moving === Math.sign(pendingFeeder.stop - from)
+                : moving === pendingFeeder.dir || moving === Math.sign(pendingFeeder.stop - from)),
+            `${sheet} feeder row ${row.index} is not the next one-cell step`,
+          );
+          if (!pendingFeeder.returning && moving !== pendingFeeder.dir) pendingFeeder.returning = true;
+          pendingFeeder.pos = to;
         } else {
           const stop = Number(inbound[2]);
           assert(
@@ -2325,8 +2363,10 @@ function assertExperimentOperationTables() {
               pendingFeeder.bed === inbound[1] &&
               pendingFeeder.stop === stop &&
               pendingFeeder.bedRow === row.bedRow &&
-              needle === pendingFeeder.park,
-            `${sheet} feeder row ${row.index} return is not one step from the park needle`,
+              needle === pendingFeeder.pos &&
+              Math.abs(pendingFeeder.pos - stop) === 1 &&
+              !label.includes("移到"),
+            `${sheet} feeder row ${row.index} return is not one step onto the rest needle`,
           );
           pendingFeeder = null;
         }
@@ -2385,17 +2425,34 @@ function assertExperimentOperationTables() {
       decreaseCells(decrease.matrix[64]) === "11=6,12=6,13=6" &&
       decrease.row_labels[65] === "纱嘴移动  16 · 停针 B7 移到 B8（床图 row 15 / course 8 X，操作行，无方向）" &&
       decreaseCells(decrease.matrix[65]) === "10=16" &&
-      decrease.row_labels[66] === "移针  后床左移 8 · B1…B10（床图 row 15 / course 8 X，平衡，操作行，无方向）" &&
-      decreaseCells(decrease.matrix[66]) === "4=8,5=8,6=8,7=8,8=8,9=8,10=8,11=8,12=8,13=8" &&
-      decrease.row_labels[67] === "纱嘴移动  16 · 回到停针 B7（床图 row 15 / course 8 X，操作行，无方向）" &&
+      decrease.row_labels[66] === "移针  后床左移 8 · B1…B7（床图 row 15 / course 8 X，平衡，操作行，无方向）" &&
+      decreaseCells(decrease.matrix[66]) === "4=8,5=8,6=8,7=8,8=8,9=8,10=8" &&
+      decrease.row_labels[67] === "纱嘴移动  16 · B8 移到 B9（床图 row 15 / course 8 X，操作行，无方向）" &&
       decreaseCells(decrease.matrix[67]) === "11=16" &&
+      decrease.row_labels[68] === "纱嘴移动  16 · B9 移到 B10（床图 row 15 / course 8 X，操作行，无方向）" &&
+      decreaseCells(decrease.matrix[68]) === "12=16" &&
+      decrease.row_labels[69] === "纱嘴移动  16 · B10 移到 B11（床图 row 15 / course 8 X，操作行，无方向）" &&
+      decreaseCells(decrease.matrix[69]) === "13=16" &&
+      decrease.row_labels[70] === "移针  后床左移 8 · B8…B10（床图 row 15 / course 8 X，平衡，操作行，无方向）" &&
+      decreaseCells(decrease.matrix[70]) === "11=8,12=8,13=8" &&
+      decrease.row_labels[71] === "纱嘴移动  16 · B11 移到 B10（床图 row 15 / course 8 X，操作行，无方向）" &&
+      decreaseCells(decrease.matrix[71]) === "14=16" &&
+      decrease.row_labels[72] === "纱嘴移动  16 · B10 移到 B9（床图 row 15 / course 8 X，操作行，无方向）" &&
+      decreaseCells(decrease.matrix[72]) === "13=16" &&
+      decrease.row_labels[73] === "纱嘴移动  16 · B9 移到 B8（床图 row 15 / course 8 X，操作行，无方向）" &&
+      decreaseCells(decrease.matrix[73]) === "12=16" &&
+      decrease.row_labels[74] === "纱嘴移动  16 · 回到停针 B7（床图 row 15 / course 8 X，操作行，无方向）" &&
+      decreaseCells(decrease.matrix[74]) === "11=16" &&
       decrease.row_role[65] === "feeder" &&
       decrease.row_role[67] === "feeder" &&
+      decrease.row_role[70] === "transfer-back" &&
+      decrease.row_role[74] === "feeder" &&
       decrease.function_rails[65] == null &&
       decrease.function_rails[67] == null &&
+      decrease.function_rails[74] == null &&
       decrease.feeder.axis_shift === 0 &&
       !decrease.row_labels.some((label) => String(label).startsWith("纱嘴") && String(label).includes("床图 row 14 /")),
-    "Decrease course 2 writes one 16 at F5, and course 8 writes one 16 at B7",
+    "Decrease course 2 writes one 16 at F5, and course 8 splits B1…B10 around the B7 walk",
   );
   const unlabeledBalance = [
     ["official-fat-readable-row-schedule", 19, 8, "后床左移", 11, 10],
