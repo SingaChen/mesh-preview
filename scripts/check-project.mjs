@@ -1,3 +1,4 @@
+import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -2855,6 +2856,92 @@ function assertExperimentOperationTables() {
 }
 
 assertExperimentOperationTables();
+
+function assertDenseThinOptimized() {
+  const check = spawnSync(process.execPath, ["scripts/optimize-dense-thin.mjs", "--check"], { cwd: root, encoding: "utf8" });
+  assert(check.status === 0, check.stderr || check.stdout || "optimized Dense Thin generator is stale");
+  const official = JSON.parse(
+    readFileSync(join(root, "experiments/official-dense-thin-readable-row-schedule/exp-knitcode.json"), "utf8"),
+  );
+  const optimized = JSON.parse(readFileSync(join(root, "experiments/dense-thin-optimized/exp-knitcode.json"), "utf8"));
+  const page = readFileSync(join(root, "index.html"), "utf8");
+  const app = readFileSync(join(root, "src/main.js"), "utf8");
+  assert(official.n_rows === 712 && optimized.n_rows === 629, "Dense Thin optimized row count drifted");
+  assert(canonicalSheetId("dense-thin-optimized") === "dense-thin-optimized", "optimized sheet must not open the official table");
+  assert(page.includes('id="load-dense-thin-optimized"'), "Open menu lists Dense Thin optimized");
+  assert(app.includes("loadDenseThinOptimized") && app.includes("load-dense-thin-optimized"), "optimized sheet has a loader");
+  const dat = datForKnitSheet("dense-thin-optimized");
+  assert(
+    dat?.filename === "dense-thin-optimized.dat" &&
+      dat.source === "experiments/dense-thin-optimized/exp-knitcode.json" &&
+      existsSync(join(root, "public", dat.path)),
+    "optimized Dense Thin dat is downloadable",
+  );
+  assert(datForKnitSheet("dense-thin-cylinder").source.endsWith("official-dense-thin-readable-row-schedule/exp-knitcode.json"), "official Dense Thin dat source stayed");
+  const sameRows = (left, right) => left.length === right.length && left.every((row, index) => row.join(",") === right[index].join(","));
+  assert(sameRows(official.matrix.slice(0, 34), optimized.matrix.slice(0, 34)), "optimized opening differs from official");
+  const officialEnd = official.n_rows - official.n_ending_rows;
+  const optimizedEnd = optimized.n_rows - optimized.n_ending_rows;
+  assert(
+    official.n_ending_rows === optimized.n_ending_rows &&
+      sameRows(official.matrix.slice(officialEnd), optimized.matrix.slice(optimizedEnd)) &&
+      official.row_labels.slice(officialEnd).join("\n") === optimized.row_labels.slice(optimizedEnd).join("\n"),
+    "optimized bind-off differs from official",
+  );
+  const knits = (doc, from, to) => {
+    const rows = [];
+    for (let index = from; index < to; index += 1) {
+      if (doc.matrix[index].some((code) => code === 1 || code === 2 || code === 11 || code === 12)) rows.push(index);
+    }
+    return rows;
+  };
+  const officialKnits = knits(official, 34, officialEnd);
+  const optimizedKnits = knits(optimized, 34, optimizedEnd);
+  assert(officialKnits.length === optimizedKnits.length && officialKnits.length === official.n_knit_rows, "knit row count changed");
+  for (let index = 0; index < officialKnits.length; index += 1) {
+    const a = officialKnits[index];
+    const b = optimizedKnits[index];
+    assert(
+      official.matrix[a].join(",") === optimized.matrix[b].join(",") &&
+        official.row_labels[a] === optimized.row_labels[b] &&
+        official.row_winding[a] === optimized.row_winding[b] &&
+        official.bed_row[a] === optimized.bed_row[b],
+      `optimized knit ${b} does not match official knit ${a}`,
+    );
+  }
+  const course57 = optimized.row_labels
+    .map((label, index) => ({ label, index }))
+    .filter((row) => row.label.includes("course 57 合并"));
+  assert(
+    course57.length === 8 &&
+      course57[0].index === 169 &&
+      course57[0].label.startsWith("移针  前床左移 6 · F7…F17") &&
+      course57.every((row) => !row.label.startsWith("翻针") && !row.label.startsWith("纱嘴")) &&
+      official.row_labels.slice(194, 215).every((label) => label.startsWith("移针") || label.startsWith("翻针")),
+    "course 57 no-knit stretch did not shrink from 21 rows to 8 racks",
+  );
+  const merged = optimized.optimization.gaps.filter((gap) => gap.merged);
+  assert(
+    merged.some((gap) => gap.opCourse === 67 && gap.officialRows === 10 && gap.optimizedRows === 2) &&
+      merged.some((gap) => gap.opCourse === 68 && gap.officialRows === 18 && gap.optimizedRows === 5) &&
+      merged.some((gap) => gap.opCourse === 69 && gap.officialRows === 17 && gap.optimizedRows === 5) &&
+      merged.some((gap) => gap.opCourse === 74 && gap.officialRows === 11 && gap.optimizedRows === 3),
+    "the other long no-knit stretches were not shortened",
+  );
+  assert(
+    optimized.optimization.gaps.some((gap) => gap.opCourse === 40 && gap.merged === false) &&
+      optimized.optimization.gaps.some((gap) => gap.opCourse === 84 && gap.merged === false),
+    "a gap that the feeder makes longer must stay official",
+  );
+  const feederRails = optimized.function_rails.filter((rails, index) => optimized.row_role[index] === "feeder");
+  assert(
+    feederRails.length === optimized.n_feeder_rows &&
+      feederRails.every((rails) => rails && rails.L_ind["13"] === 81 && (rails.L_body["1"] === 6 || rails.L_body["1"] === 7)),
+    "optimized feeder rows keep L13 81 and a 6/7 direction",
+  );
+}
+
+assertDenseThinOptimized();
 
 const PREVIOUS_OFFICIAL_DAT_SHA256 = {
   "faces-ring0.dat": "8ff98877f4e4ea86c55e2a6eef083a71de0a7e9492fc7769064564dbe8da7da5",

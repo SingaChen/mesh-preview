@@ -8,7 +8,7 @@
  * bytes. Legacy ids serve the archived previous official bytes.
  */
 
-import { PROMOTED_SCHEDULES, scheduleBaseName } from "./row-schedule-catalog.js";
+import { OPTIMIZED_SCHEDULES, PROMOTED_SCHEDULES, scheduleBaseName } from "./row-schedule-catalog.js";
 
 const FILES = [];
 
@@ -35,6 +35,14 @@ for (const spec of PROMOTED_SCHEDULES) {
     filename: `legacy-${spec.datFilename}`,
     path: `${spec.archiveDir}/${spec.datFilename}`,
     source: `public/${spec.archiveDir}/${scheduleBaseName(spec.sampleKnitcode)}`,
+  });
+}
+
+for (const spec of OPTIMIZED_SCHEDULES) {
+  FILES.push({
+    id: spec.sheetId,
+    filename: spec.datFilename,
+    source: spec.knitSource,
   });
 }
 

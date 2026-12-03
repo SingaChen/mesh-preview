@@ -209,6 +209,23 @@ export const PROMOTED_SCHEDULES = [
   },
 ];
 
+/**
+ * Optimized variants sit beside the official sheet. They are not promoted,
+ * so their query does not open the official table.
+ */
+export const OPTIMIZED_SCHEDULES = [
+  {
+    key: "dense-thin-optimized",
+    sheetId: "dense-thin-optimized",
+    baselineOfficialId: "dense-thin-cylinder",
+    name: "Dense Thin 优化（合并移针）",
+    experimentDir: "experiments/dense-thin-optimized",
+    datFilename: "dense-thin-optimized.dat",
+    knitSource: "experiments/dense-thin-optimized/exp-knitcode.json",
+    bedExperimentDir: "experiments/official-dense-thin-readable-row-schedule",
+  },
+];
+
 export function scheduleBaseName(rel) {
   const parts = String(rel || "").split("/");
   return parts[parts.length - 1] || "";
