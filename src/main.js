@@ -134,7 +134,7 @@ import {
   parseKnitCode,
 } from "./knit-code.js";
 import { NO_DAT_TITLE, datForSheet } from "./sheet-dat.js";
-import { datForKnitSheet } from "./knitcode-dat.js";
+import { datForKnitView } from "./knitcode-dat.js";
 
 const canvas = document.querySelector("#viewport");
 const folderInput = document.querySelector("#folder-input");
@@ -257,7 +257,6 @@ const increaseBtn = document.querySelector("#load-increase-cylinder");
 const denseIncreaseBtn = document.querySelector("#load-dense-increase-cylinder");
 const thinBtn = document.querySelector("#load-thin-cylinder");
 const denseThinBtn = document.querySelector("#load-dense-thin-cylinder");
-const denseThinOptimizedBtn = document.querySelector("#load-dense-thin-optimized");
 const fatBtn = document.querySelector("#load-fat-cylinder");
 const denseFatBtn = document.querySelector("#load-dense-fat-cylinder");
 const denseBunny4SplitBtn = document.querySelector("#load-dense-bunny-4split");
@@ -324,6 +323,7 @@ const mapPhysBtn = document.querySelector("#map-phys");
 const mapHeading = document.querySelector("#map-heading");
 const mapModeReadable = document.querySelector("#map-mode-readable");
 const mapModeKnit = document.querySelector("#map-mode-knit");
+const knitVariantOptimizedBtn = document.querySelector("#knit-variant-optimized");
 const knitCodeEl = document.querySelector("#knit-code");
 const knitTitle = document.querySelector("#knit-title");
 const knitNote = document.querySelector("#knit-note");
@@ -349,6 +349,10 @@ let pickedStitch = null;
 let showPhysNeedle = false;
 let physPickKeys = null;
 let mapMode = "readable";
+let knitVariant = "official";
+let pendingOptimizedKnit = false;
+let optimizedKnitTask = null;
+let knitSwitchToken = 0;
 let knitScale = 1;
 let knitGuideVisible = true;
 let knitPinGeneration = 0;
@@ -629,17 +633,32 @@ function downloadSheetDat() {
   a.remove();
 }
 
+function preparedKnitVariant() {
+  return knitVariant === "optimized" && scene?.knitCodeOptimized?.rows?.length ? "optimized" : "official";
+}
+
+function knitOnScreen() {
+  if (mapMode !== "knit") return null;
+  if (preparedKnitVariant() === "optimized") return scene.knitCodeOptimized;
+  return scene?.knitCode || null;
+}
+
+function shownKnitDatSpec() {
+  const knit = knitOnScreen();
+  if (!knit?.rows?.length) return null;
+  return datForKnitView(sheetQuery(), preparedKnitVariant());
+}
+
 function syncKnitDatButton() {
   if (!knitDatBtn) return;
-  const showingKnit = mapMode === "knit" && Boolean(scene?.knitCode?.rows?.length);
-  const spec = showingKnit ? datForKnitSheet(sheetQuery()) : null;
+  const spec = shownKnitDatSpec();
   knitDatBtn.hidden = !spec;
   knitDatBtn.disabled = !spec;
   knitDatBtn.title = spec ? spec.filename : "此编织码暂无 .dat";
 }
 
 function downloadKnitDat() {
-  const spec = datForKnitSheet(sheetQuery());
+  const spec = shownKnitDatSpec();
   if (!spec || knitDatBtn?.hidden || knitDatBtn?.disabled) return;
   const a = document.createElement("a");
   a.href = `${import.meta.env.BASE_URL}${spec.path}`;
@@ -983,6 +1002,8 @@ async function showOutput(index, { fit = false } = {}) {
   const output = project.outputs[outputIndex];
   scene = null;
   mapMode = "readable";
+  knitVariant = "official";
+  optimizedKnitTask = null;
   knitRenderKey = null;
   paintStitchPick(null);
   setStatus("加载中 / Loading…");
@@ -1428,68 +1449,12 @@ async function loadDenseThinCylinder() {
       missing: "Dense Thin Cylinder",
       status: "Dense Thin Cylinder · cols_resample 69 · 表宽 53 · 前床 F0–F23 · 后床 B23–B1 · 24 环落座 47、47、47、47、47、46、36、28、27、26、26、25、25、25、25、26、26、28、34、38、46、47、47、47",
     });
-  } catch (err) {
-    setStatus(err.message || String(err), true);
-  }
-}
-
-async function loadDenseThinOptimized() {
-  const spec = DENSE_THIN_OPTIMIZED;
-  const assets = OPTIMIZED_SCHEDULE_ASSETS[spec.sheetId];
-  if (sheetKey(sheetQuery()) !== spec.sheetId) setSheetQuery(spec.sheetId);
-  setStatus(`加载 ${spec.name}…`);
-  const base = import.meta.env.BASE_URL;
-  try {
-    const manifestRes = await fetch(`${base}sample/dense-thin-cylinder.json`, { cache: "reload" });
-    if (!manifestRes.ok) throw new Error("缺少 Dense Thin Cylinder / Missing Dense Thin Cylinder");
-    const data = await manifestRes.json();
-    data.name = spec.name;
-    const output = data.outputs?.[0];
-    if (!output) throw new Error("缺少 Dense Thin Cylinder / Missing Dense Thin Cylinder");
-    output.label = spec.name;
-    output.readableMap = "exp-readable-map.xls";
-    output.readableMapTxt = "exp-readable-map.txt";
-    delete output.knit_code;
-    delete output.knittingCode;
-    delete output.knitting_code;
-    output.knitCode = "exp-knitcode.json";
-    const paths = collectManifestRefs(data).filter(
-      (rel) => rel.includes("/") && !/knitcode\.json$/i.test(rel) && !/_bed\.(xls|txt)$/i.test(rel),
-    );
-    const entries = [{ name: "manifest.json", path: "sample/manifest.json", text: JSON.stringify(data) }];
-    await Promise.all(
-      paths.map(async (rel) => {
-        const res = await fetch(`${base}sample/${rel}`, { cache: "reload" });
-        if (!res.ok) throw new Error(`缺少 Dense Thin 优化 / Missing ${rel}`);
-        entries.push(await sampleEntry(rel, res));
-      }),
-    );
-    const [xlsRes, txtRes, knitRes] = await Promise.all([
-      fetch(assets.xlsUrl),
-      fetch(assets.txtUrl),
-      fetch(assets.knitUrl),
-    ]);
-    if (!xlsRes.ok || !txtRes.ok || !knitRes.ok) throw new Error("缺少 Dense Thin 优化编织码 / Missing optimized knit code");
-    entries.push({
-      name: "exp-readable-map.xls",
-      path: `${spec.bedExperimentDir}/exp-readable-map.xls`,
-      buffer: await xlsRes.arrayBuffer(),
-    });
-    entries.push({
-      name: "exp-readable-map.txt",
-      path: `${spec.bedExperimentDir}/exp-readable-map.txt`,
-      text: await txtRes.text(),
-    });
-    entries.push({
-      name: "exp-knitcode.json",
-      path: `${spec.experimentDir}/exp-knitcode.json`,
-      text: await knitRes.text(),
-    });
-    await openEntries(entries, { sheet: spec.sheetId });
-    setMapMode("knit");
-    if (!statusEl.classList.contains("error")) {
-      setStatus(`${spec.name} · 织行与官方 Dense Thin 相同 · 移针已按净位移合并 · ?sheet=${spec.sheetId}`);
+    if (pendingOptimizedKnit) {
+      pendingOptimizedKnit = false;
+      if (isDenseThinSheet(sheetQuery())) await setKnitVariant("optimized");
+      return;
     }
+    if (isDenseThinSheet(sheetQuery())) ensureOptimizedKnitLoaded().catch(() => {});
   } catch (err) {
     setStatus(err.message || String(err), true);
   }
@@ -2002,11 +1967,6 @@ denseThinBtn?.addEventListener("click", () => {
   setSheetQuery("dense-thin-cylinder");
   loadDenseThinCylinder();
 });
-denseThinOptimizedBtn?.addEventListener("click", () => {
-  setOpenMenu(false);
-  setSheetQuery(DENSE_THIN_OPTIMIZED.sheetId);
-  loadDenseThinOptimized();
-});
 denseFatBtn?.addEventListener("click", () => {
   setOpenMenu(false);
   setSheetQuery("dense-fat-cylinder");
@@ -2327,7 +2287,8 @@ function renderKnitCode(knit) {
       button.dataset.winding = row.winding || "";
       button.dataset.travel = travel?.kind || "";
       if (travel?.text) button.dataset.travelText = travel.text;
-      const bound = scene?.knitBind?.byKey?.get(`${rowIndex},${needleIndex}`) || null;
+      const bind = knit === scene?.knitCodeOptimized ? scene?.knitBindOptimized : scene?.knitBind;
+      const bound = bind?.byKey?.get(`${rowIndex},${needleIndex}`) || null;
       if (Number.isInteger(bound?.index)) button.dataset.face = String(bound.index);
       button.setAttribute("aria-pressed", "false");
       const showTravel = () => {
@@ -2469,8 +2430,8 @@ function onKnitTouchEnd() {
 }
 
 function syncKnitScaleLabel() {
-  const knit = scene?.knitCode;
-  if (!mapMeta || mapMode !== "knit" || !knit?.rows?.length) return;
+  const knit = knitOnScreen();
+  if (!mapMeta || !knit?.rows?.length) return;
   const first = knit.needles[0];
   const last = knit.needles[knit.needles.length - 1];
   const pct = Math.round(knitScale * 100);
@@ -2591,16 +2552,106 @@ function pinKnitCodeScroll() {
   document.fonts?.ready?.then(pin);
 }
 
+function canOfferOptimizedKnit() {
+  const model = scene?.knitCode?.model || "";
+  return isDenseThinSheet(sheetQuery()) && model.startsWith("Dense Thin Cylinder") && Boolean(scene?.knitCode?.rows?.length);
+}
+
+async function loadOptimizedKnit(host) {
+  const assets = OPTIMIZED_SCHEDULE_ASSETS[DENSE_THIN_OPTIMIZED.sheetId];
+  const res = await fetch(assets.knitUrl);
+  if (!res.ok) throw new Error("缺少 Dense Thin 优化编织码 / Missing optimized knit code");
+  const knit = parseKnitCode(JSON.parse(await res.text()));
+  if (!knit?.rows?.length) throw new Error("优化编织码是空的 / Empty optimized knit code");
+  if (scene !== host) return null;
+  host.knitCodeOptimized = knit;
+  host.knitBindOptimized = bindKnitCodeStitches(
+    knit,
+    host.readableMap,
+    host.stitches?.bound?.stitches,
+    host.stitches?.stitchBind,
+  );
+  return knit;
+}
+
+async function ensureOptimizedKnitLoaded() {
+  const host = scene;
+  if (!host || !canOfferOptimizedKnit()) return null;
+  if (host.knitCodeOptimized?.rows?.length) return host.knitCodeOptimized;
+  if (!optimizedKnitTask || optimizedKnitTask.host !== host) {
+    optimizedKnitTask = { host, promise: loadOptimizedKnit(host) };
+  }
+  try {
+    return await optimizedKnitTask.promise;
+  } catch (err) {
+    if (optimizedKnitTask?.host === host) optimizedKnitTask = null;
+    throw err;
+  }
+}
+
+async function setKnitVariant(next) {
+  const want = next === "optimized" ? "optimized" : "official";
+  const host = scene;
+  const token = ++knitSwitchToken;
+  if (want === "optimized") {
+    if (!canOfferOptimizedKnit()) return;
+    if (knitVariant === "optimized" && mapMode === "knit" && host.knitCodeOptimized?.rows?.length) return;
+    const previousStatus = statusEl.textContent;
+    const previousError = statusEl.classList.contains("error");
+    if (!host.knitCodeOptimized?.rows?.length) setStatus("加载优化编织码…");
+    let knit = null;
+    try {
+      knit = await ensureOptimizedKnitLoaded();
+    } catch (err) {
+      if (token !== knitSwitchToken) return;
+      setStatus(err.message || String(err), true);
+      return;
+    }
+    if (token !== knitSwitchToken || scene !== host || !knit?.rows?.length || !canOfferOptimizedKnit()) return;
+    if (statusEl.textContent === "加载优化编织码…") setStatus(previousStatus, previousError);
+    knitVariant = "optimized";
+    knitRenderKey = null;
+    mapMode = "knit";
+    paintMapChrome();
+    requestAnimationFrame(() => highlightKnitCodeForPick());
+    return;
+  }
+  if (knitVariant === "official" && mapMode === "knit") return;
+  knitVariant = "official";
+  knitRenderKey = null;
+  mapMode = host?.knitCode?.rows?.length ? "knit" : "readable";
+  paintMapChrome();
+  if (mapMode === "knit") requestAnimationFrame(() => highlightKnitCodeForPick());
+}
+
 function paintMapChrome() {
-  const knit = scene?.knitCode;
+  const official = scene?.knitCode;
+  const hasOfficial = Boolean(official?.rows?.length);
+  if (!hasOfficial) {
+    mapMode = "readable";
+    knitVariant = "official";
+  } else if (knitVariant === "optimized" && !scene?.knitCodeOptimized?.rows?.length) {
+    knitVariant = "official";
+  }
+  const showingOptimized = mapMode === "knit" && preparedKnitVariant() === "optimized";
+  const knit = showingOptimized ? scene.knitCodeOptimized : official;
   const hasKnit = Boolean(knit?.rows?.length);
   if (!hasKnit) mapMode = "readable";
   const showingKnit = mapMode === "knit" && hasKnit;
+  const offerOptimized = canOfferOptimizedKnit();
   if (mapModeReadable) pressed(mapModeReadable, !showingKnit);
   if (mapModeKnit) {
-    mapModeKnit.disabled = !hasKnit;
-    mapModeKnit.title = hasKnit ? "knitting code" : "此 sheet 暂无编织码";
-    pressed(mapModeKnit, showingKnit);
+    mapModeKnit.disabled = !hasOfficial;
+    mapModeKnit.title = !hasOfficial ? "此 sheet 暂无编织码" : offerOptimized ? "官方编织码" : "knitting code";
+    pressed(mapModeKnit, showingKnit && !showingOptimized);
+  }
+  if (knitVariantOptimizedBtn) {
+    knitVariantOptimizedBtn.hidden = !offerOptimized;
+    knitVariantOptimizedBtn.disabled = !offerOptimized;
+    pressed(knitVariantOptimizedBtn, showingOptimized);
+    knitVariantOptimizedBtn.title = showingOptimized
+      ? "正在看优化编织码。再点一次回到官方编织码"
+      : "切换到优化编织码（合并移针）。仍是这张官方床图";
   }
   mapPane?.classList.toggle("show-knit-code", showingKnit);
   if (knitCodeEl) knitCodeEl.hidden = !showingKnit;
@@ -2615,6 +2666,12 @@ function paintMapChrome() {
     const legacy = !showingKnit ? promotedByLegacy(sheetQuery()) : null;
     if (legacy) {
       mapHeading.append(document.createTextNode(`${legacy.officialName}（旧官方时序）`));
+    } else if (showingOptimized) {
+      mapHeading.append(document.createTextNode("优化编织码 "));
+      const en = document.createElement("span");
+      en.className = "en";
+      en.textContent = "Opt";
+      mapHeading.append(en);
     } else {
       mapHeading.append(document.createTextNode(showingKnit ? "编织码 " : "生长图 "));
       const en = document.createElement("span");
@@ -2639,6 +2696,7 @@ function paintMapChrome() {
 }
 
 function setMapMode(mode) {
+  knitSwitchToken += 1;
   const next = mode === "knit" && scene?.knitCode?.rows?.length ? "knit" : "readable";
   if (next === mapMode) return;
   mapMode = next;
@@ -2825,7 +2883,16 @@ window.addEventListener("resize", () => {
 mapModeReadable?.addEventListener("click", () => setMapMode("readable"));
 mapModeKnit?.addEventListener("click", () => {
   if (mapModeKnit.disabled) return;
+  if (preparedKnitVariant() === "optimized") {
+    setKnitVariant("official");
+    return;
+  }
   setMapMode("knit");
+});
+knitVariantOptimizedBtn?.addEventListener("click", () => {
+  if (knitVariantOptimizedBtn.hidden || knitVariantOptimizedBtn.disabled) return;
+  const showing = mapMode === "knit" && preparedKnitVariant() === "optimized";
+  setKnitVariant(showing ? "official" : "optimized");
 });
 mapPhysBtn?.addEventListener("click", () => {
   showPhysNeedle = mapPhysBtn.getAttribute("aria-pressed") !== "true";
@@ -2929,6 +2996,8 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
 updateChrome();
 syncExportButton();
 syncKnitDatButton();
+pendingOptimizedKnit = isDenseThinOptimizedSheet(sheetQuery());
+if (pendingOptimizedKnit) setSheetQuery("dense-thin-cylinder");
 if (sheetQuery() && canonicalSheetId(sheetQuery()) !== sheetKey(sheetQuery())) setSheetQuery(sheetQuery());
 const legacySchedule = promotedByLegacy(sheetQuery());
 if (legacySchedule) loadLegacySchedule(legacySchedule);
@@ -2942,7 +3011,6 @@ else if (isDenseBunny4SplitSheet(sheetQuery())) loadDenseBunny4Split();
 else if (isDenseBunnyLeSheet(sheetQuery())) loadDenseBunnyLe();
 else if (isDenseFatSheet(sheetQuery())) loadDenseFatCylinder();
 else if (isFatSheet(sheetQuery())) loadFatCylinder();
-else if (isDenseThinOptimizedSheet(sheetQuery())) loadDenseThinOptimized();
 else if (isDenseThinSheet(sheetQuery())) loadDenseThinCylinder();
 else if (isThinSheet(sheetQuery())) loadThinCylinder();
 else if (isDenseIncreaseSheet(sheetQuery())) loadDenseIncreaseCylinder();

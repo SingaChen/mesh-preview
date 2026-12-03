@@ -64,6 +64,19 @@ export function datForKnitSheet(sheet) {
   return BY_SHEET.get(key) || null;
 }
 
+/**
+ * DAT for the knitting code currently on screen.
+ * `optimized` selects the optimized file only while official Dense Thin is
+ * showing that table. The official sheet entry is never rewritten.
+ */
+export function datForKnitView(sheet, variant = "official") {
+  const key = String(sheet || "").trim().toLowerCase();
+  if (variant === "optimized" && (key === "dense-thin-cylinder" || key === "dense-thin")) {
+    return datForKnitSheet("dense-thin-optimized");
+  }
+  return datForKnitSheet(sheet);
+}
+
 /** One entry per file, in catalog order. Aliases are not repeated. */
 export function knitDatCatalog() {
   return FILES.map((file) => BY_SHEET.get(file.id));

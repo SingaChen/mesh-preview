@@ -296,6 +296,10 @@ input {
   font-size: 12px;
 }
 
+.map-mode .btn[hidden] {
+  display: none;
+}
+
 .map-zoom {
   display: flex;
   gap: 4px;
