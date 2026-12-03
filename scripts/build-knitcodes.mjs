@@ -18,8 +18,9 @@
  * copies an ordinary knit row's function rails: L1 and R1 bodies are 6 when
  * that step goes right and 7 when it goes left, and the L13 indicator is 81.
  * Outbound steps go toward the already-knitted side.
- * If that first step still sits on or among the following same-bed sources,
- * the next transfer keeps only the side the feeder just left. The feeder then
+ * If that first step still sits on or among the following sources — the same
+ * bed, or the other bed at the same needle numbers — the next transfer keeps
+ * only the side the feeder just left. The feeder then
  * steps back onto that cleared side — the fewest one-cell 16s that leave every
  * remaining source on the other side — and those sources move in one row. It
  * returns to the original rest only when that step-back did not already land
@@ -940,14 +941,19 @@ function balanceWords(labels) {
   return words;
 }
 
-/** Put a saved 收尾 back after the body is regenerated. The ending rows themselves stay the prior bytes. */
+/**
+ * Put a saved 收尾 back after the body is regenerated. The ending rows
+ * themselves stay the prior bytes. A longer body is the split transfer rows
+ * inserted earlier; the last body label still has to match.
+ */
 function reattachSavedEnding(doc, prior, label) {
   const start = prior.row_labels.findIndex((rowLabel) => String(rowLabel).startsWith("收尾"));
   if (start < 0 || prior.n_ending_rows !== prior.row_labels.length - start) {
     throw new Error(`${label} ending is missing`);
   }
-  if (doc.row_labels.length !== start || doc.row_labels.at(-1) !== prior.row_labels[start - 1]) {
-    throw new Error(`${label} body tail changed to ${doc.row_labels.at(-1)}`);
+  const added = doc.row_labels.length - start;
+  if (added < 0 || doc.row_labels.at(-1) !== prior.row_labels[start - 1]) {
+    throw new Error(`${label} body tail changed to ${doc.row_labels.at(-1)} (${doc.row_labels.length} rows, ending was at ${start})`);
   }
   if (doc.n_cols !== prior.n_cols || doc.opening?.needle0_column !== prior.opening?.needle0_column) {
     throw new Error(`${label} canvas changed; not reattaching the ending`);
@@ -967,8 +973,10 @@ function reattachSavedEnding(doc, prior, label) {
   if (doc.rules.flip_rows !== prior.rules.flip_rows) {
     throw new Error(`${label} flip_rows note did not match the saved ending`);
   }
-  if (doc.n_rows !== prior.n_rows || doc.n_body_rows !== prior.n_body_rows) {
-    throw new Error(`${label} row counts drifted: body ${doc.n_body_rows} total ${doc.n_rows}`);
+  if (doc.n_rows !== prior.n_rows + added || doc.n_body_rows !== prior.n_body_rows + added) {
+    throw new Error(
+      `${label} row counts drifted: body ${doc.n_body_rows} total ${doc.n_rows} (prior body ${prior.n_body_rows} total ${prior.n_rows}, added ${added})`,
+    );
   }
 }
 
@@ -1597,11 +1605,12 @@ function aheadCleared(pos, ahead, step) {
 
 /**
  * After the one-step 16, transfer `sources` unless the feeder now sits on or
- * among them on the same bed. In that case transfer only the side just left
- * behind, then step back onto that cleared side until every remaining source
- * lies strictly on the far side. Transfer those in one row. Return to the
- * original rest only when the retreat did not already land there. Never walk
- * past the far end of the remaining sources. Each 16 is still one cell.
+ * among them. The other bed counts when the needle numbers are the same
+ * columns. In that case transfer only the side just left behind, then step
+ * back onto that cleared side until every remaining source lies strictly on
+ * the far side. Transfer those in one row. Return to the original rest only
+ * when the retreat did not already land there. Never walk past the far end
+ * of the remaining sources. Each 16 is still one cell.
  */
 function planParkedTransfer(item, feeder, park, sources) {
   const step = park - feeder.stop;
@@ -1610,9 +1619,8 @@ function planParkedTransfer(item, feeder, park, sources) {
     transferPiece(item, sources),
     feederStep(item, feeder, park, feeder.stop),
   ];
-  const sameBed = item.shift.bed === feeder.bed;
-  if (!sameBed || !sourceInside(park, sources)) {
-    return { walked: false, crossBed: !sameBed && sourceInside(park, sources), parts: simple };
+  if (!sourceInside(park, sources)) {
+    return { walked: false, crossBed: false, parts: simple };
   }
   const clear = sources.filter((source) => (step > 0 ? source < park : source > park));
   const ahead = sources.filter((source) => (step > 0 ? source >= park : source <= park));
@@ -1677,10 +1685,11 @@ function planParkedTransfer(item, feeder, park, sources) {
  * back. Toward the residual side: 16 first (so an early coil does not land
  * on a coil that still has to move), then the transfer, then 16 back. The
  * first 16 always steps exactly one needle toward the knitted side. If that
- * step still sits on or among the sources of the transfer that follows on
- * the same bed, that transfer keeps only the clear side, steps the feeder
- * back onto the cleared side, and moves the rest in one row. A row whose
- * sources are all clear stays one row.
+ * step still sits on or among the sources of the transfer that follows, on
+ * the same bed or the other bed at the same needle numbers, that transfer
+ * keeps only the clear side, steps the feeder back onto the cleared side,
+ * and moves the rest in one row. A row whose sources are all clear stays
+ * one row.
  */
 function planTransfer(item, feeder, stats) {
   const delta = item.shift.delta;
@@ -1885,7 +1894,7 @@ function paintFeederFrames(line, at) {
 const FEEDER_RULE =
   "纱嘴停在上一织行最后一针沿行进方向的下一针。上一织行从左织来时，左边已经没有残纱，只挡住停针和它右边；从右织来则挡住停针和它左边。停针取上一行 1/2/11/12 里沿行进方向的最后一针，再沿同一方向跨过一针。逆时针前床向右、后床向左，顺时针相反。冲突只算这一行真正被移走的源针；落点针不算挡住，也不能单独让这一行插入 16，或把纱嘴再挪远。" +
   "离开残留纱的移针：先移源针没被挡住的线圈，再插一行 16，把纱嘴往已织的安全侧挪一针。然后移剩下的线圈，再插一行 16 把纱嘴移回停针。若没有可先移的线圈，就先插 16，再移全部线圈，再插 16 移回。往残留纱方向移时也是先插 16，再移针，再插 16 移回，避免先移的线圈落到还没移的线圈上。第一步永远只走相邻的一针，朝已经织过、没有残纱的那一侧。这一步可以落在落点针上。没有任何源针被挡住时不插 16，也不拆行。平衡、整床横移和回座同样处理。翻针格子不动。" +
-  "若这一步之后，纱嘴停在同一床、紧接着要移的源针上，或停在这些源针最小号和最大号之间，随后那一段不再整段移完。先只移纱嘴刚离开的那一侧：严格在纱嘴现在这一针的反方向，不含纱嘴脚下，也不含还在前进方向上的源针。然后往回、朝已经移完的这一侧，用最少的一格 16 把纱嘴挪离还没移的源针，让剩下的源针全部落在纱嘴另一侧，再把剩下的源针一次移完。这一步若已经回到原来的停针，就不再走；否则再以一格 16 走回停针。不要沿着还没移的源针走到最外侧再原路走回。一步已经让纱嘴离开随后全部源针时，不加这些退回，也不再拆行。跨床不按这个规则拆。离开残留纱时，一步之后剩下的源针通常已经离开纱嘴；只有仍撞上时才同样拆开。" +
+  "若这一步之后，纱嘴停在紧接着要移的源针上，或停在这些源针最小号和最大号之间，随后那一段不再整段移完。前床纱嘴对后床源针、后床纱嘴对前床源针，按同一针号列算。先只移纱嘴刚离开的那一侧：严格在纱嘴现在这一针的反方向，不含纱嘴脚下，也不含还在前进方向上的源针。然后往回、朝已经移完的这一侧，用最少的一格 16 把纱嘴挪离还没移的源针，让剩下的源针全部落在纱嘴另一侧，再把剩下的源针一次移完。这一步若已经回到原来的停针，就不再走；否则再以一格 16 走回停针。不要沿着还没移的源针走到最外侧再原路走回。一步已经让纱嘴离开随后全部源针时，不加这些退回，也不再拆行。离开残留纱时，一步之后剩下的源针通常已经离开纱嘴；只有仍撞上时才同样拆开。" +
   "移针前后的纱嘴移动行只在纱嘴当前这一针写一格 16（#51FFDE），并在这一格左右、还在现有画布里的空格各写一格 13，跟普通编织行紧贴编织段的 13 一样。画布外面的那一侧不写，也不加宽、不改 axis_shift。每一格 16 都表示往相邻针走一步，不沿路径铺 16。出去的第一格写在停针。退回已清空侧时，每一格写在纱嘴现在的针上；回到停针的那一格写在相邻针。功能行跟普通编织行一样写进 function_rails：L_body 与 R_body 的 1 是这一步的本体，右移 6、左移 7，2 到 20 仍是序号；L_ind 的 7/10/11 仍是 12/4/14，13 恒为 81（不按后床写成 82），L_body 的 13 仍是 13；R_ind 的 3/6/11 仍是 6/5/1，5 仍空。16 行的 row_winding 仍是 none。移回之后纱嘴仍停在上一织行的停针，直到下一织行或下一次 16。起针里的 16 仍用 block16，由 13 夹住那段行程，不改成这种一格 16。";
 
 function nonzeroCells(row) {
@@ -2379,7 +2388,7 @@ function buildOperationTable(standrad, spec) {
   if (spec.experiment) {
     rules.codes.yarn_feeder = 16;
     rules.transfer_rows +=
-      " 纱嘴只看源针：源针落在停针或残纱一侧才算被挡住，落点不算。离开残留纱的方向把这一行拆成两段 6/7/8/9，中间和末尾各加一行 16；往残留纱方向则先加 16，再移针，再加 16。一步 16 若仍停在随后同一床源针的范围内，随后那一段再拆开：先移已经离开的一侧，再用最少的一格 16 退回已清空侧，让剩下的源针都在另一侧，然后一次移完。退回若已经停在原停针上就不再走回。不要走到源针外侧再原路返回。一步已经离开全部源针时不另拆。没有任何源针被挡住时仍是一行。移针段本身不加 13。";
+      " 纱嘴只看源针：源针落在停针或残纱一侧才算被挡住，落点不算。离开残留纱的方向把这一行拆成两段 6/7/8/9，中间和末尾各加一行 16；往残留纱方向则先加 16，再移针，再加 16。一步 16 若仍停在随后源针的针号范围内（同一床，或另一床的同一针号列），随后那一段再拆开：先移已经离开的一侧，再用最少的一格 16 退回已清空侧，让剩下的源针都在另一侧，然后一次移完。退回若已经停在原停针上就不再走回。不要走到源针外侧再原路返回。一步已经离开全部源针时不另拆。没有任何源针被挡住时仍是一行。移针段本身不加 13。";
     rules.feeder_rows = FEEDER_RULE;
     rules.knit_frames += " 移针前后的纱嘴移动行在 16 左右、画布内的空格紧贴 13，跟编织行一样；画布外不写、不加宽。起针里的 16 仍由 13 夹住。";
   }

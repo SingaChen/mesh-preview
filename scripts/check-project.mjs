@@ -2173,6 +2173,15 @@ function assertExperimentOperationTables() {
     "official sheets load the reviewed new-schedule knitting code",
   );
   const mark = (side, pair, slot) => ({ role: "function", side, pair, slot });
+  const sourceSpan = (label) => {
+    const match = String(label).match(/· ([FB])(-?\d+)(?:…\1(-?\d+))?（/);
+    if (!match) return null;
+    const lo = Number(match[2]);
+    const hi = match[3] == null ? lo : Number(match[3]);
+    const needles = [];
+    for (let n = Math.min(lo, hi); n <= Math.max(lo, hi); n += 1) needles.push(n);
+    return needles;
+  };
   for (const [dir, sheet, model, hasOps] of sheets) {
     const raw = JSON.parse(readFileSync(join(root, "experiments", dir, "exp-knitcode.json"), "utf8"));
     assert(raw.model === model, `${sheet} model`);
@@ -2201,8 +2210,11 @@ function assertExperimentOperationTables() {
         wholeBedLabels <= raw.n_balance_pairs &&
         String(raw.rules.feeder_rows || "").includes("16") &&
         String(raw.rules.feeder_rows || "").includes("L_ind 的 7/10/11 仍是 12/4/14，13 恒为 81") &&
+        String(raw.rules.feeder_rows || "").includes("按同一针号列算") &&
+        !String(raw.rules.feeder_rows || "").includes("跨床不按这个规则拆") &&
         !String(raw.rules.feeder_rows || "").includes("function_rails 仍是空的") &&
         String(raw.rules.flip_rails || "").includes("L13 指示恒为 81") &&
+        String(raw.rules.transfer_rows).includes("另一床的同一针号列") &&
         String(raw.rules.transfer_rows).includes("移针段本身不加 13"),
       `${sheet} row equation`,
     );
@@ -2379,9 +2391,9 @@ function assertExperimentOperationTables() {
           Object.values(rails).every((bag) => Object.values(bag).every((value) => value == null)),
       );
       assert(
-        raw.n_rows === 708 &&
-          raw.n_body_rows === 401 &&
-          bodyEnd === 435 &&
+        raw.n_rows === 712 &&
+          raw.n_body_rows === 405 &&
+          bodyEnd === 439 &&
           raw.n_ending_rows === 273 &&
           raw.n_ending_part1 === 126 &&
           raw.n_ending_part2 === 147 &&
@@ -2396,22 +2408,22 @@ function assertExperimentOperationTables() {
           createHash("sha256").update(JSON.stringify(raw.matrix.slice(0, 34))).digest("hex") ===
             "d6866b309e5f0e0b5d4f696f6d9eeccc5244753976cae98f36192542fc936a65" &&
           createHash("sha256").update(bodyLock).digest("hex") ===
-            "34f621adb912da17c46cd649082b147715c4381725508cc6650aee64b7505c11" &&
+            "719d3ce6e8e9dae350cc6587abe93c76ba160a219da28f2d90b5a6ed7a7d5cb6" &&
           JSON.stringify(raw.function_rails.slice(0, 34)) === JSON.stringify(bunnyRaw.function_rails.slice(0, 34)) &&
           raw.function_rails[0].L_ind["20"] === 6 &&
           raw.function_rails[1].L_ind["20"] === 6 &&
           raw.function_rails[16].L_ind["9"] == null &&
           raw.function_rails[17].L_ind["9"] === 1 &&
-          raw.row_labels[434] === "第24环 后床  B11→B1（床图 row 265 / course 147 R，逆时针向左）" &&
-          raw.row_winding[434] === "ccw" &&
-          raw.row_labels[435].startsWith("收尾 part1 引入") &&
-          raw.row_winding[435] === "ccw" &&
-          raw.row_bind[435] === false &&
-          raw.function_rails[435] != null &&
-          raw.matrix[435][2] === 13 &&
-          raw.matrix[435][3] === 16 &&
-          raw.matrix[435][26] === 16 &&
-          raw.matrix[435][27] === 13 &&
+          raw.row_labels[bodyEnd - 1] === "第24环 后床  B11→B1（床图 row 265 / course 147 R，逆时针向左）" &&
+          raw.row_winding[bodyEnd - 1] === "ccw" &&
+          raw.row_labels[bodyEnd].startsWith("收尾 part1 引入") &&
+          raw.row_winding[bodyEnd] === "ccw" &&
+          raw.row_bind[bodyEnd] === false &&
+          raw.function_rails[bodyEnd] != null &&
+          raw.matrix[bodyEnd][2] === 13 &&
+          raw.matrix[bodyEnd][3] === 16 &&
+          raw.matrix[bodyEnd][26] === 16 &&
+          raw.matrix[bodyEnd][27] === 13 &&
           raw.row_labels.at(-1) === "收尾 part2 无轨 4/4" &&
           raw.row_winding.at(-1) === "none" &&
           raw.row_bind.at(-1) === false &&
@@ -2437,7 +2449,87 @@ function assertExperimentOperationTables() {
           decreaseRaw.n_rows === 252 &&
           decreaseRaw.n_ending_rows === 153 &&
           decreaseRaw.opening.target_width === 12,
-        "Dense Thin keeps its mid-body, copies Kelvin's opening rails, and adds the width-24 bind-off",
+        "Dense Thin copies Kelvin's opening rails and keeps the width-24 bind-off after the body splits",
+      );
+      const thinCells = (row) => {
+        const parts = [];
+        row.forEach((code, col) => {
+          if (code) parts.push(`${col}=${code}`);
+        });
+        return parts.join(",");
+      };
+      const thinAt = raw.row_labels.findIndex((label) =>
+        label.startsWith("纱嘴移动  16 · 停针 F7 移到 F6（床图 row 47 /"),
+      );
+      assert(
+        thinAt === 94 &&
+          raw.row_labels[94] === "纱嘴移动  16 · 停针 F7 移到 F6（床图 row 47 / course 40 X，操作行，无方向）" &&
+          thinCells(raw.matrix[94]) === "9=13,10=16,11=13" &&
+          JSON.stringify(raw.function_rails[94]) === JSON.stringify(feederRailBag(7)) &&
+          raw.row_labels[95] === "移针  后床右移 9 · B7…B21（床图 row 47 / course 40 X，整床横移，操作行，无方向）" &&
+          thinCells(raw.matrix[95]) === "10=9,11=9,12=9,13=9,14=9,15=9,16=9,17=9,18=9,19=9,20=9,21=9,22=9,23=9,24=9" &&
+          raw.row_role[95] === "transfer-back" &&
+          raw.row_labels[96] === "纱嘴移动  16 · 回到停针 F7（床图 row 47 / course 40 X，操作行，无方向）" &&
+          thinCells(raw.matrix[96]) === "8=13,9=16,10=13" &&
+          JSON.stringify(raw.function_rails[96]) === JSON.stringify(feederRailBag(6)) &&
+          raw.function_rails[94].L_ind["13"] === 81 &&
+          raw.function_rails[96].L_body["13"] === 13 &&
+          raw.row_labels[97] === "移针  后床右移 9 · B0…B6（床图 row 47 / course 40 X，整床横移，操作行，无方向）" &&
+          thinCells(raw.matrix[97]) === "3=9,4=9,5=9,6=9,7=9,8=9,9=9" &&
+          raw.row_labels.filter((label) => String(label).includes("床图 row 47 /")).length === 4 &&
+          !raw.row_labels.some((label) => String(label).includes("B0…B21（床图 row 47 /")) &&
+          raw.row_labels[89] === "移针  前床左移 6 · F3…F6（床图 row 45 / course 40 X，操作行，无方向）" &&
+          raw.row_labels[90] === "纱嘴移动  16 · 停针 F7 移到 F6（床图 row 45 / course 40 X，操作行，无方向）" &&
+          raw.row_labels[91] === "移针  前床左移 6 · F7…F22（床图 row 45 / course 40 X，操作行，无方向）" &&
+          raw.row_labels[92] === "纱嘴移动  16 · 回到停针 F7（床图 row 45 / course 40 X，操作行，无方向）" &&
+          raw.row_labels[113] === "纱嘴移动  16 · 停针 F10 移到 F9（床图 row 54 / course 42 X，操作行，无方向）" &&
+          thinCells(raw.matrix[113]) === "12=13,13=16,14=13" &&
+          raw.row_labels[114] === "移针  后床右移 9 · B10…B20（床图 row 54 / course 42 X，整床横移，操作行，无方向）" &&
+          thinCells(raw.matrix[114]) === "13=9,14=9,15=9,16=9,17=9,18=9,19=9,20=9,21=9,22=9,23=9" &&
+          raw.row_labels[115] === "纱嘴移动  16 · 回到停针 F10（床图 row 54 / course 42 X，操作行，无方向）" &&
+          thinCells(raw.matrix[115]) === "11=13,12=16,13=13" &&
+          raw.row_labels[116] === "移针  后床右移 9 · B0…B9（床图 row 54 / course 42 X，整床横移，操作行，无方向）" &&
+          thinCells(raw.matrix[116]) === "3=9,4=9,5=9,6=9,7=9,8=9,9=9,10=9,11=9,12=9" &&
+          raw.row_labels[304] === "纱嘴移动  16 · 停针 F9 移到 F8（床图 row 172 / course 71 X，操作行，无方向）" &&
+          thinCells(raw.matrix[304]) === "11=13,12=16,13=13" &&
+          raw.row_labels[305] === "移针  后床右移 9 · B9…B19（床图 row 172 / course 71 X，整床横移，操作行，无方向）" &&
+          thinCells(raw.matrix[305]) === "12=9,13=9,14=9,15=9,16=9,17=9,18=9,19=9,20=9,21=9,22=9" &&
+          raw.row_labels[306] === "纱嘴移动  16 · 回到停针 F9（床图 row 172 / course 71 X，操作行，无方向）" &&
+          thinCells(raw.matrix[306]) === "10=13,11=16,12=13" &&
+          raw.row_labels[307] === "移针  后床右移 9 · B0…B8（床图 row 172 / course 71 X，整床横移，操作行，无方向）" &&
+          thinCells(raw.matrix[307]) === "3=9,4=9,5=9,6=9,7=9,8=9,9=9,10=9,11=9" &&
+          raw.row_labels[328] === "纱嘴移动  16 · 停针 F9 移到 F10（床图 row 183 / course 74 X，操作行，无方向）" &&
+          thinCells(raw.matrix[328]) === "11=13,12=16,13=13" &&
+          JSON.stringify(raw.function_rails[328]) === JSON.stringify(feederRailBag(6)) &&
+          raw.row_labels[329] === "移针  后床左移 8 · B1…B9（床图 row 183 / course 74 X，平衡，操作行，无方向）" &&
+          thinCells(raw.matrix[329]) === "4=8,5=8,6=8,7=8,8=8,9=8,10=8,11=8,12=8" &&
+          raw.row_labels[330] === "纱嘴移动  16 · 回到停针 F9（床图 row 183 / course 74 X，操作行，无方向）" &&
+          thinCells(raw.matrix[330]) === "12=13,13=16,14=13" &&
+          JSON.stringify(raw.function_rails[330]) === JSON.stringify(feederRailBag(7)) &&
+          raw.row_labels[331] === "移针  后床左移 8 · B10…B22（床图 row 183 / course 74 X，平衡，操作行，无方向）" &&
+          thinCells(raw.matrix[331]) === "13=8,14=8,15=8,16=8,17=8,18=8,19=8,20=8,21=8,22=8,23=8,24=8,25=8" &&
+          raw.row_labels.filter((label) => String(label).includes("床图 row 70 /")).join("\n") ===
+            [
+              "移针  后床右移 9 · B18（床图 row 70 / course 48 X，整床横移，操作行，无方向）",
+              "纱嘴移动  16 · 停针 B17 移到 B18（床图 row 70 / course 48 X，操作行，无方向）",
+              "移针  后床右移 9 · B0…B17（床图 row 70 / course 48 X，整床横移，操作行，无方向）",
+              "纱嘴移动  16 · 回到停针 B17（床图 row 70 / course 48 X，操作行，无方向）",
+            ].join("\n") &&
+          raw.row_labels.filter((label) => String(label).includes("床图 row 74 /")).join("\n") ===
+            [
+              "纱嘴移动  16 · 停针 B14 移到 B15（床图 row 74 / course 50 X，操作行，无方向）",
+              "移针  后床左移 8 · B2…B14（床图 row 74 / course 50 X，整床横移，操作行，无方向）",
+              "纱嘴移动  16 · 回到停针 B14（床图 row 74 / course 50 X，操作行，无方向）",
+              "移针  后床左移 8 · B15…B19（床图 row 74 / course 50 X，整床横移，操作行，无方向）",
+            ].join("\n") &&
+          raw.row_labels.filter((label) => String(label).includes("床图 row 195 /")).join("\n") ===
+            [
+              "纱嘴移动  16 · 停针 B17 移到 B16（床图 row 195 / course 84 X，操作行，无方向）",
+              "移针  后床右移 9 · B17…B21（床图 row 195 / course 84 X，整床横移，操作行，无方向）",
+              "纱嘴移动  16 · 回到停针 B17（床图 row 195 / course 84 X，操作行，无方向）",
+              "移针  后床右移 9 · B-1…B16（床图 row 195 / course 84 X，整床横移，操作行，无方向）",
+            ].join("\n"),
+        "Dense Thin bed row 47 splits 后床右移 around the feeder, and same-bed splits stay",
       );
     } else {
       assert(raw.n_ending_rows == null, `${sheet} does not grow a Bunny ending`);
@@ -2576,6 +2668,34 @@ function assertExperimentOperationTables() {
       }
     }
     assert(pendingFeeder == null, `${sheet} left a feeder step without its return`);
+    assert(!(raw.feeder?.cross_bed || []).length, `${sheet} still leaves a cross-bed park unsplit`);
+    for (let index = 0; index < raw.row_labels.length; index += 1) {
+      const outbound = String(raw.row_labels[index]).match(/停针 ([FB])(-?\d+) 移到 \1(-?\d+)/);
+      if (!outbound) continue;
+      const stop = Number(outbound[2]);
+      const park = Number(outbound[3]);
+      const step = Math.sign(park - stop);
+      let transfers = 0;
+      let transfer = null;
+      for (let cursor = index + 1; cursor < raw.row_labels.length; cursor += 1) {
+        const label = String(raw.row_labels[cursor]);
+        if (/停针 [FB]-?\d+ 移到/.test(label)) break;
+        if (label.startsWith("移针  ")) {
+          transfers += 1;
+          transfer = label;
+        }
+        if (label.includes(`回到停针 ${outbound[1]}${stop}`) && label.includes("纱嘴移动")) break;
+      }
+      if (transfers !== 1 || !transfer) continue;
+      const needles = sourceSpan(transfer);
+      if (!needles) continue;
+      const clearSide = needles.some((needle) => (step < 0 ? needle > park : needle < park));
+      const aheadSide = needles.some((needle) => (step < 0 ? needle <= park : needle >= park));
+      assert(
+        !(clearSide && aheadSide),
+        `${sheet} row ${index} still transfers both sides of ${outbound[1]}${park} in one row: ${transfer}`,
+      );
+    }
   }
   const decrease = JSON.parse(
     readFileSync(join(root, "experiments/official-decrease-readable-row-schedule/exp-knitcode.json"), "utf8"),
