@@ -1,0 +1,437 @@
+{
+  "baseline_n_rows": 712,
+  "optimized_n_rows": 629,
+  "rows_removed": 83,
+  "merged_gaps": [
+    {
+      "opCourse": 42,
+      "knitCourse": 42,
+      "sheetRows": [
+        50,
+        54
+      ],
+      "officialIndex": [
+        100,
+        116
+      ],
+      "officialRows": 17,
+      "optimizedRows": 14,
+      "optimizedIndex": [
+        100,
+        113
+      ],
+      "logicalRows": 4,
+      "merged": true,
+      "reason": "同向不交叉的净位移，省掉逐步平衡和互相抵消的翻针"
+    },
+    {
+      "opCourse": 46,
+      "knitCourse": 46,
+      "sheetRows": [
+        61,
+        65
+      ],
+      "officialIndex": [
+        129,
+        142
+      ],
+      "officialRows": 14,
+      "optimizedRows": 11,
+      "optimizedIndex": [
+        126,
+        136
+      ],
+      "logicalRows": 4,
+      "merged": true,
+      "reason": "同向不交叉的净位移，省掉逐步平衡和互相抵消的翻针"
+    },
+    {
+      "opCourse": 50,
+      "knitCourse": 50,
+      "sheetRows": [
+        73,
+        76
+      ],
+      "officialIndex": [
+        156,
+        168
+      ],
+      "officialRows": 13,
+      "optimizedRows": 7,
+      "optimizedIndex": [
+        150,
+        156
+      ],
+      "logicalRows": 4,
+      "merged": true,
+      "reason": "同向不交叉的净位移，省掉逐步平衡和互相抵消的翻针"
+    },
+    {
+      "opCourse": 54,
+      "knitCourse": 54,
+      "sheetRows": [
+        81,
+        85
+      ],
+      "officialIndex": [
+        173,
+        189
+      ],
+      "officialRows": 17,
+      "optimizedRows": 4,
+      "optimizedIndex": [
+        161,
+        164
+      ],
+      "logicalRows": 4,
+      "merged": true,
+      "reason": "同向不交叉的净位移，省掉逐步平衡和互相抵消的翻针"
+    },
+    {
+      "opCourse": 57,
+      "knitCourse": 57,
+      "sheetRows": [
+        89,
+        109
+      ],
+      "officialIndex": [
+        194,
+        214
+      ],
+      "officialRows": 21,
+      "optimizedRows": 8,
+      "optimizedIndex": [
+        169,
+        176
+      ],
+      "logicalRows": 8,
+      "merged": true,
+      "reason": "同向不交叉的净位移，省掉逐步平衡和互相抵消的翻针"
+    },
+    {
+      "opCourse": 65,
+      "knitCourse": 64,
+      "sheetRows": [
+        123,
+        125
+      ],
+      "officialIndex": [
+        235,
+        237
+      ],
+      "officialRows": 3,
+      "optimizedRows": 2,
+      "optimizedIndex": [
+        197,
+        198
+      ],
+      "logicalRows": 2,
+      "merged": true,
+      "reason": "同向不交叉的净位移，省掉逐步平衡和互相抵消的翻针"
+    },
+    {
+      "opCourse": 67,
+      "knitCourse": 66,
+      "sheetRows": [
+        128,
+        134
+      ],
+      "officialIndex": [
+        242,
+        251
+      ],
+      "officialRows": 10,
+      "optimizedRows": 2,
+      "optimizedIndex": [
+        203,
+        204
+      ],
+      "logicalRows": 2,
+      "merged": true,
+      "reason": "同向不交叉的净位移，省掉逐步平衡和互相抵消的翻针"
+    },
+    {
+      "opCourse": 68,
+      "knitCourse": 67,
+      "sheetRows": [
+        136,
+        150
+      ],
+      "officialIndex": [
+        254,
+        271
+      ],
+      "officialRows": 18,
+      "optimizedRows": 5,
+      "optimizedIndex": [
+        207,
+        211
+      ],
+      "logicalRows": 5,
+      "merged": true,
+      "reason": "同向不交叉的净位移，省掉逐步平衡和互相抵消的翻针"
+    },
+    {
+      "opCourse": 69,
+      "knitCourse": 68,
+      "sheetRows": [
+        152,
+        162
+      ],
+      "officialIndex": [
+        274,
+        290
+      ],
+      "officialRows": 17,
+      "optimizedRows": 5,
+      "optimizedIndex": [
+        214,
+        218
+      ],
+      "logicalRows": 5,
+      "merged": true,
+      "reason": "同向不交叉的净位移，省掉逐步平衡和互相抵消的翻针"
+    },
+    {
+      "opCourse": 70,
+      "knitCourse": 69,
+      "sheetRows": [
+        164,
+        168
+      ],
+      "officialIndex": [
+        293,
+        297
+      ],
+      "officialRows": 5,
+      "optimizedRows": 3,
+      "optimizedIndex": [
+        221,
+        223
+      ],
+      "logicalRows": 3,
+      "merged": true,
+      "reason": "同向不交叉的净位移，省掉逐步平衡和互相抵消的翻针"
+    },
+    {
+      "opCourse": 71,
+      "knitCourse": 70,
+      "sheetRows": [
+        170,
+        172
+      ],
+      "officialIndex": [
+        299,
+        307
+      ],
+      "officialRows": 9,
+      "optimizedRows": 8,
+      "optimizedIndex": [
+        225,
+        232
+      ],
+      "logicalRows": 2,
+      "merged": true,
+      "reason": "同向不交叉的净位移，省掉逐步平衡和互相抵消的翻针"
+    },
+    {
+      "opCourse": 74,
+      "knitCourse": 73,
+      "sheetRows": [
+        179,
+        183
+      ],
+      "officialIndex": [
+        321,
+        331
+      ],
+      "officialRows": 11,
+      "optimizedRows": 3,
+      "optimizedIndex": [
+        246,
+        248
+      ],
+      "logicalRows": 3,
+      "merged": true,
+      "reason": "同向不交叉的净位移，省掉逐步平衡和互相抵消的翻针"
+    }
+  ],
+  "unchanged_gaps": [
+    {
+      "opCourse": 39,
+      "knitCourse": 39,
+      "sheetRows": [
+        40,
+        43
+      ],
+      "officialIndex": [
+        84,
+        87
+      ],
+      "officialRows": 4,
+      "optimizedRows": 4,
+      "merged": false,
+      "reason": "净位移 4 行，加上纱嘴后 4 行，不少于官方 4 行"
+    },
+    {
+      "opCourse": 40,
+      "knitCourse": 40,
+      "sheetRows": [
+        45,
+        47
+      ],
+      "officialIndex": [
+        89,
+        97
+      ],
+      "officialRows": 9,
+      "optimizedRows": 9,
+      "merged": false,
+      "reason": "净位移 3 行，加上纱嘴后 11 行，不少于官方 9 行"
+    },
+    {
+      "opCourse": 44,
+      "knitCourse": 44,
+      "sheetRows": [
+        57,
+        58
+      ],
+      "officialIndex": [
+        119,
+        126
+      ],
+      "officialRows": 8,
+      "optimizedRows": 8,
+      "merged": false,
+      "reason": "净位移 2 行，加上纱嘴后 8 行，不少于官方 8 行"
+    },
+    {
+      "opCourse": 48,
+      "knitCourse": 48,
+      "sheetRows": [
+        68,
+        70
+      ],
+      "officialIndex": [
+        146,
+        151
+      ],
+      "officialRows": 6,
+      "optimizedRows": 6,
+      "merged": false,
+      "reason": "净位移 3 行，加上纱嘴后 6 行，不少于官方 6 行"
+    },
+    {
+      "opCourse": 58,
+      "knitCourse": 58,
+      "sheetRows": [
+        111,
+        111
+      ],
+      "officialIndex": [
+        217,
+        217
+      ],
+      "officialRows": 1,
+      "optimizedRows": 1,
+      "merged": false,
+      "reason": "净位移 1 行，加上纱嘴后 1 行，不少于官方 1 行"
+    },
+    {
+      "opCourse": 59,
+      "knitCourse": 59,
+      "sheetRows": [
+        113,
+        114
+      ],
+      "officialIndex": [
+        220,
+        221
+      ],
+      "officialRows": 2,
+      "optimizedRows": 2,
+      "merged": false,
+      "reason": "净位移 2 行，加上纱嘴后 2 行，不少于官方 2 行"
+    },
+    {
+      "opCourse": 61,
+      "knitCourse": 61,
+      "sheetRows": [
+        117,
+        119
+      ],
+      "officialIndex": [
+        226,
+        228
+      ],
+      "officialRows": 3,
+      "optimizedRows": 3,
+      "merged": false,
+      "reason": "净位移 3 行，加上纱嘴后 3 行，不少于官方 3 行"
+    },
+    {
+      "opCourse": 72,
+      "knitCourse": 71,
+      "sheetRows": [
+        174,
+        176
+      ],
+      "officialIndex": [
+        310,
+        317
+      ],
+      "officialRows": 8,
+      "optimizedRows": 8,
+      "merged": false,
+      "reason": "净位移 3 行，加上纱嘴后 10 行，不少于官方 8 行"
+    },
+    {
+      "opCourse": 84,
+      "knitCourse": 83,
+      "sheetRows": [
+        194,
+        197
+      ],
+      "officialIndex": [
+        345,
+        354
+      ],
+      "officialRows": 10,
+      "optimizedRows": 10,
+      "merged": false,
+      "reason": "净位移 3 行，加上纱嘴后 11 行，不少于官方 10 行"
+    },
+    {
+      "opCourse": 86,
+      "knitCourse": 85,
+      "sheetRows": [
+        200,
+        200
+      ],
+      "officialIndex": [
+        357,
+        357
+      ],
+      "officialRows": 1,
+      "optimizedRows": 1,
+      "merged": false,
+      "reason": "净位移 1 行，加上纱嘴后 1 行，不少于官方 1 行"
+    },
+    {
+      "opCourse": 108,
+      "knitCourse": 107,
+      "sheetRows": [
+        223,
+        225
+      ],
+      "officialIndex": [
+        383,
+        388
+      ],
+      "officialRows": 6,
+      "optimizedRows": 6,
+      "merged": false,
+      "reason": "净位移 3 行，加上纱嘴后 6 行，不少于官方 6 行"
+    }
+  ]
+}

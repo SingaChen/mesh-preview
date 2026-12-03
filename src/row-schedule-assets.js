@@ -28,6 +28,7 @@ import denseDecreaseKnit from "../experiments/official-dense-decrease-readable-r
 import denseThinXls from "../experiments/official-dense-thin-readable-row-schedule/exp-readable-map.xls?url";
 import denseThinTxt from "../experiments/official-dense-thin-readable-row-schedule/exp-readable-map.txt?url";
 import denseThinKnit from "../experiments/official-dense-thin-readable-row-schedule/exp-knitcode.json?url";
+import denseThinOptimizedKnit from "../experiments/dense-thin-optimized/exp-knitcode.json?url";
 import denseFatXls from "../experiments/official-dense-fat-readable-row-schedule/exp-readable-map.xls?url";
 import denseFatTxt from "../experiments/official-dense-fat-readable-row-schedule/exp-readable-map.txt?url";
 import denseFatKnit from "../experiments/official-dense-fat-readable-row-schedule/exp-knitcode.json?url";
@@ -45,4 +46,9 @@ export const NEW_SCHEDULE_ASSETS = {
   "dense-decrease-cylinder": { xlsUrl: denseDecreaseXls, txtUrl: denseDecreaseTxt, knitUrl: denseDecreaseKnit },
   "dense-thin-cylinder": { xlsUrl: denseThinXls, txtUrl: denseThinTxt, knitUrl: denseThinKnit },
   "dense-fat-cylinder": { xlsUrl: denseFatXls, txtUrl: denseFatTxt, knitUrl: denseFatKnit },
+};
+
+/** Optimized variants keep the official bed chart and swap in a shorter knitting code. */
+export const OPTIMIZED_SCHEDULE_ASSETS = {
+  "dense-thin-optimized": { xlsUrl: denseThinXls, txtUrl: denseThinTxt, knitUrl: denseThinOptimizedKnit },
 };

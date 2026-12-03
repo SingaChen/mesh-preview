@@ -1531,7 +1531,7 @@ function feederFromKnit(visual) {
 }
 
 /** A source is blocked when it is the feeder rest or on the residual-yarn side. Landings are not blocked. */
-function sourceBlocked(source, feeder) {
+export function sourceBlocked(source, feeder) {
   return feeder.residualRight ? source >= feeder.stop : source <= feeder.stop;
 }
 
@@ -1691,7 +1691,7 @@ function planParkedTransfer(item, feeder, park, sources) {
  * and moves the rest in one row. A row whose sources are all clear stays
  * one row.
  */
-function planTransfer(item, feeder, stats) {
+export function planTransfer(item, feeder, stats) {
   const delta = item.shift.delta;
   if (delta !== 1 && delta !== -1) {
     throw new Error(`bed row ${item.bedRow} shifts by ${delta}; feeder avoidance is a one-needle move`);
@@ -1842,7 +1842,7 @@ function expandBodyTransfers(sequence) {
  * sets both L1 and R1 bodies. L13's indicator stays 81 on either bed. L13's
  * body stays the pair number 13.
  */
-function feederFunctionRails(toRight) {
+export function feederFunctionRails(toRight) {
   const direction = toRight ? 6 : 7;
   const body = () => {
     const bag = {};
@@ -1882,7 +1882,7 @@ function feederFramesFit(line, at) {
 }
 
 /** 13s tight against a 16. A side that is already off this canvas is skipped. */
-function paintFeederFrames(line, at) {
+export function paintFeederFrames(line, at) {
   for (const col of [at - 1, at + 1]) {
     if (col < 0 || col >= line.length) continue;
     if (line[col] !== 0) return false;

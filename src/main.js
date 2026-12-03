@@ -31,8 +31,9 @@ import denseStripeIsoUrl from "../experiments/bunny-exp-open-boundary-stripes-de
 import denseSeamUrl from "../experiments/bunny-exp-open-boundary-stripes-dense/cut_iteration_0_seams.json?url";
 import denseTurnUrl from "../experiments/bunny-exp-open-boundary-stripes-dense/cut_iteration_0_turns.json?url";
 import { parseStripeResource, readStripeText } from "./stripe-field.js";
-import { NEW_SCHEDULE_ASSETS } from "./row-schedule-assets.js";
+import { NEW_SCHEDULE_ASSETS, OPTIMIZED_SCHEDULE_ASSETS } from "./row-schedule-assets.js";
 import {
+  OPTIMIZED_SCHEDULES,
   canonicalSheetId,
   promotedByLegacy,
   promotedByOfficial,
@@ -256,6 +257,7 @@ const increaseBtn = document.querySelector("#load-increase-cylinder");
 const denseIncreaseBtn = document.querySelector("#load-dense-increase-cylinder");
 const thinBtn = document.querySelector("#load-thin-cylinder");
 const denseThinBtn = document.querySelector("#load-dense-thin-cylinder");
+const denseThinOptimizedBtn = document.querySelector("#load-dense-thin-optimized");
 const fatBtn = document.querySelector("#load-fat-cylinder");
 const denseFatBtn = document.querySelector("#load-dense-fat-cylinder");
 const denseBunny4SplitBtn = document.querySelector("#load-dense-bunny-4split");
@@ -1174,6 +1176,12 @@ function isDenseThinSheet(sheet) {
   return want === "dense-thin-cylinder" || want === "dense-thin";
 }
 
+const DENSE_THIN_OPTIMIZED = OPTIMIZED_SCHEDULES.find((spec) => spec.sheetId === "dense-thin-optimized");
+
+function isDenseThinOptimizedSheet(sheet) {
+  return sheetKey(sheet) === DENSE_THIN_OPTIMIZED.sheetId;
+}
+
 function isDenseFatSheet(sheet) {
   const want = String(sheet || "").toLowerCase();
   return want === "dense-fat-cylinder" || want === "dense-fat";
@@ -1420,6 +1428,68 @@ async function loadDenseThinCylinder() {
       missing: "Dense Thin Cylinder",
       status: "Dense Thin Cylinder · cols_resample 69 · 表宽 53 · 前床 F0–F23 · 后床 B23–B1 · 24 环落座 47、47、47、47、47、46、36、28、27、26、26、25、25、25、25、26、26、28、34、38、46、47、47、47",
     });
+  } catch (err) {
+    setStatus(err.message || String(err), true);
+  }
+}
+
+async function loadDenseThinOptimized() {
+  const spec = DENSE_THIN_OPTIMIZED;
+  const assets = OPTIMIZED_SCHEDULE_ASSETS[spec.sheetId];
+  if (sheetKey(sheetQuery()) !== spec.sheetId) setSheetQuery(spec.sheetId);
+  setStatus(`加载 ${spec.name}…`);
+  const base = import.meta.env.BASE_URL;
+  try {
+    const manifestRes = await fetch(`${base}sample/dense-thin-cylinder.json`, { cache: "reload" });
+    if (!manifestRes.ok) throw new Error("缺少 Dense Thin Cylinder / Missing Dense Thin Cylinder");
+    const data = await manifestRes.json();
+    data.name = spec.name;
+    const output = data.outputs?.[0];
+    if (!output) throw new Error("缺少 Dense Thin Cylinder / Missing Dense Thin Cylinder");
+    output.label = spec.name;
+    output.readableMap = "exp-readable-map.xls";
+    output.readableMapTxt = "exp-readable-map.txt";
+    delete output.knit_code;
+    delete output.knittingCode;
+    delete output.knitting_code;
+    output.knitCode = "exp-knitcode.json";
+    const paths = collectManifestRefs(data).filter(
+      (rel) => rel.includes("/") && !/knitcode\.json$/i.test(rel) && !/_bed\.(xls|txt)$/i.test(rel),
+    );
+    const entries = [{ name: "manifest.json", path: "sample/manifest.json", text: JSON.stringify(data) }];
+    await Promise.all(
+      paths.map(async (rel) => {
+        const res = await fetch(`${base}sample/${rel}`, { cache: "reload" });
+        if (!res.ok) throw new Error(`缺少 Dense Thin 优化 / Missing ${rel}`);
+        entries.push(await sampleEntry(rel, res));
+      }),
+    );
+    const [xlsRes, txtRes, knitRes] = await Promise.all([
+      fetch(assets.xlsUrl),
+      fetch(assets.txtUrl),
+      fetch(assets.knitUrl),
+    ]);
+    if (!xlsRes.ok || !txtRes.ok || !knitRes.ok) throw new Error("缺少 Dense Thin 优化编织码 / Missing optimized knit code");
+    entries.push({
+      name: "exp-readable-map.xls",
+      path: `${spec.bedExperimentDir}/exp-readable-map.xls`,
+      buffer: await xlsRes.arrayBuffer(),
+    });
+    entries.push({
+      name: "exp-readable-map.txt",
+      path: `${spec.bedExperimentDir}/exp-readable-map.txt`,
+      text: await txtRes.text(),
+    });
+    entries.push({
+      name: "exp-knitcode.json",
+      path: `${spec.experimentDir}/exp-knitcode.json`,
+      text: await knitRes.text(),
+    });
+    await openEntries(entries, { sheet: spec.sheetId });
+    setMapMode("knit");
+    if (!statusEl.classList.contains("error")) {
+      setStatus(`${spec.name} · 织行与官方 Dense Thin 相同 · 移针已按净位移合并 · ?sheet=${spec.sheetId}`);
+    }
   } catch (err) {
     setStatus(err.message || String(err), true);
   }
@@ -1931,6 +2001,11 @@ denseThinBtn?.addEventListener("click", () => {
   setOpenMenu(false);
   setSheetQuery("dense-thin-cylinder");
   loadDenseThinCylinder();
+});
+denseThinOptimizedBtn?.addEventListener("click", () => {
+  setOpenMenu(false);
+  setSheetQuery(DENSE_THIN_OPTIMIZED.sheetId);
+  loadDenseThinOptimized();
 });
 denseFatBtn?.addEventListener("click", () => {
   setOpenMenu(false);
@@ -2867,6 +2942,7 @@ else if (isDenseBunny4SplitSheet(sheetQuery())) loadDenseBunny4Split();
 else if (isDenseBunnyLeSheet(sheetQuery())) loadDenseBunnyLe();
 else if (isDenseFatSheet(sheetQuery())) loadDenseFatCylinder();
 else if (isFatSheet(sheetQuery())) loadFatCylinder();
+else if (isDenseThinOptimizedSheet(sheetQuery())) loadDenseThinOptimized();
 else if (isDenseThinSheet(sheetQuery())) loadDenseThinCylinder();
 else if (isThinSheet(sheetQuery())) loadThinCylinder();
 else if (isDenseIncreaseSheet(sheetQuery())) loadDenseIncreaseCylinder();
