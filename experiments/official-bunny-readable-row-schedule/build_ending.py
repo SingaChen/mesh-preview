@@ -553,6 +553,26 @@ def roundtrip_native():
     )
 
 
+BUNNY_TAIL = "第6环 后床  B3→B0（床图 row 147 / course 61 R，逆时针向左）"
+DECREASE_TAIL = "移针  后床左移 8 · B1…B7（床图 row 37 / course 14 X，平衡，操作行，无方向）"
+DECREASE_KNIT = HERE.parent / "official-decrease-readable-row-schedule" / "exp-knitcode.json"
+
+
+def copy_kelvin_opening(doc, bunny_path: Path):
+    """Copy Bunny's 34 opening rails. The stitch pattern stays on the target's needles."""
+    bunny = json.loads(Path(bunny_path).read_text())
+    rails = bunny["function_rails"][: bunny["n_opening_rows"]]
+    if bunny["n_opening_rows"] != 34 or len(rails) != 34 or any(row is None for row in rails):
+        raise SystemExit("Bunny opening rails are missing")
+    if rails[0]["L_ind"].get("20") != 6 or rails[1]["L_ind"].get("20") != 6:
+        raise SystemExit("Kelvin L_ind 20 on opening rows 1–2 is not 6")
+    if rails[16]["L_ind"].get("9") is not None or rails[17]["L_ind"].get("9") != 1:
+        raise SystemExit("Kelvin L_ind 9 on opening rows 17–18 is not the swapped pair")
+    if doc.get("n_opening_rows") != 34 or len(doc["function_rails"]) < 34:
+        raise SystemExit("target opening is not 34 rows")
+    doc["function_rails"][:34] = rails
+
+
 def strip_ending(doc):
     keep = len(doc["row_labels"])
     for index, label in enumerate(doc["row_labels"]):
@@ -567,12 +587,22 @@ def strip_ending(doc):
     return keep
 
 
-def apply_to_knitcode(width: int, knit_path: Path):
+def apply_to_knitcode(width: int, knit_path: Path, *, expect_tail: str | None = None, kelvin_opening: Path | None = None):
     doc = json.loads(knit_path.read_text())
-    strip_ending(doc)
-    if doc["row_labels"][-1] != "第6环 后床  B3→B0（床图 row 147 / course 61 R，逆时针向左）":
-        raise SystemExit(f"refusing to append: last body row is {doc['row_labels'][-1]}")
-    if doc["row_winding"][-1] != "ccw" or doc["n_opening_rows"] != 34:
+    if kelvin_opening is not None:
+        copy_kelvin_opening(doc, kelvin_opening)
+    if doc["n_opening_rows"] != 34:
+        raise SystemExit("opening is not 34 rows")
+    opening_matrix = json.dumps(doc["matrix"][:34], ensure_ascii=False)
+    keep = strip_ending(doc)
+    body_keys = ("matrix", "row_labels", "row_winding", "row_bind", "row_role", "bed_row", "function_rails")
+    body_before = json.dumps({key: doc[key][:keep] for key in body_keys}, ensure_ascii=False)
+    tail = doc["row_labels"][-1]
+    if expect_tail is None:
+        expect_tail = BUNNY_TAIL
+    if tail != expect_tail:
+        raise SystemExit(f"refusing to append: last body row is {tail}")
+    if expect_tail == BUNNY_TAIL and doc["row_winding"][-1] != "ccw":
         raise SystemExit("body tail is not the ccw back-bed finish this ending connects to")
     if doc["opening"]["target_width"] != width:
         raise SystemExit(
@@ -630,8 +660,23 @@ def apply_to_knitcode(width: int, knit_path: Path):
         "rails": "copied from the template row at the same needle anchor when the placed motif still matches; otherwise the middle full iteration (part1 anchor 4, part2 anchor 8). Not scaled with width.",
         "bind": "row_bind is false on every ending row, same as the opening. Ending rows are not on the stitch mesh; binding knit-like 1/2 cells would look for bed-chart stitches that do not exist. Body operation rows are unbound for the same reason.",
         "winding": "L1 indicator 6=ccw, 7=cw, 1=none, matching the opening's L1 codes. The template leaves L1 body empty and writes that code on the L1 indicator; R1 body carries the same code except in part 2's lead-out, where R1 body stays 1.",
-        "connection": "Last body row is 第6环 后床 B3→B0, ccw, carriage at the back-bed left. Part 1 row 1 is the full-width left-anchored course, L1 indicator 6 (ccw, 向右). Part 1 walks to the right edge. Part 2 begins with an operation row (code 1, no direction) whose following lead-in sits on that same right edge, then walks back to the left.",
+        "connection": (
+            "Last body row is 第6环 后床 B3→B0, ccw, carriage at the back-bed left. Part 1 row 1 is the full-width left-anchored course, L1 indicator 6 (ccw, 向右). Part 1 walks to the right edge. Part 2 begins with an operation row (code 1, no direction) whose following lead-in sits on that same right edge, then walks back to the left."
+            if expect_tail == BUNNY_TAIL
+            else (
+                "Appended after the saved Decrease body. The last body row stays the back-bed balance "
+                "移针 后床左移 8 · B1…B7 (bed row 37) and is not rewritten. The last knit course before those "
+                "trailing transfers is 第5环 后床 B8→B0, ccw, carriage on the back-bed left, the same side part 1 "
+                "was written to follow. Part 1 row 1 is the full-width left-anchored course, L1 indicator 6 "
+                "(ccw, 向右). Part 1 walks to the right edge. Part 2 begins with an operation row (code 1, no "
+                "direction) whose following lead-in sits on that same right edge, then walks back to the left."
+            )
+        ),
     }
+    if json.dumps(doc["matrix"][:34], ensure_ascii=False) != opening_matrix:
+        raise SystemExit("opening stitch pattern changed")
+    if json.dumps({key: doc[key][:keep] for key in body_keys}, ensure_ascii=False) != body_before:
+        raise SystemExit("opening or body changed while appending the ending")
     note = "收尾接在主体最后一行之后，不改开头和主体针码。"
     flip = doc["rules"]["flip_rows"]
     if "没有收针结尾。" in flip:
@@ -648,13 +693,17 @@ def apply_to_knitcode(width: int, knit_path: Path):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Build the Bunny bind-off and optionally write it into exp-knitcode.json")
+    parser = argparse.ArgumentParser(description="Build the Bunny bind-off and optionally write it into a knitting-code JSON")
     parser.add_argument("--width", type=int, default=19)
     parser.add_argument("--check", action="store_true", help="round-trip the native templates and stop")
     parser.add_argument("--knit", type=Path, default=KNIT_PATH)
+    parser.add_argument("--profile", choices=("bunny", "decrease"), default=None)
     args = parser.parse_args()
     roundtrip_native()
     if args.check:
+        return
+    if args.profile == "decrease":
+        apply_to_knitcode(12, DECREASE_KNIT, expect_tail=DECREASE_TAIL, kelvin_opening=KNIT_PATH)
         return
     apply_to_knitcode(args.width, args.knit)
 

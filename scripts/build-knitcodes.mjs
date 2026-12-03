@@ -940,17 +940,17 @@ function balanceWords(labels) {
   return words;
 }
 
-/** Put Bunny's saved 收尾 back after the body is regenerated. The ending rows themselves stay the prior bytes. */
-function reattachBunnyEnding(doc, prior) {
-  const start = prior.row_labels.findIndex((label) => String(label).startsWith("收尾"));
+/** Put a saved 收尾 back after the body is regenerated. The ending rows themselves stay the prior bytes. */
+function reattachSavedEnding(doc, prior, label) {
+  const start = prior.row_labels.findIndex((rowLabel) => String(rowLabel).startsWith("收尾"));
   if (start < 0 || prior.n_ending_rows !== prior.row_labels.length - start) {
-    throw new Error("Bunny ending is missing");
+    throw new Error(`${label} ending is missing`);
   }
   if (doc.row_labels.length !== start || doc.row_labels.at(-1) !== prior.row_labels[start - 1]) {
-    throw new Error(`Bunny body tail changed to ${doc.row_labels.at(-1)}`);
+    throw new Error(`${label} body tail changed to ${doc.row_labels.at(-1)}`);
   }
   if (doc.n_cols !== prior.n_cols || doc.opening?.needle0_column !== prior.opening?.needle0_column) {
-    throw new Error("Bunny canvas changed; not reattaching the ending");
+    throw new Error(`${label} canvas changed; not reattaching the ending`);
   }
   for (const key of ["matrix", "row_labels", "row_winding", "row_bind", "row_role", "bed_row", "function_rails"]) {
     doc[key].push(...prior[key].slice(start));
@@ -965,10 +965,10 @@ function reattachBunnyEnding(doc, prior) {
     doc.rules.flip_rows = doc.rules.flip_rows.replace("没有收针结尾。", note);
   }
   if (doc.rules.flip_rows !== prior.rules.flip_rows) {
-    throw new Error("Bunny flip_rows note did not match the saved ending");
+    throw new Error(`${label} flip_rows note did not match the saved ending`);
   }
   if (doc.n_rows !== prior.n_rows || doc.n_body_rows !== prior.n_body_rows) {
-    throw new Error(`Bunny row counts drifted: body ${doc.n_body_rows} total ${doc.n_rows}`);
+    throw new Error(`${label} row counts drifted: body ${doc.n_body_rows} total ${doc.n_rows}`);
   }
 }
 
@@ -983,6 +983,12 @@ function buildExperiments() {
     }
   });
   const kept = protectedExperimentInputs();
+  const kelvinRails = JSON.parse(
+    readFileSync(join(root, "experiments/official-bunny-readable-row-schedule/exp-knitcode.json"), "utf8"),
+  ).function_rails.slice(0, 34);
+  if (kelvinRails.length !== 34 || kelvinRails.some((rails) => rails == null) || kelvinRails[0].L_ind["20"] !== 6) {
+    throw new Error("Kelvin opening rails are missing");
+  }
   const reports = [];
   for (const [dirName, model, sheetId] of EXPERIMENT_SHEETS) {
     const schedulePath = join(root, "experiments", dirName, "exp-readable-map.json");
@@ -1031,6 +1037,14 @@ function buildExperiments() {
       for (let index = 0; index < 34; index += 1) built.doc.function_rails[index] = openingRails[index];
     }
     const priorKnit = JSON.parse(readFileSync(join(root, "experiments", dirName, "exp-knitcode.json"), "utf8"));
+    if (sheetId === "decrease-exp-readable-row-schedule") {
+      // Width-12 cast-on stays on Decrease's needles. Kelvin's rails are not scaled.
+      const sameOpening = built.doc.matrix
+        .slice(0, 34)
+        .every((row, index) => row.join(",") === priorKnit.matrix[index].join(","));
+      if (!sameOpening) throw new Error("Decrease opening matrix changed; not copying Kelvin rails");
+      for (let index = 0; index < 34; index += 1) built.doc.function_rails[index] = kelvinRails[index];
+    }
     if (priorKnit.n_cols !== built.canvas) {
       throw new Error(`${sheetId} columns changed from ${priorKnit.n_cols} to ${built.canvas}`);
     }
@@ -1041,7 +1055,9 @@ function buildExperiments() {
       throw new Error(`${sheetId} axis shift is ${built.doc.feeder?.axis_shift}`);
     }
     const bodyRows = built.doc.n_rows;
-    if (sheetId === "bunny-exp-readable-row-schedule") reattachBunnyEnding(built.doc, priorKnit);
+    if (sheetId === "bunny-exp-readable-row-schedule" || sheetId === "decrease-exp-readable-row-schedule") {
+      reattachSavedEnding(built.doc, priorKnit, sheetId);
+    }
     const text = `${JSON.stringify(built.doc, null, 2)}\n`;
     writeFileSync(join(root, "experiments", dirName, "exp-knitcode.json"), text);
     const axisExtended = built.minP < 0 || built.maxP >= built.W;
