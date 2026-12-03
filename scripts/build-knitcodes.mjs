@@ -16,10 +16,13 @@
  * Each of those rows is one 16 on the feeder's current needle only, meaning
  * one step to a neighbor. Outbound steps go toward the already-knitted side.
  * If that first step still sits on or among the following same-bed sources,
- * the next transfer keeps only the side the feeder just left, then one-cell
- * 16 rows walk past the rest, the remaining sources move, and one-cell 16
- * rows walk back to the original rest. A one-step park that is already off
- * those sources stays one outbound 16, the whole transfer, and one return.
+ * the next transfer keeps only the side the feeder just left. The feeder then
+ * steps back onto that cleared side — the fewest one-cell 16s that leave every
+ * remaining source on the other side — and those sources move in one row. It
+ * returns to the original rest only when that step-back did not already land
+ * there. It does not walk past the far end of the remaining sources. A
+ * one-step park that is already off those sources stays one outbound 16, the
+ * whole transfer, and one return.
  * Landing needles are not a conflict. Opening block16 rows stay 13-framed.
  * The frozen
  * sample builders still mark that first stitch itself and do not add feeder
@@ -1043,7 +1046,7 @@ function buildExperiments() {
     });
     const feeder = built.feederStats;
     console.log(
-      `${sheetId}: opening 34 + knit ${built.knitRows} + flip ${built.flipCount} + transfer segments ${built.transferSegments} + feeder ${built.feederRows} = ${built.doc.n_rows}; actions rack ${built.loopMoves} step ${built.stepPairs} balance ${words.平衡} whole-bed ${words.整床横移} reseat ${words.回座}; split ${feeder.split} wrapped-all ${feeder.wrappedAll} wrapped-toward ${feeder.wrappedToward} clear ${feeder.clear} walk ${feeder.walk} (+${feeder.walks.reduce((sum, site) => sum + site.addedFeederRows, 0)} feeder rows, +${feeder.walks.reduce((sum, site) => sum + site.addedTransfers, 0)} transfers); axis shift ${built.doc.feeder.axis_shift}; needles ${built.minP}..${built.maxP}; cols ${built.canvas}; rings ${built.doc.n_rings}`,
+      `${sheetId}: opening 34 + knit ${built.knitRows} + flip ${built.flipCount} + transfer segments ${built.transferSegments} + feeder ${built.feederRows} = ${built.doc.n_rows}; actions rack ${built.loopMoves} step ${built.stepPairs} balance ${words.平衡} whole-bed ${words.整床横移} reseat ${words.回座}; split ${feeder.split} wrapped-all ${feeder.wrappedAll} wrapped-toward ${feeder.wrappedToward} clear ${feeder.clear} step-back ${feeder.walk} (+${feeder.walks.reduce((sum, site) => sum + site.addedFeederRows, 0)} feeder rows, +${feeder.walks.reduce((sum, site) => sum + site.addedTransfers, 0)} transfers); axis shift ${built.doc.feeder.axis_shift}; needles ${built.minP}..${built.maxP}; cols ${built.canvas}; rings ${built.doc.n_rings}`,
     );
     if (feeder.toward.length) {
       console.log(
@@ -1057,7 +1060,7 @@ function buildExperiments() {
         feeder.walks
           .map(
             (item) =>
-              `  walk bed row ${item.bedRow} course ${item.course} ${item.previously} ${item.name} ${item.code} stop ${item.stop} park ${item.park} end ${item.end} clear ${item.clear || "—"} ahead ${item.ahead}${item.lead ? ` lead ${item.lead}` : ""} +${item.addedFeederRows} 16 +${item.addedTransfers} transfer${item.word ? ` ${item.word}` : ""}`,
+              `  step-back bed row ${item.bedRow} course ${item.course} ${item.previously} ${item.name} ${item.code} stop ${item.stop} park ${item.park} back ${item.back} (${item.backSteps}) clear ${item.clear || "—"} ahead ${item.ahead}${item.lead ? ` lead ${item.lead}` : ""} +${item.addedFeederRows} 16 +${item.addedTransfers} transfer${item.word ? ` ${item.word}` : ""}`,
           )
           .join("\n"),
       );
@@ -1461,8 +1464,9 @@ function sourceBlocked(source, feeder) {
 
 /**
  * The first park is always the adjacent needle on the already-knitted side.
- * One step leaves the residual zone. Further one-cell steps are added only
- * when that neighbor is still on or among the following same-bed sources.
+ * One step leaves the residual zone. If that neighbor is still on or among
+ * the following same-bed sources, later one-cell steps go back onto the
+ * cleared side instead of onward past those sources.
  */
 function parkOneStep(feeder) {
   return feeder.stop + (feeder.residualRight ? -1 : 1);
@@ -1520,11 +1524,19 @@ function sourceInside(park, sources) {
   return park >= Math.min(...sources) && park <= Math.max(...sources);
 }
 
+/** Feeder at `pos` is off every remaining source, and those sources are all strictly on the far side. */
+function aheadCleared(pos, ahead, step) {
+  if (ahead.includes(pos)) return false;
+  return ahead.every((source) => (step > 0 ? source > pos : source < pos));
+}
+
 /**
  * After the one-step 16, transfer `sources` unless the feeder now sits on or
  * among them on the same bed. In that case transfer only the side just left
- * behind, walk one needle past every remaining source, transfer those, then
- * walk back to the original rest. Each 16 is still one cell.
+ * behind, then step back onto that cleared side until every remaining source
+ * lies strictly on the far side. Transfer those in one row. Return to the
+ * original rest only when the retreat did not already land there. Never walk
+ * past the far end of the remaining sources. Each 16 is still one cell.
  */
 function planParkedTransfer(item, feeder, park, sources) {
   const step = park - feeder.stop;
@@ -1539,32 +1551,58 @@ function planParkedTransfer(item, feeder, park, sources) {
   }
   const clear = sources.filter((source) => (step > 0 ? source < park : source > park));
   const ahead = sources.filter((source) => (step > 0 ? source >= park : source <= park));
-  if (!ahead.length) throw new Error(`bed row ${item.bedRow} walk has no remaining sources`);
+  if (!ahead.length) throw new Error(`bed row ${item.bedRow} step-back has no remaining sources`);
   if (Math.sign(item.shift.delta) === step) {
-    throw new Error(`bed row ${item.bedRow} walks while the rack still moves toward the safe side`);
+    throw new Error(`bed row ${item.bedRow} steps back while the rack still moves toward the safe side`);
   }
   for (const source of clear) {
     if (ahead.includes(source + item.shift.delta)) {
       throw new Error(`bed row ${item.bedRow} clear ${item.shift.bed}${source} lands on a coil that still has to move`);
     }
   }
-  const furthest = step > 0 ? Math.max(...ahead) : Math.min(...ahead);
-  const end = furthest + step;
-  if (Math.sign(end - feeder.stop) !== step) {
-    throw new Error(`bed row ${item.bedRow} walk from ${feeder.stop} to ${end} does not stay on the knitted side`);
+  const far = step > 0 ? Math.max(...ahead) : Math.min(...ahead);
+  const back = -step;
+  let at = park;
+  const retreat = [];
+  while (!aheadCleared(at, ahead, step)) {
+    const next = at + back;
+    const towardFar = step > 0 ? next >= far : next <= far;
+    if (towardFar || retreat.length > ahead.length) {
+      throw new Error(
+        `bed row ${item.bedRow} retreat ${feeder.bed}${at}→${feeder.bed}${next} does not leave remaining sources short of ${feeder.bed}${far}`,
+      );
+    }
+    retreat.push(feederStep(item, feeder, at, next));
+    at = next;
   }
   const parts = [
     feederStep(item, feeder, feeder.stop, park),
     ...(clear.length ? [transferPiece(item, clear)] : []),
-    ...feederWalk(item, feeder, park, end),
+    ...retreat,
     transferPiece(item, ahead),
-    ...feederWalk(item, feeder, end, feeder.stop),
+    ...(at !== feeder.stop ? feederWalk(item, feeder, at, feeder.stop) : []),
   ];
-  const feederRows = parts.filter((part) => part.kind === "feeder").length;
-  if (feederRows !== 2 * Math.abs(end - feeder.stop)) {
-    throw new Error(`bed row ${item.bedRow} walk uses ${feederRows} feeder rows`);
+  const outbound = Math.sign(step);
+  for (const part of parts) {
+    if (part.kind !== "feeder") continue;
+    if (Math.sign(part.park - feeder.stop) === outbound && Math.abs(part.park - feeder.stop) > Math.abs(park - feeder.stop)) {
+      throw new Error(`bed row ${item.bedRow} walks the feeder past ${feeder.bed}${park} toward ${feeder.bed}${part.park}`);
+    }
   }
-  return { walked: true, crossBed: false, parts, clear, ahead, end, feederRows };
+  if (!aheadCleared(at, ahead, step)) {
+    throw new Error(`bed row ${item.bedRow} still sits among remaining sources at ${feeder.bed}${at}`);
+  }
+  const feederRows = parts.filter((part) => part.kind === "feeder").length;
+  return {
+    walked: true,
+    crossBed: false,
+    parts,
+    clear,
+    ahead,
+    back: at,
+    backSteps: retreat.length,
+    feederRows,
+  };
 }
 
 /**
@@ -1575,9 +1613,9 @@ function planParkedTransfer(item, feeder, park, sources) {
  * on a coil that still has to move), then the transfer, then 16 back. The
  * first 16 always steps exactly one needle toward the knitted side. If that
  * step still sits on or among the sources of the transfer that follows on
- * the same bed, that transfer keeps only the clear side, walks past the
- * rest, moves them, and walks back. A row whose sources are all clear stays
- * one row.
+ * the same bed, that transfer keeps only the clear side, steps the feeder
+ * back onto the cleared side, and moves the rest in one row. A row whose
+ * sources are all clear stays one row.
  */
 function planTransfer(item, feeder, stats) {
   const delta = item.shift.delta;
@@ -1645,7 +1683,8 @@ function planTransfer(item, feeder, stats) {
       name: item.shift.name,
       stop: `${feeder.bed}${feeder.stop}`,
       park: `${feeder.bed}${park}`,
-      end: `${feeder.bed}${parked.end}`,
+      back: `${feeder.bed}${parked.back}`,
+      backSteps: parked.backSteps,
       lead: lead ? needleSpanText(item.shift.bed, free) : "",
       clear: parked.clear.length ? needleSpanText(item.shift.bed, parked.clear) : "",
       ahead: needleSpanText(item.shift.bed, parked.ahead),
@@ -1716,8 +1755,8 @@ function expandBodyTransfers(sequence) {
 const FEEDER_RULE =
   "纱嘴停在上一织行最后一针沿行进方向的下一针。上一织行从左织来时，左边已经没有残纱，只挡住停针和它右边；从右织来则挡住停针和它左边。停针取上一行 1/2/11/12 里沿行进方向的最后一针，再沿同一方向跨过一针。逆时针前床向右、后床向左，顺时针相反。冲突只算这一行真正被移走的源针；落点针不算挡住，也不能单独让这一行插入 16，或把纱嘴再挪远。" +
   "离开残留纱的移针：先移源针没被挡住的线圈，再插一行 16，把纱嘴往已织的安全侧挪一针。然后移剩下的线圈，再插一行 16 把纱嘴移回停针。若没有可先移的线圈，就先插 16，再移全部线圈，再插 16 移回。往残留纱方向移时也是先插 16，再移针，再插 16 移回，避免先移的线圈落到还没移的线圈上。第一步永远只走相邻的一针，朝已经织过、没有残纱的那一侧。这一步可以落在落点针上。没有任何源针被挡住时不插 16，也不拆行。平衡、整床横移和回座同样处理。翻针格子不动。" +
-  "若这一步之后，纱嘴停在同一床、紧接着要移的源针上，或停在这些源针最小号和最大号之间，随后那一段不再整段移完。先只移纱嘴刚离开的那一侧：严格在纱嘴现在这一针的反方向，不含纱嘴脚下，也不含还在前进方向上的源针。然后连续的一格 16 沿安全侧走到还没移的源针再过去一针，再把剩下的源针一次移完，再连续的一格 16 走回原来的停针。一步已经让纱嘴离开随后全部源针时，不加这些走针，也不再拆行。跨床不按这个规则拆。离开残留纱时，一步之后剩下的源针通常已经离开纱嘴；只有仍撞上时才同样拆开。" +
-  "移针前后的纱嘴移动行只在纱嘴当前这一针写一格 16（#51FFDE）。每一格都表示往相邻针走一步，不沿路径铺 16，也不加 13。出去的第一格写在停针；继续往安全侧走时写在纱嘴现在的针上；走回停针的最后一格写在相邻针。不另加功能行，这些行的 function_rails 仍是空的。16 行是操作行，没有方向。移回之后纱嘴仍停在上一织行的停针，直到下一织行或下一次 16。起针里的 16 仍用 block16，由 13 夹住那段行程。";
+  "若这一步之后，纱嘴停在同一床、紧接着要移的源针上，或停在这些源针最小号和最大号之间，随后那一段不再整段移完。先只移纱嘴刚离开的那一侧：严格在纱嘴现在这一针的反方向，不含纱嘴脚下，也不含还在前进方向上的源针。然后往回、朝已经移完的这一侧，用最少的一格 16 把纱嘴挪离还没移的源针，让剩下的源针全部落在纱嘴另一侧，再把剩下的源针一次移完。这一步若已经回到原来的停针，就不再走；否则再以一格 16 走回停针。不要沿着还没移的源针走到最外侧再原路走回。一步已经让纱嘴离开随后全部源针时，不加这些退回，也不再拆行。跨床不按这个规则拆。离开残留纱时，一步之后剩下的源针通常已经离开纱嘴；只有仍撞上时才同样拆开。" +
+  "移针前后的纱嘴移动行只在纱嘴当前这一针写一格 16（#51FFDE）。每一格都表示往相邻针走一步，不沿路径铺 16，也不加 13。出去的第一格写在停针。退回已清空侧时，每一格写在纱嘴现在的针上；回到停针的那一格写在相邻针。不另加功能行，这些行的 function_rails 仍是空的。16 行是操作行，没有方向。移回之后纱嘴仍停在上一织行的停针，直到下一织行或下一次 16。起针里的 16 仍用 block16，由 13 夹住那段行程。";
 
 function nonzeroCells(row) {
   const parts = [];
@@ -1773,14 +1812,8 @@ function assertDecreaseFeederSite(doc) {
     "移针  前床左移 6 · F8…F10（床图 row 14 / course 8 X，操作行，无方向）",
     "纱嘴移动  16 · 停针 B7 移到 B8（床图 row 15 / course 8 X，操作行，无方向）",
     "移针  后床左移 8 · B1…B7（床图 row 15 / course 8 X，平衡，操作行，无方向）",
-    "纱嘴移动  16 · B8 移到 B9（床图 row 15 / course 8 X，操作行，无方向）",
-    "纱嘴移动  16 · B9 移到 B10（床图 row 15 / course 8 X，操作行，无方向）",
-    "纱嘴移动  16 · B10 移到 B11（床图 row 15 / course 8 X，操作行，无方向）",
-    "移针  后床左移 8 · B8…B10（床图 row 15 / course 8 X，平衡，操作行，无方向）",
-    "纱嘴移动  16 · B11 移到 B10（床图 row 15 / course 8 X，操作行，无方向）",
-    "纱嘴移动  16 · B10 移到 B9（床图 row 15 / course 8 X，操作行，无方向）",
-    "纱嘴移动  16 · B9 移到 B8（床图 row 15 / course 8 X，操作行，无方向）",
     "纱嘴移动  16 · 回到停针 B7（床图 row 15 / course 8 X，操作行，无方向）",
+    "移针  后床左移 8 · B8…B10（床图 row 15 / course 8 X，平衡，操作行，无方向）",
   ];
   const expectBackCells = [
     "10=13,11=2,12=2,13=2,14=13",
@@ -1788,13 +1821,7 @@ function assertDecreaseFeederSite(doc) {
     "10=16",
     "4=8,5=8,6=8,7=8,8=8,9=8,10=8",
     "11=16",
-    "12=16",
-    "13=16",
     "11=8,12=8,13=8",
-    "14=16",
-    "13=16",
-    "12=16",
-    "11=16",
   ];
   for (let index = 0; index < expectBack.length; index += 1) {
     if (labels[back + 1 + index] !== expectBack[index]) {
@@ -1814,42 +1841,14 @@ function assertDecreaseFeederSite(doc) {
   const expectRight = [
     "纱嘴移动  16 · 停针 B7 移到 B6（床图 row 20 / course 11 X，操作行，无方向）",
     "移针  后床右移 9 · B7…B8（床图 row 20 / course 11 X，整床横移，操作行，无方向）",
-    "纱嘴移动  16 · B6 移到 B5（床图 row 20 / course 11 X，操作行，无方向）",
-    "纱嘴移动  16 · B5 移到 B4（床图 row 20 / course 11 X，操作行，无方向）",
-    "纱嘴移动  16 · B4 移到 B3（床图 row 20 / course 11 X，操作行，无方向）",
-    "纱嘴移动  16 · B3 移到 B2（床图 row 20 / course 11 X，操作行，无方向）",
-    "纱嘴移动  16 · B2 移到 B1（床图 row 20 / course 11 X，操作行，无方向）",
-    "纱嘴移动  16 · B1 移到 B0（床图 row 20 / course 11 X，操作行，无方向）",
-    "纱嘴移动  16 · B0 移到 B-1（床图 row 20 / course 11 X，操作行，无方向）",
-    "移针  后床右移 9 · B0…B6（床图 row 20 / course 11 X，整床横移，操作行，无方向）",
-    "纱嘴移动  16 · B-1 移到 B0（床图 row 20 / course 11 X，操作行，无方向）",
-    "纱嘴移动  16 · B0 移到 B1（床图 row 20 / course 11 X，操作行，无方向）",
-    "纱嘴移动  16 · B1 移到 B2（床图 row 20 / course 11 X，操作行，无方向）",
-    "纱嘴移动  16 · B2 移到 B3（床图 row 20 / course 11 X，操作行，无方向）",
-    "纱嘴移动  16 · B3 移到 B4（床图 row 20 / course 11 X，操作行，无方向）",
-    "纱嘴移动  16 · B4 移到 B5（床图 row 20 / course 11 X，操作行，无方向）",
-    "纱嘴移动  16 · B5 移到 B6（床图 row 20 / course 11 X，操作行，无方向）",
     "纱嘴移动  16 · 回到停针 B7（床图 row 20 / course 11 X，操作行，无方向）",
+    "移针  后床右移 9 · B0…B6（床图 row 20 / course 11 X，整床横移，操作行，无方向）",
   ];
   const expectRightCells = [
     "10=16",
     "10=9,11=9",
     "9=16",
-    "8=16",
-    "7=16",
-    "6=16",
-    "5=16",
-    "4=16",
-    "3=16",
     "3=9,4=9,5=9,6=9,7=9,8=9,9=9",
-    "2=16",
-    "3=16",
-    "4=16",
-    "5=16",
-    "6=16",
-    "7=16",
-    "8=16",
-    "9=16",
   ];
   if (right < 0) throw new Error("Decrease bed row 20 lost its one-step 16");
   for (let index = 0; index < expectRight.length; index += 1) {
@@ -2238,7 +2237,7 @@ function buildOperationTable(standrad, spec) {
   if (spec.experiment) {
     rules.codes.yarn_feeder = 16;
     rules.transfer_rows +=
-      " 纱嘴只看源针：源针落在停针或残纱一侧才算被挡住，落点不算。离开残留纱的方向把这一行拆成两段 6/7/8/9，中间和末尾各加一行 16；往残留纱方向则先加 16，再移针，再加 16。一步 16 若仍停在随后同一床源针的范围内，随后那一段再拆开：先移已经离开的一侧，连续一格 16 走到源针外侧，再移剩下的，再连续一格 16 走回停针。一步已经离开全部源针时不另拆。没有任何源针被挡住时仍是一行。移针段本身不加 13。";
+      " 纱嘴只看源针：源针落在停针或残纱一侧才算被挡住，落点不算。离开残留纱的方向把这一行拆成两段 6/7/8/9，中间和末尾各加一行 16；往残留纱方向则先加 16，再移针，再加 16。一步 16 若仍停在随后同一床源针的范围内，随后那一段再拆开：先移已经离开的一侧，再用最少的一格 16 退回已清空侧，让剩下的源针都在另一侧，然后一次移完。退回若已经停在原停针上就不再走回。不要走到源针外侧再原路返回。一步已经离开全部源针时不另拆。没有任何源针被挡住时仍是一行。移针段本身不加 13。";
     rules.feeder_rows = FEEDER_RULE;
     rules.knit_frames += " 移针前后的纱嘴移动行只有一格 16，不加 13。起针里的 16 仍由 13 夹住。";
   }
