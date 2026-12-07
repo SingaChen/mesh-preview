@@ -214,10 +214,118 @@ input {
 }
 
 .split {
+  position: relative;
   flex: 1;
   min-height: 0;
   display: flex;
   flex-direction: row;
+}
+
+/* 50/50 until a drag writes --split-left. 260px keeps a sliver of the
+   mesh and a scrollable knit table; the other pane gets the rest. */
+.split.is-side-by-side {
+  --pane-min: 260px;
+  --split-left: 50%;
+}
+
+.split.is-side-by-side > .stage {
+  flex: 0 0 var(--split-left);
+  width: var(--split-left);
+  min-width: var(--pane-min);
+  max-width: calc(100% - var(--pane-min));
+}
+
+.split.is-side-by-side > .map-pane {
+  flex: 1 1 0;
+  width: auto;
+  min-width: var(--pane-min);
+  border-left-width: 0;
+}
+
+.pane-splitter {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  z-index: 6;
+  width: 24px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: col-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+.pane-splitter[hidden] {
+  display: none;
+}
+
+.pane-splitter::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: #7f8ea1;
+  pointer-events: none;
+}
+
+.pane-splitter::after {
+  content: "";
+  position: relative;
+  z-index: 1;
+  width: 10px;
+  height: 64px;
+  border-radius: 999px;
+  background:
+    linear-gradient(#0e1218, #0e1218) center 22px / 6px 2px no-repeat,
+    linear-gradient(#0e1218, #0e1218) center 32px / 6px 2px no-repeat,
+    linear-gradient(#0e1218, #0e1218) center 42px / 6px 2px no-repeat,
+    #c5d0dc;
+  box-shadow: 0 0 0 1px rgba(14, 18, 24, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+.pane-splitter:hover::before,
+.pane-splitter:focus-visible::before,
+body.pane-split-drag .pane-splitter::before {
+  background: var(--accent);
+}
+
+.pane-splitter:hover::after,
+.pane-splitter:focus-visible::after,
+body.pane-split-drag .pane-splitter::after {
+  height: 76px;
+  background:
+    linear-gradient(#0e1218, #0e1218) center 26px / 6px 2px no-repeat,
+    linear-gradient(#0e1218, #0e1218) center 38px / 6px 2px no-repeat,
+    linear-gradient(#0e1218, #0e1218) center 50px / 6px 2px no-repeat,
+    var(--accent);
+}
+
+.pane-splitter:focus-visible {
+  outline: none;
+}
+
+.split.is-side-by-side .hud {
+  right: 16px;
+}
+
+.split.is-side-by-side .map-toolbar {
+  padding-left: 16px;
+}
+
+body.pane-split-drag,
+body.pane-split-drag * {
+  cursor: col-resize !important;
+  user-select: none !important;
 }
 
 .stage {
@@ -783,9 +891,16 @@ body.narrow-split .split {
   display: block;
 }
 
+body.narrow-split .pane-splitter {
+  display: none;
+}
+
 body.narrow-split .stage,
 body.narrow-split .map-pane {
   flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  max-width: none;
   height: 100%;
   border-left: 0;
 }
