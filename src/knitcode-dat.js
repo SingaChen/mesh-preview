@@ -66,13 +66,22 @@ export function datForKnitSheet(sheet) {
 
 /**
  * DAT for the knitting code currently on screen.
- * `optimized` selects the optimized file only while official Dense Thin is
- * showing that table. The official sheet entry is never rewritten.
+ * `v1` / `v2` / `v3` select a Dense Thin variant only while that official
+ * sheet is showing. `optimized` is the legacy name for 3.0. The official
+ * sheet entry is never rewritten.
  */
+const DENSE_THIN_VARIANT_SHEET = {
+  v1: "dense-thin-v1",
+  v2: "dense-thin-v2",
+  v3: "dense-thin-v3",
+  optimized: "dense-thin-v3",
+};
+
 export function datForKnitView(sheet, variant = "official") {
   const key = String(sheet || "").trim().toLowerCase();
-  if (variant === "optimized" && (key === "dense-thin-cylinder" || key === "dense-thin")) {
-    return datForKnitSheet("dense-thin-optimized");
+  const variantSheet = DENSE_THIN_VARIANT_SHEET[variant];
+  if (variantSheet && (key === "dense-thin-cylinder" || key === "dense-thin")) {
+    return datForKnitSheet(variantSheet);
   }
   return datForKnitSheet(sheet);
 }
