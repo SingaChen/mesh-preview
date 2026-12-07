@@ -312,6 +312,9 @@ const mapPane = document.querySelector("#map-pane");
 const mapCanvas = document.querySelector("#map-canvas");
 const mapMeta = document.querySelector("#map-meta");
 const mapEmpty = document.querySelector("#map-empty");
+const splitEl = document.querySelector("#split");
+const stageEl = document.querySelector("#stage-3d");
+const paneSplitter = document.querySelector("#pane-splitter");
 const paneSwitch = document.querySelector("#pane-switch");
 const pane3dBtn = document.querySelector("#pane-3d");
 const paneMapBtn = document.querySelector("#pane-map");
@@ -335,6 +338,11 @@ const knitScroll = document.querySelector("#knit-scroll");
 const viewer = new MeshViewer(canvas);
 const mapView = mapCanvas ? new ReadableMapView(mapCanvas) : null;
 const narrowSplitMq = window.matchMedia("(max-width: 719px)");
+const PANE_SPLIT_STORAGE_KEY = "mesh-preview.pane-split";
+const PANE_SPLIT_MIN_PX = 260;
+const PANE_SPLIT_DEFAULT = 0.5;
+let paneSplitRatio = null;
+let paneSplitDrag = null;
 let mobilePane = "3d";
 const colsRange = bindDualRange(document.querySelector("#cols-range"));
 const facesRange = bindDualRange(document.querySelector("#faces-range"));
@@ -2786,10 +2794,72 @@ function paintMapHighlight() {
   );
 }
 
+function readStoredPaneSplit() {
+  try {
+    const raw = localStorage.getItem(PANE_SPLIT_STORAGE_KEY);
+    if (raw == null || raw === "") return null;
+    const n = Number(raw);
+    if (!Number.isFinite(n) || n <= 0 || n >= 1) return null;
+    return n;
+  } catch {
+    return null;
+  }
+}
+
+function writeStoredPaneSplit(ratio) {
+  try {
+    if (ratio == null) localStorage.removeItem(PANE_SPLIT_STORAGE_KEY);
+    else localStorage.setItem(PANE_SPLIT_STORAGE_KEY, ratio.toFixed(4));
+  } catch {
+    /* private mode or a full quota: the drag still works for this visit */
+  }
+}
+
+function clampPaneSplit(ratio) {
+  const width = splitEl?.clientWidth || 0;
+  if (!(width > PANE_SPLIT_MIN_PX * 2)) return PANE_SPLIT_DEFAULT;
+  const minRatio = PANE_SPLIT_MIN_PX / width;
+  const n = Number(ratio);
+  if (!Number.isFinite(n)) return PANE_SPLIT_DEFAULT;
+  return Math.min(1 - minRatio, Math.max(minRatio, n));
+}
+
+function syncSplitterGrip() {
+  if (!paneSplitter || paneSplitter.hidden || !splitEl) return;
+  const width = splitEl.clientWidth;
+  const stageWidth = stageEl?.clientWidth || 0;
+  if (width <= 0) return;
+  paneSplitter.style.left = `${(stageWidth / width) * 100}%`;
+}
+
+function applyPaneSplit({ resize = false } = {}) {
+  if (!splitEl?.classList.contains("is-side-by-side")) return;
+  splitEl.style.setProperty("--pane-min", `${PANE_SPLIT_MIN_PX}px`);
+  const shown = paneSplitRatio == null ? PANE_SPLIT_DEFAULT : clampPaneSplit(paneSplitRatio);
+  if (paneSplitRatio == null) splitEl.style.removeProperty("--split-left");
+  else splitEl.style.setProperty("--split-left", `${shown * 100}%`);
+  if (paneSplitter) {
+    const width = splitEl.clientWidth || 1;
+    const minRatio = width > PANE_SPLIT_MIN_PX * 2 ? PANE_SPLIT_MIN_PX / width : 0;
+    paneSplitter.setAttribute("aria-valuemin", String(Math.round(minRatio * 100)));
+    paneSplitter.setAttribute("aria-valuemax", String(Math.round((1 - minRatio) * 100)));
+    paneSplitter.setAttribute("aria-valuenow", String(Math.round(shown * 100)));
+    paneSplitter.setAttribute(
+      "aria-valuetext",
+      `左 ${Math.round(shown * 100)}%，右 ${Math.round((1 - shown) * 100)}%`,
+    );
+  }
+  syncSplitterGrip();
+  if (resize) syncViewportAfterLayout();
+}
+
 function syncPaneLayout() {
   const hasMap = Boolean(scene?.readableMap?.cells?.length) && mapPane && !mapPane.hidden;
   const narrow = narrowSplitMq.matches;
+  const sideBySide = Boolean(hasMap && !narrow);
   document.body.classList.toggle("narrow-split", narrow && hasMap);
+  splitEl?.classList.toggle("is-side-by-side", sideBySide);
+  if (paneSplitter) paneSplitter.hidden = !sideBySide;
   if (paneSwitch) paneSwitch.hidden = !(narrow && hasMap);
   if (!hasMap) {
     document.body.classList.remove("show-map", "show-3d");
@@ -2803,6 +2873,7 @@ function syncPaneLayout() {
   } else {
     document.body.classList.remove("show-map", "show-3d");
   }
+  applyPaneSplit();
   syncViewportAfterLayout();
 }
 
@@ -2908,6 +2979,100 @@ pane3dBtn?.addEventListener("click", () => setMobilePane("3d"));
 paneMapBtn?.addEventListener("click", () => setMobilePane("map"));
 narrowSplitMq.addEventListener?.("change", () => syncPaneLayout());
 narrowSplitMq.addListener?.(() => syncPaneLayout());
+
+function finishPaneSplitDrag(pointerId) {
+  if (!paneSplitDrag) return;
+  if (pointerId != null && pointerId !== paneSplitDrag.pointerId) return;
+  paneSplitDrag = null;
+  document.body.classList.remove("pane-split-drag");
+  writeStoredPaneSplit(paneSplitRatio);
+}
+
+function resetPaneSplit() {
+  paneSplitDrag = null;
+  document.body.classList.remove("pane-split-drag");
+  paneSplitRatio = null;
+  applyPaneSplit({ resize: true });
+  writeStoredPaneSplit(null);
+}
+
+let lastPaneSplitTap = null;
+
+paneSplitter?.addEventListener("pointerdown", (ev) => {
+  if (!splitEl?.classList.contains("is-side-by-side")) return;
+  if (ev.button != null && ev.button !== 0) return;
+  const width = splitEl.clientWidth;
+  if (!(width > 0)) return;
+  ev.preventDefault();
+  const now = performance.now();
+  const previous = lastPaneSplitTap;
+  const doubleTap =
+    previous &&
+    !previous.moved &&
+    now - previous.t < 400 &&
+    Math.hypot(ev.clientX - previous.x, ev.clientY - previous.y) < 8;
+  lastPaneSplitTap = { t: now, x: ev.clientX, y: ev.clientY, moved: false };
+  paneSplitter.focus({ preventScroll: true });
+  if (doubleTap) {
+    resetPaneSplit();
+    return;
+  }
+  const stageWidth = stageEl?.clientWidth || width * PANE_SPLIT_DEFAULT;
+  paneSplitDrag = {
+    pointerId: ev.pointerId,
+    startX: ev.clientX,
+    startRatio: stageWidth / width,
+    width,
+  };
+  paneSplitter.setPointerCapture?.(ev.pointerId);
+  document.body.classList.add("pane-split-drag");
+});
+
+paneSplitter?.addEventListener("pointermove", (ev) => {
+  if (!paneSplitDrag || ev.pointerId !== paneSplitDrag.pointerId) return;
+  ev.preventDefault();
+  if (lastPaneSplitTap && Math.abs(ev.clientX - paneSplitDrag.startX) > 4) lastPaneSplitTap.moved = true;
+  const next = paneSplitDrag.startRatio + (ev.clientX - paneSplitDrag.startX) / paneSplitDrag.width;
+  paneSplitRatio = clampPaneSplit(next);
+  applyPaneSplit({ resize: true });
+});
+
+paneSplitter?.addEventListener("pointerup", (ev) => finishPaneSplitDrag(ev.pointerId));
+paneSplitter?.addEventListener("pointercancel", (ev) => finishPaneSplitDrag(ev.pointerId));
+
+paneSplitter?.addEventListener("keydown", (ev) => {
+  if (!splitEl?.classList.contains("is-side-by-side")) return;
+  const step = ev.shiftKey ? 0.08 : 0.02;
+  if (ev.key === "ArrowLeft" || ev.key === "ArrowRight") {
+    ev.preventDefault();
+    const current = paneSplitRatio == null ? measuredPaneSplitRatio() : paneSplitRatio;
+    paneSplitRatio = clampPaneSplit(current + (ev.key === "ArrowRight" ? step : -step));
+    applyPaneSplit({ resize: true });
+    writeStoredPaneSplit(paneSplitRatio);
+    return;
+  }
+  if (ev.key === "Home") {
+    ev.preventDefault();
+    resetPaneSplit();
+  }
+});
+
+function measuredPaneSplitRatio() {
+  const width = splitEl?.clientWidth || 0;
+  const stageWidth = stageEl?.clientWidth || 0;
+  if (width <= 0) return PANE_SPLIT_DEFAULT;
+  return stageWidth / width;
+}
+
+if (typeof ResizeObserver === "function" && splitEl) {
+  const paneSplitObserver = new ResizeObserver(() => {
+    if (!splitEl.classList.contains("is-side-by-side") || paneSplitDrag) return;
+    applyPaneSplit({ resize: true });
+  });
+  paneSplitObserver.observe(splitEl);
+}
+
+paneSplitRatio = readStoredPaneSplit();
 
 hideChromeBtn?.addEventListener("click", () => setChromeCollapsed(true));
 showChromeBtn?.addEventListener("click", () => setChromeCollapsed(false));

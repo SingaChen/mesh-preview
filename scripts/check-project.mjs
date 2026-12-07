@@ -5040,6 +5040,40 @@ assert(
 );
 assert(css.includes(".stage canvas") && css.includes("width: 100%") && css.includes("height: 100%"), "canvas CSS fills the stage");
 assert(css.includes(".split") && css.includes(".map-pane") && css.includes("narrow-split"), "layout is a left-right split with a narrow fallback");
+assert(
+  html.includes('id="pane-splitter"') &&
+    html.includes('role="separator"') &&
+    html.includes('aria-orientation="vertical"'),
+  "side-by-side panes have a vertical splitter",
+);
+{
+  const stageAt = html.indexOf('id="stage-3d"');
+  const gripAt = html.indexOf('id="pane-splitter"');
+  const mapAt = html.indexOf('id="map-pane"');
+  assert(stageAt > 0 && gripAt > stageAt && mapAt > gripAt, "the splitter is the divider between the 3D stage and the map pane");
+}
+assert(/id="pane-splitter"[^>]*\shidden\b/.test(html), "the splitter stays hidden until both panes are side by side");
+assert(
+  mainSrc.includes("#pane-splitter") &&
+    mainSrc.includes("mesh-preview.pane-split") &&
+    mainSrc.includes("is-side-by-side") &&
+    mainSrc.includes("const PANE_SPLIT_MIN_PX = 260") &&
+    mainSrc.includes("const PANE_SPLIT_DEFAULT = 0.5") &&
+    mainSrc.includes("localStorage.getItem") &&
+    mainSrc.includes("localStorage.setItem") &&
+    mainSrc.includes("paneSplitter.hidden = !sideBySide"),
+  "dragging the divider resizes the side-by-side panes and remembers the ratio",
+);
+assert(
+  css.includes(".pane-splitter") &&
+    css.includes("cursor: col-resize") &&
+    css.includes("touch-action: none") &&
+    css.includes("--pane-min: 260px") &&
+    css.includes("--split-left: 50%") &&
+    css.includes("flex: 0 0 var(--split-left)") &&
+    /body\.narrow-split \.pane-splitter\s*\{[^}]*display:\s*none/.test(css),
+  "the divider is grabbable on the even official split, and the phone layout hides it",
+);
 assert(css.includes(".stitch-pick") && css.includes(".hud-chips"), "stitch readout is a HUD chip under the mesh label");
 assert(
   css.includes(".knit-dir") && /\.knit-dir\.is-none \.knit-dir-arrow\s*\{[^}]*display:\s*none/.test(css),
