@@ -103,6 +103,7 @@ import {
   knitTableColumns,
   parseKnitCode,
 } from "../src/knit-code.js";
+import { knitDomFits, knitLayoutMetrics, knitPinnedScroll, knitWindowRange } from "../src/knit-live.js";
 import { excelBedsWidth, hitTestContent, MAP_BEDS_W, MAP_CELL, MAP_CLICK_SLOP, MAP_HEAD_H, MAP_LABEL_W, panToKeepRectVisible, rowDirLabel, rowPurposeLabel, rowSideLabel } from "../src/map-view.js";
 import { parseXlsWorkbook, rgbForIcv } from "../src/xls.js";
 import {
@@ -904,8 +905,78 @@ if (!facesOut.stitchMapBindFile) throw new Error("expected stitch_map_bind.json"
       cssText.includes("--knit-fit: var(--knit-scale)") &&
       cssText.includes("max-width: calc(100vw - var(--knit-idx) - 128px)") &&
       mainText.includes("onKnitTouchMove") &&
-      mainText.includes("zoomKnitAroundCenter"),
+      mainText.includes("zoomKnitAroundCenter") &&
+      mainText.includes("drawKnitLiveNow") &&
+      mainText.includes("finishKnitLive") &&
+      cssText.includes(".knit-live") &&
+      cssText.includes("overflow-anchor: none"),
     "knitting-code wheel zoom stays between 0.05× and 3× and anchors on the cursor",
+  );
+  const wide = knitLayoutMetrics({ scale: 1, phone: false, guide: true, descText: 120, columns: 6 });
+  const wideZoom = knitLayoutMetrics({ scale: 2, phone: false, guide: true, descText: 120, columns: 6 });
+  const contentX = wide.gutter + 10;
+  const contentY = wide.head + 6;
+  const pinned = knitPinnedScroll({
+    scrollLeft: 0,
+    scrollTop: 0,
+    viewX: contentX,
+    viewY: contentY,
+    edgeX: contentX,
+    edgeY: contentY,
+    oldLayout: wide,
+    newLayout: wideZoom,
+    rowCount: 8,
+  });
+  const col = wide.cols.findIndex((item) => contentX >= item.x && contentX < item.x + item.w);
+  const box = wide.cols[col];
+  const fx = (contentX - box.x) / box.w;
+  const row = Math.floor((contentY - wide.head) / wide.row);
+  const fy = (contentY - (wide.head + row * wide.row)) / wide.row;
+  const next = wideZoom.cols[col];
+  const expectLeft = next.x + fx * next.w - contentX;
+  const expectTop = wideZoom.head + row * wideZoom.row + fy * wideZoom.row - contentY;
+  const sticky = knitPinnedScroll({
+    scrollLeft: 30,
+    scrollTop: 40,
+    viewX: 4,
+    viewY: 4,
+    edgeX: 16,
+    edgeY: 4,
+    oldLayout: wide,
+    newLayout: wideZoom,
+    rowCount: 8,
+  });
+  const phone = knitLayoutMetrics({ scale: 2, phone: true, guide: true, descText: 120, columns: 4, viewportWidth: 390 });
+  const overview = knitLayoutMetrics({ scale: 0.05, phone: false, guide: true, descText: 120, columns: 124 });
+  const windowed = knitWindowRange({
+    scrollTop: overview.head + overview.row * 40,
+    viewHeight: 800,
+    padBottom: 12,
+    head: overview.head,
+    rowH: overview.row,
+    rowCount: 712,
+  });
+  assert(
+    wide.border === 1 &&
+      wide.row === 33 &&
+      wide.head === 34 &&
+      wide.cols[2].w === 37 &&
+      wideZoom.gutter === wide.gutter &&
+      wideZoom.cols[2].w === 73 &&
+      pinned.pinned === true &&
+      Math.abs(pinned.scrollLeft - expectLeft) < 1e-6 &&
+      Math.abs(pinned.scrollTop - expectTop) < 1e-6 &&
+      sticky.pinned === false &&
+      Math.abs(sticky.scrollLeft - knitZoomedScroll(30, 16, 1, 2)) < 1e-6 &&
+      phone.fit === 2 &&
+      phone.idxW === 80 &&
+      overview.border === 0 &&
+      overview.row === 1.6 &&
+      !knitDomFits(overview, 800, 0, 12) &&
+      knitDomFits(wide, 800, 0, 12) &&
+      windowed.end - windowed.start <= 64 &&
+      Math.abs(windowed.top + (windowed.end - windowed.start) * overview.row + windowed.bottom - 712 * overview.row) < 1e-6,
+    "knitting-code gestures keep the cell under the cursor and cap the mounted rows",
   );
 }
 {

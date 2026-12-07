@@ -133,6 +133,18 @@ import {
   knitTableColumns,
   parseKnitCode,
 } from "./knit-code.js";
+import {
+  buildKnitLiveModel,
+  clampKnitScroll,
+  drawKnitLive,
+  hitKnitPoint,
+  knitCellScreenRect,
+  knitDomFits,
+  knitLayoutMetrics,
+  knitPinnedScroll,
+  knitWindowRange,
+  measureKnitDescText,
+} from "./knit-live.js";
 import { NO_DAT_TITLE, datForSheet } from "./sheet-dat.js";
 import { datForKnitView } from "./knitcode-dat.js";
 
@@ -362,6 +374,23 @@ let knitSwallowClick = false;
 let knitRenderKey = null;
 let knitDir = null;
 let knitTravelAnchor = null;
+let knitModel = null;
+let knitMounted = null;
+let knitDescText = 160;
+let knitTbody = null;
+let knitSpacerTop = null;
+let knitSpacerBottom = null;
+let knitPool = [];
+let knitWin = { start: -1, end: -1 };
+let knitPressedKeys = new Set();
+let knitPreview = null;
+let knitLiveActive = false;
+let knitCommitTimer = 0;
+let knitTableEl = null;
+let knitSpacerBottomRow = null;
+let knitDataWidths = null;
+const knitStage = document.querySelector("#knit-stage");
+const knitLiveCanvas = document.querySelector("#knit-live");
 const geomCache = new Map();
 const textCache = new Map();
 
@@ -2115,9 +2144,19 @@ function knitTravelArrow(kind) {
   return svg;
 }
 
+function knitTravelRect(anchor) {
+  if (!anchor) return null;
+  if (typeof anchor.getBoundingClientRect === "function") {
+    if (anchor.isConnected === false) return null;
+    return anchor.getBoundingClientRect();
+  }
+  return anchor.width || anchor.height ? anchor : null;
+}
+
 function placeKnitTravel(anchor) {
-  if (!knitDir || knitDir.hidden || !anchor?.isConnected) return;
-  const rect = anchor.getBoundingClientRect();
+  if (!knitDir || knitDir.hidden || !anchor) return;
+  const rect = knitTravelRect(anchor);
+  if (!rect) return;
   const tip = knitDir.getBoundingClientRect();
   const gap = 10;
   let top = rect.top - tip.height - gap;
@@ -2131,7 +2170,7 @@ function placeKnitTravel(anchor) {
 }
 
 function hideKnitTravel() {
-  knitTravelAnchor?.removeAttribute("aria-describedby");
+  knitTravelAnchor?.removeAttribute?.("aria-describedby");
   knitTravelAnchor = null;
   if (!knitDir) return;
   knitDir.hidden = true;
@@ -2156,18 +2195,404 @@ function showKnitTravel(anchor, travel) {
   tip.classList.toggle("is-left", travel.kind === "left");
   tip.classList.toggle("is-right", travel.kind === "right");
   tip.classList.toggle("is-none", travel.kind === "none");
-  knitTravelAnchor?.removeAttribute("aria-describedby");
+  knitTravelAnchor?.removeAttribute?.("aria-describedby");
   knitTravelAnchor = anchor;
-  anchor.setAttribute("aria-describedby", "knit-dir");
+  if (typeof anchor.setAttribute === "function") anchor.setAttribute("aria-describedby", "knit-dir");
   tip.hidden = false;
   tip.style.visibility = "hidden";
   placeKnitTravel(anchor);
   tip.style.visibility = "visible";
 }
 
+function knitPad() {
+  const style = getComputedStyle(knitScroll);
+  return {
+    top: parseFloat(style.paddingTop) || 0,
+    right: parseFloat(style.paddingRight) || 0,
+    bottom: parseFloat(style.paddingBottom) || 0,
+    left: parseFloat(style.paddingLeft) || 0,
+  };
+}
+
+function layoutFor(scale) {
+  return knitLayoutMetrics({
+    scale,
+    phone: narrowSplitMq.matches,
+    guide: knitGuideVisible,
+    descText: knitDescText,
+    columns: knitModel?.columns.length || 0,
+    dataWidths: knitDataWidths,
+    viewportWidth: window.innerWidth,
+  });
+}
+
+function calibrateKnitColumns(force = false) {
+  if (!knitTableEl || knitPreview || Math.abs(knitScale - 1) > 0.001) return;
+  if (!force && knitDataWidths) return;
+  const headers = [...knitTableEl.querySelectorAll("thead th")].slice(2);
+  if (!headers.length) return;
+  const border = 1;
+  knitDataWidths = headers.map((th) => Math.max(36, th.getBoundingClientRect().width - border));
+}
+
+function knitBindNow() {
+  const knit = knitMounted || knitOnScreen();
+  if (!knit) return null;
+  return knit === scene?.knitCodeOptimized ? scene?.knitBindOptimized : scene?.knitBind;
+}
+
+function pointerInKnitClient(ev) {
+  const rect = knitScroll.getBoundingClientRect();
+  const x = ev.clientX - rect.left - knitScroll.clientLeft;
+  const y = ev.clientY - rect.top - knitScroll.clientTop;
+  return x >= 0 && y >= 0 && x < knitScroll.clientWidth && y < knitScroll.clientHeight;
+}
+
+function hitFromClient(clientX, clientY) {
+  if (!knitModel || !knitScroll) return null;
+  const rect = knitScroll.getBoundingClientRect();
+  const localX = clientX - rect.left - knitScroll.clientLeft;
+  const localY = clientY - rect.top - knitScroll.clientTop;
+  if (localX < 0 || localY < 0 || localX >= knitScroll.clientWidth || localY >= knitScroll.clientHeight) return null;
+  const pad = knitPreview?.pad || knitPad();
+  return hitKnitPoint(layoutFor(knitPreview?.scale ?? knitScale), {
+    scrollLeft: knitPreview?.scrollLeft ?? knitScroll.scrollLeft,
+    scrollTop: knitPreview?.scrollTop ?? knitScroll.scrollTop,
+    padLeft: pad.left,
+    padTop: pad.top,
+    rectLeft: rect.left,
+    rectTop: rect.top,
+    clientX,
+    clientY,
+    rowCount: knitModel.rows.length,
+  });
+}
+
+function calibrateKnitDesc() {
+  if (!knitModel || !knitTableEl) return;
+  const family = getComputedStyle(document.body).fontFamily || "sans-serif";
+  const measured = measureKnitDescText(
+    knitModel.rows.map((row) => row.label),
+    `400 13px ${family}`,
+  );
+  if (measured > 0 && measured !== knitDescText) {
+    knitDescText = measured;
+    knitTableEl.style.setProperty("--knit-desc-text", `${measured}px`);
+  }
+}
+
+function setKnitSpacers(top, bottom) {
+  if (knitSpacerTop) knitSpacerTop.style.height = `${Math.max(0, top)}px`;
+  if (knitSpacerBottom) knitSpacerBottom.style.height = `${Math.max(0, bottom)}px`;
+}
+
+function placeKnitLiveCanvas() {
+  if (!knitLiveCanvas || !knitScroll) return;
+  knitLiveCanvas.style.left = `${knitScroll.offsetLeft + knitScroll.clientLeft}px`;
+  knitLiveCanvas.style.top = `${knitScroll.offsetTop + knitScroll.clientTop}px`;
+  knitLiveCanvas.style.width = `${Math.max(0, knitScroll.clientWidth)}px`;
+  knitLiveCanvas.style.height = `${Math.max(0, knitScroll.clientHeight)}px`;
+}
+
+function drawKnitLiveNow() {
+  if (!knitLiveCanvas || !knitModel || !knitScroll || !knitLiveActive) return;
+  placeKnitLiveCanvas();
+  const cssWidth = knitScroll.clientWidth;
+  const cssHeight = knitScroll.clientHeight;
+  if (cssWidth < 2 || cssHeight < 2) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const pxW = Math.max(1, Math.round(cssWidth * dpr));
+  const pxH = Math.max(1, Math.round(cssHeight * dpr));
+  if (knitLiveCanvas.width !== pxW || knitLiveCanvas.height !== pxH) {
+    knitLiveCanvas.width = pxW;
+    knitLiveCanvas.height = pxH;
+  }
+  const ctx = knitLiveCanvas.getContext("2d");
+  if (!ctx) return;
+  const preview = knitPreview;
+  drawKnitLive(ctx, knitModel, layoutFor(preview?.scale ?? knitScale), {
+    dpr,
+    cssWidth,
+    cssHeight,
+    clientWidth: cssWidth,
+    clientHeight: cssHeight,
+    pad: preview?.pad || knitPad(),
+    scrollLeft: preview?.scrollLeft ?? knitScroll.scrollLeft,
+    scrollTop: preview?.scrollTop ?? knitScroll.scrollTop,
+    pressed: knitPressedKeys,
+    fontFamily: getComputedStyle(document.body).fontFamily || "sans-serif",
+  });
+}
+
+function exitKnitLive() {
+  clearTimeout(knitCommitTimer);
+  knitCommitTimer = 0;
+  knitPreview = null;
+  knitLiveActive = false;
+  knitScroll?.classList.remove("is-live", "is-gesturing", "is-panning");
+  if (knitLiveCanvas) knitLiveCanvas.hidden = true;
+  viewer?.holdFrame(false);
+}
+
+function ensureKnitLive() {
+  if (!knitScroll || !knitModel || knitPreview) return;
+  const pad = knitPad();
+  knitPreview = {
+    scale: knitScale,
+    scrollLeft: knitScroll.scrollLeft,
+    scrollTop: knitScroll.scrollTop,
+    pad,
+  };
+  knitLiveActive = true;
+  knitScroll.classList.add("is-live", "is-gesturing");
+  if (knitLiveCanvas) knitLiveCanvas.hidden = false;
+  viewer.holdFrame(true);
+  hideKnitTravel();
+}
+
+function scheduleKnitLiveCommit(delay) {
+  clearTimeout(knitCommitTimer);
+  knitCommitTimer = setTimeout(() => {
+    knitCommitTimer = 0;
+    if (knitPan?.moved || knitPinch) return;
+    finishKnitLive();
+  }, delay);
+}
+
+function parkKnitCanvas(layout) {
+  for (const tr of knitPool) tr.remove();
+  knitPool = [];
+  knitWin = { start: -1, end: -1 };
+  setKnitSpacers(0, knitModel.rows.length * layout.row);
+  knitScroll.dataset.rowCount = String(knitModel.rows.length);
+  knitScroll.dataset.rowH = String(layout.row);
+  knitScroll.dataset.headH = String(layout.head);
+}
+
+function finishKnitLive() {
+  if (!knitLiveActive || !knitPreview || !knitModel || !knitScroll) return;
+  clearTimeout(knitCommitTimer);
+  knitCommitTimer = 0;
+  const preview = knitPreview;
+  const pad = preview.pad || knitPad();
+  const layout = layoutFor(preview.scale);
+  const clamped = clampKnitScroll(
+    preview.scrollLeft,
+    preview.scrollTop,
+    layout,
+    knitModel.rows.length,
+    knitScroll.clientWidth,
+    knitScroll.clientHeight,
+    pad,
+  );
+  const fits = knitDomFits(layout, knitScroll.clientHeight, pad.top, pad.bottom);
+  knitPreview = null;
+  knitScroll.classList.remove("is-gesturing");
+  knitScale = preview.scale;
+  knitScroll.style.setProperty("--knit-scale", String(knitScale));
+  if (!fits) {
+    parkKnitCanvas(layout);
+    void knitScroll.scrollHeight;
+    knitScroll.scrollLeft = clamped.scrollLeft;
+    knitScroll.scrollTop = clamped.scrollTop;
+    viewer.holdFrame(false);
+    drawKnitLiveNow();
+    syncKnitScaleLabel();
+    return;
+  }
+  if (knitWin.start < 0) setKnitSpacers(0, knitModel.rows.length * layout.row);
+  else {
+    setKnitSpacers(knitWin.start * layout.row, Math.max(0, (knitModel.rows.length - knitWin.end) * layout.row));
+  }
+  knitLiveActive = false;
+  void knitScroll.scrollHeight;
+  knitScroll.scrollLeft = clamped.scrollLeft;
+  knitScroll.scrollTop = clamped.scrollTop;
+  syncKnitWindow();
+  knitScroll.classList.remove("is-live");
+  if (knitLiveCanvas) knitLiveCanvas.hidden = true;
+  viewer.holdFrame(false);
+  syncKnitScaleLabel();
+}
+
+function paintKnitRow(tr, item) {
+  const knit = knitMounted;
+  const row = knit?.rows?.[item.rowIndex];
+  const cells = item.cells || knitTableCells(knit, item.rowIndex);
+  const bind = knitBindNow();
+  tr.replaceChildren();
+  tr.dataset.displayIndex = String(item.displayIndex);
+  const idx = document.createElement("td");
+  idx.className = "idx";
+  idx.textContent = item.indexText;
+  const desc = document.createElement("td");
+  desc.className = "desc";
+  desc.textContent = item.label;
+  tr.append(idx, desc);
+  for (const cell of cells) {
+    const td = document.createElement("td");
+    if (cell.role !== "pattern") {
+      td.className = cell.role === "gap" ? "gap" : "fn";
+      td.dataset.role = cell.role;
+      td.dataset.side = cell.side;
+      if (cell.role === "function") {
+        td.dataset.pair = String(cell.pair);
+        td.dataset.slot = cell.slot;
+      }
+      const spacer = document.createElement("span");
+      spacer.className = "rail-cell";
+      if (String(cell.text).length > 2) spacer.classList.add("is-wide-code");
+      spacer.textContent = cell.text;
+      if (cell.fill) {
+        td.style.background = cell.fill;
+        td.style.color = cell.ink;
+      } else {
+        spacer.setAttribute("aria-hidden", "true");
+      }
+      td.append(spacer);
+      tr.append(td);
+      continue;
+    }
+    td.className = "pattern";
+    td.dataset.role = "pattern";
+    if (cell.kind) td.dataset.kind = cell.kind;
+    if (Number.isInteger(cell.needle)) td.dataset.needle = String(cell.needle);
+    const code = cell.code;
+    const needleIndex = cell.needleIndex;
+    const ink = knitCodeInk(code, knit.colors);
+    const detail = describeKnitCell(knit, item.rowIndex, needleIndex);
+    const travel = knitCellTravel(row.winding, code);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "knit-cell";
+    if (String(ink.label).length > 2) button.classList.add("is-wide-code");
+    button.style.background = ink.fill;
+    button.style.color = ink.text;
+    button.textContent = ink.label;
+    button.setAttribute("aria-label", travel ? `${detail}，${travel.text}` : detail);
+    button.dataset.rowIndex = String(item.rowIndex);
+    if (Number.isInteger(needleIndex)) button.dataset.needleIndex = String(needleIndex);
+    if (Number.isInteger(cell.needle)) button.dataset.needle = String(cell.needle);
+    button.dataset.code = String(code);
+    if (row?.bind === false) button.dataset.opening = "true";
+    button.dataset.winding = row?.winding || "";
+    button.dataset.travel = travel?.kind || "";
+    if (travel?.text) button.dataset.travelText = travel.text;
+    const bound = bind?.byKey?.get(`${item.rowIndex},${needleIndex}`) || null;
+    if (Number.isInteger(bound?.index)) button.dataset.face = String(bound.index);
+    const pressed = knitPressedKeys.has(`${item.rowIndex},${needleIndex}`);
+    button.setAttribute("aria-pressed", pressed ? "true" : "false");
+    td.append(button);
+    tr.append(td);
+  }
+}
+
+function syncKnitWindow() {
+  if (!knitModel || !knitTbody || !knitScroll || knitLiveActive) return;
+  const layout = layoutFor(knitScale);
+  const pad = knitPad();
+  const win = knitWindowRange({
+    scrollTop: knitScroll.scrollTop,
+    viewHeight: knitScroll.clientHeight,
+    padBottom: pad.bottom,
+    head: layout.head,
+    rowH: layout.row,
+    rowCount: knitModel.rows.length,
+  });
+  knitScroll.dataset.rowCount = String(knitModel.rows.length);
+  knitScroll.dataset.rowH = String(layout.row);
+  knitScroll.dataset.headH = String(layout.head);
+  setKnitSpacers(win.top, win.bottom);
+  if (knitWin.start === win.start && knitWin.end === win.end) return;
+  const reusable = new Map();
+  for (const tr of knitPool) {
+    const idx = Number(tr.dataset.displayIndex);
+    if (idx >= win.start && idx < win.end) reusable.set(idx, tr);
+  }
+  const next = [];
+  const frag = document.createDocumentFragment();
+  for (let index = win.start; index < win.end; index += 1) {
+    let tr = reusable.get(index);
+    if (!tr) {
+      tr = document.createElement("tr");
+      paintKnitRow(tr, knitModel.rows[index]);
+    }
+    next.push(tr);
+    frag.appendChild(tr);
+  }
+  for (const tr of knitPool) {
+    if (!next.includes(tr)) tr.remove();
+  }
+  knitTbody.insertBefore(frag, knitSpacerBottomRow);
+  knitPool = next;
+  knitWin = { start: win.start, end: win.end };
+  calibrateKnitColumns();
+}
+
+function applyKnitPressed() {
+  if (knitTbody) {
+    for (const button of knitTbody.querySelectorAll(".knit-cell")) {
+      const key = `${button.dataset.rowIndex},${button.dataset.needleIndex}`;
+      button.setAttribute("aria-pressed", knitPressedKeys.has(key) ? "true" : "false");
+    }
+  }
+  if (knitLiveActive) drawKnitLiveNow();
+}
+
+function pressKnitCell(key) {
+  knitPressedKeys = new Set(key ? [key] : []);
+  applyKnitPressed();
+}
+
+function activateKnitCell(rowIndex, needleIndex, code, button) {
+  const knit = knitMounted || knitOnScreen();
+  const detail = describeKnitCell(knit, rowIndex, needleIndex);
+  if (knitDetail) knitDetail.textContent = detail;
+  const bound = knitBindNow()?.byKey?.get(`${rowIndex},${needleIndex}`) || null;
+  const key = `${rowIndex},${needleIndex}`;
+  if (code === 0 || !bound) {
+    paintStitchPick(null);
+    pressKnitCell(key);
+    return;
+  }
+  if (showPhysNeedle) paintPhysicalStitch(bound);
+  else paintStitchPick(bound);
+  highlightKnitCodeForPick(button, key);
+}
+
+function onKnitCellOver(ev) {
+  const button = ev.target instanceof Element ? ev.target.closest(".knit-cell") : null;
+  if (!button || !knitScroll?.contains(button)) return;
+  const travel = knitCellTravel(button.dataset.winding, Number(button.dataset.code));
+  if (travel) showKnitTravel(button, travel);
+  else hideKnitTravel();
+}
+
+function onKnitCellOut(ev) {
+  const button = ev.target instanceof Element ? ev.target.closest(".knit-cell") : null;
+  if (!button) return;
+  const next = ev.relatedTarget instanceof Element ? ev.relatedTarget.closest(".knit-cell") : null;
+  if (next === button) return;
+  if (knitTravelAnchor === button) hideKnitTravel();
+}
+
+function onKnitCellClick(ev) {
+  const button = ev.target instanceof Element ? ev.target.closest(".knit-cell") : null;
+  if (!button) return;
+  activateKnitCell(
+    Number(button.dataset.rowIndex),
+    Number(button.dataset.needleIndex),
+    Number(button.dataset.code),
+    button,
+  );
+}
+
 function renderKnitCode(knit) {
   hideKnitTravel();
+  exitKnitLive();
   if (!knitScroll || !knit) return;
+  knitMounted = knit;
+  knitDataWidths = null;
   knitScale = 1;
   knitScroll.style.setProperty("--knit-scale", "1");
   if (knitTitle) {
@@ -2195,10 +2620,19 @@ function renderKnitCode(knit) {
     }
   }
   if (knitDetail) knitDetail.textContent = "悬停看行进方向，点一格查看这一针";
+  // Display order stays bottom-up. buildKnitLiveModel walks the same knitCodeDisplayRows.
+  knitModel = buildKnitLiveModel(knit);
+  if (knitCodeDisplayRows(knit).length !== knitModel.rows.length) return;
+  const family = getComputedStyle(document.body).fontFamily || "sans-serif";
+  knitDescText = measureKnitDescText(
+    knitModel.rows.map((row) => row.label),
+    `400 13px ${family}`,
+  );
   const columns = knitTableColumns(knit);
   const table = document.createElement("table");
   table.className = "knit-grid";
   table.dataset.patternWidth = String(columns.filter((col) => col.role === "pattern").length);
+  table.style.setProperty("--knit-desc-text", `${Math.max(1, knitDescText)}px`);
   const thead = document.createElement("thead");
   const headRow = document.createElement("tr");
   for (const [className, text] of [
@@ -2229,112 +2663,48 @@ function renderKnitCode(knit) {
   }
   thead.append(headRow);
   const tbody = document.createElement("tbody");
-  // Last course at the top, first ring at the bottom. Data order is unchanged.
-  for (const { row, rowIndex } of knitCodeDisplayRows(knit)) {
-    const tr = document.createElement("tr");
-    const idx = document.createElement("td");
-    idx.className = "idx";
-    idx.textContent = String(row.index);
-    const desc = document.createElement("td");
-    desc.className = "desc";
-    desc.textContent = row.label;
-    tr.append(idx, desc);
-    for (const cell of knitTableCells(knit, rowIndex)) {
-      const td = document.createElement("td");
-      if (cell.role !== "pattern") {
-        td.className = cell.role === "gap" ? "gap" : "fn";
-        td.dataset.role = cell.role;
-        td.dataset.side = cell.side;
-        if (cell.role === "function") {
-          td.dataset.pair = String(cell.pair);
-          td.dataset.slot = cell.slot;
-        }
-        const spacer = document.createElement("span");
-        spacer.className = "rail-cell";
-        if (String(cell.text).length > 2) spacer.classList.add("is-wide-code");
-        spacer.textContent = cell.text;
-        if (cell.fill) {
-          td.style.background = cell.fill;
-          td.style.color = cell.ink;
-        } else {
-          spacer.setAttribute("aria-hidden", "true");
-        }
-        td.append(spacer);
-        tr.append(td);
-        continue;
-      }
-      td.className = "pattern";
-      td.dataset.role = "pattern";
-      if (cell.kind) td.dataset.kind = cell.kind;
-      if (Number.isInteger(cell.needle)) td.dataset.needle = String(cell.needle);
-      const code = cell.code;
-      const needleIndex = cell.needleIndex;
-      const ink = knitCodeInk(code, knit.colors);
-      const detail = describeKnitCell(knit, rowIndex, needleIndex);
-      const travel = knitCellTravel(row.winding, code);
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "knit-cell";
-      if (String(ink.label).length > 2) button.classList.add("is-wide-code");
-      button.style.background = ink.fill;
-      button.style.color = ink.text;
-      button.textContent = ink.label;
-      button.setAttribute("aria-label", travel ? `${detail}，${travel.text}` : detail);
-      button.dataset.rowIndex = String(rowIndex);
-      if (Number.isInteger(cell.needle)) button.dataset.needle = String(cell.needle);
-      button.dataset.code = String(code);
-      if (row.bind === false) button.dataset.opening = "true";
-      button.dataset.winding = row.winding || "";
-      button.dataset.travel = travel?.kind || "";
-      if (travel?.text) button.dataset.travelText = travel.text;
-      const bind = knit === scene?.knitCodeOptimized ? scene?.knitBindOptimized : scene?.knitBind;
-      const bound = bind?.byKey?.get(`${rowIndex},${needleIndex}`) || null;
-      if (Number.isInteger(bound?.index)) button.dataset.face = String(bound.index);
-      button.setAttribute("aria-pressed", "false");
-      const showTravel = () => {
-        if (travel) showKnitTravel(button, travel);
-        else hideKnitTravel();
-      };
-      button.addEventListener("pointerenter", showTravel);
-      button.addEventListener("pointerleave", () => {
-        if (knitTravelAnchor === button) hideKnitTravel();
-      });
-      button.addEventListener("focus", showTravel);
-      button.addEventListener("blur", () => {
-        if (knitTravelAnchor === button) hideKnitTravel();
-      });
-      button.addEventListener("click", () => {
-        if (knitDetail) knitDetail.textContent = detail;
-        if (code === 0 || !bound) {
-          paintStitchPick(null);
-          pressKnitCell(button);
-          return;
-        }
-        if (showPhysNeedle) paintPhysicalStitch(bound);
-        else paintStitchPick(bound);
-        highlightKnitCodeForPick(button);
-      });
-      td.append(button);
-      tr.append(td);
-    }
-    tbody.append(tr);
-  }
+  const topRow = document.createElement("tr");
+  topRow.className = "knit-spacer";
+  const topCell = document.createElement("td");
+  topCell.colSpan = columns.length + 2;
+  knitSpacerTop = document.createElement("div");
+  topCell.append(knitSpacerTop);
+  topRow.append(topCell);
+  const bottomRow = document.createElement("tr");
+  bottomRow.className = "knit-spacer";
+  const bottomCell = document.createElement("td");
+  bottomCell.colSpan = columns.length + 2;
+  knitSpacerBottom = document.createElement("div");
+  bottomCell.append(knitSpacerBottom);
+  bottomRow.append(bottomCell);
+  tbody.append(topRow, bottomRow);
+  tbody.addEventListener("pointerover", onKnitCellOver);
+  tbody.addEventListener("pointerout", onKnitCellOut);
+  tbody.addEventListener("focusin", onKnitCellOver);
+  tbody.addEventListener("focusout", onKnitCellOut);
+  tbody.addEventListener("click", onKnitCellClick);
   table.append(thead, tbody);
+  knitTbody = tbody;
+  knitSpacerBottomRow = bottomRow;
+  knitTableEl = table;
+  knitPool = [];
+  knitWin = { start: -1, end: -1 };
   knitScroll.replaceChildren(table);
+  void table.offsetWidth;
+  calibrateKnitColumns();
+  const layout = layoutFor(1);
+  setKnitSpacers(0, knitModel.rows.length * layout.row);
+  knitScroll.dataset.rowCount = String(knitModel.rows.length);
+  knitScroll.dataset.rowH = String(layout.row);
+  knitScroll.dataset.headH = String(layout.head);
   knitRenderKey = knit;
   if (pickedStitch) highlightKnitCodeForPick();
   else pinKnitCodeScroll();
 }
 
-function pressKnitCell(button) {
-  for (const cell of knitScroll?.querySelectorAll(".knit-cell") || []) {
-    cell.setAttribute("aria-pressed", cell === button ? "true" : "false");
-  }
-}
-
 function scrollKnitCellIntoView(button) {
   const scroller = knitScroll;
-  if (!scroller || !button || mapMode !== "knit") return;
+  if (!scroller || !button || mapMode !== "knit" || knitLiveActive) return;
   for (let pass = 0; pass < 4; pass++) {
     const scRect = scroller.getBoundingClientRect();
     const elRect = button.getBoundingClientRect();
@@ -2355,20 +2725,86 @@ function scrollKnitCellIntoView(button) {
   }
 }
 
-function highlightKnitCodeForPick(prefer) {
-  const face = Number.isInteger(pickedStitch?.index) ? String(pickedStitch.index) : null;
-  const pressed = [];
-  for (const cell of knitScroll?.querySelectorAll(".knit-cell") || []) {
-    const on = face != null && cell.dataset.face === face;
-    cell.setAttribute("aria-pressed", on ? "true" : "false");
-    if (on) pressed.push(cell);
+function revealKnitKey(key, prefer) {
+  if (!knitScroll || !knitModel || mapMode !== "knit") return;
+  const comma = key.indexOf(",");
+  const rowIndex = Number(key.slice(0, comma));
+  const needleIndex = Number(key.slice(comma + 1));
+  const display = knitModel.rows.findIndex((row) => row.rowIndex === rowIndex);
+  if (display < 0) return;
+  const scale = knitPreview?.scale ?? knitScale;
+  const layout = layoutFor(scale);
+  const rowTop = layout.head + display * layout.row;
+  const view = knitScroll.clientHeight;
+  const pad = knitPreview?.pad || knitPad();
+  let top = knitPreview?.scrollTop ?? knitScroll.scrollTop;
+  let left = knitPreview?.scrollLeft ?? knitScroll.scrollLeft;
+  const visibleTop = top + layout.head;
+  const visibleBottom = top + view - pad.bottom;
+  if (rowTop < visibleTop) top = rowTop - layout.head;
+  else if (rowTop + layout.row > visibleBottom) top = rowTop + layout.row - (view - pad.bottom);
+  const pattern = knitModel.rows[display].cells.findIndex(
+    (cell) => cell.role === "pattern" && cell.needleIndex === needleIndex,
+  );
+  const col = layout.cols.find((item) => item.dataIndex === pattern);
+  if (col) {
+    const viewLeft = left + layout.gutter;
+    const viewRight = left + knitScroll.clientWidth - pad.right;
+    if (col.x < viewLeft) left = col.x - layout.gutter;
+    else if (col.x + col.w > viewRight) left = col.x + col.w - (knitScroll.clientWidth - pad.right);
   }
-  if (mapMode !== "knit" || !pressed.length) return;
-  const target = prefer && pressed.includes(prefer) ? prefer : pressed[0];
-  scrollKnitCellIntoView(target);
+  const clamped = clampKnitScroll(left, top, layout, knitModel.rows.length, knitScroll.clientWidth, view, pad);
+  if (knitPreview) {
+    knitPreview.scrollLeft = clamped.scrollLeft;
+    knitPreview.scrollTop = clamped.scrollTop;
+    drawKnitLiveNow();
+    return;
+  }
+  if (knitLiveActive) {
+    knitScroll.scrollLeft = clamped.scrollLeft;
+    knitScroll.scrollTop = clamped.scrollTop;
+    drawKnitLiveNow();
+    return;
+  }
+  knitScroll.scrollLeft = clamped.scrollLeft;
+  knitScroll.scrollTop = clamped.scrollTop;
+  syncKnitWindow();
+  const button =
+    prefer?.isConnected &&
+    prefer.dataset.rowIndex === String(rowIndex) &&
+    prefer.dataset.needleIndex === String(needleIndex)
+      ? prefer
+      : knitScroll.querySelector(
+          `button.knit-cell[data-row-index="${rowIndex}"][data-needle-index="${needleIndex}"]`,
+        );
+  if (!button) return;
+  scrollKnitCellIntoView(button);
   requestAnimationFrame(() => {
-    if (target.getAttribute("aria-pressed") === "true") scrollKnitCellIntoView(target);
+    if (button.isConnected && button.getAttribute("aria-pressed") === "true") scrollKnitCellIntoView(button);
   });
+}
+
+function highlightKnitCodeForPick(prefer, preferKey) {
+  const face = Number.isInteger(pickedStitch?.index) ? String(pickedStitch.index) : null;
+  knitPressedKeys = new Set();
+  const matches = [];
+  const bind = knitBindNow();
+  if (face != null && bind?.byKey) {
+    for (const [key, stitch] of bind.byKey) {
+      if (String(stitch?.index) === face) {
+        knitPressedKeys.add(key);
+        matches.push(key);
+      }
+    }
+  }
+  applyKnitPressed();
+  if (mapMode !== "knit" || !matches.length) return;
+  let key = preferKey || "";
+  if (!key && prefer?.dataset?.needleIndex != null) {
+    key = `${prefer.dataset.rowIndex},${prefer.dataset.needleIndex}`;
+  }
+  if (!knitPressedKeys.has(key)) key = matches[0];
+  revealKnitKey(key, prefer);
 }
 
 function knitStitchLeft(scroller) {
@@ -2391,23 +2827,31 @@ function applyKnitGuide() {
 function setKnitGuideVisible(visible) {
   knitGuideVisible = visible;
   applyKnitGuide();
+  if (knitLiveActive) drawKnitLiveNow();
+  else syncKnitWindow();
   if (knitTravelAnchor?.isConnected) placeKnitTravel(knitTravelAnchor);
 }
 
 function zoomKnitAroundCenter(factor) {
-  const scroller = knitScroll;
-  if (!scroller) return;
-  const rect = scroller.getBoundingClientRect();
-  const headBottom = scroller.querySelector("thead")?.getBoundingClientRect().bottom ?? rect.top;
-  const stitchLeft = knitStitchLeft(scroller);
-  const x = Math.min(rect.right - 4, Math.max(rect.left + 4, stitchLeft + 8));
-  const y = Math.min(rect.bottom - 4, Math.max(rect.top + 4, headBottom + 8));
-  zoomKnitToward(knitScale * factor, x, y, document.elementFromPoint(x, y));
+  const scale = knitPreview?.scale ?? knitScale;
+  const rect = knitScroll.getBoundingClientRect();
+  const pad = knitPreview?.pad || knitPad();
+  const layout = layoutFor(scale);
+  let x = rect.left + knitScroll.clientLeft + pad.left + layout.gutter + 8;
+  let y = rect.top + knitScroll.clientTop + pad.top + layout.head + 8;
+  const right = rect.left + knitScroll.clientLeft + knitScroll.clientWidth - 4;
+  const bottom = rect.top + knitScroll.clientTop + knitScroll.clientHeight - 4;
+  x = Math.min(right, Math.max(rect.left + 4, x));
+  y = Math.min(bottom, Math.max(rect.top + 4, y));
+  zoomKnitToward(scale * factor, x, y);
 }
 
 function onKnitTouchMove(ev) {
   if (!knitScroll || ev.touches.length < 2) {
-    knitPinch = null;
+    if (knitPinch) {
+      knitPinch = null;
+      finishKnitLive();
+    }
     return;
   }
   ev.preventDefault();
@@ -2417,16 +2861,18 @@ function onKnitTouchMove(ev) {
   const x = (a.clientX + b.clientX) / 2;
   const y = (a.clientY + b.clientY) / 2;
   if (!knitPinch) {
-    knitPinch = { dist, scale: knitScale };
+    knitPinch = { dist, scale: knitPreview?.scale ?? knitScale };
     return;
   }
   knitSwallowClick = true;
   const next = knitPinch.scale * (dist / Math.max(1, knitPinch.dist));
-  zoomKnitToward(next, x, y, document.elementFromPoint(x, y));
+  zoomKnitToward(next, x, y);
 }
 
 function onKnitTouchEnd() {
+  const pinched = knitPinch;
   knitPinch = null;
+  if (pinched) finishKnitLive();
 }
 
 function syncKnitScaleLabel() {
@@ -2434,40 +2880,51 @@ function syncKnitScaleLabel() {
   if (!mapMeta || !knit?.rows?.length) return;
   const first = knit.needles[0];
   const last = knit.needles[knit.needles.length - 1];
-  const pct = Math.round(knitScale * 100);
+  const pct = Math.round((knitPreview?.scale ?? knitScale) * 100);
   mapMeta.textContent = pct === 100
     ? `${knit.rows.length} 行 · 针 ${first}…${last}`
     : `${knit.rows.length} 行 · 针 ${first}…${last} · ${pct}%`;
 }
 
-function zoomKnitToward(next, clientX, clientY, anchor) {
-  const scroller = knitScroll;
-  if (!scroller) return;
+function zoomKnitToward(next, clientX, clientY) {
+  if (!knitScroll || !knitModel) return;
   const scale = clampKnitZoom(next);
-  if (Math.abs(scale - knitScale) < 1e-4) return;
+  const current = knitPreview?.scale ?? knitScale;
+  if (Math.abs(scale - current) < 1e-4) return;
   knitPinGeneration += 1;
-  const node = anchor instanceof Element ? anchor.closest(".knit-grid th, .knit-grid td") : null;
-  const sticky = node?.closest(".idx, .desc, thead");
-  if (node && scroller.contains(node) && !sticky) {
-    const before = node.getBoundingClientRect();
-    const relX = before.width > 0 ? (clientX - before.left) / before.width : 0.5;
-    const relY = before.height > 0 ? (clientY - before.top) / before.height : 0.5;
-    knitScale = scale;
-    scroller.style.setProperty("--knit-scale", String(scale));
-    const after = node.getBoundingClientRect();
-    scroller.scrollLeft += after.left + relX * after.width - clientX;
-    scroller.scrollTop += after.top + relY * after.height - clientY;
-  } else {
-    const rect = scroller.getBoundingClientRect();
-    const left = knitZoomedScroll(scroller.scrollLeft, clientX - rect.left, knitScale, scale);
-    const top = knitZoomedScroll(scroller.scrollTop, clientY - rect.top, knitScale, scale);
-    knitScale = scale;
-    scroller.style.setProperty("--knit-scale", String(scale));
-    scroller.scrollLeft = left;
-    scroller.scrollTop = top;
-  }
+  ensureKnitLive();
+  if (!knitPreview) return;
+  const oldScale = knitPreview.scale;
+  const rect = knitScroll.getBoundingClientRect();
+  const pad = knitPreview.pad;
+  const edgeX = clientX - rect.left;
+  const edgeY = clientY - rect.top;
+  const pinned = knitPinnedScroll({
+    scrollLeft: knitPreview.scrollLeft,
+    scrollTop: knitPreview.scrollTop,
+    viewX: edgeX - pad.left,
+    viewY: edgeY - pad.top,
+    edgeX,
+    edgeY,
+    oldLayout: layoutFor(oldScale),
+    newLayout: layoutFor(scale),
+    rowCount: knitModel.rows.length,
+  });
+  const clamped = clampKnitScroll(
+    pinned.scrollLeft,
+    pinned.scrollTop,
+    layoutFor(scale),
+    knitModel.rows.length,
+    knitScroll.clientWidth,
+    knitScroll.clientHeight,
+    pad,
+  );
+  knitPreview.scale = scale;
+  knitPreview.scrollLeft = clamped.scrollLeft;
+  knitPreview.scrollTop = clamped.scrollTop;
+  drawKnitLiveNow();
   syncKnitScaleLabel();
-  if (knitTravelAnchor?.isConnected) placeKnitTravel(knitTravelAnchor);
+  if (!knitPinch) scheduleKnitLiveCommit(160);
 }
 
 function knitWheelPixels(ev) {
@@ -2483,6 +2940,26 @@ function knitWheelPixels(ev) {
   return { dx, dy };
 }
 
+function nudgeKnitScroll(dx, dy) {
+  if (!knitModel) return;
+  ensureKnitLive();
+  if (!knitPreview) return;
+  const layout = layoutFor(knitPreview.scale);
+  const clamped = clampKnitScroll(
+    knitPreview.scrollLeft + dx,
+    knitPreview.scrollTop + dy,
+    layout,
+    knitModel.rows.length,
+    knitScroll.clientWidth,
+    knitScroll.clientHeight,
+    knitPreview.pad,
+  );
+  knitPreview.scrollLeft = clamped.scrollLeft;
+  knitPreview.scrollTop = clamped.scrollTop;
+  drawKnitLiveNow();
+  if (!knitPinch) scheduleKnitLiveCommit(160);
+}
+
 function onKnitWheel(ev) {
   if (!knitScroll || knitCodeEl?.hidden) return;
   const { dx, dy } = knitWheelPixels(ev);
@@ -2490,62 +2967,137 @@ function onKnitWheel(ev) {
   const pinch = ev.ctrlKey || ev.metaKey;
   const sideways = Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 0.5;
   if (!pinch && (ev.shiftKey || sideways)) {
-    if (ev.shiftKey && Math.abs(dy) >= Math.abs(dx)) knitScroll.scrollLeft += dy;
-    else knitScroll.scrollLeft += dx;
-    if (!ev.shiftKey && sideways) knitScroll.scrollTop += dy;
+    if (ev.shiftKey && Math.abs(dy) >= Math.abs(dx)) nudgeKnitScroll(dy, 0);
+    else nudgeKnitScroll(dx, 0);
+    if (!ev.shiftKey && sideways) nudgeKnitScroll(0, dy);
     return;
   }
   if (dy === 0) return;
-  zoomKnitToward(knitScale * knitZoomFactor(dy), ev.clientX, ev.clientY, ev.target);
+  zoomKnitToward((knitPreview?.scale ?? knitScale) * knitZoomFactor(dy), ev.clientX, ev.clientY);
 }
 
 function onKnitPointerDown(ev) {
   knitSwallowClick = false;
   if (ev.button !== 0 || !ev.isPrimary || ev.pointerType === "touch" || !knitScroll) return;
+  if (!pointerInKnitClient(ev)) return;
   knitPan = {
     id: ev.pointerId,
     x: ev.clientX,
     y: ev.clientY,
-    left: knitScroll.scrollLeft,
-    top: knitScroll.scrollTop,
+    left: knitPreview?.scrollLeft ?? knitScroll.scrollLeft,
+    top: knitPreview?.scrollTop ?? knitScroll.scrollTop,
     moved: false,
   };
 }
 
+function updateLiveHover(ev) {
+  if (!knitLiveActive || knitPreview || knitPan) return;
+  const hit = hitFromClient(ev.clientX, ev.clientY);
+  if (!hit || hit.sticky) {
+    if (knitTravelAnchor && typeof knitTravelAnchor.getBoundingClientRect !== "function") hideKnitTravel();
+    return;
+  }
+  const row = knitModel.rows[hit.displayIndex];
+  const cell = row?.cells?.[hit.dataIndex];
+  if (!row || cell?.role !== "pattern") {
+    if (knitTravelAnchor && typeof knitTravelAnchor.getBoundingClientRect !== "function") hideKnitTravel();
+    return;
+  }
+  const travel = knitCellTravel(row.winding, cell.code);
+  if (!travel) {
+    if (knitTravelAnchor && typeof knitTravelAnchor.getBoundingClientRect !== "function") hideKnitTravel();
+    return;
+  }
+  const layout = layoutFor(knitScale);
+  const rect = knitScroll.getBoundingClientRect();
+  const pad = knitPad();
+  showKnitTravel(
+    knitCellScreenRect(layout, hit, {
+      scrollLeft: knitScroll.scrollLeft,
+      scrollTop: knitScroll.scrollTop,
+      padLeft: pad.left,
+      padTop: pad.top,
+      rectLeft: rect.left,
+      rectTop: rect.top,
+    }),
+    travel,
+  );
+}
+
 function onKnitPointerMove(ev) {
-  if (!knitPan || ev.pointerId !== knitPan.id || !knitScroll) return;
+  if (!knitPan || ev.pointerId !== knitPan.id || !knitScroll) {
+    if (!knitPan) updateLiveHover(ev);
+    return;
+  }
   const dx = ev.clientX - knitPan.x;
   const dy = ev.clientY - knitPan.y;
   if (!knitPan.moved && Math.hypot(dx, dy) < 5) return;
   if (!knitPan.moved) {
     knitPan.moved = true;
     knitScroll.classList.add("is-panning");
-    knitScroll.setPointerCapture(ev.pointerId);
+    try {
+      knitScroll.setPointerCapture(ev.pointerId);
+    } catch {
+      /* capture can fail if the pointer already ended */
+    }
+    const canvasIdle = knitLiveActive && !knitPreview;
+    if (!canvasIdle) {
+      ensureKnitLive();
+      if (knitPreview) {
+        knitPreview.scrollLeft = knitPan.left;
+        knitPreview.scrollTop = knitPan.top;
+      }
+    }
   }
   ev.preventDefault();
-  knitScroll.scrollLeft = knitPan.left - dx;
-  knitScroll.scrollTop = knitPan.top - dy;
+  const scale = knitPreview?.scale ?? knitScale;
+  const pad = knitPreview?.pad || knitPad();
+  const clamped = clampKnitScroll(
+    knitPan.left - dx,
+    knitPan.top - dy,
+    layoutFor(scale),
+    knitModel?.rows.length || 0,
+    knitScroll.clientWidth,
+    knitScroll.clientHeight,
+    pad,
+  );
+  if (knitPreview) {
+    knitPreview.scrollLeft = clamped.scrollLeft;
+    knitPreview.scrollTop = clamped.scrollTop;
+    drawKnitLiveNow();
+    return;
+  }
+  knitScroll.scrollLeft = clamped.scrollLeft;
+  knitScroll.scrollTop = clamped.scrollTop;
 }
 
 function onKnitPointerEnd(ev) {
   if (!knitPan || ev.pointerId !== knitPan.id) return;
-  if (knitPan.moved) knitSwallowClick = true;
+  const moved = knitPan.moved;
   knitScroll?.classList.remove("is-panning");
   knitPan = null;
+  if (!moved) return;
+  knitSwallowClick = true;
+  if (knitPreview) finishKnitLive();
 }
 
 function pinKnitCodeScroll() {
   if (!knitScroll) return;
   const token = ++knitPinGeneration;
   const pin = () => {
-    if (token !== knitPinGeneration || knitScale !== 1) return;
+    if (token !== knitPinGeneration || knitScale !== 1 || knitLiveActive) return;
+    calibrateKnitDesc();
+    const layout = layoutFor(1);
+    if (knitWin.start < 0) setKnitSpacers(0, (knitModel?.rows.length || 0) * layout.row);
     knitScroll.scrollTop = knitCodeInitialScrollTop(knitScroll.scrollHeight, knitScroll.clientHeight);
+    syncKnitWindow();
     const pattern =
       knitScroll.querySelector('tbody td.pattern[data-needle="0"]') ||
       knitScroll.querySelector("tbody td.pattern");
     if (!pattern) return;
     const delta = pattern.getBoundingClientRect().left - knitStitchLeft(knitScroll);
     if (Math.abs(delta) > 1) knitScroll.scrollLeft += delta;
+    calibrateKnitColumns(true);
   };
   pin();
   requestAnimationFrame(pin);
@@ -2850,6 +3402,13 @@ mapFitBtn?.addEventListener("click", () => {
 knitScroll?.addEventListener(
   "scroll",
   () => {
+    if (knitPreview) return;
+    if (knitLiveActive) {
+      if (knitTravelAnchor && typeof knitTravelAnchor.getBoundingClientRect !== "function") hideKnitTravel();
+      drawKnitLiveNow();
+      return;
+    }
+    syncKnitWindow();
     if (knitTravelAnchor?.isConnected) placeKnitTravel(knitTravelAnchor);
     else if (knitTravelAnchor) hideKnitTravel();
   },
@@ -2873,12 +3432,23 @@ knitScroll?.addEventListener(
   },
   true,
 );
+knitScroll?.addEventListener("click", (ev) => {
+  if (knitSwallowClick || !knitLiveActive || knitPreview) return;
+  const hit = hitFromClient(ev.clientX, ev.clientY);
+  if (!hit || hit.sticky) return;
+  const row = knitModel?.rows?.[hit.displayIndex];
+  const cell = row?.cells?.[hit.dataIndex];
+  if (!row || cell?.role !== "pattern") return;
+  activateKnitCell(row.rowIndex, cell.needleIndex, cell.code, null);
+});
 knitScroll?.addEventListener("dblclick", (ev) => {
   if (ev.target instanceof Element && ev.target.closest(".knit-cell")) return;
   zoomKnitToward(1, ev.clientX, ev.clientY, ev.target);
 });
 window.addEventListener("resize", () => {
   if (knitTravelAnchor?.isConnected) placeKnitTravel(knitTravelAnchor);
+  if (knitLiveActive) drawKnitLiveNow();
+  else if (mapMode === "knit") syncKnitWindow();
 });
 mapModeReadable?.addEventListener("click", () => setMapMode("readable"));
 mapModeKnit?.addEventListener("click", () => {

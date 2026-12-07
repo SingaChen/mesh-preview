@@ -345,6 +345,13 @@ input {
   display: none;
 }
 
+.map-pane.show-knit-code canvas.knit-live:not([hidden]) {
+  display: block;
+  flex: none;
+  min-height: 0;
+  background: transparent;
+}
+
 .knit-code {
   flex: 1;
   min-height: 0;
@@ -445,6 +452,8 @@ input {
   flex: 1;
   min-height: 0;
   overflow: auto;
+  overflow-anchor: none;
+  scrollbar-gutter: stable;
   padding: 0 12px 12px;
   overscroll-behavior: contain;
   /* One finger pans the table. Pinch is handled in script so the gutter
@@ -455,6 +464,30 @@ input {
 .knit-scroll.is-panning,
 .knit-scroll.is-panning .knit-cell {
   cursor: grabbing;
+}
+
+.knit-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.knit-live {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* The gesture canvas paints the grid. The mounted cells stay in layout so the
+   scroll size is stable, but they do not repaint on every wheel tick. */
+.knit-scroll.is-live .knit-grid {
+  visibility: hidden;
+}
+
+.knit-scroll.is-gesturing {
+  touch-action: none;
 }
 
 .knit-grid {
@@ -524,6 +557,21 @@ input {
   height: calc(var(--knit-row) + var(--knit-border));
 }
 
+.knit-grid tbody tr.knit-spacer td {
+  height: auto;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  line-height: 0;
+  font-size: 0;
+}
+
+.knit-grid tbody tr.knit-spacer div {
+  display: block;
+  width: 1px;
+}
+
 .knit-grid .idx,
 .knit-grid .desc {
   position: sticky;
@@ -563,6 +611,9 @@ input {
   text-align: left;
   padding: calc(4px * var(--knit-fit)) calc(10px * var(--knit-fit));
   white-space: pre;
+  /* Locked to the widest label so virtual rows do not resize the gutter. */
+  width: calc(var(--knit-desc-text, 160px) * var(--knit-fit) + 20px * var(--knit-fit) + var(--knit-border));
+  min-width: calc(var(--knit-desc-text, 160px) * var(--knit-fit) + 20px * var(--knit-fit) + var(--knit-border));
 }
 
 /* The phone pane is narrower than a row label. The 1× gutter cap that keeps

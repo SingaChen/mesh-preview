@@ -27,7 +27,22 @@ function shot(id, name) {
   return join(outDir, `${id}-${name}.png`);
 }
 
+async function revealKnitRow(page, rowIndex) {
+  await page.evaluate((rowIndex) => {
+    const scroller = document.querySelector("#knit-scroll");
+    if (scroller?.querySelector(`button.knit-cell[data-row-index="${rowIndex}"]`)) return;
+    const count = Number(scroller?.dataset.rowCount || 0);
+    const rowH = Number(scroller?.dataset.rowH || 0);
+    const headH = Number(scroller?.dataset.headH || 0);
+    if (!count || !rowH) throw new Error(`knit scroller has no row metrics for ${rowIndex}`);
+    const display = count - 1 - Number(rowIndex);
+    scroller.scrollTop = Math.max(0, display * rowH);
+  }, rowIndex);
+  await page.waitForSelector(`#knit-scroll button.knit-cell[data-row-index="${rowIndex}"]`);
+}
+
 async function scrollKnit(page, rowIndex, align) {
+  await revealKnitRow(page, rowIndex);
   await page.evaluate(
     ({ rowIndex, align }) => {
       const scroller = document.querySelector("#knit-scroll");
@@ -99,7 +114,7 @@ try {
       return button && !button.disabled;
     });
     await page.click("#map-mode-knit");
-    await page.waitForSelector("#knit-scroll button.knit-cell[data-row-index='34']");
+    await revealKnitRow(page, 34);
     await page.waitForTimeout(250);
 
     await scrollKnit(page, 35, "span");
