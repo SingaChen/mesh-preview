@@ -2564,7 +2564,7 @@ function paintKnitRow(tr, item) {
     const needleIndex = cell.needleIndex;
     const ink = knitCodeInk(code, knit.colors);
     const detail = describeKnitCell(knit, item.rowIndex, needleIndex);
-    const travel = knitCellTravel(row.winding, code);
+    const travel = knitCellTravel(row.winding, code, row);
     const button = document.createElement("button");
     button.type = "button";
     button.className = "knit-cell";
@@ -2676,7 +2676,9 @@ function activateKnitCell(rowIndex, needleIndex, code, button) {
 function onKnitCellOver(ev) {
   const button = ev.target instanceof Element ? ev.target.closest(".knit-cell") : null;
   if (!button || !knitScroll?.contains(button)) return;
-  const travel = knitCellTravel(button.dataset.winding, Number(button.dataset.code));
+  const rowIndex = Number(button.dataset.rowIndex);
+  const row = knitMounted?.rows?.[rowIndex];
+  const travel = knitCellTravel(row ? row.winding : button.dataset.winding, Number(button.dataset.code), row);
   if (travel) showKnitTravel(button, travel);
   else hideKnitTravel();
 }
@@ -3245,13 +3247,14 @@ function updateLiveHover(ev) {
     if (knitTravelAnchor && typeof knitTravelAnchor.getBoundingClientRect !== "function") hideKnitTravel();
     return;
   }
-  const row = knitModel.rows[hit.displayIndex];
-  const cell = row?.cells?.[hit.dataIndex];
-  if (!row || cell?.role !== "pattern") {
+  const item = knitModel.rows[hit.displayIndex];
+  const cell = item?.cells?.[hit.dataIndex];
+  if (!item || cell?.role !== "pattern") {
     if (knitTravelAnchor && typeof knitTravelAnchor.getBoundingClientRect !== "function") hideKnitTravel();
     return;
   }
-  const travel = knitCellTravel(row.winding, cell.code);
+  const row = knitMounted?.rows?.[item.rowIndex];
+  const travel = knitCellTravel(row ? row.winding : item.winding, cell.code, row);
   if (!travel) {
     if (knitTravelAnchor && typeof knitTravelAnchor.getBoundingClientRect !== "function") hideKnitTravel();
     return;

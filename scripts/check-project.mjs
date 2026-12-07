@@ -81,6 +81,7 @@ import {
   describeKnitCell,
   displayKnitModel,
   knitCellTravel,
+  knitCodeBed,
   knitAlignedRowIndex,
   knitCodeCaption,
   knitCodeDisplayRows,
@@ -4534,6 +4535,7 @@ assert(
       knitCellTravel(unguessed.rows[1].winding, 2) == null,
     "empty cells and missing windings have no direction and are not called operation rows",
   );
+  assertMarkerTravelFollowsRow();
   assert(
     fromManifest.outputs[0].knitCodeFile?.name === "faces_ring0_knitcode.json",
     "Bunny publishes faces_ring0_knitcode.json",
@@ -5201,7 +5203,9 @@ assert(
     mainSrc.includes("knitCodeCaption") &&
     mainSrc.includes("knitCodeLegend") &&
     mainSrc.includes("pinKnitCodeScroll") &&
-    mainSrc.includes("knitCellTravel(row.winding, code)") &&
+    mainSrc.includes("knitCellTravel(row.winding, code, row)") &&
+    mainSrc.includes("knitCellTravel(row ? row.winding : button.dataset.winding, Number(button.dataset.code), row)") &&
+    mainSrc.includes("knitCellTravel(row ? row.winding : item.winding, cell.code, row)") &&
     mainSrc.includes("bindKnitCodeStitches") &&
     mainSrc.includes("highlightKnitCodeForPick") &&
     mainSrc.includes('knitDir.id = "knit-dir"') &&
@@ -5612,6 +5616,114 @@ assert(
   );
   assert(mainSrc.includes("isDenseStandradCylinderBedChart"), "the excel map loader recognizes the Dense Standrad Cylinder bed chart");
   assert(!/root\.rotation|camera\.up/.test(denseFn), "Dense Standrad Cylinder does not rotate the viewer");
+}
+
+function walkKnitCodeFiles(dir, acc = []) {
+  let names;
+  try {
+    names = readdirSync(dir);
+  } catch {
+    return acc;
+  }
+  for (const name of names) {
+    const path = join(dir, name);
+    if (name.endsWith("knitcode.json")) acc.push(path);
+    else if (!name.includes(".")) walkKnitCodeFiles(path, acc);
+  }
+  return acc;
+}
+
+/** Why a cell's hover disagrees with the row, or "" when it matches. */
+function markerTravelMismatch(knit) {
+  for (const row of knit?.rows || []) {
+    const kind = knitRowTravelKind(row);
+    const expect = kind === "left" ? "向左" : kind === "right" ? "向右" : null;
+    const wind = knitRowWinding(row.winding);
+    for (const code of row.cells || []) {
+      const travel = knitCellTravel(row.winding, code, row);
+      if (code === 0) {
+        if (travel != null) return `empty cell on ${row.label || row.index} shows ${travel.text}`;
+        continue;
+      }
+      if (!wind) {
+        if (travel != null) return `row ${row.label || row.index} has no winding but code ${code} shows ${travel.text}`;
+        continue;
+      }
+      if (wind === "none") {
+        if (travel?.text !== "操作行，无方向" || travel.kind !== "none" || travel.arrow != null) {
+          return `operation code ${code} on ${row.label || row.index} shows ${travel?.text}`;
+        }
+        continue;
+      }
+      if (!expect) continue;
+      if (knitCodeBed(code)) {
+        const own = knitCellTravel(row.winding, code);
+        if (travel?.text !== own?.text || travel?.arrow !== own?.arrow) {
+          return `stitch ${code} on ${row.label || row.index} changed from ${own?.text} to ${travel?.text}`;
+        }
+        continue;
+      }
+      const arrow = expect === "向左" ? "←" : "→";
+      if (travel?.text !== expect || travel.arrow !== arrow || travel.kind !== kind) {
+        return `marker ${code} on ${row.label || row.index} shows ${travel?.text}, live stitches are ${expect}`;
+      }
+    }
+  }
+  return "";
+}
+
+function assertMarkerTravelFollowsRow() {
+  const back = { winding: "ccw", cells: [0, 13, 2, 12, 116] };
+  const backCw = { winding: "cw", cells: [13, 12, 116] };
+  const front = { winding: "ccw", cells: [13, 1, 11, 117] };
+  const frontCw = { winding: "cw", cells: [13, 1] };
+  const mixed = { winding: "ccw", cells: [1, 2, 13] };
+  const op = { winding: "none", cells: [13, 16, 20, 6] };
+  assert(
+    knitRowTravelKind(back) === "left" &&
+      knitRowTravelKind(backCw) === "right" &&
+      knitCellTravel("ccw", 13, back)?.text === "向左" &&
+      knitCellTravel("ccw", 13, back)?.arrow === "←" &&
+      knitCellTravel("ccw", 116, back)?.text === "向左" &&
+      knitCellTravel("ccw", 2, back)?.text === "向左" &&
+      knitCellTravel("ccw", 12, back)?.text === "向左" &&
+      knitCellTravel("ccw", 1, back)?.text === "向右" &&
+      knitCellTravel("ccw", 11, back)?.text === "向右" &&
+      knitCellTravel("cw", 13, backCw)?.text === "向右" &&
+      knitCellTravel("cw", 13, backCw)?.arrow === "→" &&
+      knitCellTravel("cw", 116, backCw)?.text === "向右" &&
+      knitCellTravel("cw", 1, backCw)?.text === "向左" &&
+      knitCellTravel("ccw", 13, front)?.text === "向右" &&
+      knitCellTravel("cw", 13, frontCw)?.text === "向左" &&
+      knitCellTravel("ccw", 117, front)?.text === "向右" &&
+      knitCellTravel("ccw", 13, mixed)?.text === "向右" &&
+      knitCellTravel("cw", 13)?.text === "向左" &&
+      knitCellTravel("ccw", 13)?.text === "向右" &&
+      knitCellTravel("none", 13, op)?.text === "操作行，无方向" &&
+      knitCellTravel("none", 16, op)?.text === "操作行，无方向" &&
+      knitCellTravel("none", 2, op)?.text === "操作行，无方向" &&
+      knitCellTravel("none", 13, op)?.arrow == null &&
+      knitCellTravel("ccw", 0, back) == null,
+    "a no-bed marker on a knit row follows that row's live stitches",
+  );
+  const files = walkKnitCodeFiles(sampleDir);
+  assert(files.some((path) => path.endsWith("dense-thin/dense_thin_cylinder_knitcode.json")), "official knitcode tables include Dense Thin");
+  for (const path of files) {
+    const knit = parseKnitCode(JSON.parse(readFileSync(path, "utf8")));
+    const mismatch = markerTravelMismatch(knit);
+    assert(!mismatch, `${path.slice(sampleDir.length)} ${mismatch}`);
+  }
+  const dense = parseKnitCode(JSON.parse(readFileSync(join(sampleDir, "dense-thin/dense_thin_cylinder_knitcode.json"), "utf8")));
+  const backRow = dense.rows.find((row) => row.bind !== false && knitRowBed(row) === "B" && row.cells.includes(13) && row.cells.includes(2));
+  const frontRow = dense.rows.find((row) => row.bind !== false && knitRowBed(row) === "F" && row.cells.includes(13) && row.cells.includes(1));
+  const liveBack = backRow.cells.find((code) => code === 2 || code === 12);
+  const liveFront = frontRow.cells.find((code) => code === 1 || code === 11);
+  assert(
+    knitCellTravel(backRow.winding, 13, backRow)?.text === knitCellTravel(backRow.winding, liveBack, backRow)?.text &&
+      knitCellTravel(frontRow.winding, 13, frontRow)?.text === knitCellTravel(frontRow.winding, liveFront, frontRow)?.text &&
+      knitCellTravel(backRow.winding, 13)?.text !== knitCellTravel(backRow.winding, liveBack)?.text,
+    "Dense Thin code 13 matches the neighboring live stitch only when the row is passed",
+  );
 }
 
 function assertTightBodyFrames(knit, label) {
