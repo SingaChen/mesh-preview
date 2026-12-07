@@ -937,16 +937,26 @@ export function describeKnitCell(knit, rowIndex, needleIndex) {
  * are not stitches and are not operation rows, so they get no direction label.
  * Bottom-up display does not rewrite this: pass the chronological row's winding.
  *
+ * A code with no bed (13, and any other non-stitch marker) is not a front stitch.
+ * Pass the chronological row: when that row has one bed, the marker shows the same
+ * 向左 / 向右 as its live stitches (`knitRowTravelKind`). A back-bed knit row is
+ * therefore not read as the front bed. With no row, or a row whose bed cannot be
+ * read, the marker still follows the front-bed reading of this winding. A real
+ * stitch keeps its own bed even when a row is passed. Operation rows stay
+ * 操作行，无方向.
+ *
+ * @param {object|null} [row] chronological knit row; only its bed is read
  * @returns {{kind:"left"|"right"|"none", text:string, arrow?:string}|null}
  */
-export function knitCellTravel(winding, code) {
+export function knitCellTravel(winding, code, row = null) {
   const n = Number(code);
   if (!isKnitCode(n) || n === 0) return null;
   const wind = knitRowWinding(winding);
   if (wind == null) return null;
   if (wind === "none") return { kind: "none", text: "操作行，无方向" };
-  const bed = knitCodeBed(n);
-  // Codes without a bed follow the front-bed reading of this winding.
+  // A stitch uses its own bed. A marker uses the row's live bed when it has one,
+  // matching knitRowTravelKind. Otherwise it keeps the front-bed reading.
+  const bed = knitCodeBed(n) || knitRowBed(row);
   const toRight = bed ? (wind === "ccw" ? bed === "F" : bed === "B") : wind === "ccw";
   return toRight
     ? { kind: "right", text: "向右", arrow: "→" }
