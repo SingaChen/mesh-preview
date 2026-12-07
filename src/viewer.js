@@ -131,11 +131,17 @@ export class MeshViewer {
     this._cssH = height;
   }
 
+  /** Skip the WebGL frame while the knitting-code gesture is painting. */
+  holdFrame(hold) {
+    this._holdFrame = Boolean(hold);
+  }
+
   loop = () => {
     this._raf = requestAnimationFrame(this.loop);
     if (this.canvas.clientWidth !== this._cssW || this.canvas.clientHeight !== this._cssH) {
       this.resize();
     }
+    if (this._holdFrame) return;
     this.controls.update();
     this.renderer.render(this.scene, this.camera);
   };
