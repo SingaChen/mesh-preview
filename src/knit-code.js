@@ -210,6 +210,139 @@ export function knitCodeInitialScrollTop(scrollHeight, clientHeight) {
   return Math.max(0, height - view);
 }
 
+function indexesWhere(rows, pred) {
+  const found = [];
+  for (let index = 0; index < rows.length; index += 1) {
+    if (pred(rows[index], index)) found.push(index);
+  }
+  return found;
+}
+
+/** Course number written in the row label, or null when this row is not a course. */
+export function knitRowCourse(row) {
+  const match = String(row?.label || "").match(/course (\d+)/);
+  return match ? Number(match[1]) : null;
+}
+
+/** Sheet row shared by the knitcode lines of one bed operation. */
+export function knitRowBedKey(row) {
+  if (Number.isInteger(row?.bedRow)) return row.bedRow;
+  const match = String(row?.label || "").match(/床图 row (\d+)/);
+  return match ? Number(match[1]) : null;
+}
+
+/** Coarse row class used to line up tables whose transfer blocks differ in length. */
+export function knitRowKind(row) {
+  const label = String(row?.label || "");
+  const role = row?.role;
+  if (role === "feeder" || label.startsWith("纱嘴")) return "feeder";
+  if (role === "flip" || label.startsWith("翻针")) return "flip";
+  if (
+    role === "transfer-front" ||
+    role === "transfer-back" ||
+    role === "transfer" ||
+    label.startsWith("移针")
+  ) {
+    return "transfer";
+  }
+  if (role === "ending" || label.startsWith("收尾")) return "ending";
+  if (label.startsWith("开头")) return "opening";
+  return "knit";
+}
+
+/**
+ * Row inside one course or bed-row block that corresponds to `index`.
+ * Same length keeps the same offset. A shorter block keeps that offset when
+ * the row there is the same kind, otherwise the same kind's own offset, and
+ * otherwise the first row of the block.
+ */
+function alignInGroup(rows, index, targetRows, pred) {
+  const sourceGroup = indexesWhere(rows, pred);
+  const targetGroup = indexesWhere(targetRows, pred);
+  const rel = sourceGroup.indexOf(index);
+  if (rel < 0 || !targetGroup.length) return null;
+  if (sourceGroup.length === targetGroup.length) return targetGroup[rel];
+  const kind = knitRowKind(rows[index]);
+  if (rel < targetGroup.length && kind === knitRowKind(targetRows[targetGroup[rel]])) return targetGroup[rel];
+  const sourceKind = sourceGroup.filter((at) => knitRowKind(rows[at]) === kind);
+  const targetKind = targetGroup.filter((at) => knitRowKind(targetRows[at]) === kind);
+  const kindRel = sourceKind.indexOf(index);
+  if (kindRel >= 0 && kindRel < targetKind.length) return targetKind[kindRel];
+  if (targetKind.length && kindRel >= targetKind.length) return targetKind[0];
+  return targetGroup[0];
+}
+
+/**
+ * Chronological row in `targetRows` that shows the same place as
+ * `sourceRows[sourceIndex]`. Knit, opening, and ending lines match by label.
+ * Transfer blocks match by bed row, then by course. A course with fewer
+ * knitcode rows keeps the same row inside that course when it is still the
+ * same kind of line, and otherwise the start of the course. The result is
+ * never "the end of the table" unless the source row itself is that end.
+ */
+export function knitAlignedRowIndex(sourceRows, sourceIndex, targetRows) {
+  const rows = Array.isArray(sourceRows) ? sourceRows : [];
+  const target = Array.isArray(targetRows) ? targetRows : [];
+  if (!rows.length || !target.length) return 0;
+  const index = Math.max(0, Math.min(rows.length - 1, sourceIndex | 0));
+  const label = String(rows[index]?.label || "");
+  if (label) {
+    const sourceHits = indexesWhere(rows, (row) => row?.label === label);
+    const targetHits = indexesWhere(target, (row) => row?.label === label);
+    if (targetHits.length) {
+      const rel = sourceHits.indexOf(index);
+      if (sourceHits.length === targetHits.length && rel >= 0) return targetHits[rel];
+      let best = targetHits[0];
+      let bestDist = Math.abs(best - index);
+      for (const hit of targetHits) {
+        const dist = Math.abs(hit - index);
+        if (dist < bestDist) {
+          best = hit;
+          bestDist = dist;
+        }
+      }
+      return best;
+    }
+  }
+  const course = knitRowCourse(rows[index]);
+  const bed = knitRowBedKey(rows[index]);
+  if (bed != null) {
+    const hit = alignInGroup(rows, index, target, (row) => {
+      if (knitRowBedKey(row) !== bed) return false;
+      if (course == null) return true;
+      const other = knitRowCourse(row);
+      return other == null || other === course;
+    });
+    if (hit != null) return hit;
+  }
+  if (course != null) {
+    const hit = alignInGroup(rows, index, target, (row) => knitRowCourse(row) === course);
+    if (hit != null) return hit;
+    let nearest = -1;
+    let nearestCourse = null;
+    let nearestDist = Infinity;
+    for (let at = 0; at < target.length; at += 1) {
+      const other = knitRowCourse(target[at]);
+      if (other == null) continue;
+      const dist = Math.abs(other - course);
+      if (dist < nearestDist || (dist === nearestDist && other < nearestCourse)) {
+        nearest = at;
+        nearestCourse = other;
+        nearestDist = dist;
+      }
+    }
+    if (nearest >= 0) {
+      const group = indexesWhere(target, (row) => knitRowCourse(row) === nearestCourse);
+      return group[0] ?? nearest;
+    }
+  }
+  const kind = knitRowKind(rows[index]);
+  if (kind === "ending") return Math.max(0, target.length - 1 - (rows.length - 1 - index));
+  if (kind === "opening") return Math.min(index, target.length - 1);
+  const frac = rows.length <= 1 ? 0 : index / (rows.length - 1);
+  return Math.max(0, Math.min(target.length - 1, Math.round(frac * (target.length - 1))));
+}
+
 /** Knitting-code table scale. 1 is the authored cell size. 0.05 is the overview floor. */
 export const KNIT_ZOOM_MIN = 0.05;
 export const KNIT_ZOOM_MAX = 3;

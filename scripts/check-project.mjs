@@ -81,8 +81,11 @@ import {
   describeKnitCell,
   displayKnitModel,
   knitCellTravel,
+  knitAlignedRowIndex,
   knitCodeCaption,
   knitCodeDisplayRows,
+  knitRowCourse,
+  knitRowKind,
   KNIT_ZOOM_MAX,
   KNIT_ZOOM_MIN,
   clampKnitZoom,
@@ -103,7 +106,7 @@ import {
   knitTableColumns,
   parseKnitCode,
 } from "../src/knit-code.js";
-import { knitDomFits, knitLayoutMetrics, knitPinnedScroll, knitWindowRange } from "../src/knit-live.js";
+import { knitAnchoredScroll, knitDomFits, knitLayoutMetrics, knitPinnedScroll, knitViewportAnchor, knitWindowRange } from "../src/knit-live.js";
 import { excelBedsWidth, hitTestContent, MAP_BEDS_W, MAP_CELL, MAP_CLICK_SLOP, MAP_HEAD_H, MAP_LABEL_W, panToKeepRectVisible, rowDirLabel, rowPurposeLabel, rowSideLabel } from "../src/map-view.js";
 import { parseXlsWorkbook, rgbForIcv } from "../src/xls.js";
 import {
@@ -3112,6 +3115,116 @@ function assertDenseThinOptimized() {
 }
 
 assertDenseThinOptimized();
+
+function assertKnitSwitchKeepsPlace() {
+  const official = parseKnitCode(
+    JSON.parse(readFileSync(join(root, "experiments/official-dense-thin-readable-row-schedule/exp-knitcode.json"), "utf8")),
+  );
+  const stages = {
+    v1: parseKnitCode(JSON.parse(readFileSync(join(root, "experiments/dense-thin-v1/exp-knitcode.json"), "utf8"))),
+    v2: parseKnitCode(JSON.parse(readFileSync(join(root, "experiments/dense-thin-v2/exp-knitcode.json"), "utf8"))),
+    v3: parseKnitCode(JSON.parse(readFileSync(join(root, "experiments/dense-thin-v3/exp-knitcode.json"), "utf8"))),
+  };
+  const knitAt = official.rows.findIndex((row) => row.label.includes("course 85"));
+  for (const [name, knit] of Object.entries(stages)) {
+    const at = knitAlignedRowIndex(official.rows, knitAt, knit.rows);
+    assert(knit.rows[at].label === official.rows[knitAt].label, `${name} keeps the course 85 knit row`);
+    const back = knitAlignedRowIndex(knit.rows, at, official.rows);
+    assert(back === knitAt, `${name} course 85 knit round-trips`);
+  }
+  const flip = official.rows.findIndex((row) => row.bedRow === 46 && row.role === "flip");
+  for (const [name, knit] of Object.entries(stages)) {
+    const at = knitAlignedRowIndex(official.rows, flip, knit.rows);
+    assert(
+      knitRowCourse(knit.rows[at]) === 40 && knitRowKind(knit.rows[at]) === "flip",
+      `${name} keeps the course 40 flip`,
+    );
+    assert(knitAlignedRowIndex(knit.rows, at, official.rows) === flip, `${name} course 40 flip round-trips`);
+  }
+  const course57 = official.rows
+    .map((row, index) => ({ row, index }))
+    .filter((item) => knitRowCourse(item.row) === 57);
+  const late = course57[course57.length - 1];
+  const v2Course = stages.v2.rows
+    .map((row, index) => ({ row, index }))
+    .filter((item) => knitRowCourse(item.row) === 57);
+  const v2Transfers = v2Course.filter((item) => knitRowKind(item.row) === "transfer");
+  const lateV2 = knitAlignedRowIndex(official.rows, late.index, stages.v2.rows);
+  assert(
+    lateV2 === v2Transfers[0].index && lateV2 < stages.v2.rows.length - 40,
+    "a transfer past the short course pins the first transfer of that course, not the bottom",
+  );
+  const feeder = official.rows.findIndex((row) => knitRowCourse(row) === 40 && row.role === "feeder");
+  const feederV2 = knitAlignedRowIndex(official.rows, feeder, stages.v2.rows);
+  const v2Course40 = stages.v2.rows.findIndex((row) => knitRowCourse(row) === 40);
+  assert(feederV2 === v2Course40, "a feeder with no 2.0 counterpart pins the start of that course");
+  assert(
+    knitAlignedRowIndex(official.rows, 10, stages.v2.rows) === 10 &&
+      stages.v2.rows[10].label === official.rows[10].label,
+    "opening rows stay on the same line",
+  );
+  const fromEnd = 5;
+  const ending = official.rows.length - 1 - fromEnd;
+  const endingAt = knitAlignedRowIndex(official.rows, ending, stages.v2.rows);
+  assert(
+    endingAt === stages.v2.rows.length - 1 - fromEnd && stages.v2.rows[endingAt].label === official.rows[ending].label,
+    "ending rows stay the same distance from the end",
+  );
+  const layout = knitLayoutMetrics({ scale: 1.8, phone: false, guide: true, descText: 180, columns: 90 });
+  const displayIndex = 280;
+  const viewHeight = 640;
+  const fy = 0.35;
+  const viewY = viewHeight / 2;
+  const scrollTop = layout.head + displayIndex * layout.row + fy * layout.row - viewY;
+  const col = layout.cols.find((item) => item.dataIndex === 12);
+  const scrollLeft = col.x + 0.4 * col.w - layout.gutter;
+  const anchor = knitViewportAnchor({
+    scrollTop,
+    scrollLeft,
+    viewHeight,
+    padTop: 0,
+    padBottom: 12,
+    layout,
+    rowCount: 712,
+  });
+  const placed = knitAnchoredScroll({ ...anchor, layout, rowCount: 712 });
+  const wide = knitLayoutMetrics({ scale: 1.8, phone: false, guide: true, descText: 260, columns: 90 });
+  const placedWide = knitAnchoredScroll({ ...anchor, layout: wide, rowCount: 712 });
+  const wideCol = wide.cols.find((item) => item.dataIndex === anchor.dataIndex);
+  const maxTop = layout.head + 712 * layout.row + 12 - viewHeight;
+  assert(
+    anchor.displayIndex === displayIndex &&
+      Math.abs(anchor.fx - 0.4) < 1e-9 &&
+      anchor.dataIndex === 12 &&
+      Math.abs(placed.scrollTop - scrollTop) < 1e-6 &&
+      Math.abs(placed.scrollLeft - scrollLeft) < 1e-6 &&
+      placed.scrollTop < maxTop - layout.row * 40 &&
+      Math.abs(placedWide.scrollLeft + wide.gutter - (wideCol.x + anchor.fx * wideCol.w)) < 1e-6,
+    "a mid-table anchor keeps its row and needle and does not sit on the bottom",
+  );
+  const app = readFileSync(join(root, "src", "main.js"), "utf8");
+  const renderFn = app.slice(app.indexOf("function renderKnitCode"), app.indexOf("function scrollKnitCellIntoView"));
+  const switchFn = app.slice(app.indexOf("async function setKnitVariant"), app.indexOf("function paintMapChrome"));
+  assert(
+    renderFn.includes("preserveView") &&
+      renderFn.includes("restoreKnitView(anchor)") &&
+      renderFn.includes("pinKnitCodeScroll()") &&
+      renderFn.includes("knitScale = 1") &&
+      !renderFn.includes("knitCodeInitialScrollTop"),
+    "rebuilding the table keeps a held view and still pins the first open",
+  );
+  assert(
+    switchFn.includes("knitHoldView") &&
+      switchFn.includes("reveal: !holdView") &&
+      app.includes("knitAlignedRowIndex") &&
+      app.includes("lockKnitColumnWidths") &&
+      app.includes("finishKnitLive") &&
+      app.includes("pinToken !== knitPinGeneration"),
+    "switching knitcode holds the view and the zoom release still writes the scroll back",
+  );
+}
+
+assertKnitSwitchKeepsPlace();
 
 const PREVIOUS_OFFICIAL_DAT_SHA256 = {
   "faces-ring0.dat": "8ff98877f4e4ea86c55e2a6eef083a71de0a7e9492fc7769064564dbe8da7da5",

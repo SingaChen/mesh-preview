@@ -183,6 +183,104 @@ export function knitPinnedScroll({
   };
 }
 
+/**
+ * The row and needle a viewport is looking at.
+ * The row is the one under the center of the scrollport. When that point is
+ * not on a body row, it is the first fully visible body row. The needle is
+ * the column at the sticky gutter's right edge, so the same needles stay in
+ * view when the row-label column changes width.
+ */
+export function knitViewportAnchor({
+  scrollTop = 0,
+  scrollLeft = 0,
+  viewHeight = 0,
+  padTop = 0,
+  padBottom = 0,
+  layout,
+  rowCount = 0,
+} = {}) {
+  const count = Math.max(0, rowCount | 0);
+  const rowH = Number(layout?.row);
+  const head = Number(layout?.head) || 0;
+  if (!layout || !(rowH > 0) || count < 1) return null;
+  const top = Math.max(0, Number(scrollTop) || 0);
+  const height = Math.max(0, Number(viewHeight) || 0);
+  const padT = Number(padTop) || 0;
+  const centerViewY = Math.max(0, height / 2 - padT);
+  const contentY = top + centerViewY;
+  let displayIndex = Math.floor((contentY - head) / rowH);
+  let fy = 0;
+  let viewY = centerViewY;
+  const onRow = displayIndex >= 0 && displayIndex < count && contentY >= head;
+  if (onRow) {
+    fy = (contentY - (head + displayIndex * rowH)) / rowH;
+    if (!Number.isFinite(fy)) fy = 0;
+    fy = Math.min(1, Math.max(0, fy));
+  } else {
+    const limitTop = padT + head;
+    const limitBottom = Math.max(limitTop, height - (Number(padBottom) || 0));
+    let found = -1;
+    for (let index = 0; index < count; index += 1) {
+      const y = padT + head + index * rowH - top;
+      if (y >= limitTop - 0.5 && y + rowH <= limitBottom + 0.5) {
+        found = index;
+        break;
+      }
+    }
+    if (found < 0) found = Math.max(0, Math.min(count - 1, displayIndex));
+    displayIndex = found;
+    fy = 0;
+    viewY = head + displayIndex * rowH - top;
+  }
+  const gutter = Number(layout.gutter) || 0;
+  const contentX = (Number(scrollLeft) || 0) + gutter;
+  const dataCols = (layout.cols || []).filter((col) => col.dataIndex >= 0);
+  let dataIndex = dataCols.length ? dataCols[0].dataIndex : -1;
+  let fx = 0;
+  for (const col of dataCols) {
+    if (contentX >= col.x && contentX < col.x + col.w) {
+      dataIndex = col.dataIndex;
+      fx = col.w > 0 ? (contentX - col.x) / col.w : 0;
+      break;
+    }
+  }
+  if (dataCols.length && contentX >= dataCols[dataCols.length - 1].x + dataCols[dataCols.length - 1].w) {
+    const last = dataCols[dataCols.length - 1];
+    dataIndex = last.dataIndex;
+    fx = 1;
+  }
+  if (!Number.isFinite(fx)) fx = 0;
+  fx = Math.min(1, Math.max(0, fx));
+  return { displayIndex, fy, viewY, dataIndex, fx };
+}
+
+/** Scroll offsets that put a captured anchor back on the same viewport point. */
+export function knitAnchoredScroll({
+  viewY = 0,
+  fy = 0,
+  displayIndex = 0,
+  dataIndex = -1,
+  fx = 0,
+  layout,
+  rowCount = 0,
+} = {}) {
+  const count = Math.max(0, rowCount | 0);
+  const head = Number(layout?.head) || 0;
+  const rowH = Number(layout?.row) || 1;
+  const index = Math.max(0, Math.min(Math.max(0, count - 1), displayIndex | 0));
+  const fraction = Math.min(1, Math.max(0, Number(fy) || 0));
+  const scrollTop = head + index * rowH + fraction * rowH - (Number(viewY) || 0);
+  const cols = layout?.cols || [];
+  let col = cols.find((item) => item.dataIndex === dataIndex);
+  if (!col) {
+    const dataCols = cols.filter((item) => item.dataIndex >= 0);
+    col = dataCols.length ? dataCols[dataCols.length - 1] : null;
+  }
+  const gutter = Number(layout?.gutter) || 0;
+  const scrollLeft = col ? col.x + (Math.min(1, Math.max(0, Number(fx) || 0)) * col.w) - gutter : 0;
+  return { scrollLeft, scrollTop };
+}
+
 /** Clamp a scroll offset to the table, including the scrollport padding. */
 export function clampKnitScroll(scrollLeft, scrollTop, layout, rowCount, clientWidth, clientHeight, pad) {
   const width = layout.width + (pad?.left || 0) + (pad?.right || 0);

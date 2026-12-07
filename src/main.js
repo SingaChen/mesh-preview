@@ -122,6 +122,7 @@ import {
   clampKnitZoom,
   displayKnitModel,
   knitCodeCaption,
+  knitAlignedRowIndex,
   knitCodeDisplayRows,
   knitCodeInitialScrollTop,
   knitCodeInk,
@@ -138,6 +139,8 @@ import {
   clampKnitScroll,
   drawKnitLive,
   hitKnitPoint,
+  knitAnchoredScroll,
+  knitViewportAnchor,
   knitCellScreenRect,
   knitDomFits,
   knitLayoutMetrics,
@@ -382,6 +385,8 @@ const KNIT_VARIANT_COPY = {
   v3: { heading: "3.0 纱嘴", en: "Feeder", busy: "加载 3.0 纱嘴编织码…" },
 };
 let knitSwitchToken = 0;
+let knitHoldView = false;
+let knitRestoreToken = 0;
 let knitScale = 1;
 let knitGuideVisible = true;
 let knitPinGeneration = 0;
@@ -1059,6 +1064,7 @@ modelsRange.setOnChange(() => {
 
 async function showOutput(index, { fit = false } = {}) {
   if (!project) return;
+  cancelKnitViewRestore();
   outputIndex = Math.min(Math.max(0, index), project.outputs.length - 1);
   const output = project.outputs[outputIndex];
   scene = null;
@@ -2502,7 +2508,9 @@ function finishKnitLive() {
     const scaleNow = preview.scale;
     const left = clamped.scrollLeft;
     const top = clamped.scrollTop;
+    const pinToken = knitPinGeneration;
     requestAnimationFrame(() => {
+      if (pinToken !== knitPinGeneration) return;
       if (!knitScroll || knitPreview || knitPan || knitApplyingScroll || knitScale !== scaleNow) return;
       applyKnitScroll(left, top);
       if (knitLiveActive && !knitPreview) drawKnitLiveNow();
@@ -2692,7 +2700,124 @@ function onKnitCellClick(ev) {
   );
 }
 
-function renderKnitCode(knit) {
+function cancelKnitViewRestore() {
+  knitRestoreToken += 1;
+  knitPinGeneration += 1;
+}
+
+function captureKnitViewAnchor() {
+  if (!knitModel?.rows?.length || !knitMounted?.rows?.length || !knitScroll) return null;
+  const scale = knitPreview?.scale ?? knitScale;
+  const pad = knitPreview?.pad || knitPad();
+  const anchor = knitViewportAnchor({
+    scrollTop: knitPreview?.scrollTop ?? knitScroll.scrollTop,
+    scrollLeft: knitPreview?.scrollLeft ?? knitScroll.scrollLeft,
+    viewHeight: knitScroll.clientHeight,
+    padTop: pad.top,
+    padBottom: pad.bottom,
+    layout: layoutFor(scale),
+    rowCount: knitModel.rows.length,
+  });
+  if (!anchor) return null;
+  const item = knitModel.rows[anchor.displayIndex];
+  if (!item) return null;
+  const column = knitModel.columns?.[anchor.dataIndex];
+  return {
+    scale,
+    fy: anchor.fy,
+    viewY: anchor.viewY,
+    dataIndex: anchor.dataIndex,
+    fx: anchor.fx,
+    needle: Number.isInteger(column?.needle) ? column.needle : null,
+    rowIndex: item.rowIndex,
+    rows: knitMounted.rows,
+  };
+}
+
+function restoreKnitView(anchor) {
+  if (!anchor || !knitScroll || !knitModel?.rows?.length || !knitMounted?.rows?.length) return false;
+  const token = ++knitRestoreToken;
+  const targetIndex = knitAlignedRowIndex(anchor.rows, anchor.rowIndex, knitMounted.rows);
+  const found = knitModel.rows.findIndex((row) => row.rowIndex === targetIndex);
+  const displayIndex = found >= 0 ? found : Math.max(0, knitModel.rows.length - 1 - targetIndex);
+  let dataIndex = anchor.dataIndex;
+  if (Number.isInteger(anchor.needle)) {
+    const byNeedle = knitModel.columns.findIndex((col) => col.role === "pattern" && col.needle === anchor.needle);
+    if (byNeedle >= 0) dataIndex = byNeedle;
+  }
+  const apply = () => {
+    if (token !== knitRestoreToken || !knitScroll || !knitModel || knitPreview || knitPan?.moved) return;
+    calibrateKnitDesc();
+    const scale = clampKnitZoom(anchor.scale);
+    knitScale = scale;
+    knitScroll.style.setProperty("--knit-scale", String(scale));
+    if (Math.abs(scale - 1) < 0.001) calibrateKnitColumns();
+    const pad = knitPad();
+    const layout = layoutFor(scale);
+    const placed = knitAnchoredScroll({
+      viewY: anchor.viewY,
+      fy: anchor.fy,
+      displayIndex,
+      dataIndex,
+      fx: anchor.fx,
+      layout,
+      rowCount: knitModel.rows.length,
+    });
+    const clamped = clampKnitScroll(
+      placed.scrollLeft,
+      placed.scrollTop,
+      layout,
+      knitModel.rows.length,
+      knitScroll.clientWidth,
+      knitScroll.clientHeight,
+      pad,
+    );
+    const fits = knitDomFits(layout, knitScroll.clientHeight, pad.top, pad.bottom);
+    knitApplyingScroll += 1;
+    // Same handoff as a zoom release: lock the canvas column widths, then
+    // write the scroll after the virtual rows mount. Otherwise a wider body
+    // cell clamps scrollLeft, and a shorter table clamps scrollTop to the end.
+    lockKnitColumnWidths(layout);
+    const writeScroll = () => {
+      knitScroll.scrollLeft = clamped.scrollLeft;
+      knitScroll.scrollTop = clamped.scrollTop;
+    };
+    try {
+      if (!fits) {
+        parkKnitCanvas(layout);
+        knitLiveActive = true;
+        knitScroll.classList.add("is-live");
+        knitScroll.classList.remove("is-gesturing");
+        if (knitLiveCanvas) knitLiveCanvas.hidden = false;
+        void knitScroll.scrollHeight;
+        writeScroll();
+        viewer.holdFrame(false);
+        drawKnitLiveNow();
+      } else {
+        if (knitWin.start < 0) setKnitSpacers(0, knitModel.rows.length * layout.row);
+        knitLiveActive = false;
+        void knitScroll.scrollHeight;
+        writeScroll();
+        syncKnitWindow();
+        writeScroll();
+        knitScroll.classList.remove("is-live", "is-gesturing");
+        if (knitLiveCanvas) knitLiveCanvas.hidden = true;
+        viewer.holdFrame(false);
+      }
+    } finally {
+      knitApplyingScroll -= 1;
+    }
+    syncKnitScaleLabel();
+  };
+  apply();
+  requestAnimationFrame(() => apply());
+  document.fonts?.ready?.then(() => apply());
+  return true;
+}
+
+function renderKnitCode(knit, options) {
+  const anchor = options?.preserveView ? captureKnitViewAnchor() : null;
+  cancelKnitViewRestore();
   hideKnitTravel();
   exitKnitLive();
   if (!knitScroll || !knit) return;
@@ -2803,6 +2928,10 @@ function renderKnitCode(knit) {
   knitScroll.dataset.rowH = String(layout.row);
   knitScroll.dataset.headH = String(layout.head);
   knitRenderKey = knit;
+  if (anchor && restoreKnitView(anchor)) {
+    if (pickedStitch) highlightKnitCodeForPick(undefined, undefined, { reveal: false });
+    return;
+  }
   if (pickedStitch) highlightKnitCodeForPick();
   else pinKnitCodeScroll();
 }
@@ -2889,7 +3018,7 @@ function revealKnitKey(key, prefer) {
   });
 }
 
-function highlightKnitCodeForPick(prefer, preferKey) {
+function highlightKnitCodeForPick(prefer, preferKey, options) {
   const face = Number.isInteger(pickedStitch?.index) ? String(pickedStitch.index) : null;
   knitPressedKeys = new Set();
   const matches = [];
@@ -2903,6 +3032,7 @@ function highlightKnitCodeForPick(prefer, preferKey) {
     }
   }
   applyKnitPressed();
+  if (options?.reveal === false) return;
   if (mapMode !== "knit" || !matches.length) return;
   let key = preferKey || "";
   if (!key && prefer?.dataset?.needleIndex != null) {
@@ -3003,6 +3133,7 @@ function syncKnitScaleLabel() {
 
 function zoomKnitToward(next, clientX, clientY) {
   if (!knitScroll || !knitModel) return;
+  cancelKnitViewRestore();
   const scale = clampKnitZoom(next);
   const current = knitPreview?.scale ?? knitScale;
   if (Math.abs(scale - current) < 1e-4) return;
@@ -3057,6 +3188,7 @@ function knitWheelPixels(ev) {
 
 function nudgeKnitScroll(dx, dy) {
   if (!knitModel) return;
+  cancelKnitViewRestore();
   ensureKnitLive();
   if (!knitPreview) return;
   const layout = layoutFor(knitPreview.scale);
@@ -3151,6 +3283,7 @@ function onKnitPointerMove(ev) {
   if (!knitPan.moved && Math.hypot(dx, dy) < 5) return;
   if (!knitPan.moved) {
     knitPan.moved = true;
+    cancelKnitViewRestore();
     knitScroll.classList.add("is-panning");
     try {
       knitScroll.setPointerCapture(ev.pointerId);
@@ -3286,19 +3419,23 @@ async function setKnitVariant(next) {
     }
     if (token !== knitSwitchToken || scene !== host || !knit?.rows?.length || !canOfferDenseThinVariants()) return;
     if (statusEl.textContent === KNIT_VARIANT_COPY[want].busy) setStatus(previousStatus, previousError);
+    const holdView = mapMode === "knit" && Boolean(knitModel?.rows?.length);
     knitVariant = want;
     knitRenderKey = null;
     mapMode = "knit";
+    knitHoldView = holdView;
     paintMapChrome();
-    requestAnimationFrame(() => highlightKnitCodeForPick());
+    requestAnimationFrame(() => highlightKnitCodeForPick(undefined, undefined, { reveal: !holdView }));
     return;
   }
   if (knitVariant === "official" && mapMode === "knit") return;
+  const holdView = mapMode === "knit" && Boolean(knitModel?.rows?.length);
   knitVariant = "official";
   knitRenderKey = null;
   mapMode = host?.knitCode?.rows?.length ? "knit" : "readable";
+  knitHoldView = holdView && mapMode === "knit";
   paintMapChrome();
-  if (mapMode === "knit") requestAnimationFrame(() => highlightKnitCodeForPick());
+  if (mapMode === "knit") requestAnimationFrame(() => highlightKnitCodeForPick(undefined, undefined, { reveal: !holdView }));
 }
 
 function paintMapChrome() {
@@ -3364,7 +3501,9 @@ function paintMapChrome() {
   syncKnitDatButton();
   applyKnitGuide();
   if (showingKnit) {
-    if (knitRenderKey !== knit) renderKnitCode(knit);
+    const preserveView = knitHoldView;
+    knitHoldView = false;
+    if (knitRenderKey !== knit) renderKnitCode(knit, { preserveView });
     const first = knit.needles[0];
     const last = knit.needles[knit.needles.length - 1];
     const pct = Math.round(knitScale * 100);
@@ -3373,6 +3512,8 @@ function paintMapChrome() {
         ? `${knit.rows.length} 行 · 针 ${first}…${last}`
         : `${knit.rows.length} 行 · 针 ${first}…${last} · ${pct}%`;
     }
+  } else {
+    knitHoldView = false;
   }
 }
 
@@ -3380,6 +3521,7 @@ function setMapMode(mode) {
   knitSwitchToken += 1;
   const next = mode === "knit" && scene?.knitCode?.rows?.length ? "knit" : "readable";
   if (next === mapMode) return;
+  cancelKnitViewRestore();
   mapMode = next;
   paintMapChrome();
   if (next === "readable") {
