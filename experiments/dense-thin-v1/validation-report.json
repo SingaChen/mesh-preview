@@ -1,0 +1,811 @@
+{
+  "official_n_rows": 712,
+  "v1_n_rows": 617,
+  "v2_n_rows": 568,
+  "v3_n_rows": 618,
+  "legacy_optimized_n_rows": 629,
+  "rows_removed_vs_official": {
+    "v1": 95,
+    "v2": 144,
+    "v3": 94
+  },
+  "legacy_url": "旧链接 ?sheet=dense-thin-optimized 回到官方 Dense Thin（?sheet=dense-thin-cylinder），并直接显示 3.0。3.0 是加上纱嘴之后的完整优化表，对应以前那颗「优化编织码」要看的结果。默认不开表时仍是生长图；点「编织码」仍是官方 712 行。",
+  "feeder_rule": "纱嘴停在上一织行沿行进方向的下一针。只看正在移走的源针。离开残留纱先移没被挡住的源针，再 16，再移其余，再 16 回到停针。往残留纱不先拆成反向。后床右移若一步 16 落在源针上或源针跨度里，先 16 向左，移右侧，16 回到已清空的一侧，再移剩下的左侧；后床左移镜像。16 只写当前这一针。翻针不按残纱拆行。L13 指示恒为 81。",
+  "longer_logical_plan_won": [],
+  "improved_vs_legacy_629": [
+    {
+      "opCourse": 39,
+      "legacyRows": 4,
+      "v3Rows": 3,
+      "legacyKeptOfficial": true
+    },
+    {
+      "opCourse": 42,
+      "legacyRows": 14,
+      "v3Rows": 9,
+      "legacyKeptOfficial": false
+    },
+    {
+      "opCourse": 46,
+      "legacyRows": 11,
+      "v3Rows": 9,
+      "legacyKeptOfficial": false
+    },
+    {
+      "opCourse": 50,
+      "legacyRows": 7,
+      "v3Rows": 6,
+      "legacyKeptOfficial": false
+    },
+    {
+      "opCourse": 54,
+      "legacyRows": 4,
+      "v3Rows": 3,
+      "legacyKeptOfficial": false
+    },
+    {
+      "opCourse": 84,
+      "legacyRows": 10,
+      "v3Rows": 9,
+      "legacyKeptOfficial": true
+    }
+  ],
+  "focus_courses": [
+    {
+      "opCourse": 40,
+      "knitCourse": 40,
+      "sheetRows": [
+        45,
+        47
+      ],
+      "officialIndex": [
+        89,
+        97
+      ],
+      "officialRows": 9,
+      "v1Rows": 3,
+      "v2Rows": 3,
+      "v3Rows": 9,
+      "v2ExpandedRows": 9,
+      "v3LogicalRows": 3,
+      "maxLoopDistance": 1,
+      "v3Origin": "shortest",
+      "v3ReplacedShorterPlan": false,
+      "reason": "2.0 展开后已经是最短纱嘴表",
+      "merges": 1,
+      "hopNodes": 4,
+      "costNodes": 4,
+      "searchCapped": false,
+      "legacyOptimizedRows": 9,
+      "legacyKeptOfficial": true,
+      "improvedVsLegacy": false
+    },
+    {
+      "opCourse": 72,
+      "knitCourse": 71,
+      "sheetRows": [
+        174,
+        176
+      ],
+      "officialIndex": [
+        310,
+        317
+      ],
+      "officialRows": 8,
+      "v1Rows": 3,
+      "v2Rows": 3,
+      "v3Rows": 8,
+      "v2ExpandedRows": 8,
+      "v3LogicalRows": 3,
+      "maxLoopDistance": 1,
+      "v3Origin": "shortest",
+      "v3ReplacedShorterPlan": false,
+      "reason": "2.0 展开后已经是最短纱嘴表",
+      "merges": 0,
+      "hopNodes": 4,
+      "costNodes": 4,
+      "searchCapped": false,
+      "legacyOptimizedRows": 8,
+      "legacyKeptOfficial": true,
+      "improvedVsLegacy": false
+    },
+    {
+      "opCourse": 84,
+      "knitCourse": 83,
+      "sheetRows": [
+        194,
+        197
+      ],
+      "officialIndex": [
+        345,
+        354
+      ],
+      "officialRows": 10,
+      "v1Rows": 4,
+      "v2Rows": 3,
+      "v3Rows": 9,
+      "v2ExpandedRows": 9,
+      "v3LogicalRows": 3,
+      "maxLoopDistance": 2,
+      "v3Origin": "shortest",
+      "v3ReplacedShorterPlan": false,
+      "reason": "2.0 展开后已经是最短纱嘴表",
+      "merges": 0,
+      "hopNodes": 4,
+      "costNodes": 4,
+      "searchCapped": false,
+      "legacyOptimizedRows": 10,
+      "legacyKeptOfficial": true,
+      "improvedVsLegacy": true
+    }
+  ],
+  "gaps": [
+    {
+      "opCourse": 39,
+      "knitCourse": 39,
+      "sheetRows": [
+        40,
+        43
+      ],
+      "officialIndex": [
+        84,
+        87
+      ],
+      "officialRows": 4,
+      "v1Rows": 4,
+      "v2Rows": 3,
+      "v3Rows": 3,
+      "v2ExpandedRows": 3,
+      "v3LogicalRows": 3,
+      "maxLoopDistance": 2,
+      "v3Origin": "shortest",
+      "v3ReplacedShorterPlan": false,
+      "reason": "2.0 展开后已经是最短纱嘴表",
+      "merges": 1,
+      "hopNodes": 5,
+      "costNodes": 4,
+      "searchCapped": false,
+      "legacyOptimizedRows": 4,
+      "legacyKeptOfficial": true,
+      "improvedVsLegacy": true
+    },
+    {
+      "opCourse": 40,
+      "knitCourse": 40,
+      "sheetRows": [
+        45,
+        47
+      ],
+      "officialIndex": [
+        89,
+        97
+      ],
+      "officialRows": 9,
+      "v1Rows": 3,
+      "v2Rows": 3,
+      "v3Rows": 9,
+      "v2ExpandedRows": 9,
+      "v3LogicalRows": 3,
+      "maxLoopDistance": 1,
+      "v3Origin": "shortest",
+      "v3ReplacedShorterPlan": false,
+      "reason": "2.0 展开后已经是最短纱嘴表",
+      "merges": 1,
+      "hopNodes": 4,
+      "costNodes": 4,
+      "searchCapped": false,
+      "legacyOptimizedRows": 9,
+      "legacyKeptOfficial": true,
+      "improvedVsLegacy": false
+    },
+    {
+      "opCourse": 42,
+      "knitCourse": 42,
+      "sheetRows": [
+        50,
+        54
+      ],
+      "officialIndex": [
+        100,
+        116
+      ],
+      "officialRows": 17,
+      "v1Rows": 5,
+      "v2Rows": 3,
+      "v3Rows": 9,
+      "v2ExpandedRows": 9,
+      "v3LogicalRows": 3,
+      "maxLoopDistance": 2,
+      "v3Origin": "shortest",
+      "v3ReplacedShorterPlan": false,
+      "reason": "2.0 展开后已经是最短纱嘴表",
+      "merges": 2,
+      "hopNodes": 5,
+      "costNodes": 4,
+      "searchCapped": false,
+      "legacyOptimizedRows": 14,
+      "legacyKeptOfficial": false,
+      "improvedVsLegacy": true
+    },
+    {
+      "opCourse": 44,
+      "knitCourse": 44,
+      "sheetRows": [
+        57,
+        58
+      ],
+      "officialIndex": [
+        119,
+        126
+      ],
+      "officialRows": 8,
+      "v1Rows": 2,
+      "v2Rows": 2,
+      "v3Rows": 8,
+      "v2ExpandedRows": 8,
+      "v3LogicalRows": 2,
+      "maxLoopDistance": 1,
+      "v3Origin": "shortest",
+      "v3ReplacedShorterPlan": false,
+      "reason": "2.0 展开后已经是最短纱嘴表",
+      "merges": 1,
+      "hopNodes": 4,
+      "costNodes": 4,
+      "searchCapped": false,
+      "legacyOptimizedRows": 8,
+      "legacyKeptOfficial": true,
+      "improvedVsLegacy": false
+    },
+    {
+      "opCourse": 46,
+      "knitCourse": 46,
+      "sheetRows": [
+        61,
+        65
+      ],
+      "officialIndex": [
+        129,
+        142
+      ],
+      "officialRows": 14,
+      "v1Rows": 5,
+      "v2Rows": 3,
+      "v3Rows": 9,
+      "v2ExpandedRows": 9,
+      "v3LogicalRows": 3,
+      "maxLoopDistance": 2,
+      "v3Origin": "shortest",
+      "v3ReplacedShorterPlan": false,
+      "reason": "2.0 展开后已经是最短纱嘴表",
+      "merges": 2,
+      "hopNodes": 5,
+      "costNodes": 6,
+      "searchCapped": false,
+      "legacyOptimizedRows": 11,
+      "legacyKeptOfficial": false,
+      "improvedVsLegacy": true
+    },
+    {
+      "opCourse": 48,
+      "knitCourse": 48,
+      "sheetRows": [
+        68,
+        70
+      ],
+      "officialIndex": [
+        146,
+        151
+      ],
+      "officialRows": 6,
+      "v1Rows": 3,
+      "v2Rows": 3,
+      "v3Rows": 6,
+      "v2ExpandedRows": 6,
+      "v3LogicalRows": 3,
+      "maxLoopDistance": 1,
+      "v3Origin": "shortest",
+      "v3ReplacedShorterPlan": false,
+      "reason": "2.0 展开后已经是最短纱嘴表",
+      "merges": 1,
+      "hopNodes": 4,
+      "costNodes": 4,
+      "searchCapped": false,
+      "legacyOptimizedRows": 6,
+      "legacyKeptOfficial": true,
+      "improvedVsLegacy": false
+    },
+    {
+      "opCourse": 50,
+      "knitCourse": 50,
+      "sheetRows": [
+        73,
+        76
+      ],
+      "officialIndex": [
+        156,
+        168
+      ],
+      "officialRows": 13,
+      "v1Rows": 4,
+      "v2Rows": 3,
+      "v3Rows": 6,
+      "v2ExpandedRows": 6,
+      "v3LogicalRows": 3,
+      "maxLoopDistance": 2,
+      "v3Origin": "shortest",
+      "v3ReplacedShorterPlan": false,
+      "reason": "2.0 展开后已经是最短纱嘴表",
+      "merges": 1,
+      "hopNodes": 5,
+      "costNodes": 4,
+      "searchCapped": false,
+      "legacyOptimizedRows": 7,
+      "legacyKeptOfficial": false,
+      "improvedVsLegacy": true
+    },
+    {
+      "opCourse": 54,
+      "knitCourse": 54,
+      "sheetRows": [
+        81,
+        85
+      ],
+      "officialIndex": [
+        173,
+        189
+      ],
+      "officialRows": 17,
+      "v1Rows": 5,
+      "v2Rows": 3,
+      "v3Rows": 3,
+      "v2ExpandedRows": 3,
+      "v3LogicalRows": 3,
+      "maxLoopDistance": 2,
+      "v3Origin": "shortest",
+      "v3ReplacedShorterPlan": false,
+      "reason": "2.0 展开后已经是最短纱嘴表",
+      "merges": 2,
+      "hopNodes": 5,
+      "costNodes": 4,
+      "searchCapped": false,
+      "legacyOptimizedRows": 4,
+      "legacyKeptOfficial": false,
+      "improvedVsLegacy": true
+    },
+    {
+      "opCourse": 57,
+      "knitCourse": 57,
+      "sheetRows": [
+        89,
+        109
+      ],
+      "officialIndex": [
+        194,
+        214
+      ],
+      "officialRows": 21,
+      "v1Rows": 21,
+      "v2Rows": 8,
+      "v3Rows": 8,
+      "v2ExpandedRows": 8,
+      "v3LogicalRows": 8,
+      "maxLoopDistance": 4,
+      "v3Origin": "shortest",
+      "v3ReplacedShorterPlan": false,
+      "reason": "2.0 展开后已经是最短纱嘴表",
+      "merges": 8,
+      "hopNodes": 25,
+      "costNodes": 25,
+      "searchCapped": false,
+      "legacyOptimizedRows": 8,
+      "legacyKeptOfficial": false,
+      "improvedVsLegacy": false
+    },
+    {
+      "opCourse": 58,
+      "knitCourse": 58,
+      "sheetRows": [
+        111,
+        111
+      ],
+      "officialIndex": [
+        217,
+        217
+      ],
+      "officialRows": 1,
+      "v1Rows": 1,
+      "v2Rows": 1,
+      "v3Rows": 1,
+      "v2ExpandedRows": 1,
+      "v3LogicalRows": 1,
+      "maxLoopDistance": 1,
+      "v3Origin": "shortest",
+      "v3ReplacedShorterPlan": false,
+      "reason": "2.0 展开后已经是最短纱嘴表",
+      "merges": 1,
+      "hopNodes": 2,
+      "costNodes": 2,
+      "searchCapped": false,
+      "legacyOptimizedRows": 1,
+      "legacyKeptOfficial": true,
+      "improvedVsLegacy": false
+    },
+    {
+      "opCourse": 59,
+      "knitCourse": 59,
+      "sheetRows": [
+        113,
+        114
+      ],
+      "officialIndex": [
+        220,
+        221
+      ],
+      "officialRows": 2,
+      "v1Rows": 2,
+      "v2Rows": 2,
+      "v3Rows": 2,
+      "v2ExpandedRows": 2,
+      "v3LogicalRows": 2,
+      "maxLoopDistance": 1,
+      "v3Origin": "shortest",
+      "v3ReplacedShorterPlan": false,
+      "reason": "2.0 展开后已经是最短纱嘴表",
+      "merges": 1,
+      "hopNodes": 4,
+      "costNodes": 4,
+      "searchCapped": false,
+      "legacyOptimizedRows": 2,
+      "legacyKeptOfficial": true,
+      "improvedVsLegacy": false
+    },
+    {
+      "opCourse": 61,
+      "knitCourse": 61,
+      "sheetRows": [
+        117,
+        119
+      ],
+      "officialIndex": [
+        226,
+        228
+      ],
+      "officialRows": 3,
+      "v1Rows": 3,
+      "v2Rows": 3,
+      "v3Rows": 3,
+      "v2ExpandedRows": 3,
+      "v3LogicalRows": 3,
+      "maxLoopDistance": 1,
+      "v3Origin": "shortest",
+      "v3ReplacedShorterPlan": false,
+      "reason": "2.0 展开后已经是最短纱嘴表",
+      "merges": 1,
+      "hopNodes": 4,
+      "costNodes": 4,
+      "searchCapped": false,
+      "legacyOptimizedRows": 3,
+      "legacyKeptOfficial": true,
+      "improvedVsLegacy": false
+    },
+    {
+      "opCourse": 65,
+      "knitCourse": 64,
+      "sheetRows": [
+        123,
+        125
+      ],
+      "officialIndex": [
+        235,
+        237
+      ],
+      "officialRows": 3,
+      "v1Rows": 3,
+      "v2Rows": 2,
+      "v3Rows": 2,
+      "v2ExpandedRows": 2,
+      "v3LogicalRows": 2,
+      "maxLoopDistance": 1,
+      "v3Origin": "shortest",
+      "v3ReplacedShorterPlan": false,
+      "reason": "2.0 展开后已经是最短纱嘴表",
+      "merges": 0,
+      "hopNodes": 3,
+      "costNodes": 3,
+      "searchCapped": false,
+      "legacyOptimizedRows": 2,
+      "legacyKeptOfficial": false,
+      "improvedVsLegacy": false
+    },
+    {
+      "opCourse": 67,
+      "knitCourse": 66,
+      "sheetRows": [
+        128,
+        134
+      ],
+      "officialIndex": [
+        242,
+        251
+      ],
+      "officialRows": 10,
+      "v1Rows": 7,
+      "v2Rows": 2,
+      "v3Rows": 2,
+      "v2ExpandedRows": 2,
+      "v3LogicalRows": 2,
+      "maxLoopDistance": 1,
+      "v3Origin": "shortest",
+      "v3ReplacedShorterPlan": false,
+      "reason": "2.0 展开后已经是最短纱嘴表",
+      "merges": 0,
+      "hopNodes": 4,
+      "costNodes": 4,
+      "searchCapped": false,
+      "legacyOptimizedRows": 2,
+      "legacyKeptOfficial": false,
+      "improvedVsLegacy": false
+    },
+    {
+      "opCourse": 68,
+      "knitCourse": 67,
+      "sheetRows": [
+        136,
+        150
+      ],
+      "officialIndex": [
+        254,
+        271
+      ],
+      "officialRows": 18,
+      "v1Rows": 15,
+      "v2Rows": 5,
+      "v3Rows": 5,
+      "v2ExpandedRows": 5,
+      "v3LogicalRows": 5,
+      "maxLoopDistance": 3,
+      "v3Origin": "shortest",
+      "v3ReplacedShorterPlan": false,
+      "reason": "2.0 展开后已经是最短纱嘴表",
+      "merges": 0,
+      "hopNodes": 12,
+      "costNodes": 12,
+      "searchCapped": false,
+      "legacyOptimizedRows": 5,
+      "legacyKeptOfficial": false,
+      "improvedVsLegacy": false
+    },
+    {
+      "opCourse": 69,
+      "knitCourse": 68,
+      "sheetRows": [
+        152,
+        162
+      ],
+      "officialIndex": [
+        274,
+        290
+      ],
+      "officialRows": 17,
+      "v1Rows": 11,
+      "v2Rows": 5,
+      "v3Rows": 5,
+      "v2ExpandedRows": 5,
+      "v3LogicalRows": 5,
+      "maxLoopDistance": 4,
+      "v3Origin": "shortest",
+      "v3ReplacedShorterPlan": false,
+      "reason": "2.0 展开后已经是最短纱嘴表",
+      "merges": 0,
+      "hopNodes": 6,
+      "costNodes": 6,
+      "searchCapped": false,
+      "legacyOptimizedRows": 5,
+      "legacyKeptOfficial": false,
+      "improvedVsLegacy": false
+    },
+    {
+      "opCourse": 70,
+      "knitCourse": 69,
+      "sheetRows": [
+        164,
+        168
+      ],
+      "officialIndex": [
+        293,
+        297
+      ],
+      "officialRows": 5,
+      "v1Rows": 5,
+      "v2Rows": 3,
+      "v3Rows": 3,
+      "v2ExpandedRows": 3,
+      "v3LogicalRows": 3,
+      "maxLoopDistance": 2,
+      "v3Origin": "shortest",
+      "v3ReplacedShorterPlan": false,
+      "reason": "2.0 展开后已经是最短纱嘴表",
+      "merges": 0,
+      "hopNodes": 4,
+      "costNodes": 4,
+      "searchCapped": false,
+      "legacyOptimizedRows": 3,
+      "legacyKeptOfficial": false,
+      "improvedVsLegacy": false
+    },
+    {
+      "opCourse": 71,
+      "knitCourse": 70,
+      "sheetRows": [
+        170,
+        172
+      ],
+      "officialIndex": [
+        299,
+        307
+      ],
+      "officialRows": 9,
+      "v1Rows": 3,
+      "v2Rows": 2,
+      "v3Rows": 8,
+      "v2ExpandedRows": 8,
+      "v3LogicalRows": 2,
+      "maxLoopDistance": 1,
+      "v3Origin": "shortest",
+      "v3ReplacedShorterPlan": false,
+      "reason": "2.0 展开后已经是最短纱嘴表",
+      "merges": 0,
+      "hopNodes": 4,
+      "costNodes": 4,
+      "searchCapped": false,
+      "legacyOptimizedRows": 8,
+      "legacyKeptOfficial": false,
+      "improvedVsLegacy": false
+    },
+    {
+      "opCourse": 72,
+      "knitCourse": 71,
+      "sheetRows": [
+        174,
+        176
+      ],
+      "officialIndex": [
+        310,
+        317
+      ],
+      "officialRows": 8,
+      "v1Rows": 3,
+      "v2Rows": 3,
+      "v3Rows": 8,
+      "v2ExpandedRows": 8,
+      "v3LogicalRows": 3,
+      "maxLoopDistance": 1,
+      "v3Origin": "shortest",
+      "v3ReplacedShorterPlan": false,
+      "reason": "2.0 展开后已经是最短纱嘴表",
+      "merges": 0,
+      "hopNodes": 4,
+      "costNodes": 4,
+      "searchCapped": false,
+      "legacyOptimizedRows": 8,
+      "legacyKeptOfficial": true,
+      "improvedVsLegacy": false
+    },
+    {
+      "opCourse": 74,
+      "knitCourse": 73,
+      "sheetRows": [
+        179,
+        183
+      ],
+      "officialIndex": [
+        321,
+        331
+      ],
+      "officialRows": 11,
+      "v1Rows": 5,
+      "v2Rows": 3,
+      "v3Rows": 3,
+      "v2ExpandedRows": 3,
+      "v3LogicalRows": 3,
+      "maxLoopDistance": 2,
+      "v3Origin": "shortest",
+      "v3ReplacedShorterPlan": false,
+      "reason": "2.0 展开后已经是最短纱嘴表",
+      "merges": 0,
+      "hopNodes": 4,
+      "costNodes": 4,
+      "searchCapped": false,
+      "legacyOptimizedRows": 3,
+      "legacyKeptOfficial": false,
+      "improvedVsLegacy": false
+    },
+    {
+      "opCourse": 84,
+      "knitCourse": 83,
+      "sheetRows": [
+        194,
+        197
+      ],
+      "officialIndex": [
+        345,
+        354
+      ],
+      "officialRows": 10,
+      "v1Rows": 4,
+      "v2Rows": 3,
+      "v3Rows": 9,
+      "v2ExpandedRows": 9,
+      "v3LogicalRows": 3,
+      "maxLoopDistance": 2,
+      "v3Origin": "shortest",
+      "v3ReplacedShorterPlan": false,
+      "reason": "2.0 展开后已经是最短纱嘴表",
+      "merges": 0,
+      "hopNodes": 4,
+      "costNodes": 4,
+      "searchCapped": false,
+      "legacyOptimizedRows": 10,
+      "legacyKeptOfficial": true,
+      "improvedVsLegacy": true
+    },
+    {
+      "opCourse": 86,
+      "knitCourse": 85,
+      "sheetRows": [
+        200,
+        200
+      ],
+      "officialIndex": [
+        357,
+        357
+      ],
+      "officialRows": 1,
+      "v1Rows": 1,
+      "v2Rows": 1,
+      "v3Rows": 1,
+      "v2ExpandedRows": 1,
+      "v3LogicalRows": 1,
+      "maxLoopDistance": 1,
+      "v3Origin": "shortest",
+      "v3ReplacedShorterPlan": false,
+      "reason": "2.0 展开后已经是最短纱嘴表",
+      "merges": 0,
+      "hopNodes": 2,
+      "costNodes": 2,
+      "searchCapped": false,
+      "legacyOptimizedRows": 1,
+      "legacyKeptOfficial": true,
+      "improvedVsLegacy": false
+    },
+    {
+      "opCourse": 108,
+      "knitCourse": 107,
+      "sheetRows": [
+        223,
+        225
+      ],
+      "officialIndex": [
+        383,
+        388
+      ],
+      "officialRows": 6,
+      "v1Rows": 3,
+      "v2Rows": 3,
+      "v3Rows": 6,
+      "v2ExpandedRows": 6,
+      "v3LogicalRows": 3,
+      "maxLoopDistance": 2,
+      "v3Origin": "shortest",
+      "v3ReplacedShorterPlan": false,
+      "reason": "2.0 展开后已经是最短纱嘴表",
+      "merges": 0,
+      "hopNodes": 4,
+      "costNodes": 4,
+      "searchCapped": false,
+      "legacyOptimizedRows": 6,
+      "legacyKeptOfficial": true,
+      "improvedVsLegacy": false
+    }
+  ]
+}

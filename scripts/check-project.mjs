@@ -2930,31 +2930,50 @@ assertExperimentOperationTables();
 
 function assertDenseThinOptimized() {
   const check = spawnSync(process.execPath, ["scripts/optimize-dense-thin.mjs", "--check"], { cwd: root, encoding: "utf8" });
-  assert(check.status === 0, check.stderr || check.stdout || "optimized Dense Thin generator is stale");
+  assert(check.status === 0, check.stderr || check.stdout || "Dense Thin stage generator is stale");
   const official = JSON.parse(
     readFileSync(join(root, "experiments/official-dense-thin-readable-row-schedule/exp-knitcode.json"), "utf8"),
   );
-  const optimized = JSON.parse(readFileSync(join(root, "experiments/dense-thin-optimized/exp-knitcode.json"), "utf8"));
+  const legacy = JSON.parse(readFileSync(join(root, "experiments/dense-thin-optimized/exp-knitcode.json"), "utf8"));
+  const stages = {
+    v1: JSON.parse(readFileSync(join(root, "experiments/dense-thin-v1/exp-knitcode.json"), "utf8")),
+    v2: JSON.parse(readFileSync(join(root, "experiments/dense-thin-v2/exp-knitcode.json"), "utf8")),
+    v3: JSON.parse(readFileSync(join(root, "experiments/dense-thin-v3/exp-knitcode.json"), "utf8")),
+  };
+  const report = JSON.parse(readFileSync(join(root, "experiments/dense-thin-v3/validation-report.json"), "utf8"));
   const page = readFileSync(join(root, "index.html"), "utf8");
   const app = readFileSync(join(root, "src/main.js"), "utf8");
-  assert(official.n_rows === 712 && optimized.n_rows === 629, "Dense Thin optimized row count drifted");
+  assert(official.n_rows === 712 && legacy.n_rows === 629, "official Dense Thin and the legacy 629-row table drifted");
+  assert(stages.v1.n_rows === 617 && stages.v2.n_rows === 568 && stages.v3.n_rows === 618, "Dense Thin stage row counts drifted");
+  assert(report.official_n_rows === 712 && report.v1_n_rows === 617 && report.v2_n_rows === 568 && report.v3_n_rows === 618, "stage report row counts drifted");
   assert(canonicalSheetId("dense-thin-cylinder") === "dense-thin-cylinder", "official Dense Thin stays the official sheet");
-  assert(canonicalSheetId("dense-thin-optimized") === "dense-thin-optimized", "optimized id is not promoted over the official sheet");
+  assert(canonicalSheetId("dense-thin-optimized") === "dense-thin-optimized", "legacy optimized id is not promoted over the official sheet");
+  assert(canonicalSheetId("dense-thin-v3") === "dense-thin-v3", "3.0 is not promoted over the official sheet");
   assert(!page.includes('id="load-dense-thin-optimized"'), "Open menu does not list a separate optimized sheet");
+  assert(!page.includes('id="load-dense-thin-v1"') && !page.includes('id="load-dense-thin-v3"'), "Open menu does not list stage sheets");
+  assert(!page.includes("优化编织码"), "the single optimized button is gone");
   assert(!app.includes("loadDenseThinOptimized"), "optimized knitcode is not a separate sheet loader");
   assert(
-    app.includes('if (pendingOptimizedKnit) setSheetQuery("dense-thin-cylinder")'),
-    "an optimized query returns to the official Dense Thin sheet",
+    app.includes('if (pendingKnitVariant) setSheetQuery("dense-thin-cylinder")') &&
+      app.includes('if (key === LEGACY_DENSE_THIN_OPTIMIZED) return "v3"'),
+    "legacy ?sheet=dense-thin-optimized opens the official sheet on 3.0",
   );
   const modeGroup = page.slice(page.indexOf('<div class="map-mode"'), page.indexOf("</div>", page.indexOf('<div class="map-mode"')));
   const knitAt = modeGroup.indexOf('id="map-mode-knit"');
-  const optAt = modeGroup.indexOf('id="knit-variant-optimized"');
-  const nextButton = modeGroup.indexOf("<button", modeGroup.indexOf(">", knitAt));
-  assert(knitAt >= 0 && optAt > knitAt && modeGroup.includes("优化编织码"), "优化编织码 sits in the right-hand mode group");
-  assert(nextButton === modeGroup.lastIndexOf("<button"), "优化编织码 is the next button after 编织码");
-  assert(/id="knit-variant-optimized"[^>]*\shidden\b/.test(modeGroup), "优化编织码 starts hidden until official Dense Thin is open");
+  const v1At = modeGroup.indexOf('id="knit-variant-v1"');
+  const v2At = modeGroup.indexOf('id="knit-variant-v2"');
+  const v3At = modeGroup.indexOf('id="knit-variant-v3"');
+  assert(knitAt >= 0 && v1At > knitAt && v2At > v1At && v3At > v2At, "1.0 2.0 3.0 sit after 编织码");
+  assert(modeGroup.lastIndexOf("<button") < v3At && modeGroup.indexOf("<button", v3At) < 0, "3.0 is the last button in the mode group");
+  assert(
+    /id="knit-variant-v1"[^>]*\shidden\b/.test(modeGroup) &&
+      /id="knit-variant-v2"[^>]*\shidden\b/.test(modeGroup) &&
+      /id="knit-variant-v3"[^>]*\shidden\b/.test(modeGroup),
+    "stage switches start hidden until official Dense Thin is open",
+  );
+  assert(modeGroup.includes(">1.0</button>") && modeGroup.includes(">2.0</button>") && modeGroup.includes(">3.0</button>"), "stage buttons are labelled 1.0 2.0 3.0");
   const showFn = app.slice(app.indexOf("async function showOutput"), app.indexOf("async function openEntries"));
-  assert(showFn.includes('knitVariant = "official"') && showFn.includes('mapMode = "readable"'), "opening a sheet shows the official knitcode, not the optimized one");
+  assert(showFn.includes('knitVariant = "official"') && showFn.includes('mapMode = "readable"'), "opening a sheet shows the growth chart, not a stage");
   const loadFn = app.slice(app.indexOf("async function loadDenseThinCylinder"), app.indexOf("async function loadDenseFatCylinder"));
   assert(
     loadFn.includes('manifest: "dense-thin-cylinder.json"') && !loadFn.includes("setSheetQuery"),
@@ -2963,7 +2982,7 @@ function assertDenseThinOptimized() {
   const switchFn = app.slice(app.indexOf("async function setKnitVariant"), app.indexOf("function paintMapChrome"));
   assert(
     switchFn.includes('knitVariant = "official"') &&
-      switchFn.includes('knitVariant = "optimized"') &&
+      switchFn.includes("knitVariant = want") &&
       !switchFn.includes("setSheetQuery") &&
       !switchFn.includes("openEntries") &&
       !switchFn.includes("openPublishedSample") &&
@@ -2975,13 +2994,20 @@ function assertDenseThinOptimized() {
     app.includes("datForKnitView(sheetQuery(), preparedKnitVariant())"),
     "the download follows the knitcode on screen",
   );
-  const dat = datForKnitSheet("dense-thin-optimized");
   const officialDat = datForKnitSheet("dense-thin-cylinder");
+  const datV1 = datForKnitSheet("dense-thin-v1");
+  const datV2 = datForKnitSheet("dense-thin-v2");
+  const datV3 = datForKnitSheet("dense-thin-v3");
+  assert(datForKnitSheet("dense-thin-optimized") == null, "the legacy 629-row file is not the download for a sheet");
+  assert(existsSync(join(root, "public/knitcode-dat/dense-thin-optimized.dat")), "the legacy 629-row dat stays on disk");
   assert(
-    dat?.filename === "dense-thin-optimized.dat" &&
-      dat.source === "experiments/dense-thin-optimized/exp-knitcode.json" &&
-      existsSync(join(root, "public", dat.path)),
-    "optimized Dense Thin dat is downloadable",
+    datV1?.filename === "dense-thin-v1.dat" &&
+      datV2?.filename === "dense-thin-v2.dat" &&
+      datV3?.filename === "dense-thin-v3.dat" &&
+      existsSync(join(root, "public", datV1.path)) &&
+      existsSync(join(root, "public", datV2.path)) &&
+      existsSync(join(root, "public", datV3.path)),
+    "stage dats are downloadable",
   );
   assert(
     officialDat?.filename === "dense-thin-cylinder.dat" &&
@@ -2991,26 +3017,18 @@ function assertDenseThinOptimized() {
   assert(datForKnitView("dense-thin-cylinder") === officialDat, "the default view downloads the official dat");
   assert(datForKnitView("dense-thin-cylinder", "official") === officialDat, "official view keeps the official dat");
   assert(datForKnitView("dense-thin", "official") === officialDat, "the dense-thin alias keeps the official dat");
+  assert(datForKnitView("dense-thin-cylinder", "v1") === datV1, "1.0 downloads dense-thin-v1.dat");
+  assert(datForKnitView("dense-thin-cylinder", "v2") === datV2, "2.0 downloads dense-thin-v2.dat");
   assert(
-    datForKnitView("dense-thin-cylinder", "optimized") === dat &&
-      datForKnitView("dense-thin", "optimized") === dat,
-    "optimized view downloads dense-thin-optimized.dat",
+    datForKnitView("dense-thin-cylinder", "v3") === datV3 && datForKnitView("dense-thin", "optimized") === datV3,
+    "3.0 and the legacy optimized name download dense-thin-v3.dat",
   );
-  assert(datForKnitSheet("dense-thin-cylinder") === officialDat, "reading the optimized view does not retarget the official dat");
+  assert(datForKnitSheet("dense-thin-cylinder") === officialDat, "reading a stage does not retarget the official dat");
   assert(
-    datForKnitView("faces-ring0", "optimized") === datForKnitSheet("faces-ring0"),
-    "the optimized variant does not retarget any other sheet",
+    datForKnitView("faces-ring0", "v3") === datForKnitSheet("faces-ring0"),
+    "a stage variant does not retarget any other sheet",
   );
   const sameRows = (left, right) => left.length === right.length && left.every((row, index) => row.join(",") === right[index].join(","));
-  assert(sameRows(official.matrix.slice(0, 34), optimized.matrix.slice(0, 34)), "optimized opening differs from official");
-  const officialEnd = official.n_rows - official.n_ending_rows;
-  const optimizedEnd = optimized.n_rows - optimized.n_ending_rows;
-  assert(
-    official.n_ending_rows === optimized.n_ending_rows &&
-      sameRows(official.matrix.slice(officialEnd), optimized.matrix.slice(optimizedEnd)) &&
-      official.row_labels.slice(officialEnd).join("\n") === optimized.row_labels.slice(optimizedEnd).join("\n"),
-    "optimized bind-off differs from official",
-  );
   const knits = (doc, from, to) => {
     const rows = [];
     for (let index = from; index < to; index += 1) {
@@ -3018,50 +3036,79 @@ function assertDenseThinOptimized() {
     }
     return rows;
   };
+  const officialEnd = official.n_rows - official.n_ending_rows;
   const officialKnits = knits(official, 34, officialEnd);
-  const optimizedKnits = knits(optimized, 34, optimizedEnd);
-  assert(officialKnits.length === optimizedKnits.length && officialKnits.length === official.n_knit_rows, "knit row count changed");
-  for (let index = 0; index < officialKnits.length; index += 1) {
-    const a = officialKnits[index];
-    const b = optimizedKnits[index];
+  for (const [name, doc] of Object.entries(stages)) {
+    assert(sameRows(official.matrix.slice(0, 34), doc.matrix.slice(0, 34)), `${name} opening differs from official`);
+    const end = doc.n_rows - doc.n_ending_rows;
     assert(
-      official.matrix[a].join(",") === optimized.matrix[b].join(",") &&
-        official.row_labels[a] === optimized.row_labels[b] &&
-        official.row_winding[a] === optimized.row_winding[b] &&
-        official.bed_row[a] === optimized.bed_row[b],
-      `optimized knit ${b} does not match official knit ${a}`,
+      official.n_ending_rows === doc.n_ending_rows &&
+        sameRows(official.matrix.slice(officialEnd), doc.matrix.slice(end)) &&
+        official.row_labels.slice(officialEnd).join("\n") === doc.row_labels.slice(end).join("\n"),
+      `${name} bind-off differs from official`,
     );
+    const stageKnits = knits(doc, 34, end);
+    assert(stageKnits.length === officialKnits.length && officialKnits.length === official.n_knit_rows, `${name} knit row count changed`);
+    for (let index = 0; index < officialKnits.length; index += 1) {
+      const a = officialKnits[index];
+      const b = stageKnits[index];
+      assert(
+        official.matrix[a].join(",") === doc.matrix[b].join(",") &&
+          official.row_labels[a] === doc.row_labels[b] &&
+          official.row_winding[a] === doc.row_winding[b] &&
+          official.bed_row[a] === doc.bed_row[b],
+        `${name} knit ${b} does not match official knit ${a}`,
+      );
+    }
+    const bodyHas16 = doc.matrix.slice(doc.n_opening_rows, end).some((row) => row.some((code) => code === 16));
+    if (name === "v1" || name === "v2") assert(!bodyHas16, `${name} body still has a yarn-feeder 16`);
   }
-  const course57 = optimized.row_labels
-    .map((label, index) => ({ label, index }))
-    .filter((row) => row.label.includes("course 57 合并"));
+  const gap = (course) => report.gaps.find((item) => item.opCourse === course);
+  assert(gap(57).v1Rows === 21 && gap(57).v2Rows === 8 && gap(57).v3Rows === 8, "course 57 did not shrink from 21 rows to 8");
+  assert(gap(67).v3Rows === 2 && gap(68).v3Rows === 5 && gap(69).v3Rows === 5 && gap(74).v3Rows === 3, "long no-knit stretches were not shortened");
+  assert(gap(40).v3Rows === 9 && gap(40).legacyKeptOfficial === true && gap(40).improvedVsLegacy === false, "course 40 stays 9 after the feeder is recomputed");
+  assert(gap(72).v3Rows === 8 && gap(72).legacyKeptOfficial === true && gap(72).improvedVsLegacy === false, "course 72 stays 8 after the feeder is recomputed");
+  assert(gap(84).v3Rows === 9 && gap(84).legacyOptimizedRows === 10 && gap(84).improvedVsLegacy === true, "course 84 is shorter than the legacy 10-row keep");
   assert(
-    course57.length === 8 &&
-      course57[0].index === 169 &&
-      course57[0].label.startsWith("移针  前床左移 6 · F7…F17") &&
-      course57.every((row) => !row.label.startsWith("翻针") && !row.label.startsWith("纱嘴")) &&
-      official.row_labels.slice(194, 215).every((label) => label.startsWith("移针") || label.startsWith("翻针")),
-    "course 57 no-knit stretch did not shrink from 21 rows to 8 racks",
+    legacy.optimization.gaps.some((item) => item.opCourse === 40 && item.merged === false) &&
+      legacy.optimization.gaps.some((item) => item.opCourse === 84 && item.merged === false),
+    "the legacy 629-row table still records that 40 and 84 were left official",
   );
-  const merged = optimized.optimization.gaps.filter((gap) => gap.merged);
+  const course57 = stages.v2.row_labels.filter((label) => label.includes("course 57 合并"));
   assert(
-    merged.some((gap) => gap.opCourse === 67 && gap.officialRows === 10 && gap.optimizedRows === 2) &&
-      merged.some((gap) => gap.opCourse === 68 && gap.officialRows === 18 && gap.optimizedRows === 5) &&
-      merged.some((gap) => gap.opCourse === 69 && gap.officialRows === 17 && gap.optimizedRows === 5) &&
-      merged.some((gap) => gap.opCourse === 74 && gap.officialRows === 11 && gap.optimizedRows === 3),
-    "the other long no-knit stretches were not shortened",
+    course57.length === 8 && course57.every((label) => label.startsWith("移针") && !label.startsWith("纱嘴")),
+    "course 57 2.0 is eight rack rows and has no feeder",
   );
+  const course40 = stages.v3.row_labels.filter((label) => label.includes("course 40 纱嘴"));
   assert(
-    optimized.optimization.gaps.some((gap) => gap.opCourse === 40 && gap.merged === false) &&
-      optimized.optimization.gaps.some((gap) => gap.opCourse === 84 && gap.merged === false),
-    "a gap that the feeder makes longer must stay official",
+    course40.length === 9 &&
+      course40[0].startsWith("移针  前床左移 6 · F3…F6") &&
+      course40.some((label) => label.startsWith("翻针")) &&
+      course40.filter((label) => label.startsWith("翻针")).length === 1,
+    "course 40 3.0 recomputes the feeder around the merged racks and leaves the flip in one row",
   );
-  const feederRails = optimized.function_rails.filter((rails, index) => optimized.row_role[index] === "feeder");
+  const feederRails = stages.v3.function_rails.filter((rails, index) => stages.v3.row_role[index] === "feeder");
   assert(
-    feederRails.length === optimized.n_feeder_rows &&
-      feederRails.every((rails) => rails && rails.L_ind["13"] === 81 && (rails.L_body["1"] === 6 || rails.L_body["1"] === 7)),
-    "optimized feeder rows keep L13 81 and a 6/7 direction",
+    feederRails.length === stages.v3.n_feeder_rows &&
+      feederRails.every(
+        (rails) =>
+          rails &&
+            rails.L_ind["13"] === 81 &&
+            rails.L_body["13"] === 13 &&
+            (rails.L_body["1"] === 6 || rails.L_body["1"] === 7) &&
+            rails.L_body["1"] === rails.R_body["1"],
+      ),
+    "3.0 feeder rows keep L13 81, body 13, and a 6/7 direction",
   );
+  const bodyEnd = stages.v3.n_rows - stages.v3.n_ending_rows;
+  for (let index = stages.v3.n_opening_rows; index < bodyEnd; index += 1) {
+    if (stages.v3.row_role[index] !== "feeder") continue;
+    const row = stages.v3.matrix[index];
+    const at = row.indexOf(16);
+    assert(row.filter((code) => code === 16).length === 1, `3.0 feeder row ${index} paints more than one 16`);
+    if (at > 0) assert(row[at - 1] === 13, `3.0 feeder row ${index} misses the left 13`);
+    if (at + 1 < row.length) assert(row[at + 1] === 13, `3.0 feeder row ${index} misses the right 13`);
+  }
 }
 
 assertDenseThinOptimized();

@@ -210,19 +210,45 @@ export const PROMOTED_SCHEDULES = [
 ];
 
 /**
- * Optimized knitting-code files. They are not preview sheets and are not
- * promoted, so a query for one does not replace the official table. Official
- * Dense Thin can show the file from the button beside 编织码.
+ * Knit-only variants for an official sheet. They are not preview sheets and
+ * are not promoted. Official Dense Thin shows 1.0 / 2.0 / 3.0 from the
+ * buttons beside 编织码. A query for one of these ids, or for the legacy
+ * dense-thin-optimized id, opens the official sheet instead.
+ * Legacy ?sheet=dense-thin-optimized shows 3.0: that button used to open the
+ * feeder-applied optimization, and 3.0 is the stage that fills that role.
  */
 export const OPTIMIZED_SCHEDULES = [
   {
-    key: "dense-thin-optimized",
-    sheetId: "dense-thin-optimized",
+    key: "dense-thin-v1",
+    sheetId: "dense-thin-v1",
+    variant: "v1",
     baselineOfficialId: "dense-thin-cylinder",
-    name: "Dense Thin 优化（合并移针）",
-    experimentDir: "experiments/dense-thin-optimized",
-    datFilename: "dense-thin-optimized.dat",
-    knitSource: "experiments/dense-thin-optimized/exp-knitcode.json",
+    name: "Dense Thin 1.0 基础",
+    experimentDir: "experiments/dense-thin-v1",
+    datFilename: "dense-thin-v1.dat",
+    knitSource: "experiments/dense-thin-v1/exp-knitcode.json",
+    bedExperimentDir: "experiments/official-dense-thin-readable-row-schedule",
+  },
+  {
+    key: "dense-thin-v2",
+    sheetId: "dense-thin-v2",
+    variant: "v2",
+    baselineOfficialId: "dense-thin-cylinder",
+    name: "Dense Thin 2.0 合并",
+    experimentDir: "experiments/dense-thin-v2",
+    datFilename: "dense-thin-v2.dat",
+    knitSource: "experiments/dense-thin-v2/exp-knitcode.json",
+    bedExperimentDir: "experiments/official-dense-thin-readable-row-schedule",
+  },
+  {
+    key: "dense-thin-v3",
+    sheetId: "dense-thin-v3",
+    variant: "v3",
+    baselineOfficialId: "dense-thin-cylinder",
+    name: "Dense Thin 3.0 纱嘴",
+    experimentDir: "experiments/dense-thin-v3",
+    datFilename: "dense-thin-v3.dat",
+    knitSource: "experiments/dense-thin-v3/exp-knitcode.json",
     bedExperimentDir: "experiments/official-dense-thin-readable-row-schedule",
   },
 ];
