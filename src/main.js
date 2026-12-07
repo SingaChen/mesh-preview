@@ -397,6 +397,8 @@ let knitCommitTimer = 0;
 let knitTableEl = null;
 let knitSpacerBottomRow = null;
 let knitDataWidths = null;
+let knitCursor = null;
+let knitApplyingScroll = 0;
 const knitStage = document.querySelector("#knit-stage");
 const knitLiveCanvas = document.querySelector("#knit-live");
 const geomCache = new Map();
@@ -2367,6 +2369,46 @@ function scheduleKnitLiveCommit(delay) {
   }, delay);
 }
 
+function noteKnitCursor(clientX, clientY) {
+  if (!knitScroll) return;
+  const rect = knitScroll.getBoundingClientRect();
+  if (clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom) return;
+  knitCursor = { x: clientX, y: clientY };
+}
+
+function applyKnitScroll(left, top) {
+  if (!knitScroll) return;
+  knitApplyingScroll += 1;
+  try {
+    if (Math.abs(knitScroll.scrollLeft - left) > 0.5) knitScroll.scrollLeft = left;
+    if (Math.abs(knitScroll.scrollTop - top) > 0.5) knitScroll.scrollTop = top;
+  } finally {
+    knitApplyingScroll -= 1;
+  }
+}
+
+// Body cells are wider than header text once zoomed in. Detaching virtual
+// rows then shrinks the table to the headers and the browser clamps
+// scrollLeft toward the left. Pin each column to the same width the canvas
+// uses, so the handoff can scroll to the cell under the cursor.
+function lockKnitColumnWidths(layout) {
+  if (!knitTableEl) return;
+  const headers = [...knitTableEl.querySelectorAll("thead th")];
+  if (!layout || Math.abs(layout.scale - 1) < 0.001) {
+    for (const th of headers) th.style.minWidth = "";
+    return;
+  }
+  const pairs = knitGuideVisible ? headers : headers.slice(2);
+  for (let i = 0; i < pairs.length && i < layout.cols.length; i += 1) {
+    const content = Math.max(0, layout.cols[i].w - layout.border);
+    pairs[i].style.minWidth = content > 0 ? `${content}px` : "";
+  }
+  if (!knitGuideVisible) {
+    if (headers[0]) headers[0].style.minWidth = "";
+    if (headers[1]) headers[1].style.minWidth = "";
+  }
+}
+
 function parkKnitCanvas(layout) {
   for (const tr of knitPool) tr.remove();
   knitPool = [];
@@ -2394,33 +2436,52 @@ function finishKnitLive() {
     pad,
   );
   const fits = knitDomFits(layout, knitScroll.clientHeight, pad.top, pad.bottom);
+  knitApplyingScroll += 1;
   knitPreview = null;
   knitScroll.classList.remove("is-gesturing");
   knitScale = preview.scale;
   knitScroll.style.setProperty("--knit-scale", String(knitScale));
-  if (!fits) {
-    parkKnitCanvas(layout);
-    void knitScroll.scrollHeight;
+  // Lock widths while the scaled cells are still mounted. Parking the canvas
+  // removes every body row; without this, scrollLeft clamps to the headers.
+  lockKnitColumnWidths(layout);
+  const writeScroll = () => {
     knitScroll.scrollLeft = clamped.scrollLeft;
     knitScroll.scrollTop = clamped.scrollTop;
-    viewer.holdFrame(false);
-    drawKnitLiveNow();
-    syncKnitScaleLabel();
-    return;
+  };
+  try {
+    if (!fits) {
+      parkKnitCanvas(layout);
+      void knitScroll.scrollHeight;
+      writeScroll();
+      viewer.holdFrame(false);
+      drawKnitLiveNow();
+      syncKnitScaleLabel();
+    } else {
+      if (knitWin.start < 0) setKnitSpacers(0, knitModel.rows.length * layout.row);
+      else {
+        setKnitSpacers(knitWin.start * layout.row, Math.max(0, (knitModel.rows.length - knitWin.end) * layout.row));
+      }
+      knitLiveActive = false;
+      void knitScroll.scrollHeight;
+      writeScroll();
+      syncKnitWindow();
+      writeScroll();
+      knitScroll.classList.remove("is-live");
+      if (knitLiveCanvas) knitLiveCanvas.hidden = true;
+      viewer.holdFrame(false);
+      syncKnitScaleLabel();
+    }
+  } finally {
+    knitApplyingScroll -= 1;
+    const scaleNow = preview.scale;
+    const left = clamped.scrollLeft;
+    const top = clamped.scrollTop;
+    requestAnimationFrame(() => {
+      if (!knitScroll || knitPreview || knitPan || knitApplyingScroll || knitScale !== scaleNow) return;
+      applyKnitScroll(left, top);
+      if (knitLiveActive && !knitPreview) drawKnitLiveNow();
+    });
   }
-  if (knitWin.start < 0) setKnitSpacers(0, knitModel.rows.length * layout.row);
-  else {
-    setKnitSpacers(knitWin.start * layout.row, Math.max(0, (knitModel.rows.length - knitWin.end) * layout.row));
-  }
-  knitLiveActive = false;
-  void knitScroll.scrollHeight;
-  knitScroll.scrollLeft = clamped.scrollLeft;
-  knitScroll.scrollTop = clamped.scrollTop;
-  syncKnitWindow();
-  knitScroll.classList.remove("is-live");
-  if (knitLiveCanvas) knitLiveCanvas.hidden = true;
-  viewer.holdFrame(false);
-  syncKnitScaleLabel();
 }
 
 function paintKnitRow(tr, item) {
@@ -2497,6 +2558,8 @@ function paintKnitRow(tr, item) {
 
 function syncKnitWindow() {
   if (!knitModel || !knitTbody || !knitScroll || knitLiveActive) return;
+  const keepLeft = knitScroll.scrollLeft;
+  const keepTop = knitScroll.scrollTop;
   const layout = layoutFor(knitScale);
   const pad = knitPad();
   const win = knitWindowRange({
@@ -2511,7 +2574,12 @@ function syncKnitWindow() {
   knitScroll.dataset.rowH = String(layout.row);
   knitScroll.dataset.headH = String(layout.head);
   setKnitSpacers(win.top, win.bottom);
-  if (knitWin.start === win.start && knitWin.end === win.end) return;
+  if (knitWin.start === win.start && knitWin.end === win.end) {
+    if (Math.abs(knitScroll.scrollLeft - keepLeft) > 0.5 || Math.abs(knitScroll.scrollTop - keepTop) > 0.5) {
+      applyKnitScroll(keepLeft, keepTop);
+    }
+    return;
+  }
   const reusable = new Map();
   for (const tr of knitPool) {
     const idx = Number(tr.dataset.displayIndex);
@@ -2535,6 +2603,9 @@ function syncKnitWindow() {
   knitPool = next;
   knitWin = { start: win.start, end: win.end };
   calibrateKnitColumns();
+  if (Math.abs(knitScroll.scrollLeft - keepLeft) > 0.5 || Math.abs(knitScroll.scrollTop - keepTop) > 0.5) {
+    applyKnitScroll(keepLeft, keepTop);
+  }
 }
 
 function applyKnitPressed() {
@@ -2835,6 +2906,7 @@ function applyKnitGuide() {
 function setKnitGuideVisible(visible) {
   knitGuideVisible = visible;
   applyKnitGuide();
+  if (!(knitLiveActive && knitPreview)) lockKnitColumnWidths(layoutFor(knitPreview?.scale ?? knitScale));
   if (knitLiveActive) drawKnitLiveNow();
   else syncKnitWindow();
   if (knitTravelAnchor?.isConnected) placeKnitTravel(knitTravelAnchor);
@@ -2845,10 +2917,19 @@ function zoomKnitAroundCenter(factor) {
   const rect = knitScroll.getBoundingClientRect();
   const pad = knitPreview?.pad || knitPad();
   const layout = layoutFor(scale);
-  let x = rect.left + knitScroll.clientLeft + pad.left + layout.gutter + 8;
-  let y = rect.top + knitScroll.clientTop + pad.top + layout.head + 8;
   const right = rect.left + knitScroll.clientLeft + knitScroll.clientWidth - 4;
   const bottom = rect.top + knitScroll.clientTop + knitScroll.clientHeight - 4;
+  let x = knitCursor?.x;
+  let y = knitCursor?.y;
+  const overGrid = x != null && x >= rect.left + 4 && x <= right && y >= rect.top + 4 && y <= bottom;
+  if (!overGrid) {
+    const stitchLeft = rect.left + knitScroll.clientLeft + pad.left + layout.gutter;
+    const stitchRight = rect.left + knitScroll.clientLeft + knitScroll.clientWidth - pad.right;
+    const stitchTop = rect.top + knitScroll.clientTop + pad.top + layout.head;
+    const stitchBottom = rect.top + knitScroll.clientTop + knitScroll.clientHeight - pad.bottom;
+    x = (stitchLeft + stitchRight) / 2;
+    y = (stitchTop + stitchBottom) / 2;
+  }
   x = Math.min(right, Math.max(rect.left + 4, x));
   y = Math.min(bottom, Math.max(rect.top + 4, y));
   zoomKnitToward(scale * factor, x, y);
@@ -2970,6 +3051,7 @@ function nudgeKnitScroll(dx, dy) {
 
 function onKnitWheel(ev) {
   if (!knitScroll || knitCodeEl?.hidden) return;
+  noteKnitCursor(ev.clientX, ev.clientY);
   const { dx, dy } = knitWheelPixels(ev);
   ev.preventDefault();
   const pinch = ev.ctrlKey || ev.metaKey;
@@ -3033,6 +3115,7 @@ function updateLiveHover(ev) {
 }
 
 function onKnitPointerMove(ev) {
+  if (!knitPan) noteKnitCursor(ev.clientX, ev.clientY);
   if (!knitPan || ev.pointerId !== knitPan.id || !knitScroll) {
     if (!knitPan) updateLiveHover(ev);
     return;
@@ -3473,7 +3556,7 @@ mapFitBtn?.addEventListener("click", () => {
 knitScroll?.addEventListener(
   "scroll",
   () => {
-    if (knitPreview) return;
+    if (knitApplyingScroll > 0 || knitPreview) return;
     if (knitLiveActive) {
       if (knitTravelAnchor && typeof knitTravelAnchor.getBoundingClientRect !== "function") hideKnitTravel();
       drawKnitLiveNow();
