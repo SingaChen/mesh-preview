@@ -1064,9 +1064,7 @@ body.narrow-split.show-3d .map-pane:not([hidden]) {
 }
 
 .stripe-kind-legend .monotone { background: #9aa6b2; }
-.stripe-kind-legend .turn { background: #ff9f1c; }
-.stripe-kind-legend .ring { background: #3d7dff; }
-.stripe-kind-legend .nearly { background: #e040fb; }
+.stripe-kind-legend .unclassified { background: #ff2d3a; }
 
 .stripe-class-legend {
   display: flex;

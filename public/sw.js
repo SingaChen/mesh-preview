@@ -34,6 +34,9 @@ function isDirectStripeGeometry(url) {
     path.includes("cut_iteration_0_isolines") ||
     path.includes("cut_iteration_0_seams") ||
     path.includes("cut_iteration_0_turns") ||
+    path.includes("monotone_segments") ||
+    path.includes("height_field") ||
+    path.includes("isoline_kinds") ||
     path.includes("columns_full") ||
     path.includes("columns_short") ||
     path.includes("columns_excluded") ||

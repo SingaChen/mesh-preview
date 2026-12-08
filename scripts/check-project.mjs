@@ -2252,13 +2252,41 @@ function assertIsolineKindPreview() {
   assert(height.length === 5228 && height.some((value) => value === 0) && height.some((value) => value === 1), "height field has one value per official-cut vertex");
   const page = readFileSync(join(root, "index.html"), "utf8");
   const app = readFileSync(join(root, "src", "main.js"), "utf8");
-  assert(page.includes('id="stripe-height" type="button" hidden aria-pressed="false"') && page.includes('id="stripe-kind-legend"'), "height toggle starts off and the four-type legend is present");
-  assert(app.includes("isoline_kinds.json?url") && app.includes("height_field.txt?url") && app.includes("setHeightVisible"), "the unitW=2 sheet loads the height field and the kind colors");
+  assert(page.includes('id="stripe-height" type="button" hidden aria-pressed="false"') && page.includes('id="stripe-kind-legend"'), "height toggle starts off and the kind legend is present");
+  assert(app.includes("height_field.txt?url") && app.includes("setHeightVisible") && app.includes("monotone_segments.txt?url"), "the unitW=2 sheet loads the height field and the cut segments");
+}
+
+function assertMonotoneSegments() {
+  const dir = join(root, "experiments/bunny-exp-open-boundary-stripes");
+  const cut = JSON.parse(readFileSync(join(dir, "monotone_segments.json"), "utf8"));
+  const turns = JSON.parse(readFileSync(join(dir, "cut_iteration_0_turns.json"), "utf8"));
+  assert(cut.before.lines === 110 && cut.before.monotone === 87 && cut.before.turn === 23 && cut.before.ring === 0 && cut.before.nearly === 0, "cut starts from 87 monotone and 23 turning isolines");
+  assert(cut.cuts === 23 && cut.ringsOpened === 0 && cut.discarded === 0, "23 extrema were cut and no ring was opened");
+  assert(cut.after.monotone === 133 && cut.after.unclassified === 0 && cut.segments.length === 133, "the cut yields 133 monotone segments and no unclassified");
+  const reverses = [];
+  const covered = new Map();
+  for (const seg of cut.segments) {
+    const h = seg.samples.map((index) => turns.lines[seg.sourceLine].h[index]);
+    const s = seg.samples.map((index) => turns.lines[seg.sourceLine].s[index]);
+    const sing = seg.samples.map((index) => turns.lines[seg.sourceLine].sing[index]);
+    const marks = markLineTurns({ h, s, sing });
+    if (marks.length || seg.type !== "monotone") reverses.push(seg.sourceLine);
+    if (h[h.length - 1] + 1e-12 < h[0]) reverses.push(seg.sourceLine);
+    if (!covered.has(seg.sourceLine)) covered.set(seg.sourceLine, new Set());
+    for (const index of seg.samples) covered.get(seg.sourceLine).add(index);
+  }
+  assert(reverses.length === 0, "monotone_set intersect has_reverse = empty");
+  for (let line = 0; line < 110; line += 1) {
+    const n = turns.lines[line].h.length;
+    const seen = covered.get(line);
+    assert(seen && seen.size === n, `line ${line} samples are accounted for after the cut`);
+  }
 }
 
 await assertClassifiedStripeColumns();
 await assertStripeColumnOrder();
 assertIsolineKindPreview();
+assertMonotoneSegments();
 
 function assertExperimentOperationTables() {
   const sheets = [
