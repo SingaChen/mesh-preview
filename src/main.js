@@ -1826,10 +1826,18 @@ function syncStripeModeChrome() {
   if (texture && stripeRightBtn) pressed(stripeRightBtn, viewer.seamSideVisible("right"));
   if (texture && stripeOrderRange && stripeOrderValue) {
     const max = viewer.columnOrderMax();
-    stripeOrderRange.max = String(max);
-    if (Number(stripeOrderRange.value) > max) stripeOrderRange.value = String(max);
+    if (max >= 0 && stripeOrderRange.dataset.ready !== "1") {
+      stripeOrderRange.max = String(max);
+      stripeOrderRange.value = String(max);
+      stripeOrderRange.dataset.ready = "1";
+      viewer.setColumnOrderLimit(null);
+    } else if (max >= 0) {
+      stripeOrderRange.max = String(max);
+      if (Number(stripeOrderRange.value) > max) stripeOrderRange.value = String(max);
+    }
     const value = Number(stripeOrderRange.value);
-    stripeOrderValue.textContent = value >= max ? "全部" : String(value);
+    const shownMax = Number(stripeOrderRange.max);
+    stripeOrderValue.textContent = max >= 0 && value >= shownMax ? "全部" : String(value);
   }
 }
 

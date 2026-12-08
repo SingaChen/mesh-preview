@@ -770,7 +770,7 @@ export class MeshViewer {
   }
 
   columnOrderMax() {
-    let max = 0;
+    let max = -1;
     for (const line of this._orderLines || []) {
       if (Number.isInteger(line.userData.index)) max = Math.max(max, line.userData.index);
     }
