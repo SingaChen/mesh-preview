@@ -6,7 +6,7 @@ import { stitchesVisibleForSliders } from "./range.js";
 import { aspectFromSize, displayedSize, needsViewportSync } from "./viewport.js";
 import { defaultBaseLayers, isBaseHidden, normalizeBaseLayers } from "./display.js";
 import { KNIT_BED_RGB } from "./excel-map.js";
-import { linearizeSrgbColors, seamRibbonTriangles } from "./stripe-field.js";
+import { linearizeSrgbColors } from "./stripe-field.js";
 
 const YARN = 0xe8d5c4;
 const OVERLAY = 0x5eead4;
@@ -881,24 +881,19 @@ export class MeshViewer {
         addHeightMesh(group, this._heightMeshes, piece);
         addClassifiedColumns(group, this._columnLines, piece);
         for (const side of ["left", "right"]) {
-          const halo = seamRibbonGeometry(piece.seams?.[side], 1.85, 0.28);
-          const core = seamRibbonGeometry(piece.seams?.[side], 1.05, 0.95);
-          if (halo) {
-            const haloMesh = new THREE.Mesh(halo, seamMaterial(0xfff6ea));
-            haloMesh.name = `${piece.name}-${side}-seam-halo`;
-            haloMesh.userData.seamSide = side;
-            haloMesh.renderOrder = 4;
-            this._seamMeshes.push(haloMesh);
-            group.add(haloMesh);
-          }
-          if (core) {
-            const coreMesh = new THREE.Mesh(core, seamMaterial(0xff2d3a));
-            coreMesh.name = `${piece.name}-${side}-seam`;
-            coreMesh.userData.seamSide = side;
-            coreMesh.renderOrder = 5;
-            this._seamMeshes.push(coreMesh);
-            group.add(coreMesh);
-          }
+          const geom = seamLineGeometry(piece.seams?.[side]);
+          if (!geom) continue;
+          const line = new THREE.LineSegments(geom, new THREE.LineBasicMaterial({
+            color: side === "left" ? 0xff2d3a : 0x3ec6ff,
+            polygonOffset: true,
+            polygonOffsetFactor: -3,
+            polygonOffsetUnits: -3,
+          }));
+          line.name = `${piece.name}-${side}-seam`;
+          line.userData.seamSide = side;
+          line.renderOrder = 4;
+          this._seamMeshes.push(line);
+          group.add(line);
         }
         this._applySeamVisibility();
         const bodyCenter = geometryBox(tex).getCenter(new THREE.Vector3());
@@ -1317,12 +1312,23 @@ function segmentGeometry(parsed) {
   return geom;
 }
 
-function seamRibbonGeometry(polyline, radius, lift) {
-  const positions = seamRibbonTriangles(polyline, radius, lift);
-  if (!positions.length) return null;
+function seamLineGeometry(polyline) {
+  const points = polyline || [];
+  if (points.length < 2) return null;
+  const positions = new Float32Array((points.length - 1) * 6);
+  let offset = 0;
+  for (let index = 0; index + 1 < points.length; index += 1) {
+    const a = points[index];
+    const b = points[index + 1];
+    positions[offset++] = a[0];
+    positions[offset++] = a[1];
+    positions[offset++] = a[2];
+    positions[offset++] = b[0];
+    positions[offset++] = b[1];
+    positions[offset++] = b[2];
+  }
   const geom = new THREE.BufferGeometry();
   geom.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-  geom.computeVertexNormals();
   return geom;
 }
 
@@ -1342,16 +1348,6 @@ function turnGeometry(klass) {
 function turnMaterial(klass) {
   const color = klass === "multiple" ? 0xff8a00 : klass === "flat" ? 0x3ec6ff : klass === "unclear" ? 0xd946ef : 0xffd000;
   return new THREE.MeshBasicMaterial({ color, depthTest: false });
-}
-
-function seamMaterial(color) {
-  return new THREE.MeshBasicMaterial({
-    color,
-    side: THREE.DoubleSide,
-    polygonOffset: true,
-    polygonOffsetFactor: -4,
-    polygonOffsetUnits: -4,
-  });
 }
 
 function paintStitchColor(color, bed, stitch, dim, columns, highlightCol) {

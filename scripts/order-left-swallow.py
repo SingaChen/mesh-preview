@@ -160,14 +160,72 @@ def barycentric(point, a, b, c):
     return 1.0 - v - w, v, w
 
 
-def sample_column(chain, h, mod, verts, faces, grid, nodes, face_nodes, phi, d_left, d_right):
-    samples = []
-    for point, height in zip(chain, h):
-        _gap, face = mod.nearest_face(point, verts, faces, grid, 2.0)
-        if face is None:
+def nearby_faces(point, verts, faces, grid, mod, cell=2.0):
+    base = tuple(int(math.floor(point[k] / cell)) for k in range(3))
+    found = []
+    seen = set()
+    for radius in range(0, 3):
+        for dx in range(-radius, radius + 1):
+            for dy in range(-radius, radius + 1):
+                for dz in range(-radius, radius + 1):
+                    if radius and max(abs(dx), abs(dy), abs(dz)) != radius:
+                        continue
+                    for index in grid.get((base[0] + dx, base[1] + dy, base[2] + dz), ()):
+                        if index in seen:
+                            continue
+                        seen.add(index)
+                        a, b, c = faces[index]
+                        closest = mod.closest_point_triangle(point, verts[a], verts[b], verts[c])
+                        found.append((math.dist(point, closest), index, closest))
+        found.sort()
+        if found and found[0][0] <= (radius + 1) * cell:
+            break
+    return [item for item in found if item[0] <= 0.75] or found[:1]
+
+
+def side_gap(options, banks):
+    if not options:
+        return -1.0
+    best_gap, best_face, _closest = options[0]
+    other = [gap for gap, face, _closest in options if banks[face] != banks[best_face]]
+    if not other:
+        return 10.0
+    return other[0] - best_gap
+
+
+def trace_faces(chain, verts, faces, grid, mod, banks):
+    """Stay on one bank of the cut. At the coincident slit the nearest face is ambiguous."""
+    options = [nearby_faces(point, verts, faces, grid, mod) for point in chain]
+    start = max(range(len(chain)), key=lambda index: side_gap(options[index], banks))
+    chosen = [None] * len(chain)
+
+    def pick(index, prev):
+        pool = options[index]
+        if not pool:
             raise SystemExit("column sample missed the mesh")
+        if prev is None:
+            return pool[0]
+        touched = set(faces[prev])
+        linked = [item for item in pool if set(faces[item[1]]) & touched]
+        use = linked or pool
+        best = min(item[0] for item in use)
+        close = [item for item in use if item[0] <= best + 0.05]
+        same = [item for item in close if banks[prev] not in ("X", None) and banks[item[1]] == banks[prev]]
+        return min(same or close, key=lambda item: item[0])
+
+    chosen[start] = pick(start, None)
+    for index in range(start - 1, -1, -1):
+        chosen[index] = pick(index, chosen[index + 1][1])
+    for index in range(start + 1, len(chain)):
+        chosen[index] = pick(index, chosen[index - 1][1])
+    return chosen
+
+
+def sample_column(chain, h, mod, verts, faces, grid, nodes, face_nodes, phi, d_left, d_right, banks):
+    samples = []
+    traced = trace_faces(chain, verts, faces, grid, mod, banks)
+    for (_gap, face, closest), height in zip(traced, h):
         a, b, c = faces[face]
-        closest = mod.closest_point_triangle(point, verts[a], verts[b], verts[c])
         u, v, w = barycentric(closest, verts[a], verts[b], verts[c])
         samples.append(
             {
@@ -345,6 +403,80 @@ def build_with_parents(verts, faces, step):
     return nodes, graph, face_nodes, parent
 
 
+def opening_distance(point, left_poly, right_poly):
+    return min(mod_poly(point, left_poly), mod_poly(point, right_poly))
+
+
+def mod_poly(point, poly):
+    best = 1e300
+    for a, b in zip(poly, poly[1:]):
+        ab = (b[0] - a[0], b[1] - a[1], b[2] - a[2])
+        ap = (point[0] - a[0], point[1] - a[1], point[2] - a[2])
+        denom = ab[0] * ab[0] + ab[1] * ab[1] + ab[2] * ab[2]
+        u = 0.0 if denom <= 1e-18 else max(0.0, min(1.0, (ap[0] * ab[0] + ap[1] * ab[1] + ap[2] * ab[2]) / denom))
+        q = (a[0] + ab[0] * u, a[1] + ab[1] * u, a[2] + ab[2] * u)
+        best = min(best, math.dist(point, q))
+    return best
+
+
+def cut_opening_jumps(nodes, graph, parent, n_verts, left_ids, right_ids, shared_ids, left_poly, right_poly):
+    """Drop steps that hop from the left bank onto the coincident right bank.
+
+    Both ends have to sit within 0.5 of the opening. Same-side edges stay, so
+    the front can still leave the left seam into the cut interior. The corner
+    bridge is longer than 1, so a length check alone would keep it.
+    """
+    open_d = [None] * len(nodes)
+
+    def opening_at(node):
+        if open_d[node] is None:
+            open_d[node] = opening_distance(nodes[node], left_poly, right_poly)
+        return open_d[node]
+
+    vertex_side = {}
+
+    def side_of(vertex):
+        if vertex in vertex_side:
+            return vertex_side[vertex]
+        if vertex in left_ids or vertex in shared_ids:
+            label = "L"
+        elif vertex in right_ids:
+            label = "R"
+        else:
+            point = nodes[vertex]
+            best_l = min(math.dist(point, nodes[i]) for i in left_ids)
+            best_r = min(math.dist(point, nodes[i]) for i in right_ids)
+            if abs(best_l - best_r) <= 1e-4:
+                label = "S"
+            else:
+                label = "L" if best_l < best_r else "R"
+        vertex_side[vertex] = label
+        return label
+
+    def banks_of(node):
+        if node < n_verts:
+            return {side_of(node)}
+        a, b, _u = parent[node]
+        return {side_of(a), side_of(b)}
+
+    drop = set()
+    seen = set()
+    for i, nbrs in enumerate(graph):
+        for j, _weight in nbrs:
+            a, b = (i, j) if i < j else (j, i)
+            if (a, b) in seen:
+                continue
+            seen.add((a, b))
+            if opening_at(a) > 0.5 or opening_at(b) > 0.5:
+                continue
+            union = banks_of(a) | banks_of(b)
+            if "L" in union and "R" in union:
+                drop.add((a, b))
+    for i, nbrs in enumerate(graph):
+        graph[i] = [(j, weight) for j, weight in nbrs if (min(i, j), max(i, j)) not in drop]
+    print(f"removed {len(drop)} opening jumps")
+
+
 def order_by_shells(columns):
     """Walk geodesic shells of width unitW from the left seam and apply threshold X."""
     alive = [col for col in columns if not col["deletedLeft"]]
@@ -426,14 +558,43 @@ def main():
         predict = tuple(verts[a][k] + (verts[b][k] - verts[a][k]) * u for k in range(3))
         if math.dist(predict, nodes[index]) > 1e-6:
             raise SystemExit(f"steiner parent mismatch at {index}")
-    left_nodes = mod.sources_on(nodes, [tuple(p) for p in seams["left"]])
-    right_nodes = mod.sources_on(nodes, [tuple(p) for p in seams["right"]])
-    d_left = mod.multisource(graph, left_nodes)
-    d_right = mod.multisource(graph, right_nodes)
+    left_poly = [tuple(p) for p in seams["left"]]
+    right_poly = [tuple(p) for p in seams["right"]]
+    # Seed only the left-bank vertices. Euclidean proximity would also mark the
+    # coincident right bank, and the swallow would grow on both sides at once.
+    left_ids = set(left_pin)
+    right_ids = set(right_pin)
+    cut_opening_jumps(nodes, graph, parent, len(verts), left_ids, right_ids, shared, left_poly, right_poly)
+    d_left = mod.multisource(graph, left_pin)
+    d_right = mod.multisource(graph, right_pin)
+    finite_right = sum(1 for index in right_pin if math.isfinite(d_left[index]))
+    print(f"right-bank vertices reached from the left seam {finite_right}/{len(right_pin)}")
+    vertex_side = ["L" if index in left_ids or index in shared else "R" if index in right_ids else None for index in range(len(verts))]
+    left_pts = [verts[index] for index in left_pin]
+    right_pts = [verts[index] for index in right_pin]
+    for index, point in enumerate(verts):
+        if vertex_side[index] is not None:
+            continue
+        best_l = min(math.dist(point, item) for item in left_pts)
+        best_r = min(math.dist(point, item) for item in right_pts)
+        vertex_side[index] = "L" if best_l <= best_r else "R"
+    banks = []
+    for face in faces:
+        has_l = any(vertex in left_ids for vertex in face)
+        has_r = any(vertex in right_ids for vertex in face)
+        if has_l and has_r:
+            banks.append("X")
+        elif has_l:
+            banks.append("L")
+        elif has_r:
+            banks.append("R")
+        else:
+            votes_l = sum(vertex_side[vertex] == "L" for vertex in face)
+            banks.append("L" if votes_l >= 2 else "R")
     grid = mod.face_grid(verts, faces, 2.0)
     columns = []
     for chain, seg in zip(chains, record["segments"]):
-        samples = sample_column(chain, seg["h"], mod, verts, faces, grid, nodes, face_nodes, phi, d_left, d_right)
+        samples = sample_column(chain, seg["h"], mod, verts, faces, grid, nodes, face_nodes, phi, d_left, d_right, banks)
         columns.append(
             {
                 "segment": seg,
@@ -499,6 +660,24 @@ def main():
         bind_center(col)
 
     ordered, leftover, threshold, steps = order_by_shells(columns)
+    def brief(col, index):
+        return (
+            index,
+            col["type"],
+            col["sources"],
+            round(col["medianPhi"], 3),
+            round(col["medianLeft"], 2),
+            round(col["medianRight"], 2),
+        )
+    print("early", [brief(col, index) for index, col in enumerate(ordered[:12])])
+    print("late", [brief(col, len(ordered) - 12 + index) for index, col in enumerate(ordered[-12:])])
+    early_max_phi = max(col["medianPhi"] for col in ordered[:12])
+    late_min_phi = min(col["medianPhi"] for col in ordered[-12:])
+    early_min_right = min(col["medianRight"] for col in ordered[:20])
+    if early_max_phi > 0.35 or late_min_phi < 0.75 or early_min_right < 5:
+        raise SystemExit(
+            f"order still touches both banks early={early_max_phi:.3f} late={late_min_phi:.3f} right={early_min_right:.2f}"
+        )
     if not ordered or ordered[0] is not anchor:
         raise SystemExit(
             "first ordered column is not the leftmost FULL: "
@@ -519,7 +698,7 @@ def main():
             continue
         visible[col["type"]] += 1
     record["order"] = {
-        "method": "left-seam geodesic shells of width unitW, harmonic threshold X",
+        "method": "left-bank geodesic shells of width unitW, no jump across the opening, harmonic threshold X",
         "unitW": UNIT_W,
         "widthField": "mean-value harmonic, left Dirichlet 0, right Dirichlet 1, top and bottom Neumann",
         "anchorSources": anchor["sources"],
@@ -532,6 +711,9 @@ def main():
         "unassignedSources": [col["sources"] for col in leftover],
         "threshold": threshold,
         "steps": steps,
+        "earlyMaxPhi": round(early_max_phi, 4),
+        "lateMinPhi": round(late_min_phi, 4),
+        "earlyMinRight": round(early_min_right, 3),
         "visibleCounts": visible,
     }
     (SRC / "optimized_columns.json").write_text(json.dumps(record) + "\n")
