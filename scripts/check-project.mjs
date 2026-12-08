@@ -2315,13 +2315,16 @@ function assertOptimizedColumns() {
     seen[seg.type] += 1;
   }
   assert(seen.FULL === 13 && seen.SHORT_BEGIN === 73 && seen.SHORT_END === 14 && seen.SHORT_INNER === 31, "every column's stored geodesic distances match its type");
-  assert(opt.order.deletedLeft === 3 && opt.order.ordered === 128 && opt.order.unassigned === 0 && opt.order.firstIsFull === true, "three shorts left of the first FULL are deleted and the rest are ordered");
-  assert(opt.order.visibleCounts.FULL === 13 && opt.order.visibleCounts.SHORT_BEGIN === 71 && opt.order.visibleCounts.SHORT_END === 14 && opt.order.visibleCounts.SHORT_INNER === 30, "visible columns are FULL 13, SHORT_BEGIN 71, SHORT_END 14, SHORT_INNER 30");
+  assert(opt.order.deletedLeft === 1 && opt.order.ordered === 130 && opt.order.unassigned === 0 && opt.order.firstIsFull === true, "one short left of the first FULL is deleted and the rest are ordered from the left bank");
+  assert(opt.order.deletedLeftSources.length === 1 && opt.order.deletedLeftSources[0][0] === 29, "only source 29 sits between the left seam and the first FULL");
+  assert(opt.order.earlyMaxPhi < 0.35 && opt.order.lateMinPhi > 0.75 && opt.order.earlyMinRight > 5, "early indices stay on the left bank and late indices reach the right bank");
+  assert(opt.order.visibleCounts.FULL === 13 && opt.order.visibleCounts.SHORT_BEGIN === 72 && opt.order.visibleCounts.SHORT_END === 14 && opt.order.visibleCounts.SHORT_INNER === 31, "visible columns are FULL 13, SHORT_BEGIN 72, SHORT_END 14, SHORT_INNER 31");
   const indexed = opt.segments.filter((seg) => !seg.deletedLeft);
   const ids = indexed.map((seg) => seg.indexColumn);
-  assert(indexed.length === 128 && new Set(ids).size === 128 && Math.min(...ids) === 0 && Math.max(...ids) === 127, "index_column runs from 0 through 127");
+  assert(indexed.length === 130 && new Set(ids).size === 130 && Math.min(...ids) === 0 && Math.max(...ids) === 129, "index_column runs from 0 through 129");
   assert(opt.segments.find((seg) => seg.indexColumn === 0).type === "FULL" && opt.segments.find((seg) => seg.indexColumn === 0).sources[0] === 6, "column 0 is the FULL nearest the left seam");
-  assert(opt.segments.filter((seg) => seg.deletedLeft).every((seg) => seg.indexColumn == null) && opt.segments.filter((seg) => seg.deletedLeft).length === 3, "deleted shorts have no index");
+  assert(opt.segments.find((seg) => seg.indexColumn === 129).sources[0] === 4, "the last column is the right-bank short");
+  assert(opt.segments.filter((seg) => seg.deletedLeft).every((seg) => seg.indexColumn == null) && opt.segments.filter((seg) => seg.deletedLeft).length === 1, "deleted shorts have no index");
   const page = readFileSync(join(root, "index.html"), "utf8");
   const css = readFileSync(join(root, "src/style.css"), "utf8");
   const viewer = readFileSync(join(root, "src/viewer.js"), "utf8");
@@ -2334,6 +2337,7 @@ function assertOptimizedColumns() {
   assert(page.includes('id="kind-FULL"') && page.includes('id="kind-SHORT_BEGIN"') && page.includes('id="kind-SHORT_END"') && page.includes('id="kind-SHORT_INNER"'), "the top bar lists the four column types");
   assert(css.includes(".full { background: #ffe14a; }") && css.includes(".short-begin { background: #2bd47a; }") && css.includes(".short-end { background: #ff5c8a; }") && css.includes(".short-inner { background: #6c8cff; }"), "legend swatches match the column colors");
   assert(viewer.includes("FULL: 0xffe14a") && viewer.includes("SHORT_BEGIN: 0x2bd47a") && viewer.includes("SHORT_END: 0xff5c8a") && viewer.includes("SHORT_INNER: 0x6c8cff"), "the viewer strokes use the legend colors");
+  assert(viewer.includes("function seamLineGeometry") && viewer.includes('color: side === "left" ? 0xff2d3a : 0x3ec6ff') && !viewer.includes("1.85"), "left and right seams are thin polylines, left red and right blue");
   assert(reverses.length === 0, "optimized monotone_set intersect has_reverse = empty");
   const text = readFileSync(join(dir, "optimized_columns.txt"), "utf8");
   const fileVerts = text.split("\n").filter((line) => line.startsWith("v ")).length;
