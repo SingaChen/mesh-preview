@@ -29,6 +29,7 @@ import columnStatsUrl from "../experiments/bunny-exp-open-boundary-stripes/colum
 import optimizedColumnsUrl from "../experiments/bunny-exp-open-boundary-stripes/optimized_columns.txt?url";
 import optimizedStatsUrl from "../experiments/bunny-exp-open-boundary-stripes/optimized_columns.json?url";
 import heightFieldUrl from "../experiments/bunny-exp-open-boundary-stripes/height_field.txt?url";
+import openBoundaryStitchUrl from "../experiments/bunny-exp-open-boundary-stripes/open_boundary_stripes_KnittingStitches.obj?url";
 import stripeOrderPolylineUrl from "../experiments/bunny-exp-stripe-column-order/columns_polyline.obj?url";
 import stripeOrderTypeUrl from "../experiments/bunny-exp-stripe-column-order/columns_type.obj?url";
 import stripeOrderFieldUrl from "../experiments/bunny-exp-stripe-column-order/columns_field.obj?url";
@@ -301,6 +302,7 @@ const stripeHeightBtn = document.querySelector("#stripe-height");
 const stripeOrderBtn = document.querySelector("#stripe-order");
 const stripeLeftBtn = document.querySelector("#stripe-left");
 const stripeRightBtn = document.querySelector("#stripe-right");
+const stripeStitchBtn = document.querySelector("#stripe-stitch");
 const stripeOrderSlider = document.querySelector("#stripe-order-slider");
 const stripeOrderRange = document.querySelector("#stripe-order-range");
 const stripeOrderValue = document.querySelector("#stripe-order-value");
@@ -1805,6 +1807,7 @@ function syncStripeModeChrome() {
   if (stripeOrderBtn) stripeOrderBtn.hidden = !texture;
   if (stripeLeftBtn) stripeLeftBtn.hidden = !texture;
   if (stripeRightBtn) stripeRightBtn.hidden = !texture;
+  if (stripeStitchBtn) stripeStitchBtn.hidden = !(texture && viewer.hasStripeStitch());
   if (stripeOrderSlider) stripeOrderSlider.hidden = !texture;
   if (stripeTurnsBtn) stripeTurnsBtn.hidden = !turns;
   if (stripeKindLegend) stripeKindLegend.hidden = !kindsOn;
@@ -1826,6 +1829,7 @@ function syncStripeModeChrome() {
   if (texture && stripeOrderBtn) pressed(stripeOrderBtn, viewer.columnOrderVisible());
   if (texture && stripeLeftBtn) pressed(stripeLeftBtn, viewer.seamSideVisible("left"));
   if (texture && stripeRightBtn) pressed(stripeRightBtn, viewer.seamSideVisible("right"));
+  if (texture && stripeStitchBtn && viewer.hasStripeStitch()) pressed(stripeStitchBtn, viewer.stripeStitchVisible());
   if (texture && stripeOrderRange && stripeOrderValue) {
     const max = viewer.columnOrderMax();
     if (max >= 0 && stripeOrderRange.dataset.ready !== "1") {
@@ -1841,6 +1845,58 @@ function syncStripeModeChrome() {
     const shownMax = Number(stripeOrderRange.max);
     stripeOrderValue.textContent = max >= 0 && value >= shownMax ? "全部" : String(value);
   }
+}
+
+function parseStitchObj(text) {
+  const verts = [];
+  const colors = [];
+  const faces = [];
+  for (const line of text.split("\n")) {
+    if (line.startsWith("v ")) {
+      const parts = line.trim().split(/\s+/);
+      verts.push([Number(parts[1]), Number(parts[2]), Number(parts[3])]);
+      colors.push(parts.length >= 7 ? [Number(parts[4]), Number(parts[5]), Number(parts[6])] : [0.55, 0.55, 0.55]);
+    } else if (line.startsWith("f ")) {
+      faces.push(line.trim().split(/\s+/).slice(1).map((tok) => Number(tok.split("/")[0]) - 1));
+    }
+  }
+  let triangles = 0;
+  let edgeFloats = 0;
+  for (const face of faces) {
+    triangles += Math.max(0, face.length - 2);
+    edgeFloats += face.length * 6;
+  }
+  const positions = new Float32Array(triangles * 9);
+  const colorAttr = new Float32Array(triangles * 9);
+  const edges = new Float32Array(edgeFloats);
+  let positionCursor = 0;
+  let colorCursor = 0;
+  let edgeCursor = 0;
+  for (const face of faces) {
+    for (let index = 1; index + 1 < face.length; index += 1) {
+      for (const id of [face[0], face[index], face[index + 1]]) {
+        const vert = verts[id];
+        const color = colors[id];
+        positions[positionCursor++] = vert[0];
+        positions[positionCursor++] = vert[1];
+        positions[positionCursor++] = vert[2];
+        colorAttr[colorCursor++] = color[0];
+        colorAttr[colorCursor++] = color[1];
+        colorAttr[colorCursor++] = color[2];
+      }
+    }
+    for (let index = 0; index < face.length; index += 1) {
+      const a = verts[face[index]];
+      const b = verts[face[(index + 1) % face.length]];
+      edges[edgeCursor++] = a[0];
+      edges[edgeCursor++] = a[1];
+      edges[edgeCursor++] = a[2];
+      edges[edgeCursor++] = b[0];
+      edges[edgeCursor++] = b[1];
+      edges[edgeCursor++] = b[2];
+    }
+  }
+  return { positions, colors: colorAttr, edges, faceCount: faces.length };
 }
 
 function polylineSegments(polyline) {
@@ -1989,6 +2045,7 @@ async function loadBunnyOpenBoundaryStripes(spec) {
       let kindLines = null;
       let orderedColumns = null;
       let height = null;
+      let stitch = null;
       if (sheet === BUNNY_OPEN_BOUNDARY_STRIPE_SHEET) {
         try {
           const cutGeom = await parseStripeResource(optimizedColumnsUrl, "segments");
@@ -1996,15 +2053,10 @@ async function loadBunnyOpenBoundaryStripes(spec) {
           kindLines = splitKindLines(cutGeom, { lines: cut.segments });
           orderedColumns = splitOrderedColumns(cutGeom, cut.segments);
           const hasColumnZero = orderedColumns?.some((col) => col.index === 0);
-          if (hasColumnZero) {
-            for (const col of orderedColumns) {
-              if (col.type === "LEFT" && col.index === 0) col.seamSide = "left";
-            }
-          } else if (orderedColumns && seams?.left?.length >= 2 && cut.order?.column0?.indexColumn === 0) {
+          if (!hasColumnZero && orderedColumns && seams?.left?.length >= 2 && cut.order?.column0?.indexColumn === 0) {
             orderedColumns.unshift({
               type: cut.order.column0.type || "LEFT",
               index: 0,
-              seamSide: "left",
               positions: polylineSegments(seams.left),
             });
           }
@@ -2016,6 +2068,9 @@ async function loadBunnyOpenBoundaryStripes(spec) {
           height = null;
           openBoundaryKindCounts = null;
         }
+        const stitchText = await readStripeText(openBoundaryStitchUrl);
+        stitch = parseStitchObj(stitchText);
+        if (stitch.faceCount !== 6435) throw new Error(`针目网格面数是 ${stitch.faceCount}`);
       }
       pieces.push({
         name,
@@ -2030,6 +2085,7 @@ async function loadBunnyOpenBoundaryStripes(spec) {
         kindLines,
         orderedColumns,
         height,
+        stitch,
       });
     }
     baseLayers = defaultBaseLayers();
@@ -2340,6 +2396,11 @@ stripeLeftBtn?.addEventListener("click", () => {
 stripeRightBtn?.addEventListener("click", () => {
   if (!isBunnyOpenBoundaryStripeSheet()) return;
   viewer.setSeamSideVisible("right", !viewer.seamSideVisible("right"));
+  syncStripeModeChrome();
+});
+stripeStitchBtn?.addEventListener("click", () => {
+  if (!isBunnyOpenBoundaryStripeSheet() || !viewer.hasStripeStitch()) return;
+  viewer.setStripeStitchVisible(!viewer.stripeStitchVisible());
   syncStripeModeChrome();
 });
 function commitOrderSlider(value) {
