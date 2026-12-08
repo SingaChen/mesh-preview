@@ -547,6 +547,15 @@ def point_distance(point, face, field, nodes, face_nodes):
     return best
 
 
+def column_nearest(col, field, nodes, face_nodes):
+    nearest = math.inf
+    for sample in col["samples"]:
+        reached = point_distance(sample["point"], sample["face"], field, nodes, face_nodes)
+        if reached < nearest:
+            nearest = reached
+    return nearest
+
+
 def column_reach(col, field, nodes, face_nodes):
     farthest = 0.0
     for sample in col["samples"]:
@@ -660,6 +669,14 @@ def main():
         field[node] = 0.0
         heap.append((0.0, node))
     relax_field(field, graph, heap)
+    right_field = [math.inf] * len(nodes)
+    right_heap = []
+    for node in right:
+        if right_field[node] == 0.0:
+            continue
+        right_field[node] = 0.0
+        right_heap.append((0.0, node))
+    relax_field(right_field, graph, right_heap)
     finite_right = sum(1 for index in right_pin if math.isfinite(field[index]))
     print(f"right-bank vertices reached from the left seam {finite_right}/{len(right_pin)}")
     vertex_side = ["L" if index in left_ids or index in shared else "R" if index in right_ids else None for index in range(len(verts))]
@@ -699,9 +716,31 @@ def main():
                 "dInf": None,
             }
         )
-    ordered, rounds = order_by_bandwidth(columns, field, graph, nodes, face_nodes)
-    if len(ordered) != len(columns):
-        raise SystemExit(f"ordered {len(ordered)} of {len(columns)}")
+    seam_limit = 0.5 * UNIT_W
+    kept = []
+    dropped = []
+    for col in columns:
+        col["dLeft"] = column_nearest(col, field, nodes, face_nodes)
+        col["dRight"] = column_nearest(col, right_field, nodes, face_nodes)
+        col["seamDropped"] = col["dLeft"] < seam_limit or col["dRight"] < seam_limit
+        if col["seamDropped"]:
+            dropped.append(col)
+        else:
+            kept.append(col)
+    print(f"seam drop {len(dropped)} of {len(columns)} closer than {seam_limit}")
+    for col in dropped:
+        print(
+            " drop",
+            col["sources"],
+            col["type"],
+            "dLeft",
+            round(col["dLeft"], 4),
+            "dRight",
+            round(col["dRight"], 4),
+        )
+    ordered, rounds = order_by_bandwidth(kept, field, graph, nodes, face_nodes)
+    if len(ordered) != len(kept):
+        raise SystemExit(f"ordered {len(ordered)} of {len(kept)}")
 
     def brief(col):
         return (col["indexColumn"], col["type"], col["sources"], round(col["dInf"], 4))
@@ -714,16 +753,36 @@ def main():
         rnd["indexTo"] += 1
     print("early", [brief(col) for col in ordered[:8]])
     print("late", [brief(col) for col in ordered[-8:]])
+    for col in columns:
+        seg = col["segment"]
+        seg["dLeft"] = None if not math.isfinite(col["dLeft"]) else round(col["dLeft"], 6)
+        seg["dRight"] = None if not math.isfinite(col["dRight"]) else round(col["dRight"], 6)
+        seg["seamDropped"] = bool(col["seamDropped"])
+        seg["deletedLeft"] = False
+        if col["seamDropped"]:
+            seg["indexColumn"] = None
+            seg["dInf"] = None
     for col in ordered:
         col["segment"]["indexColumn"] = col["indexColumn"]
-        col["segment"]["deletedLeft"] = False
         col["segment"]["dInf"] = round(col["dInf"], 6)
     visible = {"FULL": 0, "SHORT_BEGIN": 0, "SHORT_END": 0, "SHORT_INNER": 0}
-    for col in columns:
+    for col in kept:
         visible[col["type"]] += 1
     record["order"] = {
-        "method": "左缝是序号 0。其余柱从 1 起按绝对带宽批次编号：d∞ 是柱上采样到当前源的最大测地距离，T 是未吞柱的最小 d∞，每批吞下 d∞ ≤ T+unitW 的柱并入源",
+        "method": "先去掉离左缝或右缝小于 0.5·unitW 的柱。左缝是序号 0。其余柱从 1 起按绝对带宽批次编号：d∞ 是柱上采样到当前源的最大测地距离，T 是未吞柱的最小 d∞，每批吞下 d∞ ≤ T+unitW 的柱并入源",
         "unitW": UNIT_W,
+        "seamProximity": seam_limit,
+        "before": len(columns),
+        "seamDropped": len(dropped),
+        "seamDroppedColumns": [
+            {
+                "sources": col["sources"],
+                "type": col["type"],
+                "dLeft": round(col["dLeft"], 6),
+                "dRight": round(col["dRight"], 6),
+            }
+            for col in dropped
+        ],
         "column0": {"indexColumn": 0, "type": "LEFT", "role": "left-seam"},
         "deletedLeft": 0,
         "ordered": len(ordered),

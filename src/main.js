@@ -228,7 +228,7 @@ const BUNNY_OPEN_BOUNDARY_STRIPE_LABEL = "Bunny 四边界条纹（实验）";
 const BUNNY_OPEN_BOUNDARY_STRIPE_MENU_TITLE = "实验四边界 2-RoSy 条纹，不是官方抽列，也不是官方 Bunny";
 const BUNNY_OPEN_BOUNDARY_STRIPE_BANNER = "实验 · 四边界条纹 · 不是官方 Bunny";
 const BUNNY_OPEN_BOUNDARY_STRIPE_STATUS =
-  "Bunny 四边界条纹（实验） · FULL 13 · SHORT_BEGIN 73 · SHORT_END 14 · SHORT_INNER 31 · 顺序 0–131 · 0 是左缝 · 不是官方抽列";
+  "Bunny 四边界条纹（实验） · FULL 12 · SHORT_BEGIN 72 · SHORT_END 14 · SHORT_INNER 30 · 顺序 0–128 · 0 是左缝 · 贴缝删 3 · 不是官方抽列";
 const OPEN_BOUNDARY_STRIPE_PIECES = [
   ["cut_iteration_0", "官方切口", bodyStripeTexUrl, bodyStripeMeshUrl, bodyStripeIsoUrl],
 ];
@@ -1867,7 +1867,7 @@ function splitOrderedColumns(isolines, segments) {
   let offset = 0;
   for (const line of segments) {
     const nSeg = Math.max(0, Number(line.nVerts) - 1);
-    if (!line.deletedLeft) {
+    if (!line.deletedLeft && !line.seamDropped) {
       const start = offset * 6;
       const end = (offset + nSeg) * 6;
       const positions = new Float32Array(end - start);
@@ -1900,7 +1900,7 @@ function splitKindLines(isolines, kinds) {
   let offset = 0;
   for (const line of kinds.lines) {
     const nSeg = Math.max(0, Number(line.nVerts) - 1);
-    if (!line.deletedLeft && parts[line.type]) {
+    if (!line.deletedLeft && !line.seamDropped && parts[line.type]) {
       const start = offset * 6;
       const end = (offset + nSeg) * 6;
       parts[line.type].push(src.subarray(start, end));
