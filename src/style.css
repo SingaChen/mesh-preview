@@ -1063,10 +1063,10 @@ body.narrow-split.show-3d .map-pane:not([hidden]) {
   border-radius: 2px;
 }
 
-.stripe-kind-legend .joined { background: #3ddcff; }
-.stripe-kind-legend .edge { background: #3ddc97; }
-.stripe-kind-legend .retract { background: #ffb020; }
-.stripe-kind-legend .unchanged { background: #9aa6b2; }
+.stripe-kind-legend .full { background: #ffe14a; }
+.stripe-kind-legend .short-begin { background: #2bd47a; }
+.stripe-kind-legend .short-end { background: #ff5c8a; }
+.stripe-kind-legend .short-inner { background: #6c8cff; }
 
 .stripe-class-legend {
   display: flex;
