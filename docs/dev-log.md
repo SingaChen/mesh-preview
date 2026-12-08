@@ -1,5 +1,11 @@
 # 开发日志
 
+## 2026-12-08 — 第 0 列和左缝分开画
+
+`?sheet=bunny-exp-open-boundary-stripes` 里，序号 0 是列数据里的一条柱，左缝是 `cut_iteration_0_seams.json` 的红色叠线。两条线可以落在同一条折线上，但开关各管各的。列顺序滑杆管第 0 列，包括标号和顺序色。左缝按钮只藏那条缝，不藏第 0 列。
+
+同一张表加了针目开关，默认关着。网格是公司电脑抽出的 `open_boundary_stripes_KnittingStitches.obj`，6435 个面，SHA256 `fa0664b35761aab06a897b0bbff0876f9128fe203ae9a7f3edf65b07d2bc6768`。打开之后铺在底模上，不跟列顺序或左右缝绑在一起。
+
 ## 2026-12-08 — 左缝写入列数据，成为序号 0
 
 `?sheet=bunny-exp-open-boundary-stripes` 的左缝不再只记在 `order.column0` 里。`optimized_columns.txt` 最前面加了左缝折线，`segments[0]` 是 `type: LEFT`、`indexColumn: 0`、`sources: []`、49 个点。`h` 沿弧长从 0 到 1，低端在下缘、高端在上缘。原来的 1–129 和两条贴缝删除都没改编号。前端如果已经读到序号 0，就不再另外插一条左缝。

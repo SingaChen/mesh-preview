@@ -90,6 +90,8 @@ export class MeshViewer {
     this._seamMeshes = [];
     this._turnMeshes = [];
     this._turnMarkersVisible = true;
+    this._stripeStitchMeshes = [];
+    this._stripeStitchOn = false;
     this._stitchState = null;
     this._selectedStitch = null;
     this._colsState = null;
@@ -860,6 +862,8 @@ export class MeshViewer {
     this._seamMeshes = [];
     this._turnMeshes = [];
     this._turnMarkersVisible = true;
+    this._stripeStitchMeshes = [];
+    this._stripeStitchOn = false;
     this.root.add(group);
     try {
       for (const piece of pieces || []) {
@@ -882,10 +886,8 @@ export class MeshViewer {
         addOrderColumns(group, this._orderLines, this._orderSprites, piece);
         addHeightMesh(group, this._heightMeshes, piece);
         addClassifiedColumns(group, this._columnLines, piece);
-        const leftOrder = this._orderLines.find((line) => line.userData.seamSide === "left" && line.userData.index === 0);
-        if (leftOrder) this._seamMeshes.push(leftOrder);
+        addStripeStitch(group, this._stripeStitchMeshes, piece);
         for (const side of ["left", "right"]) {
-          if (side === "left" && leftOrder) continue;
           const geom = seamLineGeometry(piece.seams?.[side]);
           if (!geom) continue;
           const line = new THREE.LineSegments(geom, new THREE.LineBasicMaterial({
@@ -1005,20 +1007,32 @@ export class MeshViewer {
     for (const line of this._kindLines) line.visible = showKinds && !perColumn;
     for (const line of this._orderLines) {
       const index = line.userData.index;
-      const seamOn = !line.userData.seamSide || this._seamSide[line.userData.seamSide] !== false;
-      if (line.userData.seamSide && !showKinds) {
-        line.material.color.setHex(line.userData.typeColor);
-        line.visible = seamOn;
-        continue;
-      }
       line.material.color.setHex(this._orderOn ? line.userData.orderColor : line.userData.typeColor);
-      line.visible = showKinds && grown(index) && seamOn;
+      line.visible = showKinds && grown(index);
     }
     for (const sprite of this._orderSprites) {
-      const seamOn = !sprite.userData.seamSide || this._seamSide[sprite.userData.seamSide] !== false;
-      sprite.visible = showKinds && this._orderOn === true && grown(sprite.userData.index) && seamOn;
+      sprite.visible = showKinds && this._orderOn === true && grown(sprite.userData.index);
     }
     for (const line of this._columnLines) line.visible = columns;
+    this._applyStripeStitch();
+  }
+
+  hasStripeStitch() {
+    return (this._stripeStitchMeshes || []).length > 0;
+  }
+
+  stripeStitchVisible() {
+    return this._stripeStitchOn === true;
+  }
+
+  setStripeStitchVisible(on) {
+    this._stripeStitchOn = Boolean(on);
+    this._applyStripeStitch();
+  }
+
+  _applyStripeStitch() {
+    const on = this._stripeStitchOn === true;
+    for (const mesh of this._stripeStitchMeshes || []) mesh.visible = on;
   }
 
   _disposeStripeGroup() {
@@ -1049,6 +1063,8 @@ export class MeshViewer {
     this._seamMeshes = [];
     this._turnMeshes = [];
     this._turnMarkersVisible = true;
+    this._stripeStitchMeshes = [];
+    this._stripeStitchOn = false;
   }
 
   clearMeshes() {
@@ -1147,6 +1163,36 @@ function indexSprite(label) {
   sprite.scale.set(3.4, 1.7, 1);
   sprite.renderOrder = 8;
   return sprite;
+}
+
+function addStripeStitch(group, bucket, piece) {
+  const data = piece?.stitch;
+  if (!data?.positions?.length) return;
+  const geom = new THREE.BufferGeometry();
+  geom.setAttribute("position", new THREE.Float32BufferAttribute(data.positions, 3));
+  geom.setAttribute("color", new THREE.Float32BufferAttribute(data.colors, 3));
+  geom.computeVertexNormals();
+  const mesh = new THREE.Mesh(geom, new THREE.MeshBasicMaterial({
+    vertexColors: true,
+    side: THREE.DoubleSide,
+    polygonOffset: true,
+    polygonOffsetFactor: -1,
+    polygonOffsetUnits: -1,
+  }));
+  mesh.visible = false;
+  mesh.name = `${piece.name}-stitch`;
+  mesh.renderOrder = 2;
+  bucket.push(mesh);
+  group.add(mesh);
+  if (!data.edges?.length) return;
+  const edgeGeom = new THREE.BufferGeometry();
+  edgeGeom.setAttribute("position", new THREE.Float32BufferAttribute(data.edges, 3));
+  const edges = new THREE.LineSegments(edgeGeom, new THREE.LineBasicMaterial({ color: 0x1a1a1a }));
+  edges.visible = false;
+  edges.name = `${piece.name}-stitch-edges`;
+  edges.renderOrder = 3;
+  bucket.push(edges);
+  group.add(edges);
 }
 
 function addOrderColumns(group, lines, sprites, piece) {
