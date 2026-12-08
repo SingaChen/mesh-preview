@@ -296,6 +296,7 @@ const stripeTextureBtn = document.querySelector("#stripe-texture");
 const stripeColumnsBtn = document.querySelector("#stripe-columns");
 const stripeIsolinesBtn = document.querySelector("#stripe-isolines");
 const stripeTurnsBtn = document.querySelector("#stripe-turns");
+const stripeBaseBtn = document.querySelector("#stripe-base");
 const stripeHeightBtn = document.querySelector("#stripe-height");
 const stripeKindLegend = document.querySelector("#stripe-kind-legend");
 const stripeClassLegend = document.querySelector("#stripe-class-legend");
@@ -1791,6 +1792,7 @@ function syncStripeModeChrome() {
   if (stripeTextureBtn) stripeTextureBtn.hidden = !texture;
   if (stripeColumnsBtn) stripeColumnsBtn.hidden = !columns;
   if (stripeIsolinesBtn) stripeIsolinesBtn.hidden = !on;
+  if (stripeBaseBtn) stripeBaseBtn.hidden = !texture;
   if (stripeHeightBtn) stripeHeightBtn.hidden = !height;
   if (stripeTurnsBtn) stripeTurnsBtn.hidden = !turns;
   if (stripeKindLegend) stripeKindLegend.hidden = !kindsOn;
@@ -1807,6 +1809,7 @@ function syncStripeModeChrome() {
   if (columns && stripeColumnsBtn) pressed(stripeColumnsBtn, mode === "columns");
   pressed(stripeIsolinesBtn, mode === "isolines" || (!texture && mode !== "columns"));
   if (turns && stripeTurnsBtn) pressed(stripeTurnsBtn, viewer.turnMarkersVisible());
+  if (texture && stripeBaseBtn) pressed(stripeBaseBtn, viewer.baseMeshVisible());
   if (height && stripeHeightBtn) pressed(stripeHeightBtn, viewer.heightVisible());
 }
 
@@ -2225,6 +2228,11 @@ stripeIsolinesBtn?.addEventListener("click", () => {
   viewer.setStripeMode("isolines");
   syncStripeModeChrome();
   setStatus(`${activeStripeStatus()} · 等值线`);
+});
+stripeBaseBtn?.addEventListener("click", () => {
+  if (!isBunnyOpenBoundaryStripeSheet()) return;
+  viewer.setBaseMeshVisible(!viewer.baseMeshVisible());
+  syncStripeModeChrome();
 });
 stripeHeightBtn?.addEventListener("click", () => {
   if (!isBunnyOpenBoundaryStripeSheet() || !viewer.hasHeightField()) return;
