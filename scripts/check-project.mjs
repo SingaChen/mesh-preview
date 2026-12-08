@@ -2252,7 +2252,12 @@ function assertIsolineKindPreview() {
   assert(height.length === 5228 && height.some((value) => value === 0) && height.some((value) => value === 1), "height field has one value per official-cut vertex");
   const page = readFileSync(join(root, "index.html"), "utf8");
   const app = readFileSync(join(root, "src", "main.js"), "utf8");
+  const viewerSrc = readFileSync(join(root, "src", "viewer.js"), "utf8");
   assert(page.includes('id="stripe-height" type="button" hidden aria-pressed="false"') && page.includes('id="stripe-kind-legend"'), "height toggle starts off and the kind legend is present");
+  assert(page.includes('id="stripe-base" type="button" hidden aria-pressed="true"'), "the stripe sheet base-mesh toggle starts on");
+  assert(page.indexOf('id="stripe-base"') < page.indexOf('id="stripe-height"') && page.indexOf('id="stripe-height"') - page.indexOf('id="stripe-base"') < 400, "the base-mesh toggle sits beside the height toggle");
+  assert(app.includes("setBaseMeshVisible") && app.includes("baseMeshVisible"), "the stripe sheet can hide the base mesh without touching the columns");
+  assert(viewerSrc.includes("_circleSprite") && viewerSrc.includes("alphaMap: sprite"), "base-mesh points stay round sprites");
   assert(app.includes("height_field.txt?url") && app.includes("setHeightVisible") && app.includes("optimized_columns.txt?url"), "the unitW=2 sheet loads the height field and the optimized columns");
 }
 

@@ -80,6 +80,7 @@ export class MeshViewer {
     this._kindLines = [];
     this._heightMeshes = [];
     this._heightOn = false;
+    this._baseMeshOn = true;
     this._columnLines = [];
     this._seamMeshes = [];
     this._turnMeshes = [];
@@ -745,6 +746,15 @@ export class MeshViewer {
     this._applyStripeMode();
   }
 
+  baseMeshVisible() {
+    return this._baseMeshOn !== false;
+  }
+
+  setBaseMeshVisible(on) {
+    this._baseMeshOn = Boolean(on);
+    this._applyStripeMode();
+  }
+
   hasTurnMarkers() {
     return this._turnMeshes.length > 0;
   }
@@ -794,6 +804,7 @@ export class MeshViewer {
     this._kindLines = [];
     this._heightMeshes = [];
     this._heightOn = false;
+    this._baseMeshOn = true;
     this._columnLines = [];
     this._seamMeshes = [];
     this._turnMeshes = [];
@@ -925,12 +936,13 @@ export class MeshViewer {
 
   _applyStripeMode() {
     const height = this._heightOn && this._heightMeshes.length > 0;
+    const base = this._baseMeshOn !== false;
     const hasKinds = this._kindLines.length > 0;
     const columns = this._stripeMode === "columns" && !height;
     const texture = this._stripeMode === "texture" && !height;
     const showKinds = hasKinds && (this._stripeMode === "isolines" || height);
-    for (const mesh of this._stripeTextureMeshes) mesh.visible = texture;
-    for (const mesh of this._stripeBodyMeshes) mesh.visible = !texture && !height;
+    for (const mesh of this._stripeTextureMeshes) mesh.visible = texture && base;
+    for (const mesh of this._stripeBodyMeshes) mesh.visible = base && !texture && !height;
     for (const mesh of this._heightMeshes) mesh.visible = height;
     for (const line of this._stripeLines) line.visible = this._stripeMode === "isolines" && !showKinds;
     for (const line of this._kindLines) line.visible = showKinds;
@@ -955,6 +967,7 @@ export class MeshViewer {
     this._kindLines = [];
     this._heightMeshes = [];
     this._heightOn = false;
+    this._baseMeshOn = true;
     this._columnLines = [];
     this._seamMeshes = [];
     this._turnMeshes = [];
