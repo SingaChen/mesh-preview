@@ -19,6 +19,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "experiments" / "bunny-exp-open-boundary-stripes"
 UNIT_W = 2.0
+BAND_SCALE = 0.8
 
 
 def load_mod():
@@ -630,7 +631,7 @@ def order_by_bandwidth(columns, field, graph, nodes, face_nodes):
             missing = [col["sources"] for col in alive if not math.isfinite(col["dInf"])]
             raise SystemExit(f"column unreachable from the left bank: {missing[:8]}")
         threshold = min(finite)
-        band = threshold + UNIT_W
+        band = threshold + BAND_SCALE * UNIT_W
         batch = [col for col in alive if col["dInf"] <= band + 1e-8]
         batch.sort(key=lambda col: (col["dInf"], col["sources"][0] if col["sources"] else 0))
         start = len(ordered)
@@ -815,8 +816,9 @@ def main():
     for col in kept:
         visible[col["type"]] += 1
     record["order"] = {
-        "method": "贴缝按弧长：到左岸或右岸小于 0.5·unitW 的弧长占比达到一半则整条删除。左缝是序号 0。其余柱从 1 起按绝对带宽批次编号：d∞ 是柱上采样到当前源的最大测地距离，T 是未吞柱的最小 d∞，每批吞下 d∞ ≤ T+unitW 的柱并入源",
+        "method": "贴缝按弧长：到左岸或右岸小于 0.5·unitW 的弧长占比达到一半则整条删除。左缝是序号 0。其余柱从 1 起按绝对带宽批次编号：d∞ 是柱上采样到当前源的最大测地距离，T 是未吞柱的最小 d∞，每批吞下 d∞ ≤ T+0.8·unitW 的柱并入源",
         "unitW": UNIT_W,
+        "bandwidthScale": BAND_SCALE,
         "seamProximity": seam_limit,
         "seamArcFraction": 0.5,
         "before": len(columns),
