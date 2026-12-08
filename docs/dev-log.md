@@ -1,5 +1,9 @@
 # 开发日志
 
+## 2026-12-08 — 优化后的柱按满列和三种短列着色
+
+`?sheet=bunny-exp-open-boundary-stripes` 现有的 131 条平滑柱按端点贴边分类，折线本身没有重切、也没有再平滑。低端只量到下缘、高端只量到上缘，用的是网格测地距离（边长细分到 0.15 的 Dijkstra，再在端点所在的面上直连）。`0.5·unitH = 1`。没有用外张角。两端都贴住是 FULL 13，只贴下缘是 SHORT_BEGIN 73，只贴上缘是 SHORT_END 14，两端都不贴是 SHORT_INNER 31。颜色是 FULL `#FFE14A`，SHORT_BEGIN `#2BD47A`，SHORT_END `#FF5C8A`，SHORT_INNER `#6C8CFF`。高度开关和底模开关还在。
+
 ## 2026-12-08 — 实验条纹表可以关掉底模
 
 `?sheet=bunny-exp-open-boundary-stripes` 的高度开关旁边加了底模开关。默认开着，灰模还在。关掉只藏底模，等值线、高度场、切缝和掉头标记都留着。底模的点仍然用圆球，不是方块。

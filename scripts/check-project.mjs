@@ -2297,31 +2297,38 @@ function assertOptimizedColumns() {
   assert(opt.clearanceMoves === 21 && opt.clearanceReached === 21 && opt.clearanceBlocked === 1 && opt.discarded === 0, "21 tips retract to 0.5*unitH");
   assert(opt.stuckDeleted === 1 && opt.deleted.length === 1 && opt.deleted[0].sources[0] === 84, "source line 84 is deleted because the whole column stays inside 0.5*unitH of a neighbor");
   assert(opt.smooth.iterations === 3 && opt.smooth.lambda === 0.35 && opt.smooth.lambdaNearSingularity === 0.85 && opt.smooth.maxMove < 1.2, "a pinned 3-point Laplacian smooths the kept columns");
-  assert(opt.colors.joined === 1 && opt.colors.edge === 4 && opt.colors.retract === 17 && opt.colors.unchanged === 109 && opt.colors.stuck === undefined, "stroke colors are joined, edge, retract, unchanged");
-  assert(opt.colorHex.joined === "#3DDCFF" && opt.colorHex.edge === "#3DDC97" && opt.colorHex.retract === "#FFB020" && opt.colorHex.unchanged === "#9AA6B2", "legend colors are the stroke colors");
+  assert(opt.stickRule.threshold === 1 && opt.stickRule.unitH === 2 && opt.stickRule.angleTest === false, "a tip sticks at mesh geodesic distance 0.5*unitH and not by outward angle");
+  assert(opt.knitCounts.FULL === 13 && opt.knitCounts.SHORT_BEGIN === 73 && opt.knitCounts.SHORT_END === 14 && opt.knitCounts.SHORT_INNER === 31, "columns are FULL 13, SHORT_BEGIN 73, SHORT_END 14, SHORT_INNER 31");
+  assert(opt.colorHex.FULL === "#FFE14A" && opt.colorHex.SHORT_BEGIN === "#2BD47A" && opt.colorHex.SHORT_END === "#FF5C8A" && opt.colorHex.SHORT_INNER === "#6C8CFF", "the four column colors are the legend colors");
   assert(opt.after.monotone === 131 && opt.after.unclassified === 0 && opt.segments.length === 131, "optimization yields 131 monotone columns");
-  const order = ["joined", "edge", "retract", "unchanged"];
   const reverses = [];
   let verts = 0;
+  const seen = { FULL: 0, SHORT_BEGIN: 0, SHORT_END: 0, SHORT_INNER: 0 };
   for (const seg of opt.segments) {
     verts += seg.nVerts;
     const h = seg.h;
     const marks = markLineTurns({ h, s: h.map((_, index) => index), sing: h.map(() => 0) });
-    const expected = order.find((name) => (seg.tags || []).includes(name)) || "unchanged";
+    const low = seg.stick.lower <= 1;
+    const high = seg.stick.upper <= 1;
+    const expected = low && high ? "FULL" : low ? "SHORT_BEGIN" : high ? "SHORT_END" : "SHORT_INNER";
     if (marks.length || seg.type !== expected || h[h.length - 1] + 1e-12 < h[0]) reverses.push(seg.sources.join(","));
+    seen[seg.type] += 1;
   }
+  assert(seen.FULL === 13 && seen.SHORT_BEGIN === 73 && seen.SHORT_END === 14 && seen.SHORT_INNER === 31, "every column's stored geodesic distances match its type");
   const page = readFileSync(join(root, "index.html"), "utf8");
   const css = readFileSync(join(root, "src/style.css"), "utf8");
   const viewer = readFileSync(join(root, "src/viewer.js"), "utf8");
-  assert(page.includes('id="kind-joined"') && page.includes('id="kind-edge"') && page.includes('id="kind-retract"') && page.includes('id="kind-unchanged"') && page.includes('id="kind-deleted"') && !page.includes('id="kind-stuck"'), "the top bar lists the four column colors and the deleted count");
-  assert(css.includes(".joined { background: #3ddcff; }") && css.includes(".edge { background: #3ddc97; }") && css.includes(".retract { background: #ffb020; }") && css.includes(".unchanged { background: #9aa6b2; }") && !css.includes(".stuck { background: #ff4fd8; }"), "legend swatches match the column colors");
-  assert(viewer.includes("joined: 0x3ddcff") && viewer.includes("edge: 0x3ddc97") && viewer.includes("retract: 0xffb020") && viewer.includes("unchanged: 0x9aa6b2") && !viewer.includes("stuck: 0xff4fd8"), "the viewer strokes use the legend colors");
+  assert(page.includes('id="kind-FULL"') && page.includes('id="kind-SHORT_BEGIN"') && page.includes('id="kind-SHORT_END"') && page.includes('id="kind-SHORT_INNER"'), "the top bar lists the four column types");
+  assert(css.includes(".full { background: #ffe14a; }") && css.includes(".short-begin { background: #2bd47a; }") && css.includes(".short-end { background: #ff5c8a; }") && css.includes(".short-inner { background: #6c8cff; }"), "legend swatches match the column colors");
+  assert(viewer.includes("FULL: 0xffe14a") && viewer.includes("SHORT_BEGIN: 0x2bd47a") && viewer.includes("SHORT_END: 0xff5c8a") && viewer.includes("SHORT_INNER: 0x6c8cff"), "the viewer strokes use the legend colors");
   assert(reverses.length === 0, "optimized monotone_set intersect has_reverse = empty");
   const text = readFileSync(join(dir, "optimized_columns.txt"), "utf8");
   const fileVerts = text.split("\n").filter((line) => line.startsWith("v ")).length;
   assert(fileVerts === verts, "optimized column file has one vertex per stored sample");
   const synthetic = spawnSync("python3", ["scripts/build-optimized-columns.py", "--check"], { cwd: root, encoding: "utf8" });
   assert(synthetic.status === 0, `synthetic joins, rim snaps, and clearance retracts pass\n${synthetic.stderr || synthetic.stdout || ""}`);
+  const labels = spawnSync("python3", ["scripts/classify-column-ends.py", "--check"], { cwd: root, encoding: "utf8" });
+  assert(labels.status === 0, `synthetic FULL and SHORT labels pass\n${labels.stderr || labels.stdout || ""}`);
 }
 
 await assertClassifiedStripeColumns();

@@ -76,12 +76,11 @@
                   <strong id="mesh-label">—</strong>
                   <span id="mesh-stats">打开项目或加载 Bunny</span>
                 </div>
-                <div class="chip stripe-kind-legend" id="stripe-kind-legend" hidden title="同一条有多种标记时，颜色按首尾相接、贴缘、拉开、未改取一种。贴邻的整条已删">
-                  <span><i class="joined"></i>首尾相接 <b id="kind-joined">0</b></span>
-                  <span><i class="edge"></i>贴缘 <b id="kind-edge">0</b></span>
-                  <span><i class="retract"></i>拉开 <b id="kind-retract">0</b></span>
-                  <span><i class="unchanged"></i>未改 <b id="kind-unchanged">0</b></span>
-                  <span>删贴邻 <b id="kind-deleted">0</b></span>
+                <div class="chip stripe-kind-legend" id="stripe-kind-legend" hidden title="端点到下缘或上缘的网格测地距离 ≤ 0.5·unitH 才算贴住">
+                  <span><i class="full"></i>FULL <b id="kind-FULL">0</b></span>
+                  <span><i class="short-begin"></i>SHORT_BEGIN <b id="kind-SHORT_BEGIN">0</b></span>
+                  <span><i class="short-end"></i>SHORT_END <b id="kind-SHORT_END">0</b></span>
+                  <span><i class="short-inner"></i>SHORT_INNER <b id="kind-SHORT_INNER">0</b></span>
                 </div>
                 <div class="chip stripe-class-legend" id="stripe-class-legend" hidden>
                   <span><i class="full"></i>满列</span>
