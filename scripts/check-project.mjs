@@ -2203,7 +2203,38 @@ async function assertClassifiedStripeColumns() {
 
 await assertOpenBoundaryStripes();
 await assertDenseOpenBoundaryStripes();
+async function assertStripeColumnOrder() {
+  const dir = join(root, "experiments/bunny-exp-stripe-column-order");
+  const order = JSON.parse(readFileSync(join(dir, "columns_order.json"), "utf8"));
+  const extract = parseExtractColumns({
+    polylineText: readFileSync(join(dir, "columns_polyline.obj"), "utf8"),
+    typeText: readFileSync(join(dir, "columns_type.obj"), "utf8"),
+    fieldText: readFileSync(join(dir, "columns_field.obj"), "utf8"),
+    order,
+  });
+  assert(extract.problems.length === 0, `ordered stripe columns parse cleanly: ${extract.problems.join("; ")}`);
+  assert(extract.columns.length === 166 && extract.colors.type && extract.colors.field, "ordered pack has 166 columns with type and field colors");
+  assert(order.used_extract_columns === false && order.n_full === 12 && order.n_short === 154, "the pack orders the existing 12 full and 154 short segments");
+  assert(order.type_counts.FULL === 12 && order.type_counts.SHORT_BEGIN === 71 && order.type_counts.SHORT_END === 15 && order.type_counts.SHORT_INNER === 68, "endpoint labels stay FULL 12, SHORT_BEGIN 71, SHORT_END 15, SHORT_INNER 68");
+  assert(order.columns[0].segment_id === "L84_S0" && order.columns[0].index_column === 0, "swallow starts at the left-bank segment");
+  assert(order.columns[165].segment_id === "L4_S0" && order.columns[165].index_column === 165, "swallow ends at the right-bank segment");
+  assert(order.columns.every((col, i) => col.index_column === i && col.h_start <= col.h_end + 1e-9 && col.n_points === extract.columns[i].points.length), "index, bottom-to-top height, and point counts line up");
+  assert(order.phagocytosis.n_in_batch_merges === 0 && order.phagocytosis.n_slit_fallbacks === 1, "no segments were merged, and the opening was crossed once at the end");
+  assert(!existsSync(join(dir, "faces_ring_layout.json")) && !existsSync(join(dir, "cols_resample.xls")), "the ordered pack does not invent faces_ring or cols_resample");
+  const page = readFileSync(join(root, "index.html"), "utf8");
+  const app = readFileSync(join(root, "src", "main.js"), "utf8");
+  const stripe = page.indexOf('id="load-bunny-exp-open-boundary-stripes"');
+  const orderBtn = page.indexOf('id="load-bunny-exp-stripe-column-order"');
+  assert(orderBtn > stripe && orderBtn < page.indexOf('id="load-dense-bunny-4split"'), "the ordered sheet sits with the stripe experiments");
+  assert(!page.includes('id="load-bunny-corridor-field-swallow"') && !page.includes('id="load-bunny-exp-side-neumann-swallow"'), "swallow sheets stay off the menu");
+  const start = app.indexOf("async function loadBunnyOpenBoundaryStripes");
+  const end = app.indexOf("\nasync function loadSample", start);
+  assert(!app.slice(start, end).includes("columns_polyline"), "the unitW=2 stripe sheet does not load the ordered pack");
+  assert(app.includes('const BUNNY_STRIPE_ORDER_SHEET = "bunny-exp-stripe-column-order"') && app.includes("isBunnyStripeOrderSheet(sheetQuery())"), "the ordered sheet has its own loader");
+}
+
 await assertClassifiedStripeColumns();
+await assertStripeColumnOrder();
 
 function assertExperimentOperationTables() {
   const sheets = [
