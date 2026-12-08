@@ -100,6 +100,10 @@ assert(
   policy.isDirectStripeGeometry(new URL("/mesh-preview/assets/monotone_segments-Abcd1234.txt", origin)),
   "cut monotone segments bypass the service worker",
 );
+assert(
+  policy.isDirectStripeGeometry(new URL("/mesh-preview/assets/optimized_columns-Abcd1234.txt", origin)),
+  "optimized columns bypass the service worker",
+);
 const denseIso = new URL("/mesh-preview/assets/cut_iteration_0_isolines-DenseW02.txt", origin);
 const denseTurns = new URL("/mesh-preview/experiments/bunny-exp-open-boundary-stripes-dense/cut_iteration_0_turns.json", origin);
 assert(policy.isDirectStripeGeometry(denseIso), "dense unitW=0.2 isolines bypass the service worker");
