@@ -77,6 +77,9 @@ export class MeshViewer {
     this._stripeTextureMeshes = [];
     this._stripeBodyMeshes = [];
     this._stripeLines = [];
+    this._kindLines = [];
+    this._heightMeshes = [];
+    this._heightOn = false;
     this._columnLines = [];
     this._seamMeshes = [];
     this._turnMeshes = [];
@@ -725,6 +728,23 @@ export class MeshViewer {
     return this._columnLines.length > 0;
   }
 
+  hasKindLines() {
+    return this._kindLines.length > 0;
+  }
+
+  hasHeightField() {
+    return this._heightMeshes.length > 0;
+  }
+
+  heightVisible() {
+    return this._heightOn === true;
+  }
+
+  setHeightVisible(on) {
+    this._heightOn = Boolean(on) && this._heightMeshes.length > 0;
+    this._applyStripeMode();
+  }
+
   hasTurnMarkers() {
     return this._turnMeshes.length > 0;
   }
@@ -771,6 +791,9 @@ export class MeshViewer {
     this._stripeTextureMeshes = [];
     this._stripeBodyMeshes = [];
     this._stripeLines = [];
+    this._kindLines = [];
+    this._heightMeshes = [];
+    this._heightOn = false;
     this._columnLines = [];
     this._seamMeshes = [];
     this._turnMeshes = [];
@@ -793,6 +816,8 @@ export class MeshViewer {
         lines.name = `${piece.name}-isolines`;
         this._stripeLines.push(lines);
         group.add(lines);
+        addKindLines(group, this._kindLines, piece);
+        addHeightMesh(group, this._heightMeshes, piece);
         addClassifiedColumns(group, this._columnLines, piece);
         const halo = seamRibbonGeometry(piece.seams, 1.85, 0.28);
         const core = seamRibbonGeometry(piece.seams, 1.05, 0.95);
@@ -899,11 +924,16 @@ export class MeshViewer {
   }
 
   _applyStripeMode() {
-    const texture = this._stripeMode === "texture";
-    const columns = this._stripeMode === "columns";
+    const height = this._heightOn && this._heightMeshes.length > 0;
+    const hasKinds = this._kindLines.length > 0;
+    const columns = this._stripeMode === "columns" && !height;
+    const texture = this._stripeMode === "texture" && !height;
+    const showKinds = hasKinds && (this._stripeMode === "isolines" || height);
     for (const mesh of this._stripeTextureMeshes) mesh.visible = texture;
-    for (const mesh of this._stripeBodyMeshes) mesh.visible = !texture;
-    for (const line of this._stripeLines) line.visible = this._stripeMode === "isolines";
+    for (const mesh of this._stripeBodyMeshes) mesh.visible = !texture && !height;
+    for (const mesh of this._heightMeshes) mesh.visible = height;
+    for (const line of this._stripeLines) line.visible = this._stripeMode === "isolines" && !showKinds;
+    for (const line of this._kindLines) line.visible = showKinds;
     for (const line of this._columnLines) line.visible = columns;
   }
 
@@ -922,6 +952,9 @@ export class MeshViewer {
     this._stripeTextureMeshes = [];
     this._stripeBodyMeshes = [];
     this._stripeLines = [];
+    this._kindLines = [];
+    this._heightMeshes = [];
+    this._heightOn = false;
     this._columnLines = [];
     this._seamMeshes = [];
     this._turnMeshes = [];
@@ -982,6 +1015,77 @@ function plainMeshGeometry(parsed) {
   geom.computeVertexNormals();
   geom.computeBoundingSphere();
   return geom;
+}
+
+const KIND_COLOR = {
+  monotone: 0x9aa6b2,
+  turn: 0xff9f1c,
+  ring: 0x3d7dff,
+  nearly: 0xe040fb,
+};
+
+function addKindLines(group, bucket, piece) {
+  const kinds = piece?.kindLines;
+  if (!kinds) return;
+  for (const key of ["monotone", "turn", "ring", "nearly"]) {
+    const parsed = kinds[key];
+    if (!parsed?.segmentCount) continue;
+    const line = new THREE.LineSegments(segmentGeometry(parsed), new THREE.LineBasicMaterial({
+      color: KIND_COLOR[key],
+      polygonOffset: true,
+      polygonOffsetFactor: -3,
+      polygonOffsetUnits: -3,
+    }));
+    line.name = `${piece.name}-kind-${key}`;
+    line.renderOrder = 3;
+    bucket.push(line);
+    group.add(line);
+  }
+}
+
+function heightRamp(t) {
+  const x = Math.min(1, Math.max(0, t));
+  const stops = [
+    [0, 0.08, 0.28, 0.72],
+    [0.35, 0.12, 0.72, 0.78],
+    [0.68, 0.95, 0.82, 0.22],
+    [1, 0.86, 0.16, 0.14],
+  ];
+  let i = 0;
+  while (i + 1 < stops.length && x > stops[i + 1][0]) i += 1;
+  const a = stops[i];
+  const b = stops[Math.min(i + 1, stops.length - 1)];
+  const span = b[0] - a[0] || 1;
+  const u = (x - a[0]) / span;
+  return [a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u, a[3] + (b[3] - a[3]) * u];
+}
+
+function addHeightMesh(group, bucket, piece) {
+  const height = piece?.height;
+  if (!height || !piece?.body?.positions) return;
+  const geom = plainMeshGeometry(piece.body);
+  const colors = new Float32Array(piece.body.positions.length);
+  const n = piece.body.positions.length / 3;
+  for (let i = 0; i < n; i++) {
+    const rgb = heightRamp(i < height.length ? height[i] : 0);
+    colors[i * 3] = rgb[0];
+    colors[i * 3 + 1] = rgb[1];
+    colors[i * 3 + 2] = rgb[2];
+  }
+  geom.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+  const mesh = new THREE.Mesh(geom, new THREE.MeshStandardMaterial({
+    vertexColors: true,
+    roughness: 0.72,
+    metalness: 0,
+    side: THREE.DoubleSide,
+    polygonOffset: true,
+    polygonOffsetFactor: 1,
+    polygonOffsetUnits: 1,
+  }));
+  mesh.name = `${piece.name}-height`;
+  mesh.visible = false;
+  bucket.push(mesh);
+  group.add(mesh);
 }
 
 function addClassifiedColumns(group, bucket, piece) {

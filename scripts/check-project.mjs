@@ -2233,8 +2233,32 @@ async function assertStripeColumnOrder() {
   assert(app.includes('const BUNNY_STRIPE_ORDER_SHEET = "bunny-exp-stripe-column-order"') && app.includes("isBunnyStripeOrderSheet(sheetQuery())"), "the ordered sheet has its own loader");
 }
 
+function assertIsolineKindPreview() {
+  const dir = join(root, "experiments/bunny-exp-open-boundary-stripes");
+  const kinds = JSON.parse(readFileSync(join(dir, "isoline_kinds.json"), "utf8"));
+  const turns = JSON.parse(readFileSync(join(dir, "cut_iteration_0_turns.json"), "utf8"));
+  assert(kinds.prominence === 0.02 && kinds.lines.length === 110 && turns.lines.length === 110, "kind file covers the 110 isolines at prominence 0.02");
+  const counts = { monotone: 0, turn: 0, ring: 0, nearly: 0 };
+  kinds.lines.forEach((line, i) => {
+    const marks = markLineTurns({ h: turns.lines[i].h, s: turns.lines[i].s, sing: turns.lines[i].sing });
+    assert(marks.length === line.nExtrema, `line ${i} extremum count matches the stored height`);
+    const type = line.closed ? "ring" : line.nExtrema === 2 ? "nearly" : line.nExtrema >= 1 ? "turn" : "monotone";
+    assert(line.type === type, `line ${i} is ${type}`);
+    counts[line.type] += 1;
+  });
+  assert(counts.monotone === 87 && counts.turn === 23 && counts.ring === 0 && counts.nearly === 0, "isoline kinds are 87 monotone, 23 turns, 0 rings, 0 nearly-rings");
+  assert(kinds.counts.monotone === 87 && kinds.counts.turn === 23 && kinds.counts.ring === 0 && kinds.counts.nearly === 0, "kind summary matches the lines");
+  const height = readFileSync(join(dir, "height_field.txt"), "utf8").trim().split(/\s+/).map(Number);
+  assert(height.length === 5228 && height.some((value) => value === 0) && height.some((value) => value === 1), "height field has one value per official-cut vertex");
+  const page = readFileSync(join(root, "index.html"), "utf8");
+  const app = readFileSync(join(root, "src", "main.js"), "utf8");
+  assert(page.includes('id="stripe-height" type="button" hidden aria-pressed="false"') && page.includes('id="stripe-kind-legend"'), "height toggle starts off and the four-type legend is present");
+  assert(app.includes("isoline_kinds.json?url") && app.includes("height_field.txt?url") && app.includes("setHeightVisible"), "the unitW=2 sheet loads the height field and the kind colors");
+}
+
 await assertClassifiedStripeColumns();
 await assertStripeColumnOrder();
+assertIsolineKindPreview();
 
 function assertExperimentOperationTables() {
   const sheets = [

@@ -76,6 +76,12 @@
                   <strong id="mesh-label">—</strong>
                   <span id="mesh-stats">打开项目或加载 Bunny</span>
                 </div>
+                <div class="chip stripe-kind-legend" id="stripe-kind-legend" hidden>
+                  <span><i class="monotone"></i>单调 <b id="kind-monotone">0</b></span>
+                  <span><i class="turn"></i>转弯 <b id="kind-turn">0</b></span>
+                  <span><i class="ring"></i>成环 <b id="kind-ring">0</b></span>
+                  <span><i class="nearly"></i>将近成环 <b id="kind-nearly">0</b></span>
+                </div>
                 <div class="chip stripe-class-legend" id="stripe-class-legend" hidden>
                   <span><i class="full"></i>满列</span>
                   <span><i class="short"></i>短列</span>
@@ -92,7 +98,8 @@
                 <button class="fit" id="fit-view" type="button" title="Fit 3D">适应 <span class="en">Fit</span></button>
                 <button class="fit" id="stripe-texture" type="button" hidden aria-pressed="true" title="四边界条纹纹理，不是抽列">条纹 <span class="en">Stripes</span></button>
                 <button class="fit" id="stripe-columns" type="button" hidden aria-pressed="false" title="切开后的满列、短列、排除，不是官方抽列">分列 <span class="en">Columns</span></button>
-                <button class="fit" id="stripe-isolines" type="button" hidden aria-pressed="false" title="零等值线，不是抽列">等值线 <span class="en">Isolines</span></button>
+                <button class="fit" id="stripe-isolines" type="button" hidden aria-pressed="false" title="四类等值线：单调、转弯、成环、将近成环">等值线 <span class="en">Isolines</span></button>
+                <button class="fit" id="stripe-height" type="button" hidden aria-pressed="false" title="平均曲率调和高度场。下缘 0，上缘 1，左右切缝不钉死">高度 <span class="en">Height</span></button>
                 <button class="fit" id="stripe-turns" type="button" hidden aria-pressed="true" title="显示或隐藏掉头标记">掉头 <span class="en">Turns</span></button>
                 <button class="fit" id="toggle-knit-bed" type="button" aria-pressed="false" title="按织就时所在的床着色。前床琥珀，后床蓝。">床位 <span class="en">Bed</span></button>
               </div>

@@ -1040,6 +1040,34 @@ body.narrow-split.show-3d .map-pane:not([hidden]) {
   margin-bottom: 2px;
 }
 
+.stripe-kind-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  align-items: center;
+}
+
+.stripe-kind-legend[hidden] {
+  display: none;
+}
+
+.stripe-kind-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.stripe-kind-legend i {
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+}
+
+.stripe-kind-legend .monotone { background: #9aa6b2; }
+.stripe-kind-legend .turn { background: #ff9f1c; }
+.stripe-kind-legend .ring { background: #3d7dff; }
+.stripe-kind-legend .nearly { background: #e040fb; }
+
 .stripe-class-legend {
   display: flex;
   gap: 10px;
