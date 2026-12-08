@@ -2253,7 +2253,7 @@ function assertIsolineKindPreview() {
   const page = readFileSync(join(root, "index.html"), "utf8");
   const app = readFileSync(join(root, "src", "main.js"), "utf8");
   assert(page.includes('id="stripe-height" type="button" hidden aria-pressed="false"') && page.includes('id="stripe-kind-legend"'), "height toggle starts off and the kind legend is present");
-  assert(app.includes("height_field.txt?url") && app.includes("setHeightVisible") && app.includes("monotone_segments.txt?url"), "the unitW=2 sheet loads the height field and the cut segments");
+  assert(app.includes("height_field.txt?url") && app.includes("setHeightVisible") && app.includes("optimized_columns.txt?url"), "the unitW=2 sheet loads the height field and the optimized columns");
 }
 
 function assertMonotoneSegments() {
@@ -2279,10 +2279,38 @@ function assertMonotoneSegments() {
   assert(synthetic.status === 0, `synthetic turn, nearly-ring, and ring cuts pass\n${synthetic.stderr || ""}`);
 }
 
+function assertOptimizedColumns() {
+  const dir = join(root, "experiments/bunny-exp-open-boundary-stripes");
+  const opt = JSON.parse(readFileSync(join(dir, "optimized_columns.json"), "utf8"));
+  assert(opt.unitH === 2 && opt.joinTolerance === 1 && opt.edgeTolerance === 1 && opt.clearance === 1, "endpoint optimization uses unitH 2 and a 0.5*unitH tolerance");
+  assert(opt.before.segments === 133 && opt.oriented === 0, "optimization starts from the 133 already low-to-high columns");
+  assert(opt.joins === 1 && opt.joinPairs.length === 1, "one end-to-end concatenation");
+  assert(opt.joinPairs[0].from[0] === 36 && opt.joinPairs[0].to[0] === 108 && opt.joinPairs[0].distance < 1 && opt.joinPairs[0].distance > 0.5, "lines 36 and 108 meet within 0.5*unitH");
+  assert(opt.edgeExtends.lower === 1 && opt.edgeExtends.upper === 1, "one lower tip and one upper tip extend to their own rim");
+  assert(opt.clearanceMoves === 19 && opt.clearanceReached === 19 && opt.clearanceBlocked === 1 && opt.discarded === 0, "19 tips retract to 0.5*unitH and the alongside column is kept");
+  assert(opt.blocked[0].sources[0] === 84, "source line 84 stays because retraction never reaches the clearance");
+  assert(opt.after.monotone === 132 && opt.after.unclassified === 0 && opt.segments.length === 132, "optimization yields 132 monotone columns");
+  const reverses = [];
+  let verts = 0;
+  for (const seg of opt.segments) {
+    verts += seg.nVerts;
+    const h = seg.h;
+    const marks = markLineTurns({ h, s: h.map((_, index) => index), sing: h.map(() => 0) });
+    if (marks.length || seg.type !== "monotone" || h[h.length - 1] + 1e-12 < h[0]) reverses.push(seg.sources.join(","));
+  }
+  assert(reverses.length === 0, "optimized monotone_set intersect has_reverse = empty");
+  const text = readFileSync(join(dir, "optimized_columns.txt"), "utf8");
+  const fileVerts = text.split("\n").filter((line) => line.startsWith("v ")).length;
+  assert(fileVerts === verts, "optimized column file has one vertex per stored sample");
+  const synthetic = spawnSync("python3", ["scripts/build-optimized-columns.py", "--check"], { cwd: root, encoding: "utf8" });
+  assert(synthetic.status === 0, `synthetic joins, rim snaps, and clearance retracts pass\n${synthetic.stderr || synthetic.stdout || ""}`);
+}
+
 await assertClassifiedStripeColumns();
 await assertStripeColumnOrder();
 assertIsolineKindPreview();
 assertMonotoneSegments();
+assertOptimizedColumns();
 
 function assertExperimentOperationTables() {
   const sheets = [

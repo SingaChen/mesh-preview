@@ -26,8 +26,8 @@ import bodyTurnUrl from "../experiments/bunny-exp-open-boundary-stripes/cut_iter
 import columnFullUrl from "../experiments/bunny-exp-open-boundary-stripes/columns_full.txt?url";
 import columnShortUrl from "../experiments/bunny-exp-open-boundary-stripes/columns_short.txt?url";
 import columnStatsUrl from "../experiments/bunny-exp-open-boundary-stripes/columns_stats.json?url";
-import monotoneSegmentsUrl from "../experiments/bunny-exp-open-boundary-stripes/monotone_segments.txt?url";
-import monotoneStatsUrl from "../experiments/bunny-exp-open-boundary-stripes/monotone_segments.json?url";
+import optimizedColumnsUrl from "../experiments/bunny-exp-open-boundary-stripes/optimized_columns.txt?url";
+import optimizedStatsUrl from "../experiments/bunny-exp-open-boundary-stripes/optimized_columns.json?url";
 import heightFieldUrl from "../experiments/bunny-exp-open-boundary-stripes/height_field.txt?url";
 import stripeOrderPolylineUrl from "../experiments/bunny-exp-stripe-column-order/columns_polyline.obj?url";
 import stripeOrderTypeUrl from "../experiments/bunny-exp-stripe-column-order/columns_type.obj?url";
@@ -228,7 +228,7 @@ const BUNNY_OPEN_BOUNDARY_STRIPE_LABEL = "Bunny 四边界条纹（实验）";
 const BUNNY_OPEN_BOUNDARY_STRIPE_MENU_TITLE = "实验四边界 2-RoSy 条纹，不是官方抽列，也不是官方 Bunny";
 const BUNNY_OPEN_BOUNDARY_STRIPE_BANNER = "实验 · 四边界条纹 · 不是官方 Bunny";
 const BUNNY_OPEN_BOUNDARY_STRIPE_STATUS =
-  "Bunny 四边界条纹（实验） · 切开后单调段 133 · 未分类 0 · 转弯各切 1 刀 · 成环打开 0 · 端点收回 0.4·unitH · 不是官方抽列";
+  "Bunny 四边界条纹（实验） · 端点优化后单调柱 132 · 首尾相接 1 · 贴上下缘 2 · 拉开 19 · 未分类 0 · 不是官方抽列";
 const OPEN_BOUNDARY_STRIPE_PIECES = [
   ["cut_iteration_0", "官方切口", bodyStripeTexUrl, bodyStripeMeshUrl, bodyStripeIsoUrl],
 ];
@@ -1905,8 +1905,8 @@ async function loadBunnyOpenBoundaryStripes(spec) {
       let height = null;
       if (sheet === BUNNY_OPEN_BOUNDARY_STRIPE_SHEET) {
         try {
-          const cutGeom = await parseStripeResource(monotoneSegmentsUrl, "segments");
-          const cut = JSON.parse(await readStripeText(monotoneStatsUrl));
+          const cutGeom = await parseStripeResource(optimizedColumnsUrl, "segments");
+          const cut = JSON.parse(await readStripeText(optimizedStatsUrl));
           kindLines = splitKindLines(cutGeom, { lines: cut.segments });
           openBoundaryKindCounts = cut.after;
           const values = (await readStripeText(heightFieldUrl)).trim().split(/\s+/).map(Number);
