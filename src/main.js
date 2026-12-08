@@ -26,7 +26,8 @@ import bodyTurnUrl from "../experiments/bunny-exp-open-boundary-stripes/cut_iter
 import columnFullUrl from "../experiments/bunny-exp-open-boundary-stripes/columns_full.txt?url";
 import columnShortUrl from "../experiments/bunny-exp-open-boundary-stripes/columns_short.txt?url";
 import columnStatsUrl from "../experiments/bunny-exp-open-boundary-stripes/columns_stats.json?url";
-import isolineKindsUrl from "../experiments/bunny-exp-open-boundary-stripes/isoline_kinds.json?url";
+import monotoneSegmentsUrl from "../experiments/bunny-exp-open-boundary-stripes/monotone_segments.txt?url";
+import monotoneStatsUrl from "../experiments/bunny-exp-open-boundary-stripes/monotone_segments.json?url";
 import heightFieldUrl from "../experiments/bunny-exp-open-boundary-stripes/height_field.txt?url";
 import stripeOrderPolylineUrl from "../experiments/bunny-exp-stripe-column-order/columns_polyline.obj?url";
 import stripeOrderTypeUrl from "../experiments/bunny-exp-stripe-column-order/columns_type.obj?url";
@@ -227,7 +228,7 @@ const BUNNY_OPEN_BOUNDARY_STRIPE_LABEL = "Bunny 四边界条纹（实验）";
 const BUNNY_OPEN_BOUNDARY_STRIPE_MENU_TITLE = "实验四边界 2-RoSy 条纹，不是官方抽列，也不是官方 Bunny";
 const BUNNY_OPEN_BOUNDARY_STRIPE_BANNER = "实验 · 四边界条纹 · 不是官方 Bunny";
 const BUNNY_OPEN_BOUNDARY_STRIPE_STATUS =
-  "Bunny 四边界条纹（实验） · 官方 cut_iteration_0 · Y-up · 单调 87 · 转弯 23 · 成环 0 · 将近成环 0 · 不是官方抽列";
+  "Bunny 四边界条纹（实验） · 切开后单调段 133 · 未分类 0 · 成环打开 0 · 不是官方抽列";
 const OPEN_BOUNDARY_STRIPE_PIECES = [
   ["cut_iteration_0", "官方切口", bodyStripeTexUrl, bodyStripeMeshUrl, bodyStripeIsoUrl],
 ];
@@ -1794,7 +1795,7 @@ function syncStripeModeChrome() {
   if (stripeTurnsBtn) stripeTurnsBtn.hidden = !turns;
   if (stripeKindLegend) stripeKindLegend.hidden = !kindsOn;
   if (kindsOn && openBoundaryKindCounts) {
-    for (const key of ["monotone", "turn", "ring", "nearly"]) {
+    for (const key of ["monotone", "unclassified"]) {
       const el = document.querySelector(`#kind-${key}`);
       if (el) el.textContent = String(openBoundaryKindCounts[key] ?? 0);
     }
@@ -1811,7 +1812,7 @@ function syncStripeModeChrome() {
 
 function splitKindLines(isolines, kinds) {
   const src = isolines?.positions;
-  const parts = { monotone: [], turn: [], ring: [], nearly: [] };
+  const parts = { monotone: [], turn: [], ring: [], nearly: [], unclassified: [] };
   if (!src || !kinds?.lines) return null;
   let offset = 0;
   for (const line of kinds.lines) {
@@ -1904,9 +1905,10 @@ async function loadBunnyOpenBoundaryStripes(spec) {
       let height = null;
       if (sheet === BUNNY_OPEN_BOUNDARY_STRIPE_SHEET) {
         try {
-          const kinds = JSON.parse(await readStripeText(isolineKindsUrl));
-          kindLines = splitKindLines(isolines, kinds);
-          openBoundaryKindCounts = kinds.counts;
+          const cutGeom = await parseStripeResource(monotoneSegmentsUrl, "segments");
+          const cut = JSON.parse(await readStripeText(monotoneStatsUrl));
+          kindLines = splitKindLines(cutGeom, { lines: cut.segments });
+          openBoundaryKindCounts = cut.after;
           const values = (await readStripeText(heightFieldUrl)).trim().split(/\s+/).map(Number);
           height = Float32Array.from(values);
         } catch {
