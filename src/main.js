@@ -228,7 +228,7 @@ const BUNNY_OPEN_BOUNDARY_STRIPE_LABEL = "Bunny 四边界条纹（实验）";
 const BUNNY_OPEN_BOUNDARY_STRIPE_MENU_TITLE = "实验四边界 2-RoSy 条纹，不是官方抽列，也不是官方 Bunny";
 const BUNNY_OPEN_BOUNDARY_STRIPE_BANNER = "实验 · 四边界条纹 · 不是官方 Bunny";
 const BUNNY_OPEN_BOUNDARY_STRIPE_STATUS =
-  "Bunny 四边界条纹（实验） · 首尾相接 1 · 贴缘 4 · 拉开 17 · 贴邻 1 · 未改 109 · 不是官方抽列";
+  "Bunny 四边界条纹（实验） · 首尾相接 1 · 贴缘 4 · 拉开 17 · 未改 109 · 删贴邻 1 · 不是官方抽列";
 const OPEN_BOUNDARY_STRIPE_PIECES = [
   ["cut_iteration_0", "官方切口", bodyStripeTexUrl, bodyStripeMeshUrl, bodyStripeIsoUrl],
 ];
@@ -1795,7 +1795,7 @@ function syncStripeModeChrome() {
   if (stripeTurnsBtn) stripeTurnsBtn.hidden = !turns;
   if (stripeKindLegend) stripeKindLegend.hidden = !kindsOn;
   if (kindsOn && openBoundaryKindCounts) {
-    for (const key of ["stuck", "joined", "edge", "retract", "unchanged"]) {
+    for (const key of ["joined", "edge", "retract", "unchanged", "deleted"]) {
       const el = document.querySelector(`#kind-${key}`);
       if (el) el.textContent = String(openBoundaryKindCounts[key] ?? 0);
     }
@@ -1818,7 +1818,6 @@ function splitKindLines(isolines, kinds) {
     ring: [],
     nearly: [],
     unclassified: [],
-    stuck: [],
     joined: [],
     edge: [],
     retract: [],
@@ -1919,7 +1918,7 @@ async function loadBunnyOpenBoundaryStripes(spec) {
           const cutGeom = await parseStripeResource(optimizedColumnsUrl, "segments");
           const cut = JSON.parse(await readStripeText(optimizedStatsUrl));
           kindLines = splitKindLines(cutGeom, { lines: cut.segments });
-          openBoundaryKindCounts = cut.colors;
+          openBoundaryKindCounts = { ...cut.colors, deleted: cut.stuckDeleted || 0 };
           const values = (await readStripeText(heightFieldUrl)).trim().split(/\s+/).map(Number);
           height = Float32Array.from(values);
         } catch {

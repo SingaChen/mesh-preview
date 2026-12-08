@@ -2289,12 +2289,13 @@ function assertOptimizedColumns() {
   assert(opt.joinPairs[0].from[0] === 36 && opt.joinPairs[0].to[0] === 108 && opt.joinPairs[0].distance < 1 && opt.joinPairs[0].distance > 0.5, "lines 36 and 108 meet within 0.5*unitH");
   assert(opt.edgeExtends.lower === 3 && opt.edgeExtends.upper === 1, "three lower tips and one upper tip extend to their own rim");
   assert(opt.sideSkips.lower === 1 && opt.sideSkips.upper === 1, "one lower and one upper candidate sit too close to a side slit");
-  assert(opt.clearanceMoves === 21 && opt.clearanceReached === 21 && opt.clearanceBlocked === 1 && opt.discarded === 0, "21 tips retract to 0.5*unitH and the alongside column is kept");
-  assert(opt.blocked[0].sources[0] === 84, "source line 84 stays because retraction never reaches the clearance");
-  assert(opt.colors.stuck === 1 && opt.colors.joined === 1 && opt.colors.edge === 4 && opt.colors.retract === 17 && opt.colors.unchanged === 109, "stroke colors follow stuck, joined, edge, retract, unchanged");
-  assert(opt.colorHex.stuck === "#FF4FD8" && opt.colorHex.joined === "#3DDCFF" && opt.colorHex.edge === "#3DDC97" && opt.colorHex.retract === "#FFB020" && opt.colorHex.unchanged === "#9AA6B2", "legend colors are the stroke colors");
-  assert(opt.after.monotone === 132 && opt.after.unclassified === 0 && opt.segments.length === 132, "optimization yields 132 monotone columns");
-  const order = ["stuck", "joined", "edge", "retract", "unchanged"];
+  assert(opt.clearanceMoves === 21 && opt.clearanceReached === 21 && opt.clearanceBlocked === 1 && opt.discarded === 0, "21 tips retract to 0.5*unitH");
+  assert(opt.stuckDeleted === 1 && opt.deleted.length === 1 && opt.deleted[0].sources[0] === 84, "source line 84 is deleted because the whole column stays inside 0.5*unitH of a neighbor");
+  assert(opt.smooth.iterations === 3 && opt.smooth.lambda === 0.35 && opt.smooth.lambdaNearSingularity === 0.85 && opt.smooth.maxMove < 1.2, "a pinned 3-point Laplacian smooths the kept columns");
+  assert(opt.colors.joined === 1 && opt.colors.edge === 4 && opt.colors.retract === 17 && opt.colors.unchanged === 109 && opt.colors.stuck === undefined, "stroke colors are joined, edge, retract, unchanged");
+  assert(opt.colorHex.joined === "#3DDCFF" && opt.colorHex.edge === "#3DDC97" && opt.colorHex.retract === "#FFB020" && opt.colorHex.unchanged === "#9AA6B2", "legend colors are the stroke colors");
+  assert(opt.after.monotone === 131 && opt.after.unclassified === 0 && opt.segments.length === 131, "optimization yields 131 monotone columns");
+  const order = ["joined", "edge", "retract", "unchanged"];
   const reverses = [];
   let verts = 0;
   for (const seg of opt.segments) {
@@ -2307,9 +2308,9 @@ function assertOptimizedColumns() {
   const page = readFileSync(join(root, "index.html"), "utf8");
   const css = readFileSync(join(root, "src/style.css"), "utf8");
   const viewer = readFileSync(join(root, "src/viewer.js"), "utf8");
-  assert(page.includes('id="kind-joined"') && page.includes('id="kind-edge"') && page.includes('id="kind-retract"') && page.includes('id="kind-unchanged"') && page.includes('id="kind-stuck"'), "the top bar lists the five column colors");
-  assert(css.includes(".stuck { background: #ff4fd8; }") && css.includes(".joined { background: #3ddcff; }") && css.includes(".edge { background: #3ddc97; }") && css.includes(".retract { background: #ffb020; }") && css.includes(".unchanged { background: #9aa6b2; }"), "legend swatches match the column colors");
-  assert(viewer.includes("stuck: 0xff4fd8") && viewer.includes("joined: 0x3ddcff") && viewer.includes("edge: 0x3ddc97") && viewer.includes("retract: 0xffb020") && viewer.includes("unchanged: 0x9aa6b2"), "the viewer strokes use the legend colors");
+  assert(page.includes('id="kind-joined"') && page.includes('id="kind-edge"') && page.includes('id="kind-retract"') && page.includes('id="kind-unchanged"') && page.includes('id="kind-deleted"') && !page.includes('id="kind-stuck"'), "the top bar lists the four column colors and the deleted count");
+  assert(css.includes(".joined { background: #3ddcff; }") && css.includes(".edge { background: #3ddc97; }") && css.includes(".retract { background: #ffb020; }") && css.includes(".unchanged { background: #9aa6b2; }") && !css.includes(".stuck { background: #ff4fd8; }"), "legend swatches match the column colors");
+  assert(viewer.includes("joined: 0x3ddcff") && viewer.includes("edge: 0x3ddc97") && viewer.includes("retract: 0xffb020") && viewer.includes("unchanged: 0x9aa6b2") && !viewer.includes("stuck: 0xff4fd8"), "the viewer strokes use the legend colors");
   assert(reverses.length === 0, "optimized monotone_set intersect has_reverse = empty");
   const text = readFileSync(join(dir, "optimized_columns.txt"), "utf8");
   const fileVerts = text.split("\n").filter((line) => line.startsWith("v ")).length;
