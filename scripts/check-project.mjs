@@ -2315,16 +2315,18 @@ function assertOptimizedColumns() {
     seen[seg.type] += 1;
   }
   assert(seen.FULL === 13 && seen.SHORT_BEGIN === 73 && seen.SHORT_END === 14 && seen.SHORT_INNER === 31, "every column's stored geodesic distances match its type");
-  assert(opt.order.deletedLeft === 1 && opt.order.ordered === 130 && opt.order.unassigned === 0 && opt.order.firstIsFull === true, "one short left of the first FULL is deleted and the rest are ordered from the left bank");
-  assert(opt.order.deletedLeftSources.length === 1 && opt.order.deletedLeftSources[0][0] === 29, "only source 29 sits between the left seam and the first FULL");
-  assert(opt.order.earlyMaxPhi < 0.35 && opt.order.lateMinPhi > 0.75 && opt.order.earlyMinRight > 5, "early indices stay on the left bank and late indices reach the right bank");
-  assert(opt.order.visibleCounts.FULL === 13 && opt.order.visibleCounts.SHORT_BEGIN === 72 && opt.order.visibleCounts.SHORT_END === 14 && opt.order.visibleCounts.SHORT_INNER === 31, "visible columns are FULL 13, SHORT_BEGIN 72, SHORT_END 14, SHORT_INNER 31");
-  const indexed = opt.segments.filter((seg) => !seg.deletedLeft);
-  const ids = indexed.map((seg) => seg.indexColumn);
-  assert(indexed.length === 130 && new Set(ids).size === 130 && Math.min(...ids) === 0 && Math.max(...ids) === 129, "index_column runs from 0 through 129");
-  assert(opt.segments.find((seg) => seg.indexColumn === 0).type === "FULL" && opt.segments.find((seg) => seg.indexColumn === 0).sources[0] === 6, "column 0 is the FULL nearest the left seam");
-  assert(opt.segments.find((seg) => seg.indexColumn === 129).sources[0] === 4, "the last column is the right-bank short");
-  assert(opt.segments.filter((seg) => seg.deletedLeft).every((seg) => seg.indexColumn == null) && opt.segments.filter((seg) => seg.deletedLeft).length === 1, "deleted shorts have no index");
+  assert(opt.order.method.includes("左缝是序号 0") && opt.order.method.includes("绝对带宽批次") && opt.order.method.includes("T+unitW"), "column 0 is the left seam and the rest use absolute bandwidth batches");
+  assert(opt.order.column0.indexColumn === 0 && opt.order.column0.type === "LEFT" && opt.order.column0.role === "left-seam", "column 0 is the left seam");
+  assert(opt.order.unitW === 2 && opt.order.deletedLeft === 0 && opt.order.ordered === 131 && opt.order.unassigned === 0, "every smoothed column is ordered from 1 and none is deleted");
+  assert(opt.order.steps === 81 && opt.order.rounds.length === 81 && opt.order.rounds.reduce((sum, round) => sum + round.count, 0) === 131, "81 bandwidth rounds cover 131 columns");
+  assert(opt.order.rounds[0].count === 1 && opt.order.rounds[0].indexFrom === 1 && opt.order.rounds[0].T < 1 && opt.order.rounds.every((round) => round.count >= 1 && round.dInfMax <= round.T + opt.order.unitW + 1e-4), "the first batch starts at index 1 and stays inside T+unitW");
+  assert(opt.order.visibleCounts.FULL === 13 && opt.order.visibleCounts.SHORT_BEGIN === 73 && opt.order.visibleCounts.SHORT_END === 14 && opt.order.visibleCounts.SHORT_INNER === 31, "visible columns are FULL 13, SHORT_BEGIN 73, SHORT_END 14, SHORT_INNER 31");
+  const ids = opt.segments.map((seg) => seg.indexColumn);
+  assert(opt.segments.length === 131 && new Set(ids).size === 131 && Math.min(...ids) === 1 && Math.max(...ids) === 131, "smoothed index_column runs from 1 through 131");
+  assert(opt.segments.every((seg) => seg.deletedLeft === false && Number.isFinite(seg.dInf)), "no column is marked deletedLeft");
+  assert(opt.segments.find((seg) => seg.indexColumn === 1).sources[0] === 109 && opt.segments.find((seg) => seg.indexColumn === 1).type === "SHORT_BEGIN", "index 1 is the short stub with the smallest dInf");
+  assert(opt.segments.find((seg) => seg.sources[0] === 29).indexColumn === 2, "source 29 is ordered instead of deleted");
+  assert(opt.segments.find((seg) => seg.indexColumn === 131).sources[0] === 4, "the last smoothed column is source 4");
   const page = readFileSync(join(root, "index.html"), "utf8");
   const css = readFileSync(join(root, "src/style.css"), "utf8");
   const viewer = readFileSync(join(root, "src/viewer.js"), "utf8");
@@ -2334,6 +2336,7 @@ function assertOptimizedColumns() {
   assert(!css.includes(".stripe-order-slider input {\n  width: 128px;"), "the column-order track is not pinned to a short width");
   assert(page.includes('id="stripe-left" type="button" hidden aria-pressed="true"') && page.includes('id="stripe-right" type="button" hidden aria-pressed="true"'), "left and right seam toggles start on");
   assert(app.includes("setColumnOrderVisible") && app.includes("setColumnOrderLimit") && app.includes("setSeamSideVisible"), "the sheet can scrub column order and hide each seam");
+  assert(app.includes('seamSide: "left"') && app.includes("polylineSegments(seams.left)") && app.includes("顺序 0–131"), "the slider starts at the left seam and runs through the smoothed columns");
   assert(page.includes('id="kind-FULL"') && page.includes('id="kind-SHORT_BEGIN"') && page.includes('id="kind-SHORT_END"') && page.includes('id="kind-SHORT_INNER"'), "the top bar lists the four column types");
   assert(css.includes(".full { background: #ffe14a; }") && css.includes(".short-begin { background: #2bd47a; }") && css.includes(".short-end { background: #ff5c8a; }") && css.includes(".short-inner { background: #6c8cff; }"), "legend swatches match the column colors");
   assert(viewer.includes("FULL: 0xffe14a") && viewer.includes("SHORT_BEGIN: 0x2bd47a") && viewer.includes("SHORT_END: 0xff5c8a") && viewer.includes("SHORT_INNER: 0x6c8cff"), "the viewer strokes use the legend colors");

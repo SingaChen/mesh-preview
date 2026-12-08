@@ -228,7 +228,7 @@ const BUNNY_OPEN_BOUNDARY_STRIPE_LABEL = "Bunny 四边界条纹（实验）";
 const BUNNY_OPEN_BOUNDARY_STRIPE_MENU_TITLE = "实验四边界 2-RoSy 条纹，不是官方抽列，也不是官方 Bunny";
 const BUNNY_OPEN_BOUNDARY_STRIPE_BANNER = "实验 · 四边界条纹 · 不是官方 Bunny";
 const BUNNY_OPEN_BOUNDARY_STRIPE_STATUS =
-  "Bunny 四边界条纹（实验） · FULL 13 · SHORT_BEGIN 72 · SHORT_END 14 · SHORT_INNER 31 · 顺序 0–129 · 左删 1 · 不是官方抽列";
+  "Bunny 四边界条纹（实验） · FULL 13 · SHORT_BEGIN 73 · SHORT_END 14 · SHORT_INNER 31 · 顺序 0–131 · 0 是左缝 · 不是官方抽列";
 const OPEN_BOUNDARY_STRIPE_PIECES = [
   ["cut_iteration_0", "官方切口", bodyStripeTexUrl, bodyStripeMeshUrl, bodyStripeIsoUrl],
 ];
@@ -1843,6 +1843,23 @@ function syncStripeModeChrome() {
   }
 }
 
+function polylineSegments(polyline) {
+  const points = polyline || [];
+  const positions = new Float32Array(Math.max(0, points.length - 1) * 6);
+  let offset = 0;
+  for (let index = 0; index + 1 < points.length; index += 1) {
+    const a = points[index];
+    const b = points[index + 1];
+    positions[offset++] = a[0];
+    positions[offset++] = a[1];
+    positions[offset++] = a[2];
+    positions[offset++] = b[0];
+    positions[offset++] = b[1];
+    positions[offset++] = b[2];
+  }
+  return positions;
+}
+
 function splitOrderedColumns(isolines, segments) {
   const src = isolines?.positions;
   if (!src || !segments) return null;
@@ -1978,6 +1995,14 @@ async function loadBunnyOpenBoundaryStripes(spec) {
           const cut = JSON.parse(await readStripeText(optimizedStatsUrl));
           kindLines = splitKindLines(cutGeom, { lines: cut.segments });
           orderedColumns = splitOrderedColumns(cutGeom, cut.segments);
+          if (orderedColumns && seams?.left?.length >= 2 && cut.order?.column0?.indexColumn === 0) {
+            orderedColumns.unshift({
+              type: cut.order.column0.type || "LEFT",
+              index: 0,
+              seamSide: "left",
+              positions: polylineSegments(seams.left),
+            });
+          }
           openBoundaryKindCounts = cut.order?.visibleCounts || cut.knitCounts;
           const values = (await readStripeText(heightFieldUrl)).trim().split(/\s+/).map(Number);
           height = Float32Array.from(values);
