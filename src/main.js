@@ -26,6 +26,8 @@ import bodyTurnUrl from "../experiments/bunny-exp-open-boundary-stripes/cut_iter
 import columnFullUrl from "../experiments/bunny-exp-open-boundary-stripes/columns_full.txt?url";
 import columnShortUrl from "../experiments/bunny-exp-open-boundary-stripes/columns_short.txt?url";
 import columnStatsUrl from "../experiments/bunny-exp-open-boundary-stripes/columns_stats.json?url";
+import isolineKindsUrl from "../experiments/bunny-exp-open-boundary-stripes/isoline_kinds.json?url";
+import heightFieldUrl from "../experiments/bunny-exp-open-boundary-stripes/height_field.txt?url";
 import stripeOrderPolylineUrl from "../experiments/bunny-exp-stripe-column-order/columns_polyline.obj?url";
 import stripeOrderTypeUrl from "../experiments/bunny-exp-stripe-column-order/columns_type.obj?url";
 import stripeOrderFieldUrl from "../experiments/bunny-exp-stripe-column-order/columns_field.obj?url";
@@ -225,7 +227,7 @@ const BUNNY_OPEN_BOUNDARY_STRIPE_LABEL = "Bunny 四边界条纹（实验）";
 const BUNNY_OPEN_BOUNDARY_STRIPE_MENU_TITLE = "实验四边界 2-RoSy 条纹，不是官方抽列，也不是官方 Bunny";
 const BUNNY_OPEN_BOUNDARY_STRIPE_BANNER = "实验 · 四边界条纹 · 不是官方 Bunny";
 const BUNNY_OPEN_BOUNDARY_STRIPE_STATUS =
-  "Bunny 四边界条纹（实验） · 官方 cut_iteration_0 · Y-up · 耳朵还在 · 分支面 7 · 满列 12 · 短列 154 · 不是官方抽列";
+  "Bunny 四边界条纹（实验） · 官方 cut_iteration_0 · Y-up · 单调 87 · 转弯 23 · 成环 0 · 将近成环 0 · 不是官方抽列";
 const OPEN_BOUNDARY_STRIPE_PIECES = [
   ["cut_iteration_0", "官方切口", bodyStripeTexUrl, bodyStripeMeshUrl, bodyStripeIsoUrl],
 ];
@@ -293,9 +295,12 @@ const stripeTextureBtn = document.querySelector("#stripe-texture");
 const stripeColumnsBtn = document.querySelector("#stripe-columns");
 const stripeIsolinesBtn = document.querySelector("#stripe-isolines");
 const stripeTurnsBtn = document.querySelector("#stripe-turns");
+const stripeHeightBtn = document.querySelector("#stripe-height");
+const stripeKindLegend = document.querySelector("#stripe-kind-legend");
 const stripeClassLegend = document.querySelector("#stripe-class-legend");
 const stripeClassExcluded = document.querySelector("#stripe-class-excluded");
 let openBoundaryColumnCounts = null;
+let openBoundaryKindCounts = null;
 const slider = document.querySelector("#mesh-slider");
 const meshRow = document.querySelector("#mesh-row");
 const colsRow = document.querySelector("#cols-row");
@@ -1779,11 +1784,21 @@ function syncStripeModeChrome() {
   const texture = isBunnyOpenBoundaryStripeSheet();
   const columns = texture && viewer.hasClassifiedColumns();
   const turns = on && viewer.hasTurnMarkers();
+  const height = texture && viewer.hasHeightField();
   const mode = viewer.stripeMode();
+  const kindsOn = texture && (mode === "isolines" || viewer.heightVisible());
   if (stripeTextureBtn) stripeTextureBtn.hidden = !texture;
   if (stripeColumnsBtn) stripeColumnsBtn.hidden = !columns;
   if (stripeIsolinesBtn) stripeIsolinesBtn.hidden = !on;
+  if (stripeHeightBtn) stripeHeightBtn.hidden = !height;
   if (stripeTurnsBtn) stripeTurnsBtn.hidden = !turns;
+  if (stripeKindLegend) stripeKindLegend.hidden = !kindsOn;
+  if (kindsOn && openBoundaryKindCounts) {
+    for (const key of ["monotone", "turn", "ring", "nearly"]) {
+      const el = document.querySelector(`#kind-${key}`);
+      if (el) el.textContent = String(openBoundaryKindCounts[key] ?? 0);
+    }
+  }
   if (stripeClassLegend) stripeClassLegend.hidden = !(columns && mode === "columns");
   if (stripeClassExcluded) stripeClassExcluded.hidden = !(openBoundaryColumnCounts?.excluded > 0);
   if (!on) return;
@@ -1791,6 +1806,34 @@ function syncStripeModeChrome() {
   if (columns && stripeColumnsBtn) pressed(stripeColumnsBtn, mode === "columns");
   pressed(stripeIsolinesBtn, mode === "isolines" || (!texture && mode !== "columns"));
   if (turns && stripeTurnsBtn) pressed(stripeTurnsBtn, viewer.turnMarkersVisible());
+  if (height && stripeHeightBtn) pressed(stripeHeightBtn, viewer.heightVisible());
+}
+
+function splitKindLines(isolines, kinds) {
+  const src = isolines?.positions;
+  const parts = { monotone: [], turn: [], ring: [], nearly: [] };
+  if (!src || !kinds?.lines) return null;
+  let offset = 0;
+  for (const line of kinds.lines) {
+    const nSeg = Math.max(0, Number(line.nVerts) - 1);
+    const start = offset * 6;
+    const end = (offset + nSeg) * 6;
+    if (parts[line.type]) parts[line.type].push(src.subarray(start, end));
+    offset += nSeg;
+  }
+  const out = {};
+  for (const key of Object.keys(parts)) {
+    let total = 0;
+    for (const part of parts[key]) total += part.length;
+    const positions = new Float32Array(total);
+    let cursor = 0;
+    for (const part of parts[key]) {
+      positions.set(part, cursor);
+      cursor += part.length;
+    }
+    out[key] = { positions, segmentCount: positions.length / 6 };
+  }
+  return out;
 }
 
 async function loadBunnyOpenBoundaryStripes(spec) {
@@ -1857,6 +1900,21 @@ async function loadBunnyOpenBoundaryStripes(spec) {
           openBoundaryColumnCounts = null;
         }
       }
+      let kindLines = null;
+      let height = null;
+      if (sheet === BUNNY_OPEN_BOUNDARY_STRIPE_SHEET) {
+        try {
+          const kinds = JSON.parse(await readStripeText(isolineKindsUrl));
+          kindLines = splitKindLines(isolines, kinds);
+          openBoundaryKindCounts = kinds.counts;
+          const values = (await readStripeText(heightFieldUrl)).trim().split(/\s+/).map(Number);
+          height = Float32Array.from(values);
+        } catch {
+          kindLines = null;
+          height = null;
+          openBoundaryKindCounts = null;
+        }
+      }
       pieces.push({
         name,
         texture: showTexture ? texture : body,
@@ -1867,12 +1925,15 @@ async function loadBunnyOpenBoundaryStripes(spec) {
         showTexture,
         columns,
         columnCounts,
+        kindLines,
+        height,
       });
     }
     baseLayers = defaultBaseLayers();
     viewer.setBaseLayers(baseLayers);
     viewer.setStripePieces(pieces);
-    if (sheet === BUNNY_OPEN_BOUNDARY_STRIPE_SHEET && pieces.some((piece) => piece.columns)) viewer.setStripeMode("columns");
+    if (sheet === BUNNY_OPEN_BOUNDARY_STRIPE_SHEET && pieces.some((piece) => piece.kindLines)) viewer.setStripeMode("isolines");
+    else if (sheet === BUNNY_OPEN_BOUNDARY_STRIPE_SHEET && pieces.some((piece) => piece.columns)) viewer.setStripeMode("columns");
     else if (pieces.some((piece) => piece.showTexture === false)) viewer.setStripeMode("isolines");
     syncViewportAfterLayout(() => viewer.frameCutSeams());
     project = {
@@ -2151,7 +2212,12 @@ stripeIsolinesBtn?.addEventListener("click", () => {
   if (!isAnyOpenBoundaryStripeSheet()) return;
   viewer.setStripeMode("isolines");
   syncStripeModeChrome();
-  setStatus(`${activeStripeStatus()} · 零等值线`);
+  setStatus(`${activeStripeStatus()} · 等值线`);
+});
+stripeHeightBtn?.addEventListener("click", () => {
+  if (!isBunnyOpenBoundaryStripeSheet() || !viewer.hasHeightField()) return;
+  viewer.setHeightVisible(!viewer.heightVisible());
+  syncStripeModeChrome();
 });
 stripeTurnsBtn?.addEventListener("click", () => {
   if (!isAnyOpenBoundaryStripeSheet() || !viewer.hasTurnMarkers()) return;
