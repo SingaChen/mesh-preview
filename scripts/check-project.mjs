@@ -2315,13 +2315,13 @@ function assertOptimizedColumns() {
     seen[seg.type] += 1;
   }
   assert(seen.FULL === 13 && seen.SHORT_BEGIN === 73 && seen.SHORT_END === 14 && seen.SHORT_INNER === 31, "every column's stored geodesic distances match its type");
-  assert(opt.order.method.includes("弧长") && opt.order.method.includes("一半") && opt.order.method.includes("左缝是序号 0") && opt.order.method.includes("绝对带宽批次"), "a column is dropped only when half its arc length stays inside 0.5*unitW of a side seam");
+  assert(opt.order.method.includes("弧长") && opt.order.method.includes("一半") && opt.order.method.includes("左缝是序号 0") && opt.order.method.includes("T+0.8·unitW"), "seam drops stay arc-length based and batches use T+0.8*unitW");
   assert(opt.order.column0.indexColumn === 0 && opt.order.column0.type === "LEFT" && opt.order.column0.role === "left-seam", "column 0 is the left seam");
-  assert(opt.order.unitW === 2 && opt.order.seamProximity === 1 && opt.order.seamArcFraction === 0.5 && opt.order.before === 131 && opt.order.seamDropped === 2 && opt.order.ordered === 129 && opt.order.unassigned === 0 && opt.order.deletedLeft === 0, "two columns spend half their arc length on a side seam and 129 remain");
+  assert(opt.order.unitW === 2 && opt.order.bandwidthScale === 0.8 && opt.order.seamProximity === 1 && opt.order.seamArcFraction === 0.5 && opt.order.before === 131 && opt.order.seamDropped === 2 && opt.order.ordered === 129 && opt.order.unassigned === 0 && opt.order.deletedLeft === 0, "bandwidth is 0.8*unitW and two arc-length seam columns are still dropped");
   const droppedSources = opt.order.seamDroppedColumns.map((col) => col.sources[0]).sort((a, b) => a - b);
   assert(droppedSources.join(",") === "4,109" && opt.order.seamDroppedColumns.every((col) => col.leftFrac >= 0.5 || col.rightFrac >= 0.5), "sources 4 and 109 are the arc-length seam drops");
-  assert(opt.order.steps === 80 && opt.order.rounds.length === 80 && opt.order.rounds.reduce((sum, round) => sum + round.count, 0) === 129, "80 bandwidth rounds cover the 129 kept columns");
-  assert(opt.order.rounds[0].count === 2 && opt.order.rounds[0].indexFrom === 1 && opt.order.rounds[0].T > 5 && opt.order.rounds.every((round) => round.count >= 1 && round.dInfMax <= round.T + opt.order.unitW + 1e-4), "the first kept batch starts at index 1 and stays inside T+unitW");
+  assert(opt.order.steps === 114 && opt.order.rounds.length === 114 && opt.order.rounds.reduce((sum, round) => sum + round.count, 0) === 129, "114 bandwidth rounds cover the 129 kept columns");
+  assert(opt.order.rounds[0].count === 2 && opt.order.rounds[0].indexFrom === 1 && opt.order.rounds[0].T > 5 && opt.order.rounds.every((round) => round.count >= 1 && round.dInfMax <= round.T + opt.order.bandwidthScale * opt.order.unitW + 1e-4), "the first kept batch starts at index 1 and stays inside T+0.8*unitW");
   assert(opt.order.visibleCounts.FULL === 13 && opt.order.visibleCounts.SHORT_BEGIN === 72 && opt.order.visibleCounts.SHORT_END === 14 && opt.order.visibleCounts.SHORT_INNER === 30, "visible columns are FULL 13, SHORT_BEGIN 72, SHORT_END 14, SHORT_INNER 30");
   const kept = opt.segments.filter((seg) => !seg.seamDropped);
   const ids = kept.map((seg) => seg.indexColumn);
@@ -2332,6 +2332,10 @@ function assertOptimizedColumns() {
   const source6 = opt.segments.find((seg) => seg.sources[0] === 6);
   assert(source6 && source6.seamDropped === false && source6.type === "FULL" && source6.dLeft < 1 && source6.leftFrac < 0.5, "source 6 stays: its tip touches the left seam but most of the arc does not");
   assert(opt.segments.find((seg) => seg.indexColumn === 1).sources[0] === 29 && opt.segments.find((seg) => seg.indexColumn === 2).sources[0] === 6 && opt.segments.find((seg) => seg.indexColumn === 129).sources[0] === 37, "index 1 is source 29, index 2 is source 6, and the last kept column is source 37");
+  const source25 = opt.segments.find((seg) => seg.sources[0] === 25);
+  const source69 = opt.segments.find((seg) => seg.sources[0] === 69);
+  const roundOf = (index) => opt.order.rounds.find((round) => index >= round.indexFrom && index <= round.indexTo);
+  assert(source25.indexColumn === 26 && source25.type === "FULL" && source69.indexColumn === 29 && source69.type === "SHORT_INNER" && roundOf(26).step !== roundOf(29).step, "source 25 FULL and source 69 fall in different rounds, with the FULL first");
   const page = readFileSync(join(root, "index.html"), "utf8");
   const css = readFileSync(join(root, "src/style.css"), "utf8");
   const viewer = readFileSync(join(root, "src/viewer.js"), "utf8");
