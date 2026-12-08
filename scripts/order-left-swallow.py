@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Order the current optimized columns by a left-seam harmonic swallow.
+"""Order the current optimized columns by absolute-bandwidth batches.
 
-The width field is a positive mean-value harmonic: left seam 0, right seam 1,
-top and bottom unlocked. It is not the height field. The swallow does not
-grow new polylines. It only assigns index_column to columns that already exist,
-after deleting short columns that sit between the left seam and the leftmost FULL.
+The source starts as the left-bank vertices only. For every column still
+waiting, d∞ is the farthest sample's geodesic distance to that source.
+T is the smallest d∞. One batch is every waiting column with d∞ ≤ T + unitW.
+The batch is indexed by increasing d∞, then its samples join the source.
+Nothing is deleted, and the width field is not used.
 """
 
 import importlib.util
@@ -526,6 +527,96 @@ def order_by_shells(columns):
     return ordered, alive, threshold, k
 
 
+def relax_field(field, graph, heap):
+    while heap:
+        reached, node = _heapq.heappop(heap)
+        if reached != field[node]:
+            continue
+        for nxt, weight in graph[node]:
+            cand = reached + weight
+            if cand < field[nxt]:
+                field[nxt] = cand
+                _heapq.heappush(heap, (cand, nxt))
+
+
+def point_distance(point, face, field, nodes, face_nodes):
+    best = math.inf
+    for chain in face_nodes[face]:
+        for node in chain:
+            best = min(best, math.dist(point, nodes[node]) + field[node])
+    return best
+
+
+def column_reach(col, field, nodes, face_nodes):
+    farthest = 0.0
+    for sample in col["samples"]:
+        reached = point_distance(sample["point"], sample["face"], field, nodes, face_nodes)
+        if reached > farthest:
+            farthest = reached
+    return farthest
+
+
+def absorb_columns(columns, field, graph, nodes, face_nodes):
+    heap = []
+    for col in columns:
+        for sample in col["samples"]:
+            for chain in face_nodes[sample["face"]]:
+                for node in chain:
+                    cand = math.dist(sample["point"], nodes[node])
+                    if cand < field[node]:
+                        field[node] = cand
+                        heap.append((field[node], node))
+    if heap:
+        _heapq.heapify(heap)
+        relax_field(field, graph, heap)
+
+
+def order_by_bandwidth(columns, field, graph, nodes, face_nodes):
+    """Swallow existing columns in absolute bands of width unitW."""
+    alive = list(columns)
+    ordered = []
+    rounds = []
+    step = 0
+    while alive:
+        step += 1
+        if step > len(columns) + 2:
+            raise SystemExit("bandwidth swallow did not finish")
+        for col in alive:
+            col["dInf"] = column_reach(col, field, nodes, face_nodes)
+        finite = [col["dInf"] for col in alive if math.isfinite(col["dInf"])]
+        if len(finite) != len(alive):
+            missing = [col["sources"] for col in alive if not math.isfinite(col["dInf"])]
+            raise SystemExit(f"column unreachable from the left bank: {missing[:8]}")
+        threshold = min(finite)
+        band = threshold + UNIT_W
+        batch = [col for col in alive if col["dInf"] <= band + 1e-8]
+        batch.sort(key=lambda col: (col["dInf"], col["sources"][0] if col["sources"] else 0))
+        start = len(ordered)
+        for col in batch:
+            col["indexColumn"] = len(ordered)
+            ordered.append(col)
+        taken = {id(col) for col in batch}
+        alive = [col for col in alive if id(col) not in taken]
+        absorb_columns(batch, field, graph, nodes, face_nodes)
+        rounds.append(
+            {
+                "step": step,
+                "T": round(threshold, 6),
+                "count": len(batch),
+                "dInfMin": round(batch[0]["dInf"], 6),
+                "dInfMax": round(batch[-1]["dInf"], 6),
+                "indexFrom": start,
+                "indexTo": len(ordered) - 1,
+            }
+        )
+        print(
+            f"step {step} T {threshold:.4f} batch {len(batch)} "
+            f"dInf {batch[0]['dInf']:.4f}-{batch[-1]['dInf']:.4f} "
+            f"sources {batch[0]['sources']}..{batch[-1]['sources']}"
+        )
+    return ordered, rounds
+
+
 def main():
     mod = load_mod()
     verts, faces = mod.load_mesh()
@@ -541,12 +632,7 @@ def main():
     # The slit banks meet at the lower corner. Those vertices are not one side or the other.
     left_pin = [index for index in left if index not in shared]
     right_pin = [index for index in right if index not in shared]
-    phi = solve_width(verts, faces, left_pin, right_pin)
     print(f"slit shared {sorted(shared)} left {len(left_pin)} right {len(right_pin)}")
-    print(
-        f"phi exclusive left {phi[left_pin].min():.3e} {phi[left_pin].max():.3e} "
-        f"right {phi[right_pin].min():.3e} {phi[right_pin].max():.3e} range {phi.min():.4f} {phi.max():.4f}"
-    )
     nodes, graph, face_nodes, parent = build_with_parents(verts, faces, mod.STEP)
     # Parent u must be from endpoint a when node was created from a->b with a < b.
     # build_with_parents stores (a, b, u) only when a < b because samples() creates along key order.
@@ -565,9 +651,16 @@ def main():
     left_ids = set(left_pin)
     right_ids = set(right_pin)
     cut_opening_jumps(nodes, graph, parent, len(verts), left_ids, right_ids, shared, left_poly, right_poly)
-    d_left = mod.multisource(graph, left_pin)
-    d_right = mod.multisource(graph, right_pin)
-    finite_right = sum(1 for index in right_pin if math.isfinite(d_left[index]))
+    # Left-seam vertices only. Nearby points on the coincident right bank are not sources.
+    field = [math.inf] * len(nodes)
+    heap = []
+    for node in left:
+        if field[node] == 0.0:
+            continue
+        field[node] = 0.0
+        heap.append((0.0, node))
+    relax_field(field, graph, heap)
+    finite_right = sum(1 for index in right_pin if math.isfinite(field[index]))
     print(f"right-bank vertices reached from the left seam {finite_right}/{len(right_pin)}")
     vertex_side = ["L" if index in left_ids or index in shared else "R" if index in right_ids else None for index in range(len(verts))]
     left_pts = [verts[index] for index in left_pin]
@@ -594,126 +687,49 @@ def main():
     grid = mod.face_grid(verts, faces, 2.0)
     columns = []
     for chain, seg in zip(chains, record["segments"]):
-        samples = sample_column(chain, seg["h"], mod, verts, faces, grid, nodes, face_nodes, phi, d_left, d_right, banks)
+        traced = trace_faces(chain, verts, faces, grid, mod, banks)
         columns.append(
             {
                 "segment": seg,
                 "type": seg["type"],
                 "sources": seg["sources"],
-                "samples": samples,
-                "medianPhi": median(item["phi"] for item in samples),
-                "minPhi": min(item["phi"] for item in samples),
-                "maxPhi": max(item["phi"] for item in samples),
-                "minLeft": min(item["dLeft"] for item in samples),
-                "maxLeft": max(item["dLeft"] for item in samples),
-                "medianLeft": median(item["dLeft"] for item in samples),
-                "medianRight": median(item["dRight"] for item in samples),
-                "medianH": median(item["h"] for item in samples),
+                "samples": [{"face": face, "point": closest} for _gap, face, closest in traced],
                 "deletedLeft": False,
                 "indexColumn": None,
+                "dInf": None,
             }
         )
-        columns[-1]["centerDist"] = None  # filled during swallow via closure
+    ordered, rounds = order_by_bandwidth(columns, field, graph, nodes, face_nodes)
+    if len(ordered) != len(columns):
+        raise SystemExit(f"ordered {len(ordered)} of {len(columns)}")
 
-    fulls = [col for col in columns if col["type"] == "FULL"]
-    if not fulls:
-        raise SystemExit("no FULL column")
-    anchor = min(fulls, key=lambda col: (col["minLeft"], col["medianPhi"]))
-    deleted = []
-    for col in columns:
-        if col is anchor or col["type"] == "FULL":
-            continue
-        # Entirely on the seam side of the anchor: every sample is closer to the
-        # left slit than the anchor's nearest sample.
-        # A short sits between the seam and the anchor when its middle is closer
-        # to the left slit than the anchor's middle.
-        if col["medianLeft"] < anchor["medianLeft"] - 1e-6 or col["medianPhi"] < anchor["medianPhi"] - 1e-4:
-            col["deletedLeft"] = True
-            deleted.append(col)
-    print(
-        "anchor",
-        anchor["sources"],
-        anchor["type"],
-        "minLeft",
-        round(anchor["minLeft"], 3),
-        "medianPhi",
-        round(anchor["medianPhi"], 4),
-        "deleted",
-        len(deleted),
-        [col["sources"] for col in deleted],
-    )
+    def brief(col):
+        return (col["indexColumn"], col["type"], col["sources"], round(col["dInf"], 4))
 
-    def bind_center(col):
-        def center_dist(dist_field):
-            best = math.inf
-            # The center is the sample nearest the median φ.
-            target = col["medianPhi"]
-            sample = min(col["samples"], key=lambda item: abs(item["phi"] - target))
-            face = sample["face"]
-            for chain in face_nodes[face]:
-                for node in chain:
-                    best = min(best, math.dist(sample["point"], nodes[node]) + dist_field[node])
-            return best
-        col["centerDist"] = center_dist
-
-    for col in columns:
-        bind_center(col)
-
-    ordered, leftover, threshold, steps = order_by_shells(columns)
-    def brief(col, index):
-        return (
-            index,
-            col["type"],
-            col["sources"],
-            round(col["medianPhi"], 3),
-            round(col["medianLeft"], 2),
-            round(col["medianRight"], 2),
-        )
-    print("early", [brief(col, index) for index, col in enumerate(ordered[:12])])
-    print("late", [brief(col, len(ordered) - 12 + index) for index, col in enumerate(ordered[-12:])])
-    early_max_phi = max(col["medianPhi"] for col in ordered[:12])
-    late_min_phi = min(col["medianPhi"] for col in ordered[-12:])
-    early_min_right = min(col["medianRight"] for col in ordered[:20])
-    if early_max_phi > 0.35 or late_min_phi < 0.75 or early_min_right < 5:
-        raise SystemExit(
-            f"order still touches both banks early={early_max_phi:.3f} late={late_min_phi:.3f} right={early_min_right:.2f}"
-        )
-    if not ordered or ordered[0] is not anchor:
-        raise SystemExit(
-            "first ordered column is not the leftmost FULL: "
-            + str(None if not ordered else (ordered[0]["sources"], ordered[0]["type"]))
-        )
-    for index, col in enumerate(ordered):
-        col["segment"]["indexColumn"] = index
+    # The left seam is column 0. Smoothed columns keep this order and start at 1.
+    for col in ordered:
+        col["indexColumn"] += 1
+    for rnd in rounds:
+        rnd["indexFrom"] += 1
+        rnd["indexTo"] += 1
+    print("early", [brief(col) for col in ordered[:8]])
+    print("late", [brief(col) for col in ordered[-8:]])
+    for col in ordered:
+        col["segment"]["indexColumn"] = col["indexColumn"]
         col["segment"]["deletedLeft"] = False
-    for col in deleted:
-        col["segment"]["indexColumn"] = None
-        col["segment"]["deletedLeft"] = True
-    for col in leftover:
-        col["segment"]["indexColumn"] = None
-        col["segment"]["deletedLeft"] = False
+        col["segment"]["dInf"] = round(col["dInf"], 6)
     visible = {"FULL": 0, "SHORT_BEGIN": 0, "SHORT_END": 0, "SHORT_INNER": 0}
     for col in columns:
-        if col["deletedLeft"]:
-            continue
         visible[col["type"]] += 1
     record["order"] = {
-        "method": "left-bank geodesic shells of width unitW, no jump across the opening, harmonic threshold X",
+        "method": "左缝是序号 0。其余柱从 1 起按绝对带宽批次编号：d∞ 是柱上采样到当前源的最大测地距离，T 是未吞柱的最小 d∞，每批吞下 d∞ ≤ T+unitW 的柱并入源",
         "unitW": UNIT_W,
-        "widthField": "mean-value harmonic, left Dirichlet 0, right Dirichlet 1, top and bottom Neumann",
-        "anchorSources": anchor["sources"],
-        "deletedLeft": len(deleted),
-        "deletedLeftSources": [col["sources"] for col in deleted],
+        "column0": {"indexColumn": 0, "type": "LEFT", "role": "left-seam"},
+        "deletedLeft": 0,
         "ordered": len(ordered),
-        "firstIndex": 0,
-        "firstIsFull": True,
-        "unassigned": len(leftover),
-        "unassignedSources": [col["sources"] for col in leftover],
-        "threshold": threshold,
-        "steps": steps,
-        "earlyMaxPhi": round(early_max_phi, 4),
-        "lateMinPhi": round(late_min_phi, 4),
-        "earlyMinRight": round(early_min_right, 3),
+        "unassigned": 0,
+        "steps": len(rounds),
+        "rounds": rounds,
         "visibleCounts": visible,
     }
     (SRC / "optimized_columns.json").write_text(json.dumps(record) + "\n")

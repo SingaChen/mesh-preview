@@ -789,11 +789,13 @@ export class MeshViewer {
   setSeamSideVisible(side, on) {
     if (side !== "left" && side !== "right") return;
     this._seamSide[side] = Boolean(on);
+    this._applyStripeMode();
     this._applySeamVisibility();
   }
 
   _applySeamVisibility() {
     for (const mesh of this._seamMeshes || []) {
+      if (Number.isInteger(mesh.userData.index)) continue;
       const side = mesh.userData.seamSide;
       if (side === "left" || side === "right") mesh.visible = this._seamSide[side] !== false;
     }
@@ -880,7 +882,10 @@ export class MeshViewer {
         addOrderColumns(group, this._orderLines, this._orderSprites, piece);
         addHeightMesh(group, this._heightMeshes, piece);
         addClassifiedColumns(group, this._columnLines, piece);
+        const leftOrder = this._orderLines.find((line) => line.userData.seamSide === "left" && line.userData.index === 0);
+        if (leftOrder) this._seamMeshes.push(leftOrder);
         for (const side of ["left", "right"]) {
+          if (side === "left" && leftOrder) continue;
           const geom = seamLineGeometry(piece.seams?.[side]);
           if (!geom) continue;
           const line = new THREE.LineSegments(geom, new THREE.LineBasicMaterial({
@@ -1000,11 +1005,18 @@ export class MeshViewer {
     for (const line of this._kindLines) line.visible = showKinds && !perColumn;
     for (const line of this._orderLines) {
       const index = line.userData.index;
+      const seamOn = !line.userData.seamSide || this._seamSide[line.userData.seamSide] !== false;
+      if (line.userData.seamSide && !showKinds) {
+        line.material.color.setHex(line.userData.typeColor);
+        line.visible = seamOn;
+        continue;
+      }
       line.material.color.setHex(this._orderOn ? line.userData.orderColor : line.userData.typeColor);
-      line.visible = showKinds && grown(index);
+      line.visible = showKinds && grown(index) && seamOn;
     }
     for (const sprite of this._orderSprites) {
-      sprite.visible = showKinds && this._orderOn === true && grown(sprite.userData.index);
+      const seamOn = !sprite.userData.seamSide || this._seamSide[sprite.userData.seamSide] !== false;
+      sprite.visible = showKinds && this._orderOn === true && grown(sprite.userData.index) && seamOn;
     }
     for (const line of this._columnLines) line.visible = columns;
   }
@@ -1105,6 +1117,7 @@ const KIND_COLOR = {
   SHORT_BEGIN: 0x2bd47a,
   SHORT_END: 0xff5c8a,
   SHORT_INNER: 0x6c8cff,
+  LEFT: 0xff2d3a,
 };
 
 function orderColor(index, count) {
@@ -1151,6 +1164,7 @@ function addOrderColumns(group, lines, sprites, piece) {
     line.userData.index = Number.isInteger(entry.index) ? entry.index : null;
     line.userData.typeColor = typeColor;
     line.userData.orderColor = ramp;
+    if (entry.seamSide) line.userData.seamSide = entry.seamSide;
     line.visible = false;
     line.name = `${piece.name}-order-${entry.index ?? "x"}`;
     lines.push(line);
@@ -1159,6 +1173,7 @@ function addOrderColumns(group, lines, sprites, piece) {
     const mid = Math.floor(entry.positions.length / 6) * 3;
     const sprite = indexSprite(entry.index);
     sprite.userData.index = entry.index;
+    if (entry.seamSide) sprite.userData.seamSide = entry.seamSide;
     sprite.position.set(entry.positions[mid], entry.positions[mid + 1], entry.positions[mid + 2]);
     sprite.visible = false;
     sprite.name = `${piece.name}-index-${entry.index}`;
