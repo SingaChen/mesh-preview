@@ -1023,12 +1023,17 @@ const KIND_COLOR = {
   ring: 0x3d7dff,
   nearly: 0xe040fb,
   unclassified: 0xff2d3a,
+  stuck: 0xff4fd8,
+  joined: 0x3ddcff,
+  edge: 0x3ddc97,
+  retract: 0xffb020,
+  unchanged: 0x9aa6b2,
 };
 
 function addKindLines(group, bucket, piece) {
   const kinds = piece?.kindLines;
   if (!kinds) return;
-  for (const key of ["monotone", "turn", "ring", "nearly", "unclassified"]) {
+  for (const key of ["monotone", "turn", "ring", "nearly", "unclassified", "stuck", "joined", "edge", "retract", "unchanged"]) {
     const parsed = kinds[key];
     if (!parsed?.segmentCount) continue;
     const line = new THREE.LineSegments(segmentGeometry(parsed), new THREE.LineBasicMaterial({
