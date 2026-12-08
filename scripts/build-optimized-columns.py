@@ -12,9 +12,15 @@ unitH on this sheet is the stripe spacing, 2. Pipeline, in order:
 4. If an endpoint is within 0.5*unitH of another column, walk it back along
    its own column until that distance is 0.5*unitH. Stop earlier when the
    walk would reverse height or eat the column.
+5. Delete a column whose tips cannot reach that clearance because the whole
+   column stays closer than 0.5*unitH to a neighbor.
+6. Smooth the remaining polyline with a short Laplacian. Endpoints stay put.
+   Samples within 1.5 of a stripe singularity are smoothed harder. Height
+   samples are not moved, so a monotone column stays monotone.
 
-Discard a piece only when it has no length left. Every kept column must stay
-height-monotone at prominence 0.02.
+Discard a piece only when it has no length left, or when it is the
+alongside-neighbor case above. Every kept column must stay height-monotone
+at prominence 0.02.
 """
 
 import json
@@ -31,6 +37,10 @@ ALIGN = 0.9
 EDGE_TOL = 1.0 * UNIT_H
 SIDE_TOL = 0.5 * UNIT_W
 CLEAR = 0.5 * UNIT_H
+SMOOTH_ITERS = 3
+SMOOTH_LAMBDA = 0.35
+SMOOTH_LAMBDA_SING = 0.85
+SING_RADIUS = 1.5
 PROM = 0.02
 EPS = 1e-4
 MIN_KEEP = 1e-3
@@ -271,7 +281,7 @@ def concat(a, b):
     }
 
 
-PRIORITY = ("stuck", "joined", "edge", "retract", "unchanged")
+PRIORITY = ("joined", "edge", "retract", "unchanged")
 
 
 def primary_type(col):
@@ -395,6 +405,36 @@ def extend_tip(col, end, boundary, boundary_h, sides):
     return nxt, True, "extended"
 
 
+def smooth_points(pts, hot):
+    """Three passes of a 3-point Laplacian. Endpoints are pinned.
+
+    Away from stripe singularities the blend is 0.35 toward the neighbor
+    average. Within SING_RADIUS of a singular sample it is 0.85, enough to
+    take out the local zigzag without sliding the column onto a neighbor.
+    """
+    cur = [tuple(p) for p in pts]
+    for _ in range(SMOOTH_ITERS):
+        nxt = [cur[0]]
+        for i in range(1, len(cur) - 1):
+            lam = SMOOTH_LAMBDA_SING if hot[i] else SMOOTH_LAMBDA
+            avg = tuple(0.5 * (cur[i - 1][k] + cur[i + 1][k]) for k in range(3))
+            nxt.append(tuple((1.0 - lam) * cur[i][k] + lam * avg[k] for k in range(3)))
+        nxt.append(cur[-1])
+        cur = nxt
+    return cur
+
+
+def smooth_column(col, hot_at):
+    hot = [False] * len(col["p"])
+    for i in range(1, len(col["p"]) - 1):
+        hot[i] = hot_at(col["p"][i])
+    pts = smooth_points(col["p"], hot)
+    texts = list(col["text"])
+    for i in range(1, len(pts) - 1):
+        texts[i] = " ".join(f"{value:.8g}" for value in pts[i])
+    return {**col, "p": pts, "text": texts}
+
+
 def load_columns():
     verts = []
     edges = []
@@ -437,7 +477,7 @@ def load_columns():
     return cols
 
 
-def optimize(cols, lower, upper, sides):
+def optimize(cols, lower, upper, sides, hot_at=None):
     oriented = 0
     kept = []
     for col in cols:
@@ -543,12 +583,37 @@ def optimize(cols, lower, upper, sides):
             blocked.append({"sources": list(updated["sources"]), "low": after_low, "high": after_high})
 
     discarded = 0
+    deleted = []
     final = []
+    moves = []
+    heat = hot_at or (lambda _point: False)
     for col in cols:
+        if "stuck" in column_tags(col):
+            deleted.append({"sources": list(col["sources"])})
+            continue
         if len(col["p"]) < 2 or length_of(col) <= EPS or not monotone(col["h"]):
             discarded += 1
             continue
-        final.append(col)
+        smoothed = smooth_column(col, heat)
+        if dist(smoothed["p"][0], col["p"][0]) > 1e-8 or dist(smoothed["p"][-1], col["p"][-1]) > 1e-8:
+            raise SystemExit("smoothing moved an optimized endpoint")
+        if not monotone(smoothed["h"]):
+            raise SystemExit(f"smoothing broke monotonicity {col['sources']}")
+        for before, after in zip(col["p"][1:-1], smoothed["p"][1:-1]):
+            moves.append(dist(before, after))
+        final.append(smoothed)
+    moves.sort()
+    smooth_stats = {
+        "method": "3-point Laplacian, endpoints pinned",
+        "iterations": SMOOTH_ITERS,
+        "lambda": SMOOTH_LAMBDA,
+        "lambdaNearSingularity": SMOOTH_LAMBDA_SING,
+        "singularityRadius": SING_RADIUS,
+        "movedSamples": len(moves),
+        "medianMove": moves[len(moves) // 2] if moves else 0.0,
+        "p90Move": moves[int(0.9 * (len(moves) - 1))] if moves else 0.0,
+        "maxMove": moves[-1] if moves else 0.0,
+    }
     return {
         "columns": final,
         "oriented": oriented,
@@ -557,7 +622,9 @@ def optimize(cols, lower, upper, sides):
         "sideSkips": side_skips,
         "moved": moved,
         "blocked": blocked,
+        "deleted": deleted,
         "discarded": discarded,
+        "smooth": smooth_stats,
         "before": len(cols) if False else None,
     }
 
@@ -637,7 +704,72 @@ def self_test():
     assert kind == "move" and low_t > 0.0 and high_t == 0.0, (low_t, high_t, kind)
     kept = trim(short_jab, low_t, high_t)
     assert kept is not None and monotone(kept["h"]) and length_of(kept) >= MIN_KEEP
+    kink = column_from(
+        [0.0, 0.25, 0.5, 0.75, 1.0],
+        [(0, 0, 0), (1, 1, 0), (2, 0, 0), (3, 1, 0), (4, 0, 0)],
+    )
+    smoothed = smooth_column(kink, lambda _point: False)
+    assert smoothed["p"][0] == kink["p"][0] and smoothed["p"][-1] == kink["p"][-1]
+    assert smoothed["h"] == kink["h"] and monotone(smoothed["h"])
+    assert smoothed["p"][1][1] < 0.85 and smoothed["p"][3][1] < 0.85
+    beside["sources"] = [84]
+    twin = column_from([0.0, 0.5, 1.0], [(0.0, 0, 0), (0.0, 5, 0), (0.0, 10, 0)])
+    far_lower = [(x, -30.0, 0.0) for x in range(-5, 6)]
+    far_upper = [(x, 40.0, 0.0) for x in range(-5, 6)]
+    walls = [[(-40.0, y, 0.0) for y in range(-5, 41)], [(40.0, y, 0.0) for y in range(-5, 41)]]
+    result = optimize([twin, beside], far_lower, far_upper, walls)
+    assert [84] in [item["sources"] for item in result["deleted"]]
+    assert all(84 not in col["sources"] for col in result["columns"])
+    assert all(monotone(col["h"]) for col in result["columns"])
     print("synthetic endpoint optimization ok")
+
+
+def load_singular_points():
+    turns = json.loads((SRC / "cut_iteration_0_turns.json").read_text())["lines"]
+    verts = []
+    edges = []
+    for line in (SRC / "cut_iteration_0_isolines.txt").read_text().splitlines():
+        if line.startswith("v "):
+            verts.append(tuple(float(x) for x in line.split()[1:4]))
+        elif line.startswith("l "):
+            a, b = (int(tok.split("/")[0]) for tok in line.split()[1:3])
+            edges.append((a - 1, b - 1))
+    chains = []
+    i = 0
+    while i < len(edges):
+        a, b = edges[i]
+        chain = [verts[a], verts[b]]
+        end = b
+        j = i + 1
+        while j < len(edges) and edges[j][0] == end:
+            chain.append(verts[edges[j][1]])
+            end = edges[j][1]
+            j += 1
+        chains.append(chain)
+        i = j
+    points = []
+    for line, chain in zip(turns, chains):
+        for index, flag in enumerate(line["sing"]):
+            if flag and index < len(chain):
+                points.append(chain[index])
+    cell = SING_RADIUS
+    grid = {}
+    for point in points:
+        key = tuple(int(point[k] // cell) for k in range(3))
+        grid.setdefault(key, []).append(point)
+    limit = SING_RADIUS * SING_RADIUS
+
+    def near(point):
+        base = tuple(int(point[k] // cell) for k in range(3))
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                for dz in (-1, 0, 1):
+                    for other in grid.get((base[0] + dx, base[1] + dy, base[2] + dz), ()):
+                        if sum((point[k] - other[k]) ** 2 for k in range(3)) <= limit:
+                            return True
+        return False
+
+    return near, len(points)
 
 
 def build():
@@ -647,14 +779,15 @@ def build():
     lower = [tuple(p) for p in seams["lower"]]
     upper = [tuple(p) for p in seams["upper"]]
     sides = [[tuple(p) for p in seams["left"]], [tuple(p) for p in seams["right"]]]
-    result = optimize(cols, lower, upper, sides)
+    hot_at, singular_samples = load_singular_points()
+    result = optimize(cols, lower, upper, sides, hot_at)
     final = result["columns"]
     bad = [col["sources"] for col in final if not monotone(col["h"])]
     if bad:
         raise SystemExit(f"unclassified {bad}")
     texts = [
         "# optimized height-monotone columns. unitH = stripe spacing = 2.",
-        "# orient low to high; concatenate end to end; extend to the matching rim; retract crowded tips.",
+        "# orient, join end to end, extend to the matching rim, retract crowded tips, delete alongside columns, Laplacian smooth.",
     ]
     payload_segments = []
     vertex = 0
@@ -711,12 +844,14 @@ def build():
         "clearanceBlocked": len(result["blocked"]),
         "clearanceDetail": result["moved"],
         "blocked": result["blocked"],
+        "deleted": result["deleted"],
+        "stuckDeleted": len(result["deleted"]),
         "discarded": result["discarded"],
+        "smooth": {**result["smooth"], "singularSamples": singular_samples},
         "colorPriority": list(PRIORITY),
         "colors": colors,
         "tagCounts": tag_counts,
         "colorHex": {
-            "stuck": "#FF4FD8",
             "joined": "#3DDCFF",
             "edge": "#3DDC97",
             "retract": "#FFB020",
@@ -748,7 +883,10 @@ def build():
             "clearanceMoves",
             "clearanceReached",
             "clearanceBlocked",
+            "stuckDeleted",
+            "deleted",
             "discarded",
+            "smooth",
             "colors",
             "tagCounts",
             "colorHex",
