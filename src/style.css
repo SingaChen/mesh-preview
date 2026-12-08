@@ -1005,6 +1005,27 @@ body.narrow-split.show-3d .map-pane:not([hidden]) {
   display: none;
 }
 
+.stripe-order-slider {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: auto;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(14, 18, 24, 0.72);
+  color: var(--text);
+  font-size: 12px;
+}
+
+.stripe-order-slider[hidden] {
+  display: none;
+}
+
+.stripe-order-slider input {
+  width: 128px;
+}
+
 .hud-actions .fit[aria-pressed="true"] {
   background: var(--btn-active);
   border-color: #4aa394;

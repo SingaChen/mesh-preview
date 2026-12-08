@@ -2315,9 +2315,21 @@ function assertOptimizedColumns() {
     seen[seg.type] += 1;
   }
   assert(seen.FULL === 13 && seen.SHORT_BEGIN === 73 && seen.SHORT_END === 14 && seen.SHORT_INNER === 31, "every column's stored geodesic distances match its type");
+  assert(opt.order.deletedLeft === 3 && opt.order.ordered === 128 && opt.order.unassigned === 0 && opt.order.firstIsFull === true, "three shorts left of the first FULL are deleted and the rest are ordered");
+  assert(opt.order.visibleCounts.FULL === 13 && opt.order.visibleCounts.SHORT_BEGIN === 71 && opt.order.visibleCounts.SHORT_END === 14 && opt.order.visibleCounts.SHORT_INNER === 30, "visible columns are FULL 13, SHORT_BEGIN 71, SHORT_END 14, SHORT_INNER 30");
+  const indexed = opt.segments.filter((seg) => !seg.deletedLeft);
+  const ids = indexed.map((seg) => seg.indexColumn);
+  assert(indexed.length === 128 && new Set(ids).size === 128 && Math.min(...ids) === 0 && Math.max(...ids) === 127, "index_column runs from 0 through 127");
+  assert(opt.segments.find((seg) => seg.indexColumn === 0).type === "FULL" && opt.segments.find((seg) => seg.indexColumn === 0).sources[0] === 6, "column 0 is the FULL nearest the left seam");
+  assert(opt.segments.filter((seg) => seg.deletedLeft).every((seg) => seg.indexColumn == null) && opt.segments.filter((seg) => seg.deletedLeft).length === 3, "deleted shorts have no index");
   const page = readFileSync(join(root, "index.html"), "utf8");
   const css = readFileSync(join(root, "src/style.css"), "utf8");
   const viewer = readFileSync(join(root, "src/viewer.js"), "utf8");
+  const app = readFileSync(join(root, "src/main.js"), "utf8");
+  assert(page.includes('id="stripe-order" type="button" hidden aria-pressed="false"'), "the order toggle starts off");
+  assert(page.includes('id="stripe-order-range"') && page.includes("列顺序"), "a slider reveals columns in swallow order");
+  assert(page.includes('id="stripe-left" type="button" hidden aria-pressed="true"') && page.includes('id="stripe-right" type="button" hidden aria-pressed="true"'), "left and right seam toggles start on");
+  assert(app.includes("setColumnOrderVisible") && app.includes("setColumnOrderLimit") && app.includes("setSeamSideVisible"), "the sheet can scrub column order and hide each seam");
   assert(page.includes('id="kind-FULL"') && page.includes('id="kind-SHORT_BEGIN"') && page.includes('id="kind-SHORT_END"') && page.includes('id="kind-SHORT_INNER"'), "the top bar lists the four column types");
   assert(css.includes(".full { background: #ffe14a; }") && css.includes(".short-begin { background: #2bd47a; }") && css.includes(".short-end { background: #ff5c8a; }") && css.includes(".short-inner { background: #6c8cff; }"), "legend swatches match the column colors");
   assert(viewer.includes("FULL: 0xffe14a") && viewer.includes("SHORT_BEGIN: 0x2bd47a") && viewer.includes("SHORT_END: 0xff5c8a") && viewer.includes("SHORT_INNER: 0x6c8cff"), "the viewer strokes use the legend colors");
