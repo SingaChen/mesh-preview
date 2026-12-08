@@ -1,5 +1,9 @@
 # 开发日志
 
+## 2026-12-08 — 左缝写入列数据，成为序号 0
+
+`?sheet=bunny-exp-open-boundary-stripes` 的左缝不再只记在 `order.column0` 里。`optimized_columns.txt` 最前面加了左缝折线，`segments[0]` 是 `type: LEFT`、`indexColumn: 0`、`sources: []`、49 个点。`h` 沿弧长从 0 到 1，低端在下缘、高端在上缘。原来的 1–129 和两条贴缝删除都没改编号。前端如果已经读到序号 0，就不再另外插一条左缝。
+
 ## 2026-12-08 — 绝对带宽改成 T+0.8·unitW
 
 `?sheet=bunny-exp-open-boundary-stripes` 的贴缝规则没改：弧长占比达到一半才删。仍是来源 4 和 109，剩下 129 条。序号 0 仍是左缝。
