@@ -26,6 +26,10 @@ import bodyTurnUrl from "../experiments/bunny-exp-open-boundary-stripes/cut_iter
 import columnFullUrl from "../experiments/bunny-exp-open-boundary-stripes/columns_full.txt?url";
 import columnShortUrl from "../experiments/bunny-exp-open-boundary-stripes/columns_short.txt?url";
 import columnStatsUrl from "../experiments/bunny-exp-open-boundary-stripes/columns_stats.json?url";
+import stripeOrderPolylineUrl from "../experiments/bunny-exp-stripe-column-order/columns_polyline.obj?url";
+import stripeOrderTypeUrl from "../experiments/bunny-exp-stripe-column-order/columns_type.obj?url";
+import stripeOrderFieldUrl from "../experiments/bunny-exp-stripe-column-order/columns_field.obj?url";
+import stripeOrderJsonUrl from "../experiments/bunny-exp-stripe-column-order/columns_order.json?url";
 import denseStripeMeshUrl from "../experiments/bunny-exp-open-boundary-stripes-dense/cut_iteration_0_mesh.txt?url";
 import denseStripeIsoUrl from "../experiments/bunny-exp-open-boundary-stripes-dense/cut_iteration_0_isolines.txt?url";
 import denseSeamUrl from "../experiments/bunny-exp-open-boundary-stripes-dense/cut_iteration_0_seams.json?url";
@@ -244,6 +248,14 @@ const bunnyDenseStripeBtn = document.querySelector("#load-bunny-exp-open-boundar
 if (bunnyDenseStripeBtn) {
   bunnyDenseStripeBtn.textContent = BUNNY_DENSE_STRIPE_LABEL;
   bunnyDenseStripeBtn.title = BUNNY_DENSE_STRIPE_MENU_TITLE;
+}
+const BUNNY_STRIPE_ORDER_SHEET = "bunny-exp-stripe-column-order";
+const BUNNY_STRIPE_ORDER_LABEL = "Bunny 条纹列序（实验）";
+const BUNNY_STRIPE_ORDER_MENU_TITLE = "把现有 unitW=2 条纹段从左缝往右排，不是官方抽列，也不是下架的吞噬实验";
+const bunnyStripeOrderBtn = document.querySelector("#load-bunny-exp-stripe-column-order");
+if (bunnyStripeOrderBtn) {
+  bunnyStripeOrderBtn.textContent = BUNNY_STRIPE_ORDER_LABEL;
+  bunnyStripeOrderBtn.title = BUNNY_STRIPE_ORDER_MENU_TITLE;
 }
 const bunnySideNeumannBtn = document.querySelector("#load-bunny-exp-side-neumann-swallow");
 const bunnySideNeumannUniformBtn = document.querySelector("#load-bunny-exp-side-neumann-uniform-swallow");
@@ -1940,6 +1952,56 @@ async function loadSample(sheet = sheetQuery()) {
   });
 }
 
+function isBunnyStripeOrderSheet(sheet = sheetQuery()) {
+  return String(sheet || "").trim().toLowerCase() === BUNNY_STRIPE_ORDER_SHEET;
+}
+
+async function loadBunnyStripeColumnOrder() {
+  if (!isBunnyStripeOrderSheet()) setSheetQuery(BUNNY_STRIPE_ORDER_SHEET);
+  setStatus(`加载 ${BUNNY_STRIPE_ORDER_LABEL}…`);
+  try {
+    const data = {
+      name: BUNNY_STRIPE_ORDER_LABEL,
+      banner: "实验 · 左缝吞噬排序 · 不是官方抽列",
+      outputs: [
+        {
+          label: BUNNY_STRIPE_ORDER_LABEL,
+          mesh: "cut_iteration_0_mesh.txt",
+          columns_polyline: "columns_polyline.obj",
+          columns_type: "columns_type.obj",
+          columns_field: "columns_field.obj",
+          columns_order: "columns_order.json",
+        },
+      ],
+    };
+    const dir = "experiments/bunny-exp-stripe-column-order";
+    const files = [
+      ["cut_iteration_0_mesh.txt", bodyStripeMeshUrl],
+      ["columns_polyline.obj", stripeOrderPolylineUrl],
+      ["columns_type.obj", stripeOrderTypeUrl],
+      ["columns_field.obj", stripeOrderFieldUrl],
+      ["columns_order.json", stripeOrderJsonUrl],
+    ];
+    const entries = [{ name: "manifest.json", path: `${dir}/manifest.json`, text: JSON.stringify(data) }];
+    await Promise.all(
+      files.map(async ([name, url]) => {
+        const file = await fetch(url);
+        if (!file.ok) throw new Error(`缺少条纹列序 / Missing ${name}`);
+        entries.push({ name, path: `${dir}/${name}`, text: await file.text() });
+      }),
+    );
+    baseLayers = defaultBaseLayers();
+    await openEntries(entries);
+    if (project) {
+      project.name = BUNNY_STRIPE_ORDER_LABEL;
+      project.banner = "实验 · 左缝吞噬排序 · 不是官方抽列";
+    }
+    updateChrome();
+  } catch (err) {
+    setStatus(err.message || String(err), true);
+  }
+}
+
 function setOpenMenu(open) {
   if (!openMenuBtn || !openMenuList) return;
   openMenuBtn.setAttribute("aria-expanded", open ? "true" : "false");
@@ -2067,6 +2129,11 @@ bunnyDenseStripeBtn?.addEventListener("click", () => {
   setOpenMenu(false);
   setSheetQuery(BUNNY_DENSE_STRIPE_SHEET);
   loadBunnyDenseOpenBoundaryStripes();
+});
+bunnyStripeOrderBtn?.addEventListener("click", () => {
+  setOpenMenu(false);
+  setSheetQuery(BUNNY_STRIPE_ORDER_SHEET);
+  loadBunnyStripeColumnOrder();
 });
 stripeTextureBtn?.addEventListener("click", () => {
   if (!isBunnyOpenBoundaryStripeSheet()) return;
@@ -4008,6 +4075,7 @@ else if (isBunnySideNeumannWeightedSheet(sheetQuery())) loadBunnySideNeumannWeig
 else if (isBunnySideNeumannUniformSheet(sheetQuery())) loadBunnySideNeumannUniformSwallow();
 else if (isBunnySideNeumannSheet(sheetQuery())) loadBunnySideNeumannSwallow();
 else if (isBunnyCorridorSheet(sheetQuery())) loadBunnyCorridorFieldSwallow();
+else if (isBunnyStripeOrderSheet(sheetQuery())) loadBunnyStripeColumnOrder();
 else if (isBunnyDenseStripeSheet(sheetQuery())) loadBunnyDenseOpenBoundaryStripes();
 else if (isBunnyOpenBoundaryStripeSheet(sheetQuery())) loadBunnyOpenBoundaryStripes();
 else if (isDenseBunny4SplitSheet(sheetQuery())) loadDenseBunny4Split();
