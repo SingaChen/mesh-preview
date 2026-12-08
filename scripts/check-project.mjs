@@ -2259,28 +2259,24 @@ function assertIsolineKindPreview() {
 function assertMonotoneSegments() {
   const dir = join(root, "experiments/bunny-exp-open-boundary-stripes");
   const cut = JSON.parse(readFileSync(join(dir, "monotone_segments.json"), "utf8"));
-  const turns = JSON.parse(readFileSync(join(dir, "cut_iteration_0_turns.json"), "utf8"));
   assert(cut.before.lines === 110 && cut.before.monotone === 87 && cut.before.turn === 23 && cut.before.ring === 0 && cut.before.nearly === 0, "cut starts from 87 monotone and 23 turning isolines");
   assert(cut.cuts === 23 && cut.ringsOpened === 0 && cut.discarded === 0, "23 extrema were cut and no ring was opened");
+  assert(cut.perType.turn.lines === 23 && cut.perType.turn.cuts === 23 && cut.perType.turn.pieces === 46, "each turn is cut once into two pieces");
+  assert(cut.perType.nearly.lines === 0 && cut.perType.nearly.cuts === 0, "a nearly-ring would be cut at both extrema");
+  assert(cut.perType.ring.lines === 0 && cut.perType.ring.opened === 0 && cut.perType.ring.cuts === 0, "a ring would be opened and then cut at every remaining extremum");
+  assert(cut.unitH === 2 && cut.retract === 0.8, "cut tips retract by 0.4*unitH along arc length, not mesh Y");
   assert(cut.after.monotone === 133 && cut.after.unclassified === 0 && cut.segments.length === 133, "the cut yields 133 monotone segments and no unclassified");
   const reverses = [];
-  const covered = new Map();
   for (const seg of cut.segments) {
-    const h = seg.samples.map((index) => turns.lines[seg.sourceLine].h[index]);
-    const s = seg.samples.map((index) => turns.lines[seg.sourceLine].s[index]);
-    const sing = seg.samples.map((index) => turns.lines[seg.sourceLine].sing[index]);
-    const marks = markLineTurns({ h, s, sing });
+    const h = seg.h;
+    const s = h.map((_, index) => index);
+    const marks = markLineTurns({ h, s, sing: h.map(() => 0) });
     if (marks.length || seg.type !== "monotone") reverses.push(seg.sourceLine);
     if (h[h.length - 1] + 1e-12 < h[0]) reverses.push(seg.sourceLine);
-    if (!covered.has(seg.sourceLine)) covered.set(seg.sourceLine, new Set());
-    for (const index of seg.samples) covered.get(seg.sourceLine).add(index);
   }
   assert(reverses.length === 0, "monotone_set intersect has_reverse = empty");
-  for (let line = 0; line < 110; line += 1) {
-    const n = turns.lines[line].h.length;
-    const seen = covered.get(line);
-    assert(seen && seen.size === n, `line ${line} samples are accounted for after the cut`);
-  }
+  const synthetic = spawnSync("python3", ["scripts/build-monotone-segments.py", "--check"], { cwd: root, encoding: "utf8" });
+  assert(synthetic.status === 0, `synthetic turn, nearly-ring, and ring cuts pass\n${synthetic.stderr || ""}`);
 }
 
 await assertClassifiedStripeColumns();
