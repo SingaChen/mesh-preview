@@ -304,6 +304,8 @@ const stripeRightBtn = document.querySelector("#stripe-right");
 const stripeOrderSlider = document.querySelector("#stripe-order-slider");
 const stripeOrderRange = document.querySelector("#stripe-order-range");
 const stripeOrderValue = document.querySelector("#stripe-order-value");
+const stripeOrderPrev = document.querySelector("#stripe-order-prev");
+const stripeOrderNext = document.querySelector("#stripe-order-next");
 const stripeKindLegend = document.querySelector("#stripe-kind-legend");
 const stripeClassLegend = document.querySelector("#stripe-class-legend");
 const stripeClassExcluded = document.querySelector("#stripe-class-excluded");
@@ -2310,12 +2312,27 @@ stripeRightBtn?.addEventListener("click", () => {
   viewer.setSeamSideVisible("right", !viewer.seamSideVisible("right"));
   syncStripeModeChrome();
 });
+function commitOrderSlider(value) {
+  if (!stripeOrderRange) return;
+  const max = Number(stripeOrderRange.max);
+  const next = Math.max(0, Math.min(max, value));
+  stripeOrderRange.value = String(next);
+  viewer.setColumnOrderLimit(next >= max ? null : next);
+  syncStripeModeChrome();
+}
 stripeOrderRange?.addEventListener("input", () => {
   if (!isBunnyOpenBoundaryStripeSheet()) return;
+  commitOrderSlider(Number(stripeOrderRange.value));
+});
+stripeOrderPrev?.addEventListener("click", () => {
+  if (!isBunnyOpenBoundaryStripeSheet() || !stripeOrderRange) return;
   const max = Number(stripeOrderRange.max);
   const value = Number(stripeOrderRange.value);
-  viewer.setColumnOrderLimit(value >= max ? null : value);
-  syncStripeModeChrome();
+  commitOrderSlider(value >= max ? max - 1 : value - 1);
+});
+stripeOrderNext?.addEventListener("click", () => {
+  if (!isBunnyOpenBoundaryStripeSheet() || !stripeOrderRange) return;
+  commitOrderSlider(Number(stripeOrderRange.value) + 1);
 });
 stripeTurnsBtn?.addEventListener("click", () => {
   if (!isAnyOpenBoundaryStripeSheet() || !viewer.hasTurnMarkers()) return;

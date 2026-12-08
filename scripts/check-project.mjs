@@ -2327,7 +2327,8 @@ function assertOptimizedColumns() {
   const viewer = readFileSync(join(root, "src/viewer.js"), "utf8");
   const app = readFileSync(join(root, "src/main.js"), "utf8");
   assert(page.includes('id="stripe-order" type="button" hidden aria-pressed="false"'), "the order toggle starts off");
-  assert(page.includes('id="stripe-order-range"') && page.includes("列顺序"), "a slider reveals columns in swallow order");
+  assert(page.includes('id="stripe-order-range"') && page.includes("列顺序") && page.includes('id="stripe-order-prev"') && page.includes('id="stripe-order-next"'), "a wide slider with step buttons reveals columns in swallow order");
+  assert(!css.includes(".stripe-order-slider input {\n  width: 128px;"), "the column-order track is not pinned to a short width");
   assert(page.includes('id="stripe-left" type="button" hidden aria-pressed="true"') && page.includes('id="stripe-right" type="button" hidden aria-pressed="true"'), "left and right seam toggles start on");
   assert(app.includes("setColumnOrderVisible") && app.includes("setColumnOrderLimit") && app.includes("setSeamSideVisible"), "the sheet can scrub column order and hide each seam");
   assert(page.includes('id="kind-FULL"') && page.includes('id="kind-SHORT_BEGIN"') && page.includes('id="kind-SHORT_END"') && page.includes('id="kind-SHORT_INNER"'), "the top bar lists the four column types");

@@ -104,12 +104,15 @@
                 <button class="fit" id="stripe-order" type="button" hidden aria-pressed="false" title="按左缝吞噬的 index_column 从左到右着色，并标出序号">顺序 <span class="en">Order</span></button>
                 <button class="fit" id="stripe-left" type="button" hidden aria-pressed="true" title="显示或隐藏左缝">左缝 <span class="en">Left</span></button>
                 <button class="fit" id="stripe-right" type="button" hidden aria-pressed="true" title="显示或隐藏右缝">右缝 <span class="en">Right</span></button>
-                <label class="stripe-order-slider" id="stripe-order-slider" hidden>列顺序 <span class="en">Grow</span>
-                  <input id="stripe-order-range" type="range" min="0" max="127" value="127" aria-label="列顺序" />
-                  <b id="stripe-order-value">全部</b>
-                </label>
                 <button class="fit" id="stripe-turns" type="button" hidden aria-pressed="true" title="显示或隐藏掉头标记">掉头 <span class="en">Turns</span></button>
                 <button class="fit" id="toggle-knit-bed" type="button" aria-pressed="false" title="按织就时所在的床着色。前床琥珀，后床蓝。">床位 <span class="en">Bed</span></button>
+              </div>
+              <div class="stripe-order-slider" id="stripe-order-slider" hidden>
+                <span class="stripe-order-label">列顺序 <span class="en">Grow</span></span>
+                <button class="fit" id="stripe-order-prev" type="button" aria-label="上一列">−1</button>
+                <input id="stripe-order-range" type="range" min="0" max="127" value="127" aria-label="列顺序" />
+                <button class="fit" id="stripe-order-next" type="button" aria-label="下一列">+1</button>
+                <b id="stripe-order-value">全部</b>
               </div>
             </div>
           </section>
