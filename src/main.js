@@ -228,7 +228,7 @@ const BUNNY_OPEN_BOUNDARY_STRIPE_LABEL = "Bunny 四边界条纹（实验）";
 const BUNNY_OPEN_BOUNDARY_STRIPE_MENU_TITLE = "实验四边界 2-RoSy 条纹，不是官方抽列，也不是官方 Bunny";
 const BUNNY_OPEN_BOUNDARY_STRIPE_BANNER = "实验 · 四边界条纹 · 不是官方 Bunny";
 const BUNNY_OPEN_BOUNDARY_STRIPE_STATUS =
-  "Bunny 四边界条纹（实验） · FULL 13 · SHORT_BEGIN 73 · SHORT_END 14 · SHORT_INNER 31 · 不是官方抽列";
+  "Bunny 四边界条纹（实验） · FULL 13 · SHORT_BEGIN 71 · SHORT_END 14 · SHORT_INNER 30 · 顺序 0–127 · 左删 3 · 不是官方抽列";
 const OPEN_BOUNDARY_STRIPE_PIECES = [
   ["cut_iteration_0", "官方切口", bodyStripeTexUrl, bodyStripeMeshUrl, bodyStripeIsoUrl],
 ];
@@ -298,6 +298,12 @@ const stripeIsolinesBtn = document.querySelector("#stripe-isolines");
 const stripeTurnsBtn = document.querySelector("#stripe-turns");
 const stripeBaseBtn = document.querySelector("#stripe-base");
 const stripeHeightBtn = document.querySelector("#stripe-height");
+const stripeOrderBtn = document.querySelector("#stripe-order");
+const stripeLeftBtn = document.querySelector("#stripe-left");
+const stripeRightBtn = document.querySelector("#stripe-right");
+const stripeOrderSlider = document.querySelector("#stripe-order-slider");
+const stripeOrderRange = document.querySelector("#stripe-order-range");
+const stripeOrderValue = document.querySelector("#stripe-order-value");
 const stripeKindLegend = document.querySelector("#stripe-kind-legend");
 const stripeClassLegend = document.querySelector("#stripe-class-legend");
 const stripeClassExcluded = document.querySelector("#stripe-class-excluded");
@@ -1794,6 +1800,10 @@ function syncStripeModeChrome() {
   if (stripeIsolinesBtn) stripeIsolinesBtn.hidden = !on;
   if (stripeBaseBtn) stripeBaseBtn.hidden = !texture;
   if (stripeHeightBtn) stripeHeightBtn.hidden = !height;
+  if (stripeOrderBtn) stripeOrderBtn.hidden = !texture;
+  if (stripeLeftBtn) stripeLeftBtn.hidden = !texture;
+  if (stripeRightBtn) stripeRightBtn.hidden = !texture;
+  if (stripeOrderSlider) stripeOrderSlider.hidden = !texture;
   if (stripeTurnsBtn) stripeTurnsBtn.hidden = !turns;
   if (stripeKindLegend) stripeKindLegend.hidden = !kindsOn;
   if (kindsOn && openBoundaryKindCounts) {
@@ -1811,6 +1821,39 @@ function syncStripeModeChrome() {
   if (turns && stripeTurnsBtn) pressed(stripeTurnsBtn, viewer.turnMarkersVisible());
   if (texture && stripeBaseBtn) pressed(stripeBaseBtn, viewer.baseMeshVisible());
   if (height && stripeHeightBtn) pressed(stripeHeightBtn, viewer.heightVisible());
+  if (texture && stripeOrderBtn) pressed(stripeOrderBtn, viewer.columnOrderVisible());
+  if (texture && stripeLeftBtn) pressed(stripeLeftBtn, viewer.seamSideVisible("left"));
+  if (texture && stripeRightBtn) pressed(stripeRightBtn, viewer.seamSideVisible("right"));
+  if (texture && stripeOrderRange && stripeOrderValue) {
+    const max = viewer.columnOrderMax();
+    stripeOrderRange.max = String(max);
+    if (Number(stripeOrderRange.value) > max) stripeOrderRange.value = String(max);
+    const value = Number(stripeOrderRange.value);
+    stripeOrderValue.textContent = value >= max ? "全部" : String(value);
+  }
+}
+
+function splitOrderedColumns(isolines, segments) {
+  const src = isolines?.positions;
+  if (!src || !segments) return null;
+  const list = [];
+  let offset = 0;
+  for (const line of segments) {
+    const nSeg = Math.max(0, Number(line.nVerts) - 1);
+    if (!line.deletedLeft) {
+      const start = offset * 6;
+      const end = (offset + nSeg) * 6;
+      const positions = new Float32Array(end - start);
+      positions.set(src.subarray(start, end));
+      list.push({
+        type: line.type,
+        index: Number.isInteger(line.indexColumn) ? line.indexColumn : null,
+        positions,
+      });
+    }
+    offset += nSeg;
+  }
+  return list;
 }
 
 function splitKindLines(isolines, kinds) {
@@ -1830,9 +1873,11 @@ function splitKindLines(isolines, kinds) {
   let offset = 0;
   for (const line of kinds.lines) {
     const nSeg = Math.max(0, Number(line.nVerts) - 1);
-    const start = offset * 6;
-    const end = (offset + nSeg) * 6;
-    if (parts[line.type]) parts[line.type].push(src.subarray(start, end));
+    if (!line.deletedLeft && parts[line.type]) {
+      const start = offset * 6;
+      const end = (offset + nSeg) * 6;
+      parts[line.type].push(src.subarray(start, end));
+    }
     offset += nSeg;
   }
   const out = {};
@@ -1915,13 +1960,15 @@ async function loadBunnyOpenBoundaryStripes(spec) {
         }
       }
       let kindLines = null;
+      let orderedColumns = null;
       let height = null;
       if (sheet === BUNNY_OPEN_BOUNDARY_STRIPE_SHEET) {
         try {
           const cutGeom = await parseStripeResource(optimizedColumnsUrl, "segments");
           const cut = JSON.parse(await readStripeText(optimizedStatsUrl));
           kindLines = splitKindLines(cutGeom, { lines: cut.segments });
-          openBoundaryKindCounts = cut.knitCounts;
+          orderedColumns = splitOrderedColumns(cutGeom, cut.segments);
+          openBoundaryKindCounts = cut.order?.visibleCounts || cut.knitCounts;
           const values = (await readStripeText(heightFieldUrl)).trim().split(/\s+/).map(Number);
           height = Float32Array.from(values);
         } catch {
@@ -1941,6 +1988,7 @@ async function loadBunnyOpenBoundaryStripes(spec) {
         columns,
         columnCounts,
         kindLines,
+        orderedColumns,
         height,
       });
     }
@@ -2237,6 +2285,28 @@ stripeBaseBtn?.addEventListener("click", () => {
 stripeHeightBtn?.addEventListener("click", () => {
   if (!isBunnyOpenBoundaryStripeSheet() || !viewer.hasHeightField()) return;
   viewer.setHeightVisible(!viewer.heightVisible());
+  syncStripeModeChrome();
+});
+stripeOrderBtn?.addEventListener("click", () => {
+  if (!isBunnyOpenBoundaryStripeSheet()) return;
+  viewer.setColumnOrderVisible(!viewer.columnOrderVisible());
+  syncStripeModeChrome();
+});
+stripeLeftBtn?.addEventListener("click", () => {
+  if (!isBunnyOpenBoundaryStripeSheet()) return;
+  viewer.setSeamSideVisible("left", !viewer.seamSideVisible("left"));
+  syncStripeModeChrome();
+});
+stripeRightBtn?.addEventListener("click", () => {
+  if (!isBunnyOpenBoundaryStripeSheet()) return;
+  viewer.setSeamSideVisible("right", !viewer.seamSideVisible("right"));
+  syncStripeModeChrome();
+});
+stripeOrderRange?.addEventListener("input", () => {
+  if (!isBunnyOpenBoundaryStripeSheet()) return;
+  const max = Number(stripeOrderRange.max);
+  const value = Number(stripeOrderRange.value);
+  viewer.setColumnOrderLimit(value >= max ? null : value);
   syncStripeModeChrome();
 });
 stripeTurnsBtn?.addEventListener("click", () => {

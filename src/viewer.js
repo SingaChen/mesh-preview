@@ -6,7 +6,7 @@ import { stitchesVisibleForSliders } from "./range.js";
 import { aspectFromSize, displayedSize, needsViewportSync } from "./viewport.js";
 import { defaultBaseLayers, isBaseHidden, normalizeBaseLayers } from "./display.js";
 import { KNIT_BED_RGB } from "./excel-map.js";
-import { linearizeSrgbColors, seamHighlightPositions } from "./stripe-field.js";
+import { linearizeSrgbColors, seamRibbonTriangles } from "./stripe-field.js";
 
 const YARN = 0xe8d5c4;
 const OVERLAY = 0x5eead4;
@@ -81,6 +81,11 @@ export class MeshViewer {
     this._heightMeshes = [];
     this._heightOn = false;
     this._baseMeshOn = true;
+    this._orderOn = false;
+    this._orderLimit = null;
+    this._seamSide = { left: true, right: true };
+    this._orderLines = [];
+    this._orderSprites = [];
     this._columnLines = [];
     this._seamMeshes = [];
     this._turnMeshes = [];
@@ -755,6 +760,45 @@ export class MeshViewer {
     this._applyStripeMode();
   }
 
+  columnOrderVisible() {
+    return this._orderOn === true;
+  }
+
+  setColumnOrderVisible(on) {
+    this._orderOn = Boolean(on);
+    this._applyStripeMode();
+  }
+
+  columnOrderMax() {
+    let max = 0;
+    for (const line of this._orderLines || []) {
+      if (Number.isInteger(line.userData.index)) max = Math.max(max, line.userData.index);
+    }
+    return max;
+  }
+
+  setColumnOrderLimit(limit) {
+    this._orderLimit = Number.isInteger(limit) ? limit : null;
+    this._applyStripeMode();
+  }
+
+  seamSideVisible(side) {
+    return this._seamSide?.[side] !== false;
+  }
+
+  setSeamSideVisible(side, on) {
+    if (side !== "left" && side !== "right") return;
+    this._seamSide[side] = Boolean(on);
+    this._applySeamVisibility();
+  }
+
+  _applySeamVisibility() {
+    for (const mesh of this._seamMeshes || []) {
+      const side = mesh.userData.seamSide;
+      if (side === "left" || side === "right") mesh.visible = this._seamSide[side] !== false;
+    }
+  }
+
   hasTurnMarkers() {
     return this._turnMeshes.length > 0;
   }
@@ -805,6 +849,11 @@ export class MeshViewer {
     this._heightMeshes = [];
     this._heightOn = false;
     this._baseMeshOn = true;
+    this._orderOn = false;
+    this._orderLimit = null;
+    this._seamSide = { left: true, right: true };
+    this._orderLines = [];
+    this._orderSprites = [];
     this._columnLines = [];
     this._seamMeshes = [];
     this._turnMeshes = [];
@@ -828,24 +877,30 @@ export class MeshViewer {
         this._stripeLines.push(lines);
         group.add(lines);
         addKindLines(group, this._kindLines, piece);
+        addOrderColumns(group, this._orderLines, this._orderSprites, piece);
         addHeightMesh(group, this._heightMeshes, piece);
         addClassifiedColumns(group, this._columnLines, piece);
-        const halo = seamRibbonGeometry(piece.seams, 1.85, 0.28);
-        const core = seamRibbonGeometry(piece.seams, 1.05, 0.95);
-        if (halo) {
-          const haloMesh = new THREE.Mesh(halo, seamMaterial(0xfff6ea));
-          haloMesh.name = `${piece.name}-seam-halo`;
-          haloMesh.renderOrder = 4;
-          this._seamMeshes.push(haloMesh);
-          group.add(haloMesh);
+        for (const side of ["left", "right"]) {
+          const halo = seamRibbonGeometry(piece.seams?.[side], 1.85, 0.28);
+          const core = seamRibbonGeometry(piece.seams?.[side], 1.05, 0.95);
+          if (halo) {
+            const haloMesh = new THREE.Mesh(halo, seamMaterial(0xfff6ea));
+            haloMesh.name = `${piece.name}-${side}-seam-halo`;
+            haloMesh.userData.seamSide = side;
+            haloMesh.renderOrder = 4;
+            this._seamMeshes.push(haloMesh);
+            group.add(haloMesh);
+          }
+          if (core) {
+            const coreMesh = new THREE.Mesh(core, seamMaterial(0xff2d3a));
+            coreMesh.name = `${piece.name}-${side}-seam`;
+            coreMesh.userData.seamSide = side;
+            coreMesh.renderOrder = 5;
+            this._seamMeshes.push(coreMesh);
+            group.add(coreMesh);
+          }
         }
-        if (core) {
-          const coreMesh = new THREE.Mesh(core, seamMaterial(0xff2d3a));
-          coreMesh.name = `${piece.name}-seam`;
-          coreMesh.renderOrder = 5;
-          this._seamMeshes.push(coreMesh);
-          group.add(coreMesh);
-        }
+        this._applySeamVisibility();
         const bodyCenter = geometryBox(tex).getCenter(new THREE.Vector3());
         for (const marker of piece.turns?.markers || []) {
           const pos = marker.xyz;
@@ -941,11 +996,21 @@ export class MeshViewer {
     const columns = this._stripeMode === "columns" && !height;
     const texture = this._stripeMode === "texture" && !height;
     const showKinds = hasKinds && (this._stripeMode === "isolines" || height);
+    const perColumn = this._orderLines.length > 0;
+    const grown = (index) => this._orderLimit == null || (Number.isInteger(index) && index <= this._orderLimit);
     for (const mesh of this._stripeTextureMeshes) mesh.visible = texture && base;
     for (const mesh of this._stripeBodyMeshes) mesh.visible = base && !texture && !height;
     for (const mesh of this._heightMeshes) mesh.visible = height;
     for (const line of this._stripeLines) line.visible = this._stripeMode === "isolines" && !showKinds;
-    for (const line of this._kindLines) line.visible = showKinds;
+    for (const line of this._kindLines) line.visible = showKinds && !perColumn;
+    for (const line of this._orderLines) {
+      const index = line.userData.index;
+      line.material.color.setHex(this._orderOn ? line.userData.orderColor : line.userData.typeColor);
+      line.visible = showKinds && grown(index);
+    }
+    for (const sprite of this._orderSprites) {
+      sprite.visible = showKinds && this._orderOn === true && grown(sprite.userData.index);
+    }
     for (const line of this._columnLines) line.visible = columns;
   }
 
@@ -968,6 +1033,11 @@ export class MeshViewer {
     this._heightMeshes = [];
     this._heightOn = false;
     this._baseMeshOn = true;
+    this._orderOn = false;
+    this._orderLimit = null;
+    this._seamSide = { left: true, right: true };
+    this._orderLines = [];
+    this._orderSprites = [];
     this._columnLines = [];
     this._seamMeshes = [];
     this._turnMeshes = [];
@@ -1041,6 +1111,66 @@ const KIND_COLOR = {
   SHORT_END: 0xff5c8a,
   SHORT_INNER: 0x6c8cff,
 };
+
+function orderColor(index, count) {
+  const t = count <= 1 ? 0 : index / (count - 1);
+  const r = Math.round(0x24 + (0xff - 0x24) * t);
+  const g = Math.round(0x5b + (0x9f - 0x5b) * t);
+  const b = Math.round(0xff + (0x1c - 0xff) * t);
+  return (r << 16) | (g << 8) | b;
+}
+
+function indexSprite(label) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 128;
+  canvas.height = 64;
+  const ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "rgba(8, 12, 18, 0.78)";
+  ctx.fillRect(4, 10, 120, 44);
+  ctx.fillStyle = "#f4f7fb";
+  ctx.font = "bold 36px sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(String(label), 64, 34);
+  const tex = new THREE.CanvasTexture(canvas);
+  const material = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false });
+  const sprite = new THREE.Sprite(material);
+  sprite.scale.set(3.4, 1.7, 1);
+  sprite.renderOrder = 8;
+  return sprite;
+}
+
+function addOrderColumns(group, lines, sprites, piece) {
+  const entries = piece?.orderedColumns || [];
+  const numbered = entries.filter((entry) => Number.isInteger(entry.index));
+  for (const entry of entries) {
+    const typeColor = KIND_COLOR[entry.type] ?? 0x9aa6b2;
+    const ramp = Number.isInteger(entry.index) ? orderColor(entry.index, numbered.length) : 0x8b939c;
+    const line = new THREE.LineSegments(segmentGeometry(entry), new THREE.LineBasicMaterial({
+      color: typeColor,
+      polygonOffset: true,
+      polygonOffsetFactor: -3,
+      polygonOffsetUnits: -3,
+    }));
+    line.userData.index = Number.isInteger(entry.index) ? entry.index : null;
+    line.userData.typeColor = typeColor;
+    line.userData.orderColor = ramp;
+    line.visible = false;
+    line.name = `${piece.name}-order-${entry.index ?? "x"}`;
+    lines.push(line);
+    group.add(line);
+    if (!Number.isInteger(entry.index) || entry.positions.length < 6) continue;
+    const mid = Math.floor(entry.positions.length / 6) * 3;
+    const sprite = indexSprite(entry.index);
+    sprite.userData.index = entry.index;
+    sprite.position.set(entry.positions[mid], entry.positions[mid + 1], entry.positions[mid + 2]);
+    sprite.visible = false;
+    sprite.name = `${piece.name}-index-${entry.index}`;
+    sprites.push(sprite);
+    group.add(sprite);
+  }
+}
 
 function addKindLines(group, bucket, piece) {
   const kinds = piece?.kindLines;
@@ -1187,8 +1317,8 @@ function segmentGeometry(parsed) {
   return geom;
 }
 
-function seamRibbonGeometry(seams, radius, lift) {
-  const positions = seamHighlightPositions(seams, radius, lift);
+function seamRibbonGeometry(polyline, radius, lift) {
+  const positions = seamRibbonTriangles(polyline, radius, lift);
   if (!positions.length) return null;
   const geom = new THREE.BufferGeometry();
   geom.setAttribute("position", new THREE.BufferAttribute(positions, 3));
