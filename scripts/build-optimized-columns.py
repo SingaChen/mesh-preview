@@ -5,9 +5,10 @@ unitH on this sheet is the stripe spacing, 2. Pipeline, in order:
 1. Orient every column along harmonic height, low tip then high tip.
 2. Concatenate two columns into one longer column when the high tip of one
    meets the low tip of the other. This is end-to-end, not side-by-side.
-3. If a low tip is within 0.5*unitH of the lower boundary, extend it to the
+3. If a low tip is within 1*unitH of the lower boundary, extend it to the
    nearest point on that boundary. A high tip may only extend to the upper
-   boundary. The two edges are never crossed.
+   boundary. Skip the extension when that boundary point lies within
+   0.5*unitW of a side slit (left or right). The two rims are never crossed.
 4. If an endpoint is within 0.5*unitH of another column, walk it back along
    its own column until that distance is 0.5*unitH. Stop earlier when the
    walk would reverse height or eat the column.
@@ -24,9 +25,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "experiments" / "bunny-exp-open-boundary-stripes"
 UNIT_H = 2.0
+UNIT_W = 2.0
 JOIN_TOL = 0.5 * UNIT_H
 ALIGN = 0.9
-EDGE_TOL = 0.5 * UNIT_H
+EDGE_TOL = 1.0 * UNIT_H
+SIDE_TOL = 0.5 * UNIT_W
 CLEAR = 0.5 * UNIT_H
 PROM = 0.02
 EPS = 1e-4
@@ -241,6 +244,14 @@ def can_join(a, b):
     return monotone(merged)
 
 
+def column_tags(col):
+    return set(col.get("tags") or ())
+
+
+def tag(col, name):
+    return {**col, "tags": column_tags(col) | {name}}
+
+
 def concat(a, b):
     if dist(a["p"][-1], b["p"][0]) <= 1e-7:
         pts = a["p"] + b["p"][1:]
@@ -256,7 +267,19 @@ def concat(a, b):
         "text": texts,
         "sources": a["sources"] + b["sources"],
         "id": a["id"],
+        "tags": column_tags(a) | column_tags(b) | {"joined"},
     }
+
+
+PRIORITY = ("stuck", "joined", "edge", "retract", "unchanged")
+
+
+def primary_type(col):
+    tags = column_tags(col)
+    for name in PRIORITY:
+        if name in tags:
+            return name
+    return "unchanged"
 
 
 def orient(col):
@@ -344,11 +367,14 @@ def plan_column(col, cols, skip):
     return low_t, high_t, "move" if low_t > 1e-4 or high_t > 1e-4 else "none", low_d, high_d
 
 
-def extend_tip(col, end, boundary, boundary_h):
+def extend_tip(col, end, boundary, boundary_h, sides):
     tip = col["p"][0] if end == "low" else col["p"][-1]
     gap, where = poly_query(tip, boundary)
     if gap >= EDGE_TOL or gap <= 1e-5:
-        return col, False
+        return col, False, "far"
+    side_gap = min(poly_query(where, side)[0] for side in sides)
+    if side_gap < SIDE_TOL:
+        return col, False, "side"
     text = " ".join(f"{value:.8g}" for value in where)
     if end == "low":
         nxt = {
@@ -365,8 +391,8 @@ def extend_tip(col, end, boundary, boundary_h):
             "text": col["text"] + [text],
         }
     if not monotone(nxt["h"]):
-        return col, False
-    return nxt, True
+        return col, False, "reverse"
+    return nxt, True, "extended"
 
 
 def load_columns():
@@ -411,7 +437,7 @@ def load_columns():
     return cols
 
 
-def optimize(cols, lower, upper):
+def optimize(cols, lower, upper, sides):
     oriented = 0
     kept = []
     for col in cols:
@@ -457,12 +483,17 @@ def optimize(cols, lower, upper):
         cols = nxt
 
     extended = {"lower": 0, "upper": 0}
+    side_skips = {"lower": 0, "upper": 0}
     nxt = []
     for col in cols:
-        col, did_low = extend_tip(col, "low", lower, 0.0)
-        col, did_high = extend_tip(col, "high", upper, 1.0)
+        col, did_low, why_low = extend_tip(col, "low", lower, 0.0, sides)
+        col, did_high, why_high = extend_tip(col, "high", upper, 1.0, sides)
         extended["lower"] += int(did_low)
         extended["upper"] += int(did_high)
+        side_skips["lower"] += int(why_low == "side")
+        side_skips["upper"] += int(why_high == "side")
+        if did_low or did_high:
+            col = tag(col, "edge")
         nxt.append(col)
     cols = nxt
 
@@ -486,6 +517,7 @@ def optimize(cols, lower, upper):
         low_t, high_t, kind, low_d, high_d = plan_column(cols[i], cols, i)
         if kind != "move":
             blocked.append({"sources": list(cols[i]["sources"]), "low": low_d, "high": high_d})
+            cols[i] = tag(cols[i], "stuck")
             skipped.add(i)
             continue
         before_low = clearance(cols[i]["p"][0], cols, i)
@@ -493,6 +525,7 @@ def optimize(cols, lower, upper):
         updated = trim(cols[i], low_t, high_t)
         if updated is None or not monotone(updated["h"]):
             blocked.append({"sources": list(cols[i]["sources"]), "low": before_low, "high": before_high, "degenerate": True})
+            cols[i] = tag(cols[i], "stuck")
             skipped.add(i)
             continue
         after_low = clearance(updated["p"][0], [updated if k == i else col for k, col in enumerate(cols)], i)
@@ -501,9 +534,12 @@ def optimize(cols, lower, upper):
             moved.append({"end": "low", "sources": list(cols[i]["sources"]), "before": before_low, "after": after_low, "arc": low_t})
         if high_t > 1e-4:
             moved.append({"end": "high", "sources": list(cols[i]["sources"]), "before": before_high, "after": after_high, "arc": high_t})
+        if low_t > 1e-4 or high_t > 1e-4:
+            updated = tag(updated, "retract")
         cols[i] = updated
         if after_low < CLEAR - 1e-3 or after_high < CLEAR - 1e-3:
             skipped.add(i)
+            cols[i] = tag(cols[i], "stuck")
             blocked.append({"sources": list(updated["sources"]), "low": after_low, "high": after_high})
 
     discarded = 0
@@ -518,6 +554,7 @@ def optimize(cols, lower, upper):
         "oriented": oriented,
         "joins": joins,
         "extended": extended,
+        "sideSkips": side_skips,
         "moved": moved,
         "blocked": blocked,
         "discarded": discarded,
@@ -559,15 +596,24 @@ def self_test():
 
     lower_edge = [(x, 0.0, 0.0) for x in range(-5, 6)]
     upper_edge = [(x, 10.0, 0.0) for x in range(-5, 6)]
+    far_sides = [[(20.0, y, 0.0) for y in range(0, 11)], [(-20.0, y, 0.0) for y in range(0, 11)]]
     low_near = column_from([0.05, 0.4, 0.8], [(0.2, 0.4, 0), (0.2, 4, 0), (0.2, 8, 0)])
-    extended, did = extend_tip(low_near, "low", lower_edge, 0.0)
-    assert did and abs(extended["p"][0][1]) < 1e-8 and extended["h"][0] == 0.0
-    untouched, did_high = extend_tip(low_near, "high", upper_edge, 1.0)
+    extended, did, why = extend_tip(low_near, "low", lower_edge, 0.0, far_sides)
+    assert did and why == "extended" and abs(extended["p"][0][1]) < 1e-8 and extended["h"][0] == 0.0
+    untouched, did_high, _why = extend_tip(low_near, "high", upper_edge, 1.0, far_sides)
     assert not did_high and untouched["p"][-1] == low_near["p"][-1]
     # High tip near the lower edge must not jump down onto it.
     short = column_from([0.01, 0.02], [(1, 0.4, 0), (1, 0.9, 0)])
-    same, did_wrong = extend_tip(short, "high", lower_edge, 0.0)
+    same, did_wrong, _why = extend_tip(short, "high", lower_edge, 0.0, far_sides)
     assert not did_wrong
+    # A rim point within 0.5*unitW of a side slit is not extended.
+    side_wall = [[(0.0, y, 0.0) for y in range(0, 6)]]
+    corner = column_from([0.04, 0.4], [(0.2, 0.4, 0), (0.2, 4, 0)])
+    skipped, did_corner, why_corner = extend_tip(corner, "low", lower_edge, 0.0, side_wall)
+    assert not did_corner and why_corner == "side" and skipped["p"][0] == corner["p"][0]
+    clear = column_from([0.04, 0.4], [(3.0, 0.4, 0), (3.0, 4, 0)])
+    snapped, did_clear, why_clear = extend_tip(clear, "low", lower_edge, 0.0, side_wall)
+    assert did_clear and why_clear == "extended" and abs(snapped["p"][0][0] - 3.0) < 1e-6 and abs(snapped["p"][0][1]) < 1e-6
 
     # A tip 0.3 away from a neighbor walks back until the gap is 0.5*unitH.
     spine = column_from([i / 20 for i in range(21)], [(0, y, 0) for y in range(21)])
@@ -600,7 +646,8 @@ def build():
     seams = json.loads((SRC / "cut_iteration_0_seams.json").read_text())
     lower = [tuple(p) for p in seams["lower"]]
     upper = [tuple(p) for p in seams["upper"]]
-    result = optimize(cols, lower, upper)
+    sides = [[tuple(p) for p in seams["left"]], [tuple(p) for p in seams["right"]]]
+    result = optimize(cols, lower, upper, sides)
     final = result["columns"]
     bad = [col["sources"] for col in final if not monotone(col["h"])]
     if bad:
@@ -618,10 +665,12 @@ def build():
             vertex += 1
         for i in range(len(col["p"]) - 1):
             texts.append(f"l {start + i} {start + i + 1}")
+        kind = primary_type(col)
         payload_segments.append(
             {
                 "sources": col["sources"],
-                "type": "monotone",
+                "type": kind,
+                "tags": sorted(column_tags(col)),
                 "nVerts": len(col["p"]),
                 "h": col["h"],
                 "hStart": col["h"][0],
@@ -629,11 +678,21 @@ def build():
             }
         )
     reached = sum(1 for item in result["moved"] if item["after"] + 1e-3 >= CLEAR)
+    colors = {name: 0 for name in PRIORITY}
+    tag_counts = {name: 0 for name in PRIORITY if name != "unchanged"}
+    for seg in payload_segments:
+        colors[seg["type"]] += 1
+        for name in seg["tags"]:
+            tag_counts[name] += 1
+    if sum(colors.values()) != len(payload_segments):
+        raise SystemExit(f"color counts {colors} != {len(payload_segments)}")
     payload = {
         "unitH": UNIT_H,
         "joinTolerance": JOIN_TOL,
         "joinAlign": ALIGN,
+        "unitW": UNIT_W,
         "edgeTolerance": EDGE_TOL,
+        "sideClearance": SIDE_TOL,
         "clearance": CLEAR,
         "joinCriteria": (
             "End-to-end only: high tip of one column to low tip of another, "
@@ -646,12 +705,23 @@ def build():
         "joins": len(result["joins"]),
         "joinPairs": result["joins"],
         "edgeExtends": result["extended"],
+        "sideSkips": result["sideSkips"],
         "clearanceMoves": len(result["moved"]),
         "clearanceReached": reached,
         "clearanceBlocked": len(result["blocked"]),
         "clearanceDetail": result["moved"],
         "blocked": result["blocked"],
         "discarded": result["discarded"],
+        "colorPriority": list(PRIORITY),
+        "colors": colors,
+        "tagCounts": tag_counts,
+        "colorHex": {
+            "stuck": "#FF4FD8",
+            "joined": "#3DDCFF",
+            "edge": "#3DDC97",
+            "retract": "#FFB020",
+            "unchanged": "#9AA6B2",
+        },
         "after": {
             "segments": len(payload_segments),
             "monotone": len(payload_segments),
@@ -670,11 +740,18 @@ def build():
             "oriented",
             "joins",
             "joinPairs",
+            "unitW",
+            "edgeTolerance",
+            "sideClearance",
             "edgeExtends",
+            "sideSkips",
             "clearanceMoves",
             "clearanceReached",
             "clearanceBlocked",
             "discarded",
+            "colors",
+            "tagCounts",
+            "colorHex",
             "after",
         )
     }

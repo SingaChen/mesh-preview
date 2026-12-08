@@ -2282,22 +2282,34 @@ function assertMonotoneSegments() {
 function assertOptimizedColumns() {
   const dir = join(root, "experiments/bunny-exp-open-boundary-stripes");
   const opt = JSON.parse(readFileSync(join(dir, "optimized_columns.json"), "utf8"));
-  assert(opt.unitH === 2 && opt.joinTolerance === 1 && opt.edgeTolerance === 1 && opt.clearance === 1, "endpoint optimization uses unitH 2 and a 0.5*unitH tolerance");
+  assert(opt.unitH === 2 && opt.unitW === 2 && opt.joinTolerance === 1 && opt.clearance === 1, "joins and clearance stay at 0.5*unitH");
+  assert(opt.edgeTolerance === 2 && opt.sideClearance === 1, "a rim snap uses 1*unitH and refuses a point within 0.5*unitW of a side slit");
   assert(opt.before.segments === 133 && opt.oriented === 0, "optimization starts from the 133 already low-to-high columns");
   assert(opt.joins === 1 && opt.joinPairs.length === 1, "one end-to-end concatenation");
   assert(opt.joinPairs[0].from[0] === 36 && opt.joinPairs[0].to[0] === 108 && opt.joinPairs[0].distance < 1 && opt.joinPairs[0].distance > 0.5, "lines 36 and 108 meet within 0.5*unitH");
-  assert(opt.edgeExtends.lower === 1 && opt.edgeExtends.upper === 1, "one lower tip and one upper tip extend to their own rim");
-  assert(opt.clearanceMoves === 19 && opt.clearanceReached === 19 && opt.clearanceBlocked === 1 && opt.discarded === 0, "19 tips retract to 0.5*unitH and the alongside column is kept");
+  assert(opt.edgeExtends.lower === 3 && opt.edgeExtends.upper === 1, "three lower tips and one upper tip extend to their own rim");
+  assert(opt.sideSkips.lower === 1 && opt.sideSkips.upper === 1, "one lower and one upper candidate sit too close to a side slit");
+  assert(opt.clearanceMoves === 21 && opt.clearanceReached === 21 && opt.clearanceBlocked === 1 && opt.discarded === 0, "21 tips retract to 0.5*unitH and the alongside column is kept");
   assert(opt.blocked[0].sources[0] === 84, "source line 84 stays because retraction never reaches the clearance");
+  assert(opt.colors.stuck === 1 && opt.colors.joined === 1 && opt.colors.edge === 4 && opt.colors.retract === 17 && opt.colors.unchanged === 109, "stroke colors follow stuck, joined, edge, retract, unchanged");
+  assert(opt.colorHex.stuck === "#FF4FD8" && opt.colorHex.joined === "#3DDCFF" && opt.colorHex.edge === "#3DDC97" && opt.colorHex.retract === "#FFB020" && opt.colorHex.unchanged === "#9AA6B2", "legend colors are the stroke colors");
   assert(opt.after.monotone === 132 && opt.after.unclassified === 0 && opt.segments.length === 132, "optimization yields 132 monotone columns");
+  const order = ["stuck", "joined", "edge", "retract", "unchanged"];
   const reverses = [];
   let verts = 0;
   for (const seg of opt.segments) {
     verts += seg.nVerts;
     const h = seg.h;
     const marks = markLineTurns({ h, s: h.map((_, index) => index), sing: h.map(() => 0) });
-    if (marks.length || seg.type !== "monotone" || h[h.length - 1] + 1e-12 < h[0]) reverses.push(seg.sources.join(","));
+    const expected = order.find((name) => (seg.tags || []).includes(name)) || "unchanged";
+    if (marks.length || seg.type !== expected || h[h.length - 1] + 1e-12 < h[0]) reverses.push(seg.sources.join(","));
   }
+  const page = readFileSync(join(root, "index.html"), "utf8");
+  const css = readFileSync(join(root, "src/style.css"), "utf8");
+  const viewer = readFileSync(join(root, "src/viewer.js"), "utf8");
+  assert(page.includes('id="kind-joined"') && page.includes('id="kind-edge"') && page.includes('id="kind-retract"') && page.includes('id="kind-unchanged"') && page.includes('id="kind-stuck"'), "the top bar lists the five column colors");
+  assert(css.includes(".stuck { background: #ff4fd8; }") && css.includes(".joined { background: #3ddcff; }") && css.includes(".edge { background: #3ddc97; }") && css.includes(".retract { background: #ffb020; }") && css.includes(".unchanged { background: #9aa6b2; }"), "legend swatches match the column colors");
+  assert(viewer.includes("stuck: 0xff4fd8") && viewer.includes("joined: 0x3ddcff") && viewer.includes("edge: 0x3ddc97") && viewer.includes("retract: 0xffb020") && viewer.includes("unchanged: 0x9aa6b2"), "the viewer strokes use the legend colors");
   assert(reverses.length === 0, "optimized monotone_set intersect has_reverse = empty");
   const text = readFileSync(join(dir, "optimized_columns.txt"), "utf8");
   const fileVerts = text.split("\n").filter((line) => line.startsWith("v ")).length;

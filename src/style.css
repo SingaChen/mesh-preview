@@ -1063,8 +1063,11 @@ body.narrow-split.show-3d .map-pane:not([hidden]) {
   border-radius: 2px;
 }
 
-.stripe-kind-legend .monotone { background: #9aa6b2; }
-.stripe-kind-legend .unclassified { background: #ff2d3a; }
+.stripe-kind-legend .stuck { background: #ff4fd8; }
+.stripe-kind-legend .joined { background: #3ddcff; }
+.stripe-kind-legend .edge { background: #3ddc97; }
+.stripe-kind-legend .retract { background: #ffb020; }
+.stripe-kind-legend .unchanged { background: #9aa6b2; }
 
 .stripe-class-legend {
   display: flex;
