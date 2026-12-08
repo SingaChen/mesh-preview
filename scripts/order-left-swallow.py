@@ -547,6 +547,39 @@ def point_distance(point, face, field, nodes, face_nodes):
     return best
 
 
+def near_arc_fraction(points, distances, limit):
+    """Share of polyline arc length whose geodesic distance stays under limit."""
+    total = 0.0
+    near = 0.0
+    for start, end, left, right in zip(points, points[1:], distances, distances[1:]):
+        length = math.dist(start, end)
+        if length <= 1e-12:
+            continue
+        total += length
+        under_start = left < limit
+        under_end = right < limit
+        if under_start and under_end:
+            near += length
+        elif under_start or under_end:
+            span = right - left
+            if abs(span) <= 1e-12:
+                near += length if under_start else 0.0
+            else:
+                cross = (limit - left) / span
+                cross = max(0.0, min(1.0, cross))
+                near += (cross if under_start else 1.0 - cross) * length
+    if total <= 1e-12:
+        return 1.0 if distances and min(distances) < limit else 0.0
+    return near / total
+
+
+def sample_distances(col, field, nodes, face_nodes):
+    return [
+        point_distance(sample["point"], sample["face"], field, nodes, face_nodes)
+        for sample in col["samples"]
+    ]
+
+
 def column_nearest(col, field, nodes, face_nodes):
     nearest = math.inf
     for sample in col["samples"]:
@@ -710,6 +743,7 @@ def main():
                 "segment": seg,
                 "type": seg["type"],
                 "sources": seg["sources"],
+                "chain": chain,
                 "samples": [{"face": face, "point": closest} for _gap, face, closest in traced],
                 "deletedLeft": False,
                 "indexColumn": None,
@@ -720,19 +754,29 @@ def main():
     kept = []
     dropped = []
     for col in columns:
-        col["dLeft"] = column_nearest(col, field, nodes, face_nodes)
-        col["dRight"] = column_nearest(col, right_field, nodes, face_nodes)
-        col["seamDropped"] = col["dLeft"] < seam_limit or col["dRight"] < seam_limit
+        left_d = sample_distances(col, field, nodes, face_nodes)
+        right_d = sample_distances(col, right_field, nodes, face_nodes)
+        col["dLeft"] = min(left_d)
+        col["dRight"] = min(right_d)
+        col["leftFrac"] = near_arc_fraction(col["chain"], left_d, seam_limit)
+        col["rightFrac"] = near_arc_fraction(col["chain"], right_d, seam_limit)
+        col["seamDropped"] = col["leftFrac"] >= 0.5 or col["rightFrac"] >= 0.5
         if col["seamDropped"]:
             dropped.append(col)
         else:
             kept.append(col)
-    print(f"seam drop {len(dropped)} of {len(columns)} closer than {seam_limit}")
+    if not any(col["sources"][:1] == [6] and not col["seamDropped"] for col in columns):
+        raise SystemExit("source 6 FULL only touches the seam and must stay")
+    print(f"seam drop {len(dropped)} of {len(columns)} with arc fraction >= 1/2 under {seam_limit}")
     for col in dropped:
         print(
             " drop",
             col["sources"],
             col["type"],
+            "leftFrac",
+            round(col["leftFrac"], 4),
+            "rightFrac",
+            round(col["rightFrac"], 4),
             "dLeft",
             round(col["dLeft"], 4),
             "dRight",
@@ -757,6 +801,8 @@ def main():
         seg = col["segment"]
         seg["dLeft"] = None if not math.isfinite(col["dLeft"]) else round(col["dLeft"], 6)
         seg["dRight"] = None if not math.isfinite(col["dRight"]) else round(col["dRight"], 6)
+        seg["leftFrac"] = round(col["leftFrac"], 6)
+        seg["rightFrac"] = round(col["rightFrac"], 6)
         seg["seamDropped"] = bool(col["seamDropped"])
         seg["deletedLeft"] = False
         if col["seamDropped"]:
@@ -769,15 +815,18 @@ def main():
     for col in kept:
         visible[col["type"]] += 1
     record["order"] = {
-        "method": "先去掉离左缝或右缝小于 0.5·unitW 的柱。左缝是序号 0。其余柱从 1 起按绝对带宽批次编号：d∞ 是柱上采样到当前源的最大测地距离，T 是未吞柱的最小 d∞，每批吞下 d∞ ≤ T+unitW 的柱并入源",
+        "method": "贴缝按弧长：到左岸或右岸小于 0.5·unitW 的弧长占比达到一半则整条删除。左缝是序号 0。其余柱从 1 起按绝对带宽批次编号：d∞ 是柱上采样到当前源的最大测地距离，T 是未吞柱的最小 d∞，每批吞下 d∞ ≤ T+unitW 的柱并入源",
         "unitW": UNIT_W,
         "seamProximity": seam_limit,
+        "seamArcFraction": 0.5,
         "before": len(columns),
         "seamDropped": len(dropped),
         "seamDroppedColumns": [
             {
                 "sources": col["sources"],
                 "type": col["type"],
+                "leftFrac": round(col["leftFrac"], 6),
+                "rightFrac": round(col["rightFrac"], 6),
                 "dLeft": round(col["dLeft"], 6),
                 "dRight": round(col["dRight"], 6),
             }
