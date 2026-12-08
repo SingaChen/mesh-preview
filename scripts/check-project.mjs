@@ -2300,12 +2300,13 @@ function assertOptimizedColumns() {
   assert(opt.stickRule.threshold === 1 && opt.stickRule.unitH === 2 && opt.stickRule.angleTest === false, "a tip sticks at mesh geodesic distance 0.5*unitH and not by outward angle");
   assert(opt.knitCounts.FULL === 13 && opt.knitCounts.SHORT_BEGIN === 73 && opt.knitCounts.SHORT_END === 14 && opt.knitCounts.SHORT_INNER === 31, "columns are FULL 13, SHORT_BEGIN 73, SHORT_END 14, SHORT_INNER 31");
   assert(opt.colorHex.FULL === "#FFE14A" && opt.colorHex.SHORT_BEGIN === "#2BD47A" && opt.colorHex.SHORT_END === "#FF5C8A" && opt.colorHex.SHORT_INNER === "#6C8CFF", "the four column colors are the legend colors");
-  assert(opt.after.monotone === 131 && opt.after.unclassified === 0 && opt.segments.length === 131, "optimization yields 131 monotone columns");
+  assert(opt.after.monotone === 131 && opt.after.unclassified === 0 && opt.segments.filter((seg) => seg.type !== "LEFT").length === 131 && opt.segments[0].type === "LEFT", "optimization yields 131 monotone columns plus the stored left seam");
   const reverses = [];
   let verts = 0;
   const seen = { FULL: 0, SHORT_BEGIN: 0, SHORT_END: 0, SHORT_INNER: 0 };
   for (const seg of opt.segments) {
     verts += seg.nVerts;
+    if (seg.type === "LEFT") continue;
     const h = seg.h;
     const marks = markLineTurns({ h, s: h.map((_, index) => index), sing: h.map(() => 0) });
     const low = seg.stick.lower <= 1;
@@ -2323,9 +2324,11 @@ function assertOptimizedColumns() {
   assert(opt.order.steps === 114 && opt.order.rounds.length === 114 && opt.order.rounds.reduce((sum, round) => sum + round.count, 0) === 129, "114 bandwidth rounds cover the 129 kept columns");
   assert(opt.order.rounds[0].count === 2 && opt.order.rounds[0].indexFrom === 1 && opt.order.rounds[0].T > 5 && opt.order.rounds.every((round) => round.count >= 1 && round.dInfMax <= round.T + opt.order.bandwidthScale * opt.order.unitW + 1e-4), "the first kept batch starts at index 1 and stays inside T+0.8*unitW");
   assert(opt.order.visibleCounts.FULL === 13 && opt.order.visibleCounts.SHORT_BEGIN === 72 && opt.order.visibleCounts.SHORT_END === 14 && opt.order.visibleCounts.SHORT_INNER === 30, "visible columns are FULL 13, SHORT_BEGIN 72, SHORT_END 14, SHORT_INNER 30");
-  const kept = opt.segments.filter((seg) => !seg.seamDropped);
+  const leftSeg = opt.segments[0];
+  assert(leftSeg.type === "LEFT" && leftSeg.indexColumn === 0 && leftSeg.seamDropped === false && leftSeg.sources.length === 0 && leftSeg.nVerts === 49 && leftSeg.h.length === 49 && leftSeg.h[0] === 0 && leftSeg.h[48] === 1, "segments begin with the left seam as column 0");
+  const kept = opt.segments.filter((seg) => seg.type !== "LEFT" && !seg.seamDropped);
   const ids = kept.map((seg) => seg.indexColumn);
-  assert(opt.segments.length === 131 && kept.length === 129 && new Set(ids).size === 129 && Math.min(...ids) === 1 && Math.max(...ids) === 129, "kept index_column runs from 1 through 129");
+  assert(opt.segments.length === 132 && kept.length === 129 && new Set(ids).size === 129 && Math.min(...ids) === 1 && Math.max(...ids) === 129, "smoothed index_column still runs from 1 through 129");
   assert(opt.segments.every((seg) => seg.deletedLeft === false), "the old left-of-FULL deletion stays off");
   assert(kept.every((seg) => seg.leftFrac < 0.5 && seg.rightFrac < 0.5 && Number.isFinite(seg.dInf)), "kept columns keep less than half their arc length inside the seam band");
   assert(opt.segments.filter((seg) => seg.seamDropped).every((seg) => seg.indexColumn == null), "dropped columns have no index");
@@ -2345,7 +2348,7 @@ function assertOptimizedColumns() {
   assert(!css.includes(".stripe-order-slider input {\n  width: 128px;"), "the column-order track is not pinned to a short width");
   assert(page.includes('id="stripe-left" type="button" hidden aria-pressed="true"') && page.includes('id="stripe-right" type="button" hidden aria-pressed="true"'), "left and right seam toggles start on");
   assert(app.includes("setColumnOrderVisible") && app.includes("setColumnOrderLimit") && app.includes("setSeamSideVisible"), "the sheet can scrub column order and hide each seam");
-  assert(app.includes('seamSide: "left"') && app.includes("polylineSegments(seams.left)") && app.includes("顺序 0–129") && app.includes("!line.seamDropped"), "the slider starts at the left seam and skips columns dropped for hugging a side seam");
+  assert(app.includes('seamSide: "left"') && app.includes("polylineSegments(seams.left)") && app.includes("顺序 0–129") && app.includes("!line.seamDropped") && app.includes("const hasColumnZero = orderedColumns?.some((col) => col.index === 0)"), "a stored column 0 is not duplicated by a second left seam");
   assert(page.includes('id="kind-FULL"') && page.includes('id="kind-SHORT_BEGIN"') && page.includes('id="kind-SHORT_END"') && page.includes('id="kind-SHORT_INNER"'), "the top bar lists the four column types");
   assert(css.includes(".full { background: #ffe14a; }") && css.includes(".short-begin { background: #2bd47a; }") && css.includes(".short-end { background: #ff5c8a; }") && css.includes(".short-inner { background: #6c8cff; }"), "legend swatches match the column colors");
   assert(viewer.includes("FULL: 0xffe14a") && viewer.includes("SHORT_BEGIN: 0x2bd47a") && viewer.includes("SHORT_END: 0xff5c8a") && viewer.includes("SHORT_INNER: 0x6c8cff"), "the viewer strokes use the legend colors");

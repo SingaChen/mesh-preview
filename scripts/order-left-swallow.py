@@ -665,6 +665,11 @@ def main():
     verts, faces = mod.load_mesh()
     chains = mod.load_columns()
     record = json.loads((SRC / "optimized_columns.json").read_text())
+    # Column 0 is the stored left-seam polyline. Ordering covers the smoothed columns only.
+    left_column = None
+    if record["segments"] and record["segments"][0].get("type") == "LEFT" and record["segments"][0].get("indexColumn") == 0:
+        left_column = record["segments"].pop(0)
+        chains = chains[1:]
     if len(chains) != len(record["segments"]):
         raise SystemExit("column file and json disagree")
     seams = json.loads((SRC / "cut_iteration_0_seams.json").read_text())
@@ -842,6 +847,11 @@ def main():
         "rounds": rounds,
         "visibleCounts": visible,
     }
+    if left_column is not None:
+        record["segments"].insert(0, left_column)
+        record["order"]["visibleCounts"]["LEFT"] = 1
+        record["order"]["column0"]["nVerts"] = left_column["nVerts"]
+        record["order"]["column0"]["inSegments"] = True
     (SRC / "optimized_columns.json").write_text(json.dumps(record) + "\n")
     print(json.dumps(record["order"], indent=2))
 

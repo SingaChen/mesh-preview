@@ -1995,7 +1995,12 @@ async function loadBunnyOpenBoundaryStripes(spec) {
           const cut = JSON.parse(await readStripeText(optimizedStatsUrl));
           kindLines = splitKindLines(cutGeom, { lines: cut.segments });
           orderedColumns = splitOrderedColumns(cutGeom, cut.segments);
-          if (orderedColumns && seams?.left?.length >= 2 && cut.order?.column0?.indexColumn === 0) {
+          const hasColumnZero = orderedColumns?.some((col) => col.index === 0);
+          if (hasColumnZero) {
+            for (const col of orderedColumns) {
+              if (col.type === "LEFT" && col.index === 0) col.seamSide = "left";
+            }
+          } else if (orderedColumns && seams?.left?.length >= 2 && cut.order?.column0?.indexColumn === 0) {
             orderedColumns.unshift({
               type: cut.order.column0.type || "LEFT",
               index: 0,
