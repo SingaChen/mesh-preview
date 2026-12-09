@@ -18,7 +18,7 @@ const FIRST_ROW_LINE_PX = 3;
 // One gray for every stitch triangle edge. A 1px WebGL stroke reads as a dark crease,
 // so the edges are screen-space lines of this width. The fill still uses the OBJ vertex colors.
 const STITCH_EDGE_GRAY = 0x8c8c8c;
-const STITCH_EDGE_LINE_PX = 3;
+const STITCH_EDGE_LINE_PX = 2;
 // NDC z bias. The stitch faces used to pull forward with polygonOffsetFactor -1, which
 // scales with the depth slope, so a Line2 quad's own polygon offset still lost on the
 // curved shell and the gray stroke never cleared the face. This bias is a fixed clip-space
