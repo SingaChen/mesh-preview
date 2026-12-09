@@ -92,6 +92,8 @@ export class MeshViewer {
     this._turnMarkersVisible = true;
     this._stripeStitchMeshes = [];
     this._stripeStitchOn = false;
+    this._firstRowLines = [];
+    this._firstRowOn = false;
     this._stitchState = null;
     this._selectedStitch = null;
     this._colsState = null;
@@ -864,6 +866,8 @@ export class MeshViewer {
     this._turnMarkersVisible = true;
     this._stripeStitchMeshes = [];
     this._stripeStitchOn = false;
+    this._firstRowLines = [];
+    this._firstRowOn = false;
     this.root.add(group);
     try {
       for (const piece of pieces || []) {
@@ -887,6 +891,7 @@ export class MeshViewer {
         addHeightMesh(group, this._heightMeshes, piece);
         addClassifiedColumns(group, this._columnLines, piece);
         addStripeStitch(group, this._stripeStitchMeshes, piece);
+        addFirstRowBands(group, this._firstRowLines, piece);
         for (const side of ["left", "right"]) {
           const geom = seamLineGeometry(piece.seams?.[side]);
           if (!geom) continue;
@@ -1015,6 +1020,7 @@ export class MeshViewer {
     }
     for (const line of this._columnLines) line.visible = columns;
     this._applyStripeStitch();
+    this._applyFirstRowBands();
   }
 
   hasStripeStitch() {
@@ -1033,6 +1039,24 @@ export class MeshViewer {
   _applyStripeStitch() {
     const on = this._stripeStitchOn === true;
     for (const mesh of this._stripeStitchMeshes || []) mesh.visible = on;
+  }
+
+  hasFirstRowBands() {
+    return (this._firstRowLines || []).length > 0;
+  }
+
+  firstRowBandsVisible() {
+    return this._firstRowOn === true;
+  }
+
+  setFirstRowBandsVisible(on) {
+    this._firstRowOn = Boolean(on);
+    this._applyFirstRowBands();
+  }
+
+  _applyFirstRowBands() {
+    const on = this._firstRowOn === true;
+    for (const line of this._firstRowLines || []) line.visible = on;
   }
 
   _disposeStripeGroup() {
@@ -1065,6 +1089,8 @@ export class MeshViewer {
     this._turnMarkersVisible = true;
     this._stripeStitchMeshes = [];
     this._stripeStitchOn = false;
+    this._firstRowLines = [];
+    this._firstRowOn = false;
   }
 
   clearMeshes() {
@@ -1163,6 +1189,87 @@ function indexSprite(label) {
   sprite.scale.set(3.4, 1.7, 1);
   sprite.renderOrder = 8;
   return sprite;
+}
+
+function addFirstRowBands(group, bucket, piece) {
+  const data = piece?.firstRowBands;
+  if (!data?.positions?.length || !data?.colors?.length) return;
+  const colors = linearizeSrgbColors(data.colors);
+  const geom = new THREE.BufferGeometry();
+  geom.setAttribute("position", new THREE.BufferAttribute(data.positions, 3));
+  geom.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+  const line = new THREE.LineSegments(geom, new THREE.LineBasicMaterial({
+    vertexColors: true,
+    polygonOffset: true,
+    polygonOffsetFactor: -4,
+    polygonOffsetUnits: -4,
+  }));
+  line.visible = false;
+  line.name = `${piece.name}-first-row-bands`;
+  line.renderOrder = 5;
+  bucket.push(line);
+  group.add(line);
+  const ribbon = coloredSegmentRibbon(data.positions, colors, 0.42);
+  if (!ribbon) return;
+  const mesh = new THREE.Mesh(ribbon, new THREE.MeshBasicMaterial({
+    vertexColors: true,
+    side: THREE.DoubleSide,
+    polygonOffset: true,
+    polygonOffsetFactor: -4,
+    polygonOffsetUnits: -4,
+  }));
+  mesh.visible = false;
+  mesh.name = `${piece.name}-first-row-bands-ribbon`;
+  mesh.renderOrder = 5;
+  bucket.push(mesh);
+  group.add(mesh);
+}
+
+function coloredSegmentRibbon(positions, colors, radius) {
+  if (!positions || positions.length < 6 || !colors || colors.length < 6) return null;
+  const outPos = [];
+  const outCol = [];
+  const up = new THREE.Vector3(0, 1, 0);
+  const alt = new THREE.Vector3(1, 0, 0);
+  const a = new THREE.Vector3();
+  const b = new THREE.Vector3();
+  const dir = new THREE.Vector3();
+  const side = new THREE.Vector3();
+  for (let i = 0; i + 5 < positions.length; i += 6) {
+    a.set(positions[i], positions[i + 1], positions[i + 2]);
+    b.set(positions[i + 3], positions[i + 4], positions[i + 5]);
+    dir.subVectors(b, a);
+    if (dir.lengthSq() < 1e-10) continue;
+    dir.normalize();
+    side.crossVectors(dir, up);
+    if (side.lengthSq() < 1e-8) side.crossVectors(dir, alt);
+    side.normalize().multiplyScalar(radius);
+    const ax = a.x + side.x;
+    const ay = a.y + side.y;
+    const az = a.z + side.z;
+    const bx = a.x - side.x;
+    const by = a.y - side.y;
+    const bz = a.z - side.z;
+    const cx = b.x + side.x;
+    const cy = b.y + side.y;
+    const cz = b.z + side.z;
+    const dx = b.x - side.x;
+    const dy = b.y - side.y;
+    const dz = b.z - side.z;
+    outPos.push(ax, ay, az, bx, by, bz, cx, cy, cz, bx, by, bz, dx, dy, dz, cx, cy, cz);
+    const ar = colors[i];
+    const ag = colors[i + 1];
+    const ab = colors[i + 2];
+    const br = colors[i + 3];
+    const bg = colors[i + 4];
+    const bb = colors[i + 5];
+    outCol.push(ar, ag, ab, ar, ag, ab, br, bg, bb, ar, ag, ab, br, bg, bb, br, bg, bb);
+  }
+  if (!outPos.length) return null;
+  const geom = new THREE.BufferGeometry();
+  geom.setAttribute("position", new THREE.Float32BufferAttribute(outPos, 3));
+  geom.setAttribute("color", new THREE.Float32BufferAttribute(outCol, 3));
+  return geom;
 }
 
 function addStripeStitch(group, bucket, piece) {

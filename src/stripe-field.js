@@ -185,6 +185,55 @@ function createSegmentParser() {
   };
 }
 
+/**
+ * OBJ line segments whose vertices are `v x y z r g b` with rgb in 0..1.
+ * Vertices are read per `l` record. Both ends keep their own color.
+ */
+export function parseColoredSegmentObj(text) {
+  const verts = [];
+  const edges = [];
+  for (const raw of String(text).split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line || line.startsWith("#")) continue;
+    if (line.startsWith("v ")) {
+      const n = line.split(/\s+/).slice(1).map(Number);
+      if (n.length < 6 || n.slice(0, 6).some((v) => !Number.isFinite(v))) {
+        throw new Error("resample 列顶点需要 x y z r g b");
+      }
+      verts.push(n);
+    } else if (line.startsWith("l ")) {
+      const idx = line
+        .split(/\s+/)
+        .slice(1)
+        .map((tok) => Number(tok.split("/")[0]) - 1);
+      for (let i = 0; i + 1 < idx.length; i += 1) edges.push([idx[i], idx[i + 1]]);
+    }
+  }
+  if (!edges.length) throw new Error("resample 列 OBJ 没有线段");
+  const positions = new Float32Array(edges.length * 6);
+  const colors = new Float32Array(edges.length * 6);
+  let p = 0;
+  let c = 0;
+  for (const [ia, ib] of edges) {
+    const a = verts[ia];
+    const b = verts[ib];
+    if (!a || !b) throw new Error("resample 列 OBJ 线段索引越界");
+    positions[p++] = a[0];
+    positions[p++] = a[1];
+    positions[p++] = a[2];
+    positions[p++] = b[0];
+    positions[p++] = b[1];
+    positions[p++] = b[2];
+    colors[c++] = a[3];
+    colors[c++] = a[4];
+    colors[c++] = a[5];
+    colors[c++] = b[3];
+    colors[c++] = b[4];
+    colors[c++] = b[5];
+  }
+  return { positions, colors, segmentCount: edges.length };
+}
+
 /** One piece's zero-isoline segments. `l` records become independent segments. */
 export function parseLineSegments(text) {
   const parser = createSegmentParser();
