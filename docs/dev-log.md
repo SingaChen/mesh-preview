@@ -1,5 +1,15 @@
 # 开发日志
 
+## 2026-12-09 — 切开高度和封闭网格高度的 first_row 可以分开看
+
+`?sheet=bunny-exp-open-boundary-stripes` 的 first_row 重采样列变成两个独立开关，放在针目旁边，样式跟那一对高度单调段一样：各管各的。
+
+「切开网格高度的 first_row」仍画 `resample_cols_by_first_row.obj`。这是切开网格高度场上的 first_row 着色，没有重写、也没有改色。SHA256 仍是 `ec1a7788a78d00cf402b3d93cedd95ac889915c8845710eaf2505c582a1be8a9`。开关仍默认关着。
+
+「封闭网格高度的 first_row」画新文件 `resample_cols_by_first_row_uncut_height.obj`。颜色是封闭网格（未切开）高度场上的 first_row。顶点色按 OBJ 里的 `r g b` 原样画，不收成原来的 24 色。多出来的两段是 row 24→25 和 25→26。SHA256 `38860e74afb6d95627cae84b55cc86f66dad8b8b1df64de2ab64dd4546f1351a`。这一层默认开着，所以打开这张表先看到封闭网格的结果，不会两层彩色列叠在一起。
+
+两条都是原来的 3 像素屏幕空间线，深度偏移也一样。关掉其中一层，另一层还在。110 条等值线、两套高度单调段、左缝和第 0 列、针目边的灰色 `#8c8c8c` 和 2 像素都没改。
+
 ## 2026-12-09 — 切开高度和未切开高度的单调段可以叠着看
 
 `?sheet=bunny-exp-open-boundary-stripes` 加了两个开关，默认都开着。
