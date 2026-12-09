@@ -15,6 +15,8 @@ const YARN = 0xe8d5c4;
 const OVERLAY = 0x5eead4;
 // Isolines are WebGL's 1px strokes. This layer stays a line, a little thicker.
 const FIRST_ROW_LINE_PX = 3;
+// One gray for every stitch triangle edge, darker than the gray face fill so the edge stays visible.
+const STITCH_EDGE_GRAY = 0x8c8c8c;
 
 export class MeshViewer {
   constructor(canvas) {
@@ -1238,11 +1240,15 @@ function addStripeStitch(group, bucket, piece) {
   mesh.renderOrder = 2;
   bucket.push(mesh);
   group.add(mesh);
-  if (!data.edges?.length || !data.edgeColors?.length) return;
+  if (!data.edges?.length) return;
   const edgeGeom = new THREE.BufferGeometry();
   edgeGeom.setAttribute("position", new THREE.Float32BufferAttribute(data.edges, 3));
-  edgeGeom.setAttribute("color", new THREE.Float32BufferAttribute(data.edgeColors, 3));
-  const edges = new THREE.LineSegments(edgeGeom, new THREE.LineBasicMaterial({ vertexColors: true }));
+  const edges = new THREE.LineSegments(edgeGeom, new THREE.LineBasicMaterial({
+    color: STITCH_EDGE_GRAY,
+    polygonOffset: true,
+    polygonOffsetFactor: -4,
+    polygonOffsetUnits: -4,
+  }));
   edges.visible = false;
   edges.name = `${piece.name}-stitch-edges`;
   edges.renderOrder = 3;

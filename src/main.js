@@ -1873,11 +1873,9 @@ function parseStitchObj(text) {
   const positions = new Float32Array(triangles * 9);
   const colorAttr = new Float32Array(triangles * 9);
   const edges = new Float32Array(edgeFloats);
-  const edgeColors = new Float32Array(edgeFloats);
   let positionCursor = 0;
   let colorCursor = 0;
   let edgeCursor = 0;
-  let edgeColorCursor = 0;
   for (const face of faces) {
     for (let index = 1; index + 1 < face.length; index += 1) {
       for (const id of [face[0], face[index], face[index + 1]]) {
@@ -1892,27 +1890,17 @@ function parseStitchObj(text) {
       }
     }
     for (let index = 0; index < face.length; index += 1) {
-      const ia = face[index];
-      const ib = face[(index + 1) % face.length];
-      const a = verts[ia];
-      const b = verts[ib];
-      const ca = colors[ia];
-      const cb = colors[ib];
+      const a = verts[face[index]];
+      const b = verts[face[(index + 1) % face.length]];
       edges[edgeCursor++] = a[0];
       edges[edgeCursor++] = a[1];
       edges[edgeCursor++] = a[2];
       edges[edgeCursor++] = b[0];
       edges[edgeCursor++] = b[1];
       edges[edgeCursor++] = b[2];
-      edgeColors[edgeColorCursor++] = ca[0];
-      edgeColors[edgeColorCursor++] = ca[1];
-      edgeColors[edgeColorCursor++] = ca[2];
-      edgeColors[edgeColorCursor++] = cb[0];
-      edgeColors[edgeColorCursor++] = cb[1];
-      edgeColors[edgeColorCursor++] = cb[2];
     }
   }
-  return { positions, colors: colorAttr, edges, edgeColors, faceCount: faces.length };
+  return { positions, colors: colorAttr, edges, faceCount: faces.length };
 }
 
 function polylineSegments(polyline) {
