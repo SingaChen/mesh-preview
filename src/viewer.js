@@ -19,6 +19,11 @@ const FIRST_ROW_LINE_PX = 3;
 // so the edges are screen-space lines of this width. The fill still uses the OBJ vertex colors.
 const STITCH_EDGE_GRAY = 0x8c8c8c;
 const STITCH_EDGE_LINE_PX = 3;
+// NDC z bias. The stitch faces used to pull forward with polygonOffsetFactor -1, which
+// scales with the depth slope, so a Line2 quad's own polygon offset still lost on the
+// curved shell and the gray stroke never cleared the face. This bias is a fixed clip-space
+// nudge: big enough to win that fight, small enough that the far side of the shell stays hidden.
+const STITCH_EDGE_DEPTH_BIAS = 0.0012;
 
 export class MeshViewer {
   constructor(canvas) {
@@ -1238,6 +1243,26 @@ function addFirstRowBands(group, bucket, piece) {
   group.add(line);
 }
 
+function stitchEdgeMaterial() {
+  const material = new LineMaterial({
+    color: STITCH_EDGE_GRAY,
+    linewidth: STITCH_EDGE_LINE_PX,
+    worldUnits: false,
+    toneMapped: false,
+    depthTest: true,
+    depthWrite: false,
+  });
+  const marker = "gl_Position = clip;";
+  if (!material.vertexShader.includes(marker)) {
+    throw new Error("针目边无法前移：LineMaterial 没有 clip 位置");
+  }
+  material.vertexShader = material.vertexShader.replace(
+    marker,
+    `gl_Position = clip;\n\t\t\tgl_Position.z -= ${STITCH_EDGE_DEPTH_BIAS} * gl_Position.w;`,
+  );
+  return material;
+}
+
 function addStripeStitch(group, bucket, piece) {
   const data = piece?.stitch;
   if (!data?.positions?.length) return;
@@ -1248,8 +1273,9 @@ function addStripeStitch(group, bucket, piece) {
   const mesh = new THREE.Mesh(geom, new THREE.MeshBasicMaterial({
     vertexColors: true,
     side: THREE.DoubleSide,
+    // Units only. A negative factor scales with slope and pulls steep faces through the edges.
     polygonOffset: true,
-    polygonOffsetFactor: -1,
+    polygonOffsetFactor: 0,
     polygonOffsetUnits: -1,
   }));
   mesh.visible = false;
@@ -1260,16 +1286,7 @@ function addStripeStitch(group, bucket, piece) {
   if (!data.edges?.length) return;
   const edgeGeom = new LineSegmentsGeometry();
   edgeGeom.setPositions(data.edges);
-  const edges = new LineSegments2(edgeGeom, new LineMaterial({
-    color: STITCH_EDGE_GRAY,
-    linewidth: STITCH_EDGE_LINE_PX,
-    worldUnits: false,
-    toneMapped: false,
-    polygonOffset: true,
-    polygonOffsetFactor: -10,
-    polygonOffsetUnits: -10,
-    depthWrite: false,
-  }));
+  const edges = new LineSegments2(edgeGeom, stitchEdgeMaterial());
   edges.visible = false;
   edges.name = `${piece.name}-stitch-edges`;
   edges.renderOrder = 3;
