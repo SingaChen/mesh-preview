@@ -30,13 +30,7 @@ import optimizedColumnsUrl from "../experiments/bunny-exp-open-boundary-stripes/
 import optimizedStatsUrl from "../experiments/bunny-exp-open-boundary-stripes/optimized_columns.json?url";
 import heightFieldUrl from "../experiments/bunny-exp-open-boundary-stripes/height_field.txt?url";
 import openBoundaryStitchUrl from "../experiments/bunny-exp-open-boundary-stripes/open_boundary_stripes_KnittingStitches.obj?url";
-
-const firstRowBandModules = import.meta.glob(
-  "../experiments/bunny-exp-open-boundary-stripes/resample_cols_by_first_row.obj",
-  { query: "?url", import: "default", eager: true },
-);
-const firstRowBandsUrl =
-  firstRowBandModules["../experiments/bunny-exp-open-boundary-stripes/resample_cols_by_first_row.obj"] || "";
+import firstRowBandsUrl from "../experiments/bunny-exp-open-boundary-stripes/resample_cols_by_first_row.obj?url";
 import stripeOrderPolylineUrl from "../experiments/bunny-exp-stripe-column-order/columns_polyline.obj?url";
 import stripeOrderTypeUrl from "../experiments/bunny-exp-stripe-column-order/columns_type.obj?url";
 import stripeOrderFieldUrl from "../experiments/bunny-exp-stripe-column-order/columns_field.obj?url";

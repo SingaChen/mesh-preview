@@ -2,7 +2,7 @@
 
 ## 2026-12-09 — 重采样列按 first_row 分段上色
 
-`?sheet=bunny-exp-open-boundary-stripes` 增加开关「resample列·按first_row分段」，默认关着，放在左缝、右缝和针目旁边。打开只显示这一层：实验目录里的 `resample_cols_by_first_row.obj` 的 `l` 段，两端顶点带着各自的颜色。灰色 `(0.55, 0.55, 0.55)` 是该列第一次记到 first_row 之前的一段。另外 24 种颜色是 row 0→1 到 row 23→24，同一行带在每条列上用同一种颜色。这是 1:19（Asia/Shanghai）那次切开，不是失败的 `_hh` 调和重采样。没有这份 OBJ 时，开关不出现。
+`?sheet=bunny-exp-open-boundary-stripes` 增加开关「resample列·按first_row分段」，默认关着，放在左缝、右缝和针目旁边。打开只显示这一层：`resample_cols_by_first_row.obj` 的 `l` 段，两端顶点带着各自的颜色。灰色 `(0.55, 0.55, 0.55)` 是该列第一次记到 first_row 之前的一段。另外 24 种颜色是 row 0→1 到 row 23→24，同一行带在每条列上用同一种颜色。这是 1:19（Asia/Shanghai）那次切开，不是失败的 `_hh` 调和重采样。130 条列，5733 条边，灰色边 133。SHA256 `ec1a7788a78d00cf402b3d93cedd95ac889915c8845710eaf2505c582a1be8a9`。
 
 左缝开关仍然只藏红色切缝。序号 0 仍跟列顺序滑杆走，不跟这条重采样层走，也不跟左缝走。针目网格没有改。
 
