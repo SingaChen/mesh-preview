@@ -15,8 +15,10 @@ const YARN = 0xe8d5c4;
 const OVERLAY = 0x5eead4;
 // Isolines are WebGL's 1px strokes. This layer stays a line, a little thicker.
 const FIRST_ROW_LINE_PX = 3;
-// One gray for every stitch triangle edge, darker than the gray face fill so the edge stays visible.
+// One gray for every stitch triangle edge. A 1px WebGL stroke reads as a dark crease,
+// so the edges are screen-space lines of this width. The fill still uses the OBJ vertex colors.
 const STITCH_EDGE_GRAY = 0x8c8c8c;
+const STITCH_EDGE_LINE_PX = 3;
 
 export class MeshViewer {
   constructor(canvas) {
@@ -111,6 +113,7 @@ export class MeshViewer {
     this._cssW = 0;
     this._cssH = 0;
     this._bufSize = new THREE.Vector2();
+    this._lineResolution = new THREE.Vector2();
     this._onResize = () => this.resize();
     window.addEventListener("resize", this._onResize);
     window.visualViewport?.addEventListener("resize", this._onResize);
@@ -141,6 +144,7 @@ export class MeshViewer {
     if (!dirty) {
       this._cssW = width;
       this._cssH = height;
+      this._syncStitchEdgeResolution();
       return;
     }
     this.renderer.setPixelRatio(dpr);
@@ -149,6 +153,18 @@ export class MeshViewer {
     this.camera.updateProjectionMatrix();
     this._cssW = width;
     this._cssH = height;
+    this._syncStitchEdgeResolution();
+  }
+
+  // LineMaterial linewidth is in pixels of this canvas size. LineSegments2 also
+  // refreshes it from the viewport before each draw; this keeps it current on resize.
+  _syncStitchEdgeResolution() {
+    const size = this.renderer.getSize(this._lineResolution);
+    if (!(size.x > 0) || !(size.y > 0)) return;
+    for (const mesh of this._stripeStitchMeshes || []) {
+      if (!mesh.material?.isLineMaterial) continue;
+      mesh.material.resolution.set(size.x, size.y);
+    }
   }
 
   /** Skip the WebGL frame while the knitting-code gesture is painting. */
@@ -945,6 +961,7 @@ export class MeshViewer {
       }
       this._stripeMode = "texture";
       this._applyStripeMode();
+      this._syncStitchEdgeResolution();
     } catch (err) {
       this._disposeStripeGroup();
       throw err;
@@ -1241,13 +1258,17 @@ function addStripeStitch(group, bucket, piece) {
   bucket.push(mesh);
   group.add(mesh);
   if (!data.edges?.length) return;
-  const edgeGeom = new THREE.BufferGeometry();
-  edgeGeom.setAttribute("position", new THREE.Float32BufferAttribute(data.edges, 3));
-  const edges = new THREE.LineSegments(edgeGeom, new THREE.LineBasicMaterial({
+  const edgeGeom = new LineSegmentsGeometry();
+  edgeGeom.setPositions(data.edges);
+  const edges = new LineSegments2(edgeGeom, new LineMaterial({
     color: STITCH_EDGE_GRAY,
+    linewidth: STITCH_EDGE_LINE_PX,
+    worldUnits: false,
+    toneMapped: false,
     polygonOffset: true,
-    polygonOffsetFactor: -4,
-    polygonOffsetUnits: -4,
+    polygonOffsetFactor: -10,
+    polygonOffsetUnits: -10,
+    depthWrite: false,
   }));
   edges.visible = false;
   edges.name = `${piece.name}-stitch-edges`;
