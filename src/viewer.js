@@ -116,6 +116,8 @@ export class MeshViewer {
     this._firstRowOn = false;
     this._firstRowClosedLines = [];
     this._firstRowClosedOn = false;
+    this._firstRowCol0Lines = [];
+    this._firstRowCol0On = false;
     this._monotoneCutLines = [];
     this._monotoneUncutLines = [];
     this._monotoneCutOn = false;
@@ -910,6 +912,8 @@ export class MeshViewer {
     this._firstRowOn = false;
     this._firstRowClosedLines = [];
     this._firstRowClosedOn = false;
+    this._firstRowCol0Lines = [];
+    this._firstRowCol0On = false;
     this._monotoneCutLines = [];
     this._monotoneUncutLines = [];
     this._monotoneCutOn = false;
@@ -939,6 +943,7 @@ export class MeshViewer {
         addStripeStitch(group, this._stripeStitchMeshes, piece);
         addFirstRowBands(group, this._firstRowLines, piece);
         addFirstRowBands(group, this._firstRowClosedLines, piece, "firstRowBandsClosed", "first-row-bands-closed", 5.5);
+        addFirstRowBands(group, this._firstRowCol0Lines, piece, "firstRowBandsCol0", "first-row-bands-col0", 5.5);
         addMonotoneLayer(group, this._monotoneCutLines, piece, "monotoneCut", MONOTONE_CUT_COLOR, 5);
         addMonotoneLayer(group, this._monotoneUncutLines, piece, "monotoneUncut", MONOTONE_UNCUT_COLOR, 5.5);
         for (const side of ["left", "right"]) {
@@ -985,7 +990,7 @@ export class MeshViewer {
       if (!this._stripeTextureMeshes.length) {
         throw new Error("没有四边界条纹 / No four-boundary stripe pieces");
       }
-      if (this._firstRowClosedLines.length) this._firstRowClosedOn = true;
+      if (this._firstRowCol0Lines.length) this._firstRowCol0On = true;
       this._stripeMode = "texture";
       this._applyStripeMode();
       this._syncStitchEdgeResolution();
@@ -1111,6 +1116,8 @@ export class MeshViewer {
     for (const line of this._firstRowLines || []) line.visible = on;
     const closed = this._firstRowClosedOn === true;
     for (const line of this._firstRowClosedLines || []) line.visible = closed;
+    const col0 = this._firstRowCol0On === true;
+    for (const line of this._firstRowCol0Lines || []) line.visible = col0;
   }
 
   hasFirstRowBandsClosed() {
@@ -1123,6 +1130,19 @@ export class MeshViewer {
 
   setFirstRowBandsClosedVisible(on) {
     this._firstRowClosedOn = Boolean(on);
+    this._applyFirstRowBands();
+  }
+
+  hasFirstRowBandsCol0() {
+    return (this._firstRowCol0Lines || []).length > 0;
+  }
+
+  firstRowBandsCol0Visible() {
+    return this._firstRowCol0On === true;
+  }
+
+  setFirstRowBandsCol0Visible(on) {
+    this._firstRowCol0On = Boolean(on);
     this._applyFirstRowBands();
   }
 
@@ -1193,6 +1213,8 @@ export class MeshViewer {
     this._firstRowOn = false;
     this._firstRowClosedLines = [];
     this._firstRowClosedOn = false;
+    this._firstRowCol0Lines = [];
+    this._firstRowCol0On = false;
     this._monotoneCutLines = [];
     this._monotoneUncutLines = [];
     this._monotoneCutOn = false;

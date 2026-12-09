@@ -32,6 +32,7 @@ import heightFieldUrl from "../experiments/bunny-exp-open-boundary-stripes/heigh
 import openBoundaryStitchUrl from "../experiments/bunny-exp-open-boundary-stripes/open_boundary_stripes_KnittingStitches.obj?url";
 import firstRowBandsUrl from "../experiments/bunny-exp-open-boundary-stripes/resample_cols_by_first_row.obj?url";
 import firstRowBandsClosedUrl from "../experiments/bunny-exp-open-boundary-stripes/resample_cols_by_first_row_uncut_height.obj?url";
+import firstRowBandsCol0Url from "../experiments/bunny-exp-open-boundary-stripes/resample_cols_by_first_row_col0_closed_scale.obj?url";
 import monotoneCutUrl from "../experiments/bunny-exp-open-boundary-stripes/monotone_segments.txt?url";
 import monotoneUncutUrl from "../experiments/bunny-exp-open-boundary-stripes/monotone_segments_uncut_height.txt?url";
 import stripeOrderPolylineUrl from "../experiments/bunny-exp-stripe-column-order/columns_polyline.obj?url";
@@ -309,6 +310,7 @@ const stripeRightBtn = document.querySelector("#stripe-right");
 const stripeStitchBtn = document.querySelector("#stripe-stitch");
 const stripeFirstRowBtn = document.querySelector("#stripe-first-row");
 const stripeFirstRowClosedBtn = document.querySelector("#stripe-first-row-closed");
+const stripeFirstRowCol0Btn = document.querySelector("#stripe-first-row-col0");
 const stripeMonotoneCutBtn = document.querySelector("#stripe-monotone-cut");
 const stripeMonotoneUncutBtn = document.querySelector("#stripe-monotone-uncut");
 const stripeOrderSlider = document.querySelector("#stripe-order-slider");
@@ -1818,6 +1820,7 @@ function syncStripeModeChrome() {
   if (stripeStitchBtn) stripeStitchBtn.hidden = !(texture && viewer.hasStripeStitch());
   if (stripeFirstRowBtn) stripeFirstRowBtn.hidden = !(texture && viewer.hasFirstRowBands());
   if (stripeFirstRowClosedBtn) stripeFirstRowClosedBtn.hidden = !(texture && viewer.hasFirstRowBandsClosed());
+  if (stripeFirstRowCol0Btn) stripeFirstRowCol0Btn.hidden = !(texture && viewer.hasFirstRowBandsCol0());
   if (stripeMonotoneCutBtn) stripeMonotoneCutBtn.hidden = !(texture && viewer.hasMonotoneCut());
   if (stripeMonotoneUncutBtn) stripeMonotoneUncutBtn.hidden = !(texture && viewer.hasMonotoneUncut());
   if (stripeOrderSlider) stripeOrderSlider.hidden = !texture;
@@ -1844,6 +1847,7 @@ function syncStripeModeChrome() {
   if (texture && stripeStitchBtn && viewer.hasStripeStitch()) pressed(stripeStitchBtn, viewer.stripeStitchVisible());
   if (texture && stripeFirstRowBtn && viewer.hasFirstRowBands()) pressed(stripeFirstRowBtn, viewer.firstRowBandsVisible());
   if (texture && stripeFirstRowClosedBtn && viewer.hasFirstRowBandsClosed()) pressed(stripeFirstRowClosedBtn, viewer.firstRowBandsClosedVisible());
+  if (texture && stripeFirstRowCol0Btn && viewer.hasFirstRowBandsCol0()) pressed(stripeFirstRowCol0Btn, viewer.firstRowBandsCol0Visible());
   if (texture && stripeMonotoneCutBtn && viewer.hasMonotoneCut()) pressed(stripeMonotoneCutBtn, viewer.monotoneCutVisible());
   if (texture && stripeMonotoneUncutBtn && viewer.hasMonotoneUncut()) pressed(stripeMonotoneUncutBtn, viewer.monotoneUncutVisible());
   if (texture && stripeOrderRange && stripeOrderValue) {
@@ -2064,6 +2068,7 @@ async function loadBunnyOpenBoundaryStripes(spec) {
       let stitch = null;
       let firstRowBands = null;
       let firstRowBandsClosed = null;
+      let firstRowBandsCol0 = null;
       let monotoneCut = null;
       let monotoneUncut = null;
       if (sheet === BUNNY_OPEN_BOUNDARY_STRIPE_SHEET) {
@@ -2097,6 +2102,9 @@ async function loadBunnyOpenBoundaryStripes(spec) {
         if (firstRowBandsClosedUrl) {
           firstRowBandsClosed = parseColoredSegmentObj(await readStripeText(firstRowBandsClosedUrl));
         }
+        if (firstRowBandsCol0Url) {
+          firstRowBandsCol0 = parseColoredSegmentObj(await readStripeText(firstRowBandsCol0Url));
+        }
         monotoneCut = await parseStripeResource(monotoneCutUrl, "segments");
         monotoneUncut = await parseStripeResource(monotoneUncutUrl, "segments");
         if (!monotoneCut.segmentCount || !monotoneUncut.segmentCount) {
@@ -2119,6 +2127,7 @@ async function loadBunnyOpenBoundaryStripes(spec) {
         stitch,
         firstRowBands,
         firstRowBandsClosed,
+        firstRowBandsCol0,
         monotoneCut,
         monotoneUncut,
       });
@@ -2446,6 +2455,11 @@ stripeFirstRowBtn?.addEventListener("click", () => {
 stripeFirstRowClosedBtn?.addEventListener("click", () => {
   if (!isBunnyOpenBoundaryStripeSheet() || !viewer.hasFirstRowBandsClosed()) return;
   viewer.setFirstRowBandsClosedVisible(!viewer.firstRowBandsClosedVisible());
+  syncStripeModeChrome();
+});
+stripeFirstRowCol0Btn?.addEventListener("click", () => {
+  if (!isBunnyOpenBoundaryStripeSheet() || !viewer.hasFirstRowBandsCol0()) return;
+  viewer.setFirstRowBandsCol0Visible(!viewer.firstRowBandsCol0Visible());
   syncStripeModeChrome();
 });
 stripeMonotoneCutBtn?.addEventListener("click", () => {

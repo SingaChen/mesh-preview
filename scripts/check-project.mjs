@@ -2378,24 +2378,63 @@ function assertFirstRowClosedHeight() {
   const app = readFileSync(join(root, "src/main.js"), "utf8");
   const viewer = readFileSync(join(root, "src/viewer.js"), "utf8");
   assert(page.includes('id="stripe-first-row" type="button" hidden aria-pressed="false"') && page.includes("切开网格高度的 first_row"), "the cut-height first_row toggle starts off");
-  assert(page.includes('id="stripe-first-row-closed" type="button" hidden aria-pressed="true"') && page.includes("封闭网格高度的 first_row"), "the closed-height first_row toggle starts on");
-  assert(page.includes('class="fit mono-toggle" id="stripe-first-row"') && page.includes('class="fit mono-toggle" id="stripe-first-row-closed"'), "the first_row pair uses the same independent toggle style");
-  assert(page.indexOf('id="stripe-first-row-closed"') > page.indexOf('id="stripe-first-row"') && page.indexOf('id="stripe-first-row"') > page.indexOf('id="stripe-monotone-uncut"'), "the first_row pair sits with the other sheet toggles");
+  assert(page.includes('id="stripe-first-row-closed" type="button" hidden aria-pressed="false"') && page.includes("封闭网格高度的 first_row"), "the closed-height first_row toggle starts off");
+  assert(page.includes('id="stripe-first-row-col0" type="button" hidden aria-pressed="true"') && page.includes("第零列改用封闭高度的 first_row"), "the column-0 closed-scale first_row toggle starts on");
+  assert(page.includes('class="fit mono-toggle" id="stripe-first-row"') && page.includes('class="fit mono-toggle" id="stripe-first-row-closed"') && page.includes('class="fit mono-toggle" id="stripe-first-row-col0"'), "the first_row toggles use the same independent toggle style");
+  assert(page.indexOf('id="stripe-first-row-col0"') > page.indexOf('id="stripe-first-row-closed"') && page.indexOf('id="stripe-first-row-closed"') > page.indexOf('id="stripe-first-row"') && page.indexOf('id="stripe-first-row"') > page.indexOf('id="stripe-monotone-uncut"'), "the first_row toggles sit with the other sheet toggles");
   assert(!page.includes("resample列·按first_row分段"), "the old first_row label is no longer the button text");
   const start = app.indexOf("async function loadBunnyOpenBoundaryStripes");
   const end = app.indexOf("\nasync function loadSample", start);
   const fn = app.slice(start, end);
-  assert(fn.includes("firstRowBands = parseColoredSegmentObj") && fn.includes("firstRowBandsClosed = parseColoredSegmentObj"), "this sheet parses both OBJs as stored vertex colors");
-  assert(app.includes("bunny-exp-open-boundary-stripes/resample_cols_by_first_row.obj?url") && app.includes("bunny-exp-open-boundary-stripes/resample_cols_by_first_row_uncut_height.obj?url"), "both first_row OBJs come from the unitW=2 experiment folder");
-  assert(app.includes("setFirstRowBandsVisible") && app.includes("setFirstRowBandsClosedVisible") && viewer.includes("setFirstRowBandsClosedVisible"), "each first_row layer has its own switch");
-  assert(viewer.includes("if (this._firstRowClosedLines.length) this._firstRowClosedOn = true") && !viewer.includes("if (this._firstRowLines.length) this._firstRowOn = true"), "only the closed-height first_row layer defaults on");
+  assert(fn.includes("firstRowBands = parseColoredSegmentObj") && fn.includes("firstRowBandsClosed = parseColoredSegmentObj") && fn.includes("firstRowBandsCol0 = parseColoredSegmentObj"), "this sheet parses each first_row OBJ as stored vertex colors");
+  assert(app.includes("bunny-exp-open-boundary-stripes/resample_cols_by_first_row.obj?url") && app.includes("bunny-exp-open-boundary-stripes/resample_cols_by_first_row_uncut_height.obj?url") && app.includes("bunny-exp-open-boundary-stripes/resample_cols_by_first_row_col0_closed_scale.obj?url"), "each first_row OBJ comes from the unitW=2 experiment folder");
+  assert(app.includes("setFirstRowBandsVisible") && app.includes("setFirstRowBandsClosedVisible") && app.includes("setFirstRowBandsCol0Visible") && viewer.includes("setFirstRowBandsClosedVisible") && viewer.includes("setFirstRowBandsCol0Visible"), "each first_row layer has its own switch");
+  assert(viewer.includes("if (this._firstRowCol0Lines.length) this._firstRowCol0On = true") && !viewer.includes("if (this._firstRowClosedLines.length) this._firstRowClosedOn = true") && !viewer.includes("if (this._firstRowLines.length) this._firstRowOn = true"), "only the column-0 closed-scale first_row layer defaults on");
   assert((viewer.split("linewidth: FIRST_ROW_LINE_PX").length - 1) === 1 && viewer.includes("const FIRST_ROW_LINE_PX = 3") && viewer.includes("polygonOffsetFactor: -4") && viewer.includes("polygonOffsetUnits: -4"), "both resample layers share the existing 3px stroke and depth offset");
   assert(viewer.includes("vertexColors: true") && viewer.includes("geom.setColors(colors)") && viewer.includes("linearizeSrgbColors(data.colors)") && !viewer.includes("FIRST_ROW_PALETTE") && !app.includes("FIRST_ROW_PALETTE"), "the preview draws OBJ vertex colors instead of a fixed 24-color palette");
   const denseStart = app.indexOf("function loadBunnyDenseOpenBoundaryStripes");
   const denseEnd = app.indexOf("\nasync function loadSample", denseStart);
-  assert(!app.slice(denseStart, denseEnd).includes("resample_cols_by_first_row_uncut_height") && !app.slice(denseStart, denseEnd).includes("firstRowBandsClosed"), "the dense sheet does not load the closed-height first_row layer");
+  assert(!app.slice(denseStart, denseEnd).includes("resample_cols_by_first_row_uncut_height") && !app.slice(denseStart, denseEnd).includes("firstRowBandsClosed") && !app.slice(denseStart, denseEnd).includes("resample_cols_by_first_row_col0_closed_scale") && !app.slice(denseStart, denseEnd).includes("firstRowBandsCol0"), "the dense sheet does not load the closed-height or column-0 first_row layers");
   assert(viewer.includes("const STITCH_EDGE_GRAY = 0x8c8c8c") && viewer.includes("const STITCH_EDGE_LINE_PX = 2"), "stitch edges stay 2px gray");
   assert(viewer.includes('color: side === "left" ? 0xff2d3a : 0x3ec6ff') && viewer.includes("line.visible = showKinds && grown(index);"), "the left seam toggle still does not own column 0");
+  assert(viewer.includes('addFirstRowBands(group, this._firstRowCol0Lines, piece, "firstRowBandsCol0", "first-row-bands-col0", 5.5)') && viewer.includes('addFirstRowBands(group, this._firstRowClosedLines, piece, "firstRowBandsClosed", "first-row-bands-closed", 5.5)'), "the column-0 layer uses the closed-height line width, depth offset, and render order");
+}
+
+function objEdgeRecords(text) {
+  const verts = [];
+  const lines = [];
+  for (const raw of String(text).split("\n")) {
+    if (raw.startsWith("v ")) verts.push(raw);
+    else if (raw.startsWith("l ")) lines.push(raw);
+  }
+  return { verts, lines };
+}
+
+function assertFirstRowCol0ClosedScale() {
+  const dir = join(root, "experiments/bunny-exp-open-boundary-stripes");
+  const shaFile = (name) => createHash("sha256").update(readFileSync(join(dir, name))).digest("hex");
+  const closedName = "resample_cols_by_first_row_uncut_height.obj";
+  const col0Name = "resample_cols_by_first_row_col0_closed_scale.obj";
+  assert(shaFile("resample_cols_by_first_row.obj") === "ec1a7788a78d00cf402b3d93cedd95ac889915c8845710eaf2505c582a1be8a9", "the cut-height first_row OBJ is not replaced");
+  assert(shaFile(closedName) === "38860e74afb6d95627cae84b55cc86f66dad8b8b1df64de2ab64dd4546f1351a", "the closed-height first_row OBJ is not replaced");
+  assert(shaFile(col0Name) === "17ad1eebb16f4489c2af5be5051e1685be8c37c13ff409e9df5facb931399d59", "the column-0 OBJ is the attached file, byte for byte");
+  const closed = objEdgeRecords(readFileSync(join(dir, closedName), "utf8"));
+  const col0 = objEdgeRecords(readFileSync(join(dir, col0Name), "utf8"));
+  assert(closed.lines.length === 5740 && col0.lines.length === 5740 && closed.lines.join("\n") === col0.lines.join("\n"), "column-0 OBJ keeps the closed-height line connectivity");
+  assert(closed.verts.length === col0.verts.length && closed.verts.length === closed.lines.length * 2, "each edge still owns its own two vertices");
+  const xyz = (line) => line.split(/\s+/).slice(1, 4).join(" ");
+  const rgb = (line) => line.split(/\s+/).slice(4).join(" ");
+  const changed = [];
+  for (let edge = 0; edge < closed.lines.length; edge += 1) {
+    const ia = edge * 2;
+    const ib = ia + 1;
+    assert(xyz(closed.verts[ia]) === xyz(col0.verts[ia]) && xyz(closed.verts[ib]) === xyz(col0.verts[ib]), `edge ${edge} geometry stays`);
+    if (rgb(closed.verts[ia]) !== rgb(col0.verts[ia]) || rgb(closed.verts[ib]) !== rgb(col0.verts[ib])) changed.push(edge);
+  }
+  assert(changed.length > 0 && changed.every((edge) => edge < 56), "only column 0, the first 56 edges, changes color");
+  const page = readFileSync(join(root, "index.html"), "utf8");
+  assert(page.includes('id="stripe-monotone-cut" type="button" hidden aria-pressed="false"') && page.includes('id="stripe-monotone-uncut" type="button" hidden aria-pressed="false"'), "both monotone toggles stay off");
+  assert(page.includes('id="stripe-first-row" type="button" hidden aria-pressed="false"') && page.includes("切开网格高度的 first_row"), "the cut-height first_row label stays and starts off");
 }
 
 function assertOptimizedColumns() {
@@ -2493,6 +2532,7 @@ assertIsolineKindPreview();
 assertMonotoneSegments();
 assertMonotoneHeightCompare();
 assertFirstRowClosedHeight();
+assertFirstRowCol0ClosedScale();
 assertOptimizedColumns();
 
 function assertExperimentOperationTables() {

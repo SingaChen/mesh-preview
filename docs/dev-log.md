@@ -1,5 +1,11 @@
 # 开发日志
 
+## 2026-12-09 — 第零列可以改用封闭高度的 first_row
+
+`?sheet=bunny-exp-open-boundary-stripes` 在原来的 first_row 开关旁边加了「第零列改用封闭高度的 first_row」。它画 `resample_cols_by_first_row_col0_closed_scale.obj`。几何和 `l` 连线跟 `resample_cols_by_first_row_uncut_height.obj` 相同，只换了左缝第 0 列前 56 条边里的颜色。文件没有重写、也没有改色。SHA256 `17ad1eebb16f4489c2af5be5051e1685be8c37c13ff409e9df5facb931399d59`。
+
+这一层和「封闭网格高度的 first_row」用同一条 3 像素线、同一个 polygon offset。默认开着这一层，「封闭网格高度的 first_row」改成默认关着，两层彩色列不会叠在一起。「切开网格高度的 first_row」和两套高度单调段仍默认关着。针目边仍是灰色 `#8c8c8c`、2 像素。原来的 OBJ 都没换。
+
 ## 2026-12-09 — 切开高度和封闭网格高度的 first_row 可以分开看
 
 `?sheet=bunny-exp-open-boundary-stripes` 的 first_row 重采样列变成两个独立开关，放在针目旁边，样式跟那一对高度单调段一样：各管各的。
