@@ -2354,6 +2354,9 @@ function assertOptimizedColumns() {
   assert(createHash("sha256").update(stitchObj).digest("hex") === "fa0664b35761aab06a897b0bbff0876f9128fe203ae9a7f3edf65b07d2bc6768" && stitchObj.length === 1939855, "the open-boundary stitchmesh matches the company-PC OBJ");
   assert(stitchObj.toString("utf8").split("\n").filter((line) => line.startsWith("f ")).length === 6435, "the open-boundary stitchmesh has 6435 faces");
   assert(page.includes('id="stripe-stitch" type="button" hidden aria-pressed="false"') && app.includes("setStripeStitchVisible") && app.includes("open_boundary_stripes_KnittingStitches.obj") && viewer.includes("setStripeStitchVisible"), "the stitchmesh toggle starts off and only this sheet loads that OBJ");
+  assert(page.includes('id="stripe-first-row" type="button" hidden aria-pressed="false"') && page.includes("resample列·按first_row分段"), "the first_row resample toggle starts off");
+  assert(app.includes("setFirstRowBandsVisible") && app.includes("resample_cols_by_first_row.obj") && app.includes("firstRowBands = parseColoredSegmentObj") && viewer.includes("setFirstRowBandsVisible") && viewer.includes("vertexColors: true"), "this sheet draws the colored resample OBJ and its own switch hides only that layer");
+  assert(viewer.includes("line.visible = showKinds && grown(index);") && !app.includes('seamSide: "left"'), "column 0 still follows the order slider and the left seam does not own it");
   assert(page.includes('id="kind-FULL"') && page.includes('id="kind-SHORT_BEGIN"') && page.includes('id="kind-SHORT_END"') && page.includes('id="kind-SHORT_INNER"'), "the top bar lists the four column types");
   assert(css.includes(".full { background: #ffe14a; }") && css.includes(".short-begin { background: #2bd47a; }") && css.includes(".short-end { background: #ff5c8a; }") && css.includes(".short-inner { background: #6c8cff; }"), "legend swatches match the column colors");
   assert(viewer.includes("FULL: 0xffe14a") && viewer.includes("SHORT_BEGIN: 0x2bd47a") && viewer.includes("SHORT_END: 0xff5c8a") && viewer.includes("SHORT_INNER: 0x6c8cff"), "the viewer strokes use the legend colors");
@@ -7021,6 +7024,11 @@ function purposeFromBedNote(row) {
       );
     }
   }
+}
+
+{
+  const firstRowCheck = spawnSync(process.execPath, ["scripts/check-first-row-bands.mjs"], { cwd: root, encoding: "utf8" });
+  assert(firstRowCheck.status === 0, `resample columns match first_rows and points_detail\n${firstRowCheck.stdout || ""}${firstRowCheck.stderr || ""}`);
 }
 
 console.log("project checks ok");
