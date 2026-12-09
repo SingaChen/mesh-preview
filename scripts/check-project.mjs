@@ -2386,15 +2386,15 @@ function assertFirstRowClosedHeight() {
   const start = app.indexOf("async function loadBunnyOpenBoundaryStripes");
   const end = app.indexOf("\nasync function loadSample", start);
   const fn = app.slice(start, end);
-  assert(fn.includes("firstRowBands = parseColoredSegmentObj") && fn.includes("firstRowBandsClosed = parseColoredSegmentObj") && fn.includes("firstRowBandsCol0 = parseColoredSegmentObj"), "this sheet parses each first_row OBJ as stored vertex colors");
-  assert(app.includes("bunny-exp-open-boundary-stripes/resample_cols_by_first_row.obj?url") && app.includes("bunny-exp-open-boundary-stripes/resample_cols_by_first_row_uncut_height.obj?url") && app.includes("bunny-exp-open-boundary-stripes/resample_cols_by_first_row_col0_closed_scale.obj?url"), "each first_row OBJ comes from the unitW=2 experiment folder");
+  assert(fn.includes("firstRowBands = parseColoredSegmentObj") && fn.includes("firstRowBandsClosed = parseColoredSegmentObj") && fn.includes("firstRowBandsCol0 = parseColoredSegmentObj") && fn.includes("firstRowBandsCol0Dash = parseColoredSegmentObj"), "this sheet parses each first_row OBJ as stored vertex colors");
+  assert(app.includes("bunny-exp-open-boundary-stripes/resample_cols_by_first_row.obj?url") && app.includes("bunny-exp-open-boundary-stripes/resample_cols_by_first_row_uncut_height.obj?url") && app.includes("bunny-exp-open-boundary-stripes/resample_cols_by_first_row_col0_solid.obj?url") && app.includes("bunny-exp-open-boundary-stripes/resample_cols_by_first_row_col0_gray_dashed.obj?url") && !app.includes("resample_cols_by_first_row_col0_closed_scale.obj?url"), "the column-0 layer loads the solid OBJ and the dashed prefix OBJ");
   assert(app.includes("setFirstRowBandsVisible") && app.includes("setFirstRowBandsClosedVisible") && app.includes("setFirstRowBandsCol0Visible") && viewer.includes("setFirstRowBandsClosedVisible") && viewer.includes("setFirstRowBandsCol0Visible"), "each first_row layer has its own switch");
   assert(viewer.includes("if (this._firstRowCol0Lines.length) this._firstRowCol0On = true") && !viewer.includes("if (this._firstRowClosedLines.length) this._firstRowClosedOn = true") && !viewer.includes("if (this._firstRowLines.length) this._firstRowOn = true"), "only the column-0 closed-scale first_row layer defaults on");
   assert((viewer.split("linewidth: FIRST_ROW_LINE_PX").length - 1) === 1 && viewer.includes("const FIRST_ROW_LINE_PX = 3") && viewer.includes("polygonOffsetFactor: -4") && viewer.includes("polygonOffsetUnits: -4"), "both resample layers share the existing 3px stroke and depth offset");
   assert(viewer.includes("vertexColors: true") && viewer.includes("geom.setColors(colors)") && viewer.includes("linearizeSrgbColors(data.colors)") && !viewer.includes("FIRST_ROW_PALETTE") && !app.includes("FIRST_ROW_PALETTE"), "the preview draws OBJ vertex colors instead of a fixed 24-color palette");
   const denseStart = app.indexOf("function loadBunnyDenseOpenBoundaryStripes");
   const denseEnd = app.indexOf("\nasync function loadSample", denseStart);
-  assert(!app.slice(denseStart, denseEnd).includes("resample_cols_by_first_row_uncut_height") && !app.slice(denseStart, denseEnd).includes("firstRowBandsClosed") && !app.slice(denseStart, denseEnd).includes("resample_cols_by_first_row_col0_closed_scale") && !app.slice(denseStart, denseEnd).includes("firstRowBandsCol0"), "the dense sheet does not load the closed-height or column-0 first_row layers");
+  assert(!app.slice(denseStart, denseEnd).includes("resample_cols_by_first_row_uncut_height") && !app.slice(denseStart, denseEnd).includes("firstRowBandsClosed") && !app.slice(denseStart, denseEnd).includes("resample_cols_by_first_row_col0") && !app.slice(denseStart, denseEnd).includes("firstRowBandsCol0"), "the dense sheet does not load the closed-height or column-0 first_row layers");
   assert(viewer.includes("const STITCH_EDGE_GRAY = 0x8c8c8c") && viewer.includes("const STITCH_EDGE_LINE_PX = 2"), "stitch edges stay 2px gray");
   assert(viewer.includes('color: side === "left" ? 0xff2d3a : 0x3ec6ff') && viewer.includes("line.visible = showKinds && grown(index);"), "the left seam toggle still does not own column 0");
   assert(viewer.includes('addFirstRowBands(group, this._firstRowCol0Lines, piece, "firstRowBandsCol0", "first-row-bands-col0", 5.5)') && viewer.includes('addFirstRowBands(group, this._firstRowClosedLines, piece, "firstRowBandsClosed", "first-row-bands-closed", 5.5)'), "the column-0 layer uses the closed-height line width, depth offset, and render order");
@@ -2435,6 +2435,73 @@ function assertFirstRowCol0ClosedScale() {
   const page = readFileSync(join(root, "index.html"), "utf8");
   assert(page.includes('id="stripe-monotone-cut" type="button" hidden aria-pressed="false"') && page.includes('id="stripe-monotone-uncut" type="button" hidden aria-pressed="false"'), "both monotone toggles stay off");
   assert(page.includes('id="stripe-first-row" type="button" hidden aria-pressed="false"') && page.includes("切开网格高度的 first_row"), "the cut-height first_row label stays and starts off");
+}
+
+function isGrayFirstRowSample(colors, offset) {
+  return Math.abs(colors[offset] - 0.55) < 1e-4
+    && Math.abs(colors[offset + 1] - 0.55) < 1e-4
+    && Math.abs(colors[offset + 2] - 0.55) < 1e-4;
+}
+
+function segmentPose(parsed, index) {
+  return Array.from(parsed.positions.slice(index * 6, index * 6 + 6), (value) => value.toFixed(5)).join(",");
+}
+
+function assertFirstRowCol0DashedPrefixes() {
+  const dir = join(root, "experiments/bunny-exp-open-boundary-stripes");
+  const shaFile = (name) => createHash("sha256").update(readFileSync(join(dir, name))).digest("hex");
+  const solidName = "resample_cols_by_first_row_col0_solid.obj";
+  const dashName = "resample_cols_by_first_row_col0_gray_dashed.obj";
+  const metaName = "meta.json";
+  const solidHash = "185c899baf6bb9da1f5bc84ce037f5372b440c738df7c6b1a7fec3910df76e17";
+  const dashHash = "19dce8877f6e29b39f9e585879ac92df1c454dac0c9d4a5ba71f6a54a2a9c181";
+  const metaHash = "98e48dd1cd51be8d625bf32f1d8a8f8001760077127dbf56e47dd32675addc9c";
+  assert(shaFile(solidName) === solidHash, "the solid column-0 OBJ is the attached file");
+  assert(shaFile(dashName) === dashHash, "the dashed prefix OBJ is the attached file");
+  assert(shaFile(metaName) === metaHash, "the prefix meta file is the attached file");
+  const sums = readFileSync(join(dir, "SHA256SUMS.txt"), "utf8");
+  assert(sums.includes(`${solidHash}  ${solidName}`) && sums.includes(`${dashHash}  ${dashName}`) && sums.includes(`${metaHash}  ${metaName}`), "SHA256SUMS lists the solid, dashed, and meta files");
+  const old = parseColoredSegmentObj(readFileSync(join(dir, "resample_cols_by_first_row_col0_closed_scale.obj"), "utf8"));
+  const solid = parseColoredSegmentObj(readFileSync(join(dir, solidName), "utf8"));
+  const dash = parseColoredSegmentObj(readFileSync(join(dir, dashName), "utf8"));
+  const kept = [];
+  let oldGray = 0;
+  for (let i = 0; i < old.segmentCount; i += 1) {
+    const grayEdge = isGrayFirstRowSample(old.colors, i * 6) || isGrayFirstRowSample(old.colors, i * 6 + 3);
+    if (grayEdge) oldGray += 1;
+    else kept.push(i);
+  }
+  assert(oldGray === 146 && kept.length === 5594 && solid.segmentCount === 5594 && dash.segmentCount === 149, "solid drops the 146 gray edges and the dashed file keeps the split prefixes");
+  for (let i = 0; i < kept.length; i += 1) {
+    assert(segmentPose(old, kept[i]) === segmentPose(solid, i), `solid edge ${i} keeps the non-gray geometry`);
+    for (let channel = 0; channel < 6; channel += 1) {
+      assert(Math.abs(old.colors[kept[i] * 6 + channel] - solid.colors[i * 6 + channel]) < 1e-6, `solid edge ${i} keeps its color`);
+    }
+    assert(!isGrayFirstRowSample(solid.colors, i * 6) && !isGrayFirstRowSample(solid.colors, i * 6 + 3), "the solid layer has no gray prefix");
+  }
+  const solidColors = segmentColorKeys(solid);
+  for (let i = 0; i < dash.segmentCount; i += 1) {
+    assert(!isGrayFirstRowSample(dash.colors, i * 6) && !isGrayFirstRowSample(dash.colors, i * 6 + 3), "dashed prefixes are not gray");
+    const key = [0, 1, 2].map((channel) => dash.colors[i * 6 + channel].toFixed(4)).join(",");
+    assert(solidColors.has(key), `dashed band color ${key} is one of the solid first_row colors`);
+  }
+  const meta = JSON.parse(readFileSync(join(dir, metaName), "utf8"));
+  assert(meta.n_solid_edges === 5594 && meta.n_dash_edges === 149 && meta.n_gray_edges_split === 3 && meta.n_gray_columns === 40 && meta.thresholds.length === 27 && meta.prefix_bands.length === 40, "meta records the split prefixes");
+  assert(meta.solid_sha256 === solidHash && meta.dash_sha256 === dashHash, "meta hashes match the attached OBJs");
+  const page = readFileSync(join(root, "index.html"), "utf8");
+  const app = readFileSync(join(root, "src/main.js"), "utf8");
+  const viewer = readFileSync(join(root, "src/viewer.js"), "utf8");
+  const col0At = page.indexOf('id="stripe-first-row-col0"');
+  const col0Btn = page.slice(col0At, page.indexOf("</button>", col0At));
+  assert(page.includes('id="stripe-first-row-col0" type="button" hidden aria-pressed="true"') && col0Btn.includes("第零列改用封闭高度的 first_row"), "the column-0 toggle stays default on");
+  assert(col0Btn.includes("原先灰色的前缀") && col0Btn.includes("虚线") && col0Btn.includes("色带"), "the column-0 tooltip says former gray prefixes are dashed band-colored segments");
+  assert(page.includes("灰色是该列第一次记到 first_row 之前的一段"), "the cut-height layer still describes its own gray prefixes");
+  assert(app.includes("firstRowBandsCol0Dash,") && viewer.includes('addFirstRowBands(group, this._firstRowCol0Lines, piece, "firstRowBandsCol0Dash", "first-row-bands-col0-dash", 5.8, { dashed: true })'), "the same column-0 toggle draws the dashed prefixes above the solid lines");
+  assert(viewer.includes("const FIRST_ROW_DASH_SIZE = 0.35") && viewer.includes("const FIRST_ROW_DASH_GAP = 0.25") && viewer.includes("material.dashSize = FIRST_ROW_DASH_SIZE") && viewer.includes("material.gapSize = FIRST_ROW_DASH_GAP") && viewer.includes("if (dashed) line.computeLineDistances();"), "dashed prefixes use world-space dash lengths");
+  assert(viewer.includes("for (const line of this._firstRowCol0Lines || []) line.visible = col0") && viewer.includes("if (this._firstRowCol0Lines.length) this._firstRowCol0On = true"), "one switch shows both column-0 layers and starts on");
+  assert(!viewer.includes("if (this._firstRowClosedLines.length) this._firstRowClosedOn = true") && !viewer.includes("if (this._firstRowLines.length) this._firstRowOn = true"), "cut-height and closed-height first_row layers stay off");
+  assert(viewer.includes("const STITCH_EDGE_GRAY = 0x8c8c8c") && viewer.includes("const STITCH_EDGE_LINE_PX = 2"), "stitch edges stay 2px gray");
+  assert(viewer.includes('color: side === "left" ? 0xff2d3a : 0x3ec6ff') && viewer.includes("line.visible = showKinds && grown(index);") && !app.includes('seamSide: "left"'), "the left seam toggle still does not own column 0");
 }
 
 function assertOptimizedColumns() {
@@ -2533,6 +2600,7 @@ assertMonotoneSegments();
 assertMonotoneHeightCompare();
 assertFirstRowClosedHeight();
 assertFirstRowCol0ClosedScale();
+assertFirstRowCol0DashedPrefixes();
 assertOptimizedColumns();
 
 function assertExperimentOperationTables() {
