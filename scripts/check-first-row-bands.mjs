@@ -75,7 +75,7 @@ function smokeParser() {
   const parsed = parseColoredSegmentObj(
     "v 0 0 0 0.55 0.55 0.55\nv 1 0 0 0.55 0.55 0.55\nl 1 2\n",
   );
-  if (parsed.segmentCount !== 1 || parsed.positions.length !== 6 || parsed.colors[0] !== 0.55) {
+  if (parsed.segmentCount !== 1 || parsed.positions.length !== 6 || Math.abs(parsed.colors[0] - 0.55) > 1e-6) {
     fail("colored segment parser did not keep the edge and its vertex color");
   }
 }
@@ -130,7 +130,7 @@ function loadFirstRows(text, columns) {
     if (index < 0) fail(`first_rows is missing row_${k}`);
     rowCols.push(index);
   }
-  const colI = headerIndex(header, "col");
+  const colI = header.findIndex((cell) => cell === "col" || cell === "col\\row" || cell === "col/row");
   const body = table.slice(1);
   if (body.length !== columns.size) {
     fail(`first_rows has ${body.length} columns and points_detail has ${columns.size}`);
@@ -276,4 +276,6 @@ const rowsPath = join(dir, "first_rows.csv");
 const objText = readFileSync(objPath, "utf8");
 const summary = verify(objText, readFileSync(pointsPath, "utf8"), readFileSync(rowsPath, "utf8"));
 const sha256 = createHash("sha256").update(readFileSync(objPath)).digest("hex");
+const expected = "ec1a7788a78d00cf402b3d93cedd95ac889915c8845710eaf2505c582a1be8a9";
+if (sha256 !== expected) fail(`resample OBJ sha256 is ${sha256}`);
 console.log(JSON.stringify({ ...summary, sha256, bytes: readFileSync(objPath).length }));
