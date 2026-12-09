@@ -1,6 +1,9 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { OBJLoader } from "three/addons/loaders/OBJLoader.js";
+import { LineMaterial } from "three/addons/lines/LineMaterial.js";
+import { LineSegments2 } from "three/addons/lines/LineSegments2.js";
+import { LineSegmentsGeometry } from "three/addons/lines/LineSegmentsGeometry.js";
 import { columnHue, triangulate } from "./stitches.js";
 import { stitchesVisibleForSliders } from "./range.js";
 import { aspectFromSize, displayedSize, needsViewportSync } from "./viewport.js";
@@ -10,6 +13,8 @@ import { linearizeSrgbColors } from "./stripe-field.js";
 
 const YARN = 0xe8d5c4;
 const OVERLAY = 0x5eead4;
+// Isolines are WebGL's 1px strokes. This layer stays a line, a little thicker.
+const FIRST_ROW_LINE_PX = 3;
 
 export class MeshViewer {
   constructor(canvas) {
@@ -1195,11 +1200,14 @@ function addFirstRowBands(group, bucket, piece) {
   const data = piece?.firstRowBands;
   if (!data?.positions?.length || !data?.colors?.length) return;
   const colors = linearizeSrgbColors(data.colors);
-  const geom = new THREE.BufferGeometry();
-  geom.setAttribute("position", new THREE.BufferAttribute(data.positions, 3));
-  geom.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-  const line = new THREE.LineSegments(geom, new THREE.LineBasicMaterial({
+  const geom = new LineSegmentsGeometry();
+  geom.setPositions(data.positions);
+  geom.setColors(colors);
+  const line = new LineSegments2(geom, new LineMaterial({
     vertexColors: true,
+    linewidth: FIRST_ROW_LINE_PX,
+    worldUnits: false,
+    toneMapped: false,
     polygonOffset: true,
     polygonOffsetFactor: -4,
     polygonOffsetUnits: -4,
@@ -1209,67 +1217,6 @@ function addFirstRowBands(group, bucket, piece) {
   line.renderOrder = 5;
   bucket.push(line);
   group.add(line);
-  const ribbon = coloredSegmentRibbon(data.positions, colors, 0.42);
-  if (!ribbon) return;
-  const mesh = new THREE.Mesh(ribbon, new THREE.MeshBasicMaterial({
-    vertexColors: true,
-    side: THREE.DoubleSide,
-    polygonOffset: true,
-    polygonOffsetFactor: -4,
-    polygonOffsetUnits: -4,
-  }));
-  mesh.visible = false;
-  mesh.name = `${piece.name}-first-row-bands-ribbon`;
-  mesh.renderOrder = 5;
-  bucket.push(mesh);
-  group.add(mesh);
-}
-
-function coloredSegmentRibbon(positions, colors, radius) {
-  if (!positions || positions.length < 6 || !colors || colors.length < 6) return null;
-  const outPos = [];
-  const outCol = [];
-  const up = new THREE.Vector3(0, 1, 0);
-  const alt = new THREE.Vector3(1, 0, 0);
-  const a = new THREE.Vector3();
-  const b = new THREE.Vector3();
-  const dir = new THREE.Vector3();
-  const side = new THREE.Vector3();
-  for (let i = 0; i + 5 < positions.length; i += 6) {
-    a.set(positions[i], positions[i + 1], positions[i + 2]);
-    b.set(positions[i + 3], positions[i + 4], positions[i + 5]);
-    dir.subVectors(b, a);
-    if (dir.lengthSq() < 1e-10) continue;
-    dir.normalize();
-    side.crossVectors(dir, up);
-    if (side.lengthSq() < 1e-8) side.crossVectors(dir, alt);
-    side.normalize().multiplyScalar(radius);
-    const ax = a.x + side.x;
-    const ay = a.y + side.y;
-    const az = a.z + side.z;
-    const bx = a.x - side.x;
-    const by = a.y - side.y;
-    const bz = a.z - side.z;
-    const cx = b.x + side.x;
-    const cy = b.y + side.y;
-    const cz = b.z + side.z;
-    const dx = b.x - side.x;
-    const dy = b.y - side.y;
-    const dz = b.z - side.z;
-    outPos.push(ax, ay, az, bx, by, bz, cx, cy, cz, bx, by, bz, dx, dy, dz, cx, cy, cz);
-    const ar = colors[i];
-    const ag = colors[i + 1];
-    const ab = colors[i + 2];
-    const br = colors[i + 3];
-    const bg = colors[i + 4];
-    const bb = colors[i + 5];
-    outCol.push(ar, ag, ab, ar, ag, ab, br, bg, bb, ar, ag, ab, br, bg, bb, br, bg, bb);
-  }
-  if (!outPos.length) return null;
-  const geom = new THREE.BufferGeometry();
-  geom.setAttribute("position", new THREE.Float32BufferAttribute(outPos, 3));
-  geom.setAttribute("color", new THREE.Float32BufferAttribute(outCol, 3));
-  return geom;
 }
 
 function addStripeStitch(group, bucket, piece) {
@@ -1291,10 +1238,11 @@ function addStripeStitch(group, bucket, piece) {
   mesh.renderOrder = 2;
   bucket.push(mesh);
   group.add(mesh);
-  if (!data.edges?.length) return;
+  if (!data.edges?.length || !data.edgeColors?.length) return;
   const edgeGeom = new THREE.BufferGeometry();
   edgeGeom.setAttribute("position", new THREE.Float32BufferAttribute(data.edges, 3));
-  const edges = new THREE.LineSegments(edgeGeom, new THREE.LineBasicMaterial({ color: 0x1a1a1a }));
+  edgeGeom.setAttribute("color", new THREE.Float32BufferAttribute(data.edgeColors, 3));
+  const edges = new THREE.LineSegments(edgeGeom, new THREE.LineBasicMaterial({ vertexColors: true }));
   edges.visible = false;
   edges.name = `${piece.name}-stitch-edges`;
   edges.renderOrder = 3;
