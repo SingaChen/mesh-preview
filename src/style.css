@@ -1062,6 +1062,27 @@ body.narrow-split.show-3d .map-pane:not([hidden]) {
   color: var(--accent);
 }
 
+.hud-actions .mono-toggle {
+  padding: 0 10px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.hud-actions .mono-swatch {
+  display: inline-block;
+  width: 16px;
+  height: 4px;
+  margin-right: 6px;
+  border-radius: 2px;
+  vertical-align: 1px;
+}
+
+.hud-actions .mono-swatch.cut { background: #ff2bd6; }
+.hud-actions .mono-swatch.uncut { background: #2ee6ff; }
+
+#stripe-monotone-cut[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #ff2bd6; }
+#stripe-monotone-uncut[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #2ee6ff; }
+
 .hud-actions #toggle-knit-bed {
   padding: 0 10px;
   font-size: 12px;
