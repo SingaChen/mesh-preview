@@ -2,7 +2,9 @@
 
 ## 2026-12-09 — 针目边改成 3 像素灰色粗线
 
-`?sheet=bunny-exp-open-boundary-stripes` 的针目三角面片边不再用 WebGL 的 1 像素线。改成屏幕空间线条，线宽 3 像素，颜色仍是 `#8c8c8c`，不跟面的顶点色。边用 polygon offset 画在针目面前面。线宽按画布尺寸换算，窗口变化时更新。针目开关仍默认关着。resample 列的画法和颜色没改，`resample_cols_by_first_row.obj` 仍是 SHA256 `ec1a7788a78d00cf402b3d93cedd95ac889915c8845710eaf2505c582a1be8a9`。左缝开关仍只藏红色切缝，第 0 列仍跟列顺序滑杆。
+`?sheet=bunny-exp-open-boundary-stripes` 的针目三角面片边不再用 WebGL 的 1 像素线。改成屏幕空间线条，线宽 3 像素，颜色仍是 `#8c8c8c`，不跟面的顶点色。线宽按画布尺寸换算，窗口变化时更新。针目开关仍默认关着。
+
+只把线加粗、再给 `LineSegments2` 一个更负的 polygon offset，在默认三维镜头里还是看不到边。针目面原来的 `polygonOffsetFactor -1` 会跟着深度斜率把陡的面推到镜头前，线自己的 offset 跟的是线 quad 的斜率，盖不住。面的 factor 改成 0，只留 units，避免陡坡把边吞掉。边在裁剪空间把 z 往前挪 `0.0012`，深度测试仍开着，壳背面的边不会透到正面。resample 列的画法和颜色没改，`resample_cols_by_first_row.obj` 仍是 SHA256 `ec1a7788a78d00cf402b3d93cedd95ac889915c8845710eaf2505c582a1be8a9`。左缝开关仍只藏红色切缝，第 0 列仍跟列顺序滑杆。
 
 ## 2026-12-09 — 重采样列改成线条，针目边画成灰色
 
