@@ -15,6 +15,10 @@ const YARN = 0xe8d5c4;
 const OVERLAY = 0x5eead4;
 // Isolines are WebGL's 1px strokes. This layer stays a line, a little thicker.
 const FIRST_ROW_LINE_PX = 3;
+// Former gray prefixes. computeLineDistances() is world-space arc length.
+// These edges are about 1 unit, so the dash is a fraction of an edge.
+const FIRST_ROW_DASH_SIZE = 0.35;
+const FIRST_ROW_DASH_GAP = 0.25;
 // Two comparison strokes on the unitW=2 sheet. Same screen-space width, so where
 // the polylines coincide the later color covers the earlier one, and a moved
 // break shows as the other color. About 2–3px, readable, not a ribbon.
@@ -944,6 +948,7 @@ export class MeshViewer {
         addFirstRowBands(group, this._firstRowLines, piece);
         addFirstRowBands(group, this._firstRowClosedLines, piece, "firstRowBandsClosed", "first-row-bands-closed", 5.5);
         addFirstRowBands(group, this._firstRowCol0Lines, piece, "firstRowBandsCol0", "first-row-bands-col0", 5.5);
+        addFirstRowBands(group, this._firstRowCol0Lines, piece, "firstRowBandsCol0Dash", "first-row-bands-col0-dash", 5.8, { dashed: true });
         addMonotoneLayer(group, this._monotoneCutLines, piece, "monotoneCut", MONOTONE_CUT_COLOR, 5);
         addMonotoneLayer(group, this._monotoneUncutLines, piece, "monotoneUncut", MONOTONE_UNCUT_COLOR, 5.5);
         for (const side of ["left", "right"]) {
@@ -1341,7 +1346,7 @@ function addMonotoneLayer(group, bucket, piece, key, color, renderOrder) {
   group.add(line);
 }
 
-function addFirstRowBands(group, bucket, piece, key = "firstRowBands", nameSuffix = "first-row-bands", renderOrder = 5) {
+function addFirstRowBands(group, bucket, piece, key = "firstRowBands", nameSuffix = "first-row-bands", renderOrder = 5, options = {}) {
   const data = piece?.[key];
   if (!data?.positions?.length || !data?.colors?.length) return;
   // OBJ rgb stays as stored. Linearization is the sRGB display decode, not a 24-color remap.
@@ -1349,7 +1354,8 @@ function addFirstRowBands(group, bucket, piece, key = "firstRowBands", nameSuffi
   const geom = new LineSegmentsGeometry();
   geom.setPositions(data.positions);
   geom.setColors(colors);
-  const line = new LineSegments2(geom, new LineMaterial({
+  const dashed = options.dashed === true;
+  const material = {
     vertexColors: true,
     linewidth: FIRST_ROW_LINE_PX,
     worldUnits: false,
@@ -1357,7 +1363,14 @@ function addFirstRowBands(group, bucket, piece, key = "firstRowBands", nameSuffi
     polygonOffset: true,
     polygonOffsetFactor: -4,
     polygonOffsetUnits: -4,
-  }));
+  };
+  if (dashed) {
+    material.dashed = true;
+    material.dashSize = FIRST_ROW_DASH_SIZE;
+    material.gapSize = FIRST_ROW_DASH_GAP;
+  }
+  const line = new LineSegments2(geom, new LineMaterial(material));
+  if (dashed) line.computeLineDistances();
   line.visible = false;
   line.name = `${piece.name}-${nameSuffix}`;
   line.renderOrder = renderOrder;

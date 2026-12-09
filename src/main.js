@@ -32,7 +32,8 @@ import heightFieldUrl from "../experiments/bunny-exp-open-boundary-stripes/heigh
 import openBoundaryStitchUrl from "../experiments/bunny-exp-open-boundary-stripes/open_boundary_stripes_KnittingStitches.obj?url";
 import firstRowBandsUrl from "../experiments/bunny-exp-open-boundary-stripes/resample_cols_by_first_row.obj?url";
 import firstRowBandsClosedUrl from "../experiments/bunny-exp-open-boundary-stripes/resample_cols_by_first_row_uncut_height.obj?url";
-import firstRowBandsCol0Url from "../experiments/bunny-exp-open-boundary-stripes/resample_cols_by_first_row_col0_closed_scale.obj?url";
+import firstRowBandsCol0Url from "../experiments/bunny-exp-open-boundary-stripes/resample_cols_by_first_row_col0_solid.obj?url";
+import firstRowBandsCol0DashUrl from "../experiments/bunny-exp-open-boundary-stripes/resample_cols_by_first_row_col0_gray_dashed.obj?url";
 import monotoneCutUrl from "../experiments/bunny-exp-open-boundary-stripes/monotone_segments.txt?url";
 import monotoneUncutUrl from "../experiments/bunny-exp-open-boundary-stripes/monotone_segments_uncut_height.txt?url";
 import stripeOrderPolylineUrl from "../experiments/bunny-exp-stripe-column-order/columns_polyline.obj?url";
@@ -2069,6 +2070,7 @@ async function loadBunnyOpenBoundaryStripes(spec) {
       let firstRowBands = null;
       let firstRowBandsClosed = null;
       let firstRowBandsCol0 = null;
+      let firstRowBandsCol0Dash = null;
       let monotoneCut = null;
       let monotoneUncut = null;
       if (sheet === BUNNY_OPEN_BOUNDARY_STRIPE_SHEET) {
@@ -2105,6 +2107,9 @@ async function loadBunnyOpenBoundaryStripes(spec) {
         if (firstRowBandsCol0Url) {
           firstRowBandsCol0 = parseColoredSegmentObj(await readStripeText(firstRowBandsCol0Url));
         }
+        if (firstRowBandsCol0DashUrl) {
+          firstRowBandsCol0Dash = parseColoredSegmentObj(await readStripeText(firstRowBandsCol0DashUrl));
+        }
         monotoneCut = await parseStripeResource(monotoneCutUrl, "segments");
         monotoneUncut = await parseStripeResource(monotoneUncutUrl, "segments");
         if (!monotoneCut.segmentCount || !monotoneUncut.segmentCount) {
@@ -2128,6 +2133,7 @@ async function loadBunnyOpenBoundaryStripes(spec) {
         firstRowBands,
         firstRowBandsClosed,
         firstRowBandsCol0,
+        firstRowBandsCol0Dash,
         monotoneCut,
         monotoneUncut,
       });
