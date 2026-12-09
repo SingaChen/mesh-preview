@@ -107,7 +107,8 @@
                 <button class="fit" id="stripe-left" type="button" hidden aria-pressed="true" title="显示或隐藏左缝">左缝 <span class="en">Left</span></button>
                 <button class="fit" id="stripe-right" type="button" hidden aria-pressed="true" title="显示或隐藏右缝">右缝 <span class="en">Right</span></button>
                 <button class="fit" id="stripe-stitch" type="button" hidden aria-pressed="false" title="显示或隐藏针目网格。默认关着，不挡列和切缝">针目 <span class="en">Stitches</span></button>
-                <button class="fit" id="stripe-first-row" type="button" hidden aria-pressed="false" title="显示或隐藏重采样列。每条列在 first_row 命中处断开，同一行带用同一种颜色。灰色是该列第一次记到 first_row 之前的一段。默认关着，不跟左缝、右缝或列顺序绑在一起。">resample列·按first_row分段</button>
+                <button class="fit mono-toggle" id="stripe-first-row" type="button" hidden aria-pressed="false" title="显示或隐藏切开网格高度场算出的 first_row 重采样列。每条列在 first_row 命中处断开，同一行带用同一种颜色。灰色是该列第一次记到 first_row 之前的一段。默认关着。和封闭网格那一层各自开关，不跟左缝、右缝或列顺序绑在一起。"><i class="mono-swatch first-cut"></i>切开网格高度的 first_row</button>
+                <button class="fit mono-toggle" id="stripe-first-row-closed" type="button" hidden aria-pressed="true" title="显示或隐藏封闭网格高度场算出的 first_row 重采样列。颜色按 OBJ 顶点色原样画，含 row 24 到 25、25 到 26 两段多出来的颜色，不收成 24 色。默认开着。和切开网格那一层各自开关，不跟左缝、右缝或列顺序绑在一起。"><i class="mono-swatch first-closed"></i>封闭网格高度的 first_row</button>
                 <button class="fit" id="stripe-turns" type="button" hidden aria-pressed="true" title="显示或隐藏掉头标记">掉头 <span class="en">Turns</span></button>
                 <button class="fit" id="toggle-knit-bed" type="button" aria-pressed="false" title="按织就时所在的床着色。前床琥珀，后床蓝。">床位 <span class="en">Bed</span></button>
               </div>

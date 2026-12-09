@@ -141,6 +141,7 @@ import {
   contentRangeTotal,
   forEachStripeTextChunk,
   linearizeSrgbColors,
+  parseColoredSegmentObj,
   parseLineSegments,
   parseStripeResource,
   parseVertexColoredTriangles,
@@ -2342,6 +2343,60 @@ function assertMonotoneHeightCompare() {
   assert(!app.slice(denseStart, denseEnd).includes("monotone_segments_uncut_height"), "the dense sheet does not load the uncut-height monotone file");
 }
 
+function segmentColorKeys(parsed) {
+  const keys = new Set();
+  for (let i = 0; i < parsed.segmentCount; i += 1) {
+    keys.add([0, 1, 2].map((channel) => parsed.colors[i * 6 + channel].toFixed(4)).join(","));
+  }
+  return keys;
+}
+
+function assertFirstRowClosedHeight() {
+  const dir = join(root, "experiments/bunny-exp-open-boundary-stripes");
+  const shaFile = (name) => createHash("sha256").update(readFileSync(join(dir, name))).digest("hex");
+  const cutName = "resample_cols_by_first_row.obj";
+  const closedName = "resample_cols_by_first_row_uncut_height.obj";
+  assert(shaFile(cutName) === "ec1a7788a78d00cf402b3d93cedd95ac889915c8845710eaf2505c582a1be8a9", "the cut-height first_row OBJ is not replaced");
+  assert(shaFile(closedName) === "38860e74afb6d95627cae84b55cc86f66dad8b8b1df64de2ab64dd4546f1351a", "the closed-height first_row OBJ is the attached file");
+  const cut = parseColoredSegmentObj(readFileSync(join(dir, cutName), "utf8"));
+  const closed = parseColoredSegmentObj(readFileSync(join(dir, closedName), "utf8"));
+  assert(cut.segmentCount === 5733 && closed.segmentCount === 5740, "each first_row OBJ keeps its own edge count");
+  const cutColors = segmentColorKeys(cut);
+  const closedColors = segmentColorKeys(closed);
+  assert(cutColors.size === 25 && closedColors.size === 27, "the closed-height OBJ keeps two band colors outside the 24-color palette");
+  for (const key of ["0.1425,0.7077,0.9500", "0.9500,0.5301,0.1425"]) {
+    assert(closedColors.has(key) && !cutColors.has(key), `extra band color ${key} stays on the closed-height OBJ`);
+  }
+  const linear = linearizeSrgbColors(closed.colors);
+  const linearKeys = new Set();
+  for (let i = 0; i < closed.segmentCount; i += 1) {
+    linearKeys.add([0, 1, 2].map((channel) => linear[i * 6 + channel].toFixed(6)).join(","));
+  }
+  assert(linearKeys.size === closedColors.size, "display linearization does not quantize the closed-height vertex colors");
+  const page = readFileSync(join(root, "index.html"), "utf8");
+  const app = readFileSync(join(root, "src/main.js"), "utf8");
+  const viewer = readFileSync(join(root, "src/viewer.js"), "utf8");
+  assert(page.includes('id="stripe-first-row" type="button" hidden aria-pressed="false"') && page.includes("切开网格高度的 first_row"), "the cut-height first_row toggle starts off");
+  assert(page.includes('id="stripe-first-row-closed" type="button" hidden aria-pressed="true"') && page.includes("封闭网格高度的 first_row"), "the closed-height first_row toggle starts on");
+  assert(page.includes('class="fit mono-toggle" id="stripe-first-row"') && page.includes('class="fit mono-toggle" id="stripe-first-row-closed"'), "the first_row pair uses the same independent toggle style");
+  assert(page.indexOf('id="stripe-first-row-closed"') > page.indexOf('id="stripe-first-row"') && page.indexOf('id="stripe-first-row"') > page.indexOf('id="stripe-monotone-uncut"'), "the first_row pair sits with the other sheet toggles");
+  assert(!page.includes("resample列·按first_row分段"), "the old first_row label is no longer the button text");
+  const start = app.indexOf("async function loadBunnyOpenBoundaryStripes");
+  const end = app.indexOf("\nasync function loadSample", start);
+  const fn = app.slice(start, end);
+  assert(fn.includes("firstRowBands = parseColoredSegmentObj") && fn.includes("firstRowBandsClosed = parseColoredSegmentObj"), "this sheet parses both OBJs as stored vertex colors");
+  assert(app.includes("bunny-exp-open-boundary-stripes/resample_cols_by_first_row.obj?url") && app.includes("bunny-exp-open-boundary-stripes/resample_cols_by_first_row_uncut_height.obj?url"), "both first_row OBJs come from the unitW=2 experiment folder");
+  assert(app.includes("setFirstRowBandsVisible") && app.includes("setFirstRowBandsClosedVisible") && viewer.includes("setFirstRowBandsClosedVisible"), "each first_row layer has its own switch");
+  assert(viewer.includes("if (this._firstRowClosedLines.length) this._firstRowClosedOn = true") && !viewer.includes("if (this._firstRowLines.length) this._firstRowOn = true"), "only the closed-height first_row layer defaults on");
+  assert((viewer.split("linewidth: FIRST_ROW_LINE_PX").length - 1) === 1 && viewer.includes("const FIRST_ROW_LINE_PX = 3") && viewer.includes("polygonOffsetFactor: -4") && viewer.includes("polygonOffsetUnits: -4"), "both resample layers share the existing 3px stroke and depth offset");
+  assert(viewer.includes("vertexColors: true") && viewer.includes("geom.setColors(colors)") && viewer.includes("linearizeSrgbColors(data.colors)") && !viewer.includes("FIRST_ROW_PALETTE") && !app.includes("FIRST_ROW_PALETTE"), "the preview draws OBJ vertex colors instead of a fixed 24-color palette");
+  const denseStart = app.indexOf("function loadBunnyDenseOpenBoundaryStripes");
+  const denseEnd = app.indexOf("\nasync function loadSample", denseStart);
+  assert(!app.slice(denseStart, denseEnd).includes("resample_cols_by_first_row_uncut_height") && !app.slice(denseStart, denseEnd).includes("firstRowBandsClosed"), "the dense sheet does not load the closed-height first_row layer");
+  assert(viewer.includes("const STITCH_EDGE_GRAY = 0x8c8c8c") && viewer.includes("const STITCH_EDGE_LINE_PX = 2"), "stitch edges stay 2px gray");
+  assert(viewer.includes('color: side === "left" ? 0xff2d3a : 0x3ec6ff') && viewer.includes("line.visible = showKinds && grown(index);"), "the left seam toggle still does not own column 0");
+}
+
 function assertOptimizedColumns() {
   const dir = join(root, "experiments/bunny-exp-open-boundary-stripes");
   const opt = JSON.parse(readFileSync(join(dir, "optimized_columns.json"), "utf8"));
@@ -2412,7 +2467,7 @@ function assertOptimizedColumns() {
   assert(createHash("sha256").update(stitchObj).digest("hex") === "fa0664b35761aab06a897b0bbff0876f9128fe203ae9a7f3edf65b07d2bc6768" && stitchObj.length === 1939855, "the open-boundary stitchmesh matches the company-PC OBJ");
   assert(stitchObj.toString("utf8").split("\n").filter((line) => line.startsWith("f ")).length === 6435, "the open-boundary stitchmesh has 6435 faces");
   assert(page.includes('id="stripe-stitch" type="button" hidden aria-pressed="false"') && app.includes("setStripeStitchVisible") && app.includes("open_boundary_stripes_KnittingStitches.obj") && viewer.includes("setStripeStitchVisible"), "the stitchmesh toggle starts off and only this sheet loads that OBJ");
-  assert(page.includes('id="stripe-first-row" type="button" hidden aria-pressed="false"') && page.includes("resample列·按first_row分段"), "the first_row resample toggle starts off");
+  assert(page.includes('id="stripe-first-row" type="button" hidden aria-pressed="false"') && page.includes("切开网格高度的 first_row"), "the cut-height first_row toggle starts off");
   assert(app.includes("setFirstRowBandsVisible") && app.includes("resample_cols_by_first_row.obj") && app.includes("firstRowBands = parseColoredSegmentObj") && viewer.includes("setFirstRowBandsVisible") && viewer.includes("vertexColors: true"), "this sheet draws the colored resample OBJ and its own switch hides only that layer");
   assert(viewer.includes("new LineSegments2") && viewer.includes("linewidth: FIRST_ROW_LINE_PX") && viewer.includes("const FIRST_ROW_LINE_PX = 3") && !viewer.includes("coloredSegmentRibbon") && !viewer.includes("first-row-bands-ribbon"), "resample columns are line strokes a little thicker than isolines, not a flat ribbon");
   assert(viewer.includes("const STITCH_EDGE_GRAY = 0x8c8c8c") && viewer.includes("color: STITCH_EDGE_GRAY") && viewer.includes("const STITCH_EDGE_LINE_PX = 2") && viewer.includes("linewidth: STITCH_EDGE_LINE_PX") && viewer.includes("new LineSegments2(edgeGeom") && viewer.includes("worldUnits: false") && viewer.includes("const STITCH_EDGE_DEPTH_BIAS = 0.0012") && viewer.includes("gl_Position.z -=") && viewer.includes("depthTest: true") && viewer.includes("polygonOffsetFactor: 0") && viewer.includes("_syncStitchEdgeResolution") && viewer.includes("mesh.material.resolution.set(size.x, size.y)") && !viewer.includes("new THREE.LineSegments(edgeGeom") && !viewer.includes("data.edgeColors") && !app.includes("edgeColors"), "stitch triangle edges are 2px gray lines biased in front of the faces, not the face vertex color");
@@ -2436,6 +2491,7 @@ await assertStripeColumnOrder();
 assertIsolineKindPreview();
 assertMonotoneSegments();
 assertMonotoneHeightCompare();
+assertFirstRowClosedHeight();
 assertOptimizedColumns();
 
 function assertExperimentOperationTables() {

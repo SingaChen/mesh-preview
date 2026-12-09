@@ -114,6 +114,8 @@ export class MeshViewer {
     this._stripeStitchOn = false;
     this._firstRowLines = [];
     this._firstRowOn = false;
+    this._firstRowClosedLines = [];
+    this._firstRowClosedOn = false;
     this._monotoneCutLines = [];
     this._monotoneUncutLines = [];
     this._monotoneCutOn = false;
@@ -906,6 +908,8 @@ export class MeshViewer {
     this._stripeStitchOn = false;
     this._firstRowLines = [];
     this._firstRowOn = false;
+    this._firstRowClosedLines = [];
+    this._firstRowClosedOn = false;
     this._monotoneCutLines = [];
     this._monotoneUncutLines = [];
     this._monotoneCutOn = false;
@@ -934,6 +938,7 @@ export class MeshViewer {
         addClassifiedColumns(group, this._columnLines, piece);
         addStripeStitch(group, this._stripeStitchMeshes, piece);
         addFirstRowBands(group, this._firstRowLines, piece);
+        addFirstRowBands(group, this._firstRowClosedLines, piece, "firstRowBandsClosed", "first-row-bands-closed", 5.5);
         addMonotoneLayer(group, this._monotoneCutLines, piece, "monotoneCut", MONOTONE_CUT_COLOR, 5);
         addMonotoneLayer(group, this._monotoneUncutLines, piece, "monotoneUncut", MONOTONE_UNCUT_COLOR, 5.5);
         for (const side of ["left", "right"]) {
@@ -980,6 +985,7 @@ export class MeshViewer {
       if (!this._stripeTextureMeshes.length) {
         throw new Error("没有四边界条纹 / No four-boundary stripe pieces");
       }
+      if (this._firstRowClosedLines.length) this._firstRowClosedOn = true;
       if (this._monotoneCutLines.length) this._monotoneCutOn = true;
       if (this._monotoneUncutLines.length) this._monotoneUncutOn = true;
       this._stripeMode = "texture";
@@ -1105,6 +1111,21 @@ export class MeshViewer {
   _applyFirstRowBands() {
     const on = this._firstRowOn === true;
     for (const line of this._firstRowLines || []) line.visible = on;
+    const closed = this._firstRowClosedOn === true;
+    for (const line of this._firstRowClosedLines || []) line.visible = closed;
+  }
+
+  hasFirstRowBandsClosed() {
+    return (this._firstRowClosedLines || []).length > 0;
+  }
+
+  firstRowBandsClosedVisible() {
+    return this._firstRowClosedOn === true;
+  }
+
+  setFirstRowBandsClosedVisible(on) {
+    this._firstRowClosedOn = Boolean(on);
+    this._applyFirstRowBands();
   }
 
   hasMonotoneCut() {
@@ -1172,6 +1193,8 @@ export class MeshViewer {
     this._stripeStitchOn = false;
     this._firstRowLines = [];
     this._firstRowOn = false;
+    this._firstRowClosedLines = [];
+    this._firstRowClosedOn = false;
     this._monotoneCutLines = [];
     this._monotoneUncutLines = [];
     this._monotoneCutOn = false;
@@ -1298,9 +1321,10 @@ function addMonotoneLayer(group, bucket, piece, key, color, renderOrder) {
   group.add(line);
 }
 
-function addFirstRowBands(group, bucket, piece) {
-  const data = piece?.firstRowBands;
+function addFirstRowBands(group, bucket, piece, key = "firstRowBands", nameSuffix = "first-row-bands", renderOrder = 5) {
+  const data = piece?.[key];
   if (!data?.positions?.length || !data?.colors?.length) return;
+  // OBJ rgb stays as stored. Linearization is the sRGB display decode, not a 24-color remap.
   const colors = linearizeSrgbColors(data.colors);
   const geom = new LineSegmentsGeometry();
   geom.setPositions(data.positions);
@@ -1315,8 +1339,8 @@ function addFirstRowBands(group, bucket, piece) {
     polygonOffsetUnits: -4,
   }));
   line.visible = false;
-  line.name = `${piece.name}-first-row-bands`;
-  line.renderOrder = 5;
+  line.name = `${piece.name}-${nameSuffix}`;
+  line.renderOrder = renderOrder;
   bucket.push(line);
   group.add(line);
 }

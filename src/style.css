@@ -1079,9 +1079,19 @@ body.narrow-split.show-3d .map-pane:not([hidden]) {
 
 .hud-actions .mono-swatch.cut { background: #ff2bd6; }
 .hud-actions .mono-swatch.uncut { background: #2ee6ff; }
+.hud-actions .mono-swatch.first-cut,
+.hud-actions .mono-swatch.first-closed {
+  width: 18px;
+  background: linear-gradient(90deg, #bf1c1c 0 25%, #5320f2 25% 50%, #9cf224 50% 75%, #f2aa24 75% 100%);
+}
+.hud-actions .mono-swatch.first-closed {
+  background: linear-gradient(90deg, #f22480 0 25%, #24c8f2 25% 50%, #f2e224 50% 75%, #24f28a 75% 100%);
+}
 
 #stripe-monotone-cut[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #ff2bd6; }
 #stripe-monotone-uncut[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #2ee6ff; }
+#stripe-first-row[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #c47a2a; }
+#stripe-first-row-closed[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #2f9e6b; }
 
 .hud-actions #toggle-knit-bed {
   padding: 0 10px;
