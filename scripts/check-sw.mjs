@@ -101,6 +101,10 @@ assert(
   "cut monotone segments bypass the service worker",
 );
 assert(
+  policy.isDirectStripeGeometry(new URL("/mesh-preview/assets/monotone_segments_uncut_height-Abcd1234.txt", origin)),
+  "uncut-height monotone segments bypass the service worker",
+);
+assert(
   policy.isDirectStripeGeometry(new URL("/mesh-preview/assets/optimized_columns-Abcd1234.txt", origin)),
   "optimized columns bypass the service worker",
 );

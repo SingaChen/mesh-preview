@@ -2284,6 +2284,64 @@ function assertMonotoneSegments() {
   assert(synthetic.status === 0, `synthetic turn, nearly-ring, and ring cuts pass\n${synthetic.stderr || ""}`);
 }
 
+function monotoneChains(text) {
+  let chains = 0;
+  let prevEnd = null;
+  let segments = 0;
+  for (const raw of String(text).split(/\n/)) {
+    if (!raw.startsWith("l ")) continue;
+    const parts = raw.trim().split(/\s+/);
+    const start = Number(parts[1]);
+    const end = Number(parts[parts.length - 1]);
+    segments += 1;
+    if (prevEnd !== start) chains += 1;
+    prevEnd = end;
+  }
+  return { chains, segments };
+}
+
+function assertMonotoneHeightCompare() {
+  const dir = join(root, "experiments/bunny-exp-open-boundary-stripes");
+  const shaFile = (name) => createHash("sha256").update(readFileSync(join(dir, name))).digest("hex");
+  const cutName = "monotone_segments.txt";
+  const uncutName = "monotone_segments_uncut_height.txt";
+  const cutHash = "c2938a8ab8eb971d3cdd685df75a0dd90f8298f02df57733858aed22535e0993";
+  const uncutHash = "0830cacb3956524588220f7f6af71b6af33c3856079fe95c39c58307abac519f";
+  assert(shaFile(cutName) === cutHash, "cut-mesh monotone pieces stay the previous file");
+  assert(shaFile(uncutName) === uncutHash, "uncut-height monotone pieces stay the attached file");
+  assert(shaFile("cut_iteration_0_isolines.txt") === "806c181f1a4233131a3a1197992f7bce86e682c5975224820744dad96e425fd9", "the isoline button still points at the uncut 110 chains");
+  assert(shaFile("resample_cols_by_first_row.obj") === "ec1a7788a78d00cf402b3d93cedd95ac889915c8845710eaf2505c582a1be8a9", "the first_row resample OBJ is not replaced");
+  const cutText = readFileSync(join(dir, cutName), "utf8");
+  const uncutText = readFileSync(join(dir, uncutName), "utf8");
+  const cutChains = monotoneChains(cutText);
+  const uncutChains = monotoneChains(uncutText);
+  assert(cutChains.chains === 133 && uncutChains.chains === 133, "both monotone files are 133 polyline pieces");
+  assert(cutChains.segments === 8559 && uncutChains.segments === 8556, "the two monotone files keep their own edge counts");
+  const cutParsed = parseLineSegments(cutText);
+  const uncutParsed = parseLineSegments(uncutText);
+  assert(cutParsed.segmentCount === cutChains.segments && uncutParsed.segmentCount === uncutChains.segments, "the preview parser keeps every monotone edge");
+  const page = readFileSync(join(root, "index.html"), "utf8");
+  const app = readFileSync(join(root, "src/main.js"), "utf8");
+  const viewer = readFileSync(join(root, "src/viewer.js"), "utf8");
+  assert(page.includes('id="stripe-monotone-cut" type="button" hidden aria-pressed="true"') && page.includes("切开网格的高度单调段"), "the cut-mesh monotone toggle starts on");
+  assert(page.includes('id="stripe-monotone-uncut" type="button" hidden aria-pressed="true"') && page.includes("未切开网格的高度单调段"), "the uncut-height monotone toggle starts on");
+  assert(page.includes('id="stripe-isolines" type="button" hidden aria-pressed="false"'), "the existing isoline toggle still starts off");
+  assert(page.indexOf('id="stripe-monotone-cut"') > page.indexOf('id="stripe-isolines"') && page.indexOf('id="stripe-monotone-uncut"') > page.indexOf('id="stripe-monotone-cut"'), "the comparison toggles sit with the isoline control");
+  const start = app.indexOf("async function loadBunnyOpenBoundaryStripes");
+  const end = app.indexOf("\nasync function loadSample", start);
+  const fn = app.slice(start, end);
+  assert(fn.includes('const isolines = await parseStripeResource(isoUrl, "segments")'), "isolines are still loaded from the piece URL, not replaced by a monotone file");
+  assert(fn.includes("monotoneCut = await parseStripeResource(monotoneCutUrl, \"segments\")") && fn.includes("monotoneUncut = await parseStripeResource(monotoneUncutUrl, \"segments\")"), "this sheet loads both monotone layers");
+  assert(app.includes("bunny-exp-open-boundary-stripes/monotone_segments.txt?url") && app.includes("bunny-exp-open-boundary-stripes/monotone_segments_uncut_height.txt?url"), "both monotone files come from the unitW=2 experiment folder");
+  assert(app.includes("setMonotoneCutVisible") && app.includes("setMonotoneUncutVisible") && viewer.includes("setMonotoneCutVisible") && viewer.includes("setMonotoneUncutVisible"), "each monotone layer has its own switch");
+  assert(viewer.includes("const MONOTONE_LINE_PX = 2.5") && viewer.includes("const MONOTONE_CUT_COLOR = 0xff2bd6") && viewer.includes("const MONOTONE_UNCUT_COLOR = 0x2ee6ff"), "the two monotone strokes are 2.5px and different colors");
+  assert(viewer.includes("const STITCH_EDGE_GRAY = 0x8c8c8c") && viewer.includes("color: STITCH_EDGE_GRAY"), "stitch triangle edges stay gray");
+  assert(viewer.includes('color: side === "left" ? 0xff2d3a : 0x3ec6ff') && viewer.includes("line.visible = showKinds && grown(index);") && !app.includes('seamSide: "left"'), "the left seam toggle still does not own column 0");
+  const denseStart = app.indexOf("function loadBunnyDenseOpenBoundaryStripes");
+  const denseEnd = app.indexOf("\nasync function loadSample", denseStart);
+  assert(!app.slice(denseStart, denseEnd).includes("monotone_segments_uncut_height"), "the dense sheet does not load the uncut-height monotone file");
+}
+
 function assertOptimizedColumns() {
   const dir = join(root, "experiments/bunny-exp-open-boundary-stripes");
   const opt = JSON.parse(readFileSync(join(dir, "optimized_columns.json"), "utf8"));
@@ -2377,6 +2435,7 @@ await assertClassifiedStripeColumns();
 await assertStripeColumnOrder();
 assertIsolineKindPreview();
 assertMonotoneSegments();
+assertMonotoneHeightCompare();
 assertOptimizedColumns();
 
 function assertExperimentOperationTables() {

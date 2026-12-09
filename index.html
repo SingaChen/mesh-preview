@@ -99,6 +99,8 @@
                 <button class="fit" id="stripe-texture" type="button" hidden aria-pressed="true" title="四边界条纹纹理，不是抽列">条纹 <span class="en">Stripes</span></button>
                 <button class="fit" id="stripe-columns" type="button" hidden aria-pressed="false" title="切开后的满列、短列、排除，不是官方抽列">分列 <span class="en">Columns</span></button>
                 <button class="fit" id="stripe-isolines" type="button" hidden aria-pressed="false" title="切开后的高度单调段">等值线 <span class="en">Isolines</span></button>
+                <button class="fit mono-toggle" id="stripe-monotone-cut" type="button" hidden aria-pressed="true" title="显示或隐藏切开网格上解出的高度场切出来的单调段。默认开着。不改等值线按钮，也不跟左缝或列顺序绑在一起。"><i class="mono-swatch cut"></i>切开网格的高度单调段</button>
+                <button class="fit mono-toggle" id="stripe-monotone-uncut" type="button" hidden aria-pressed="true" title="显示或隐藏未切开网格高度场切出来的单调段。等值线几何没换。默认开着。预览不再改网格。"><i class="mono-swatch uncut"></i>未切开网格的高度单调段</button>
                 <button class="fit" id="stripe-base" type="button" hidden aria-pressed="true" title="显示或隐藏底模。点仍是圆球">底模 <span class="en">Base</span></button>
                 <button class="fit" id="stripe-height" type="button" hidden aria-pressed="false" title="平均曲率调和高度场。下缘 0，上缘 1，左右切缝不钉死">高度 <span class="en">Height</span></button>
                 <button class="fit" id="stripe-order" type="button" hidden aria-pressed="false" title="按左缝吞噬的 index_column 从左到右着色，并标出序号">顺序 <span class="en">Order</span></button>

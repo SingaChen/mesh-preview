@@ -15,6 +15,12 @@ const YARN = 0xe8d5c4;
 const OVERLAY = 0x5eead4;
 // Isolines are WebGL's 1px strokes. This layer stays a line, a little thicker.
 const FIRST_ROW_LINE_PX = 3;
+// Two comparison strokes on the unitW=2 sheet. Same screen-space width, so where
+// the polylines coincide the later color covers the earlier one, and a moved
+// break shows as the other color. About 2–3px, readable, not a ribbon.
+const MONOTONE_LINE_PX = 2.5;
+const MONOTONE_CUT_COLOR = 0xff2bd6;
+const MONOTONE_UNCUT_COLOR = 0x2ee6ff;
 // One gray for every stitch triangle edge. A 1px WebGL stroke reads as a dark crease,
 // so the edges are screen-space lines of this width. The fill still uses the OBJ vertex colors.
 const STITCH_EDGE_GRAY = 0x8c8c8c;
@@ -108,6 +114,10 @@ export class MeshViewer {
     this._stripeStitchOn = false;
     this._firstRowLines = [];
     this._firstRowOn = false;
+    this._monotoneCutLines = [];
+    this._monotoneUncutLines = [];
+    this._monotoneCutOn = false;
+    this._monotoneUncutOn = false;
     this._stitchState = null;
     this._selectedStitch = null;
     this._colsState = null;
@@ -896,6 +906,10 @@ export class MeshViewer {
     this._stripeStitchOn = false;
     this._firstRowLines = [];
     this._firstRowOn = false;
+    this._monotoneCutLines = [];
+    this._monotoneUncutLines = [];
+    this._monotoneCutOn = false;
+    this._monotoneUncutOn = false;
     this.root.add(group);
     try {
       for (const piece of pieces || []) {
@@ -920,6 +934,8 @@ export class MeshViewer {
         addClassifiedColumns(group, this._columnLines, piece);
         addStripeStitch(group, this._stripeStitchMeshes, piece);
         addFirstRowBands(group, this._firstRowLines, piece);
+        addMonotoneLayer(group, this._monotoneCutLines, piece, "monotoneCut", MONOTONE_CUT_COLOR, 5);
+        addMonotoneLayer(group, this._monotoneUncutLines, piece, "monotoneUncut", MONOTONE_UNCUT_COLOR, 5.5);
         for (const side of ["left", "right"]) {
           const geom = seamLineGeometry(piece.seams?.[side]);
           if (!geom) continue;
@@ -964,6 +980,8 @@ export class MeshViewer {
       if (!this._stripeTextureMeshes.length) {
         throw new Error("没有四边界条纹 / No four-boundary stripe pieces");
       }
+      if (this._monotoneCutLines.length) this._monotoneCutOn = true;
+      if (this._monotoneUncutLines.length) this._monotoneUncutOn = true;
       this._stripeMode = "texture";
       this._applyStripeMode();
       this._syncStitchEdgeResolution();
@@ -1050,6 +1068,7 @@ export class MeshViewer {
     for (const line of this._columnLines) line.visible = columns;
     this._applyStripeStitch();
     this._applyFirstRowBands();
+    this._applyMonotoneLayers();
   }
 
   hasStripeStitch() {
@@ -1088,6 +1107,39 @@ export class MeshViewer {
     for (const line of this._firstRowLines || []) line.visible = on;
   }
 
+  hasMonotoneCut() {
+    return (this._monotoneCutLines || []).length > 0;
+  }
+
+  monotoneCutVisible() {
+    return this._monotoneCutOn === true;
+  }
+
+  setMonotoneCutVisible(on) {
+    this._monotoneCutOn = Boolean(on);
+    this._applyMonotoneLayers();
+  }
+
+  hasMonotoneUncut() {
+    return (this._monotoneUncutLines || []).length > 0;
+  }
+
+  monotoneUncutVisible() {
+    return this._monotoneUncutOn === true;
+  }
+
+  setMonotoneUncutVisible(on) {
+    this._monotoneUncutOn = Boolean(on);
+    this._applyMonotoneLayers();
+  }
+
+  _applyMonotoneLayers() {
+    const cut = this._monotoneCutOn === true;
+    const uncut = this._monotoneUncutOn === true;
+    for (const line of this._monotoneCutLines || []) line.visible = cut;
+    for (const line of this._monotoneUncutLines || []) line.visible = uncut;
+  }
+
   _disposeStripeGroup() {
     const group = this.stripeGroup;
     if (!group) return;
@@ -1120,6 +1172,10 @@ export class MeshViewer {
     this._stripeStitchOn = false;
     this._firstRowLines = [];
     this._firstRowOn = false;
+    this._monotoneCutLines = [];
+    this._monotoneUncutLines = [];
+    this._monotoneCutOn = false;
+    this._monotoneUncutOn = false;
   }
 
   clearMeshes() {
@@ -1218,6 +1274,28 @@ function indexSprite(label) {
   sprite.scale.set(3.4, 1.7, 1);
   sprite.renderOrder = 8;
   return sprite;
+}
+
+function addMonotoneLayer(group, bucket, piece, key, color, renderOrder) {
+  const parsed = piece?.[key];
+  if (!parsed?.positions?.length || !parsed.segmentCount) return;
+  const geom = new LineSegmentsGeometry();
+  geom.setPositions(parsed.positions);
+  const line = new LineSegments2(geom, new LineMaterial({
+    color,
+    linewidth: MONOTONE_LINE_PX,
+    worldUnits: false,
+    toneMapped: false,
+    depthWrite: false,
+    polygonOffset: true,
+    polygonOffsetFactor: -5,
+    polygonOffsetUnits: -5,
+  }));
+  line.visible = false;
+  line.name = `${piece.name}-${key}`;
+  line.renderOrder = renderOrder;
+  bucket.push(line);
+  group.add(line);
 }
 
 function addFirstRowBands(group, bucket, piece) {
