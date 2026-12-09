@@ -2324,8 +2324,9 @@ function assertMonotoneHeightCompare() {
   const page = readFileSync(join(root, "index.html"), "utf8");
   const app = readFileSync(join(root, "src/main.js"), "utf8");
   const viewer = readFileSync(join(root, "src/viewer.js"), "utf8");
-  assert(page.includes('id="stripe-monotone-cut" type="button" hidden aria-pressed="true"') && page.includes("切开网格的高度单调段"), "the cut-mesh monotone toggle starts on");
-  assert(page.includes('id="stripe-monotone-uncut" type="button" hidden aria-pressed="true"') && page.includes("未切开网格的高度单调段"), "the uncut-height monotone toggle starts on");
+  assert(page.includes('id="stripe-monotone-cut" type="button" hidden aria-pressed="false"') && page.includes("切开网格的高度单调段"), "the cut-mesh monotone toggle starts off");
+  assert(page.includes('id="stripe-monotone-uncut" type="button" hidden aria-pressed="false"') && page.includes("未切开网格的高度单调段"), "the uncut-height monotone toggle starts off");
+  assert(!viewer.includes("this._monotoneCutOn = true") && !viewer.includes("this._monotoneUncutOn = true"), "monotone layers stay hidden until their own switches are turned on");
   assert(page.includes('id="stripe-isolines" type="button" hidden aria-pressed="false"'), "the existing isoline toggle still starts off");
   assert(page.indexOf('id="stripe-monotone-cut"') > page.indexOf('id="stripe-isolines"') && page.indexOf('id="stripe-monotone-uncut"') > page.indexOf('id="stripe-monotone-cut"'), "the comparison toggles sit with the isoline control");
   const start = app.indexOf("async function loadBunnyOpenBoundaryStripes");
