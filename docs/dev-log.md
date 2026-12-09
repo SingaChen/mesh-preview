@@ -1,5 +1,9 @@
 # 开发日志
 
+## 2026-12-09 — 针目边改成 3 像素灰色粗线
+
+`?sheet=bunny-exp-open-boundary-stripes` 的针目三角面片边不再用 WebGL 的 1 像素线。改成屏幕空间线条，线宽 3 像素，颜色仍是 `#8c8c8c`，不跟面的顶点色。边用 polygon offset 画在针目面前面。线宽按画布尺寸换算，窗口变化时更新。针目开关仍默认关着。resample 列的画法和颜色没改，`resample_cols_by_first_row.obj` 仍是 SHA256 `ec1a7788a78d00cf402b3d93cedd95ac889915c8845710eaf2505c582a1be8a9`。左缝开关仍只藏红色切缝，第 0 列仍跟列顺序滑杆。
+
 ## 2026-12-09 — 重采样列改成线条，针目边画成灰色
 
 `?sheet=bunny-exp-open-boundary-stripes` 的「resample列·按first_row分段」不再铺宽扁带子。还是 1:19 那次切开的 `resample_cols_by_first_row.obj`（SHA256 `ec1a7788a78d00cf402b3d93cedd95ac889915c8845710eaf2505c582a1be8a9`），只画屏幕空间线条，比等值线的 1 像素略粗。颜色分段没变：同一 first_row 行带同色，灰色仍是该列第一次记到 first_row 之前的一段。开关仍默认关着。
