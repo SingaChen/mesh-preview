@@ -986,8 +986,6 @@ export class MeshViewer {
         throw new Error("没有四边界条纹 / No four-boundary stripe pieces");
       }
       if (this._firstRowClosedLines.length) this._firstRowClosedOn = true;
-      if (this._monotoneCutLines.length) this._monotoneCutOn = true;
-      if (this._monotoneUncutLines.length) this._monotoneUncutOn = true;
       this._stripeMode = "texture";
       this._applyStripeMode();
       this._syncStitchEdgeResolution();
