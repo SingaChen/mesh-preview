@@ -1,5 +1,15 @@
 # 开发日志
 
+## 2026-12-10 — 四边界条纹表改用未切开网格高度场
+
+`?sheet=bunny-exp-open-boundary-stripes` 的等值线、顺序、高度、掉头改读未切开网格的高度场。等值线和顺序用 `optimized_columns_uncut_height.txt` / `.json`（SHA256 `6b3ca291da2e30ac9493ea11d97b8e9558cbf5433741fddba80331d1f7940a07`、`55be5e85ef886f33d2fead907f2a3f17d666f0fcd30e4cd16ac0577847d74ada`）。列序号 `indexColumn` 跟切开版相同，132 段里有 24 段顶点数不同。高度用 `height_field_uncut.txt`（SHA256 `6694e0d365a09a2fb771bb1f1a33573e5850c841a9c46ffc77e7c63e74d7d73b`），5228 个值，映射回切开网格的顶点。
+
+掉头按 `src/stripe-turns.js` 的突出度 0.02，沿原来的 110 条等值线重算。高度和弧长来自 `isolines_uncut_height.json`，奇异标记仍用原来的样本。等值线几何没换。结果仍是 23 个：干净 22，不清楚 1。不清楚那个还在等值线 46 的第 44 个样本。另外 14 个干净掉头沿同一条等值线挪了样本，9 个位置没变。
+
+「切开网格的高度单调段」和「切开网格高度的 first_row」从这张表拿掉，不再加载。未切开网格的高度单调段、封闭网格高度的 first_row 还在。第零列改用封闭高度的 first_row 仍默认开着，色带虚线没改。左缝开关仍只藏左缝，第 0 列仍跟列顺序滑杆。
+
+针目仍是 `open_boundary_stripes_KnittingStitches.obj`，6435 个面，SHA256 `fa0664b35761aab06a897b0bbff0876f9128fe203ae9a7f3edf65b07d2bc6768`。仓库里没有把 first_rows 收成针目面的算法，附件也没有面。边仍是 `#8c8c8c`、2 像素。stitchmesh 双滑块还在。`unitW=0.2` 那张表和其它样品没改。
+
 ## 2026-12-10 — 条纹预览可以按 stitchmesh 区间看针目
 
 `?sheet=bunny-exp-open-boundary-stripes` 在列顺序滑杆下面加了 stitchmesh 双滑块，样式跟现有的双柄轨道一样。区间按 `open_boundary_stripes_KnittingStitches.obj` 的生成顺序（OBJ 面顺序）计，半开 `[start, end)`。6435 个面。默认两端在全范围，读数是 `0–6435 / 6435`。针目开关仍默认关着。拖动双滑块时如果针目关着，会把它打开。

@@ -22,19 +22,17 @@ import bodyStripeTexUrl from "../experiments/bunny-exp-open-boundary-stripes/cut
 import bodyStripeMeshUrl from "../experiments/bunny-exp-open-boundary-stripes/cut_iteration_0_mesh.txt?url";
 import bodyStripeIsoUrl from "../experiments/bunny-exp-open-boundary-stripes/cut_iteration_0_isolines.txt?url";
 import bodySeamUrl from "../experiments/bunny-exp-open-boundary-stripes/cut_iteration_0_seams.json?url";
-import bodyTurnUrl from "../experiments/bunny-exp-open-boundary-stripes/cut_iteration_0_turns.json?url";
+import bodyTurnUrl from "../experiments/bunny-exp-open-boundary-stripes/turns_uncut_height.json?url";
 import columnFullUrl from "../experiments/bunny-exp-open-boundary-stripes/columns_full.txt?url";
 import columnShortUrl from "../experiments/bunny-exp-open-boundary-stripes/columns_short.txt?url";
 import columnStatsUrl from "../experiments/bunny-exp-open-boundary-stripes/columns_stats.json?url";
-import optimizedColumnsUrl from "../experiments/bunny-exp-open-boundary-stripes/optimized_columns.txt?url";
-import optimizedStatsUrl from "../experiments/bunny-exp-open-boundary-stripes/optimized_columns.json?url";
-import heightFieldUrl from "../experiments/bunny-exp-open-boundary-stripes/height_field.txt?url";
+import optimizedColumnsUrl from "../experiments/bunny-exp-open-boundary-stripes/optimized_columns_uncut_height.txt?url";
+import optimizedStatsUrl from "../experiments/bunny-exp-open-boundary-stripes/optimized_columns_uncut_height.json?url";
+import heightFieldUrl from "../experiments/bunny-exp-open-boundary-stripes/height_field_uncut.txt?url";
 import openBoundaryStitchUrl from "../experiments/bunny-exp-open-boundary-stripes/open_boundary_stripes_KnittingStitches.obj?url";
-import firstRowBandsUrl from "../experiments/bunny-exp-open-boundary-stripes/resample_cols_by_first_row.obj?url";
 import firstRowBandsClosedUrl from "../experiments/bunny-exp-open-boundary-stripes/resample_cols_by_first_row_uncut_height.obj?url";
 import firstRowBandsCol0Url from "../experiments/bunny-exp-open-boundary-stripes/resample_cols_by_first_row_col0_solid.obj?url";
 import firstRowBandsCol0DashUrl from "../experiments/bunny-exp-open-boundary-stripes/resample_cols_by_first_row_col0_gray_dashed.obj?url";
-import monotoneCutUrl from "../experiments/bunny-exp-open-boundary-stripes/monotone_segments.txt?url";
 import monotoneUncutUrl from "../experiments/bunny-exp-open-boundary-stripes/monotone_segments_uncut_height.txt?url";
 import stripeOrderPolylineUrl from "../experiments/bunny-exp-stripe-column-order/columns_polyline.obj?url";
 import stripeOrderTypeUrl from "../experiments/bunny-exp-stripe-column-order/columns_type.obj?url";
@@ -310,10 +308,8 @@ const stripeOrderBtn = document.querySelector("#stripe-order");
 const stripeLeftBtn = document.querySelector("#stripe-left");
 const stripeRightBtn = document.querySelector("#stripe-right");
 const stripeStitchBtn = document.querySelector("#stripe-stitch");
-const stripeFirstRowBtn = document.querySelector("#stripe-first-row");
 const stripeFirstRowClosedBtn = document.querySelector("#stripe-first-row-closed");
 const stripeFirstRowCol0Btn = document.querySelector("#stripe-first-row-col0");
-const stripeMonotoneCutBtn = document.querySelector("#stripe-monotone-cut");
 const stripeMonotoneUncutBtn = document.querySelector("#stripe-monotone-uncut");
 const stripeOrderSlider = document.querySelector("#stripe-order-slider");
 const stripeOrderRange = document.querySelector("#stripe-order-range");
@@ -1835,10 +1831,8 @@ function syncStripeModeChrome() {
   if (stripeLeftBtn) stripeLeftBtn.hidden = !texture;
   if (stripeRightBtn) stripeRightBtn.hidden = !texture;
   if (stripeStitchBtn) stripeStitchBtn.hidden = !(texture && viewer.hasStripeStitch());
-  if (stripeFirstRowBtn) stripeFirstRowBtn.hidden = !(texture && viewer.hasFirstRowBands());
   if (stripeFirstRowClosedBtn) stripeFirstRowClosedBtn.hidden = !(texture && viewer.hasFirstRowBandsClosed());
   if (stripeFirstRowCol0Btn) stripeFirstRowCol0Btn.hidden = !(texture && viewer.hasFirstRowBandsCol0());
-  if (stripeMonotoneCutBtn) stripeMonotoneCutBtn.hidden = !(texture && viewer.hasMonotoneCut());
   if (stripeMonotoneUncutBtn) stripeMonotoneUncutBtn.hidden = !(texture && viewer.hasMonotoneUncut());
   if (stripeOrderSlider) stripeOrderSlider.hidden = !texture;
   syncStripeStitchSlider();
@@ -1863,10 +1857,8 @@ function syncStripeModeChrome() {
   if (texture && stripeLeftBtn) pressed(stripeLeftBtn, viewer.seamSideVisible("left"));
   if (texture && stripeRightBtn) pressed(stripeRightBtn, viewer.seamSideVisible("right"));
   if (texture && stripeStitchBtn && viewer.hasStripeStitch()) pressed(stripeStitchBtn, viewer.stripeStitchVisible());
-  if (texture && stripeFirstRowBtn && viewer.hasFirstRowBands()) pressed(stripeFirstRowBtn, viewer.firstRowBandsVisible());
   if (texture && stripeFirstRowClosedBtn && viewer.hasFirstRowBandsClosed()) pressed(stripeFirstRowClosedBtn, viewer.firstRowBandsClosedVisible());
   if (texture && stripeFirstRowCol0Btn && viewer.hasFirstRowBandsCol0()) pressed(stripeFirstRowCol0Btn, viewer.firstRowBandsCol0Visible());
-  if (texture && stripeMonotoneCutBtn && viewer.hasMonotoneCut()) pressed(stripeMonotoneCutBtn, viewer.monotoneCutVisible());
   if (texture && stripeMonotoneUncutBtn && viewer.hasMonotoneUncut()) pressed(stripeMonotoneUncutBtn, viewer.monotoneUncutVisible());
   if (texture && stripeOrderRange && stripeOrderValue) {
     const max = viewer.columnOrderMax();
@@ -2046,27 +2038,25 @@ async function loadBunnyOpenBoundaryStripes(spec) {
       let orderedColumns = null;
       let height = null;
       let stitch = null;
-      let firstRowBands = null;
       let firstRowBandsClosed = null;
       let firstRowBandsCol0 = null;
       let firstRowBandsCol0Dash = null;
-      let monotoneCut = null;
       let monotoneUncut = null;
       if (sheet === BUNNY_OPEN_BOUNDARY_STRIPE_SHEET) {
         try {
-          const cutGeom = await parseStripeResource(optimizedColumnsUrl, "segments");
-          const cut = JSON.parse(await readStripeText(optimizedStatsUrl));
-          kindLines = splitKindLines(cutGeom, { lines: cut.segments });
-          orderedColumns = splitOrderedColumns(cutGeom, cut.segments);
+          const columnGeom = await parseStripeResource(optimizedColumnsUrl, "segments");
+          const columnsRecord = JSON.parse(await readStripeText(optimizedStatsUrl));
+          kindLines = splitKindLines(columnGeom, { lines: columnsRecord.segments });
+          orderedColumns = splitOrderedColumns(columnGeom, columnsRecord.segments);
           const hasColumnZero = orderedColumns?.some((col) => col.index === 0);
-          if (!hasColumnZero && orderedColumns && seams?.left?.length >= 2 && cut.order?.column0?.indexColumn === 0) {
+          if (!hasColumnZero && orderedColumns && seams?.left?.length >= 2 && columnsRecord.order?.column0?.indexColumn === 0) {
             orderedColumns.unshift({
-              type: cut.order.column0.type || "LEFT",
+              type: columnsRecord.order.column0.type || "LEFT",
               index: 0,
               positions: polylineSegments(seams.left),
             });
           }
-          openBoundaryKindCounts = cut.order?.visibleCounts || cut.knitCounts;
+          openBoundaryKindCounts = columnsRecord.order?.visibleCounts || columnsRecord.knitCounts;
           const values = (await readStripeText(heightFieldUrl)).trim().split(/\s+/).map(Number);
           height = Float32Array.from(values);
         } catch {
@@ -2077,9 +2067,6 @@ async function loadBunnyOpenBoundaryStripes(spec) {
         const stitchText = await readStripeText(openBoundaryStitchUrl);
         stitch = parseStitchObj(stitchText);
         if (stitch.faceCount !== 6435) throw new Error(`针目网格面数是 ${stitch.faceCount}`);
-        if (firstRowBandsUrl) {
-          firstRowBands = parseColoredSegmentObj(await readStripeText(firstRowBandsUrl));
-        }
         if (firstRowBandsClosedUrl) {
           firstRowBandsClosed = parseColoredSegmentObj(await readStripeText(firstRowBandsClosedUrl));
         }
@@ -2089,9 +2076,8 @@ async function loadBunnyOpenBoundaryStripes(spec) {
         if (firstRowBandsCol0DashUrl) {
           firstRowBandsCol0Dash = parseColoredSegmentObj(await readStripeText(firstRowBandsCol0DashUrl));
         }
-        monotoneCut = await parseStripeResource(monotoneCutUrl, "segments");
         monotoneUncut = await parseStripeResource(monotoneUncutUrl, "segments");
-        if (!monotoneCut.segmentCount || !monotoneUncut.segmentCount) {
+        if (!monotoneUncut.segmentCount) {
           throw new Error("高度单调段没有线段");
         }
       }
@@ -2109,11 +2095,9 @@ async function loadBunnyOpenBoundaryStripes(spec) {
         orderedColumns,
         height,
         stitch,
-        firstRowBands,
         firstRowBandsClosed,
         firstRowBandsCol0,
         firstRowBandsCol0Dash,
-        monotoneCut,
         monotoneUncut,
       });
     }
@@ -2432,11 +2416,6 @@ stripeStitchBtn?.addEventListener("click", () => {
   viewer.setStripeStitchVisible(!viewer.stripeStitchVisible());
   syncStripeModeChrome();
 });
-stripeFirstRowBtn?.addEventListener("click", () => {
-  if (!isBunnyOpenBoundaryStripeSheet() || !viewer.hasFirstRowBands()) return;
-  viewer.setFirstRowBandsVisible(!viewer.firstRowBandsVisible());
-  syncStripeModeChrome();
-});
 stripeFirstRowClosedBtn?.addEventListener("click", () => {
   if (!isBunnyOpenBoundaryStripeSheet() || !viewer.hasFirstRowBandsClosed()) return;
   viewer.setFirstRowBandsClosedVisible(!viewer.firstRowBandsClosedVisible());
@@ -2445,11 +2424,6 @@ stripeFirstRowClosedBtn?.addEventListener("click", () => {
 stripeFirstRowCol0Btn?.addEventListener("click", () => {
   if (!isBunnyOpenBoundaryStripeSheet() || !viewer.hasFirstRowBandsCol0()) return;
   viewer.setFirstRowBandsCol0Visible(!viewer.firstRowBandsCol0Visible());
-  syncStripeModeChrome();
-});
-stripeMonotoneCutBtn?.addEventListener("click", () => {
-  if (!isBunnyOpenBoundaryStripeSheet() || !viewer.hasMonotoneCut()) return;
-  viewer.setMonotoneCutVisible(!viewer.monotoneCutVisible());
   syncStripeModeChrome();
 });
 stripeMonotoneUncutBtn?.addEventListener("click", () => {
