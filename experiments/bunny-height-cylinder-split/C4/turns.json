@@ -1,0 +1,26 @@
+{
+  "piece": "root_high0_h0.256165_high0_h0.295924_high0_h0.358598_high0_h0.638963",
+  "height_scale": "original_uncut_height_restricted",
+  "prominence": 0.02,
+  "counts": {
+    "markers": 0,
+    "linesWithMarkers": 0,
+    "isolines": 50
+  },
+  "markers": [],
+  "stats": {
+    "field_energy": 0.04310379441232042,
+    "eigenvalue": 0.02058845775224107,
+    "branch_nonzero": 1,
+    "stripe_nonzero": 22,
+    "polylines": 50,
+    "markers": 0,
+    "linesWithMarkers": 0,
+    "clean": 0,
+    "unclear": 0,
+    "h_lo": 0.6389625136035261,
+    "h_hi": 1.0,
+    "V": 944,
+    "F": 1685
+  }
+}

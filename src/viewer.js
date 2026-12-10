@@ -35,6 +35,10 @@ const STITCH_EDGE_LINE_PX = 2;
 // curved shell and the gray stroke never cleared the face. This bias is a fixed clip-space
 // nudge: big enough to win that fight, small enough that the far side of the shell stays hidden.
 const STITCH_EDGE_DEPTH_BIAS = 0.0012;
+// Height-cylinder cuts are screen-space strokes, wider than the 1px isolines
+// so the four level sets stay readable on the colored pieces. Not tubes.
+const HEIGHT_CUT_HALO_PX = 7;
+const HEIGHT_CUT_CORE_PX = 3.5;
 
 export class MeshViewer {
   constructor(canvas) {
@@ -128,6 +132,13 @@ export class MeshViewer {
     this._monotoneUncutLines = [];
     this._monotoneCutOn = false;
     this._monotoneUncutOn = false;
+    this.heightCylinderGroup = null;
+    this._hcPieces = [];
+    this._hcCuts = [];
+    this._hcLineMaterials = [];
+    this._hcIsolinesOn = true;
+    this._hcCutsOn = true;
+    this._hcSeamCenter = null;
     this._stitchState = null;
     this._selectedStitch = null;
     this._colsState = null;
@@ -189,6 +200,9 @@ export class MeshViewer {
     for (const mesh of this._stripeStitchMeshes || []) {
       if (!mesh.material?.isLineMaterial) continue;
       mesh.material.resolution.set(size.x, size.y);
+    }
+    for (const material of this._hcLineMaterials || []) {
+      if (material?.resolution) material.resolution.set(size.x, size.y);
     }
   }
 
@@ -684,6 +698,7 @@ export class MeshViewer {
     if (this.stitchMesh && this.stitchMesh.visible) box.expandByObject(this.stitchMesh);
     if (this.colsGroup && this.colsGroup.visible) box.expandByObject(this.colsGroup);
     if (this.stripeGroup) box.expandByObject(this.stripeGroup);
+    if (this.heightCylinderGroup) box.expandByObject(this.heightCylinderGroup);
     if (box.isEmpty()) return;
 
     const sphere = new THREE.Sphere();
@@ -1009,6 +1024,202 @@ export class MeshViewer {
     }
   }
 
+  /**
+   * Five precomputed cylinders in one unrotated group. Isolines are WebGL
+   * line segments. Cut curves are wider screen-space strokes with height labels.
+   */
+  setHeightCylinders({ pieces, cuts, seamCenter }) {
+    this.clearMeshes();
+    const group = new THREE.Group();
+    group.name = "height-cylinders";
+    group.rotation.set(0, 0, 0);
+    group.position.set(0, 0, 0);
+    group.scale.set(1, 1, 1);
+    this.heightCylinderGroup = group;
+    this._hcPieces = [];
+    this._hcCuts = [];
+    this._hcLineMaterials = [];
+    this._hcIsolinesOn = true;
+    this._hcCutsOn = true;
+    this._hcSeamCenter = seamCenter || null;
+    this.root.add(group);
+    const isolineMat = new THREE.LineBasicMaterial({
+      color: 0x141414,
+      polygonOffset: true,
+      polygonOffsetFactor: -3,
+      polygonOffsetUnits: -3,
+    });
+    try {
+      for (const piece of pieces || []) {
+        if (!piece?.mesh?.triangleCount) throw new Error(`圆筒网格不完整 / Incomplete cylinder ${piece?.id || ""}`);
+        if (!piece?.isolines?.segmentCount) throw new Error(`圆筒等值线不完整 / Incomplete isolines ${piece?.id || ""}`);
+        const color = new THREE.Color(piece.color);
+        const mesh = new THREE.Mesh(plainMeshGeometry(piece.mesh), new THREE.MeshStandardMaterial({
+          color,
+          emissive: color.clone().multiplyScalar(0.16),
+          roughness: 0.62,
+          metalness: 0,
+          side: THREE.DoubleSide,
+          polygonOffset: true,
+          polygonOffsetFactor: 1,
+          polygonOffsetUnits: 1,
+        }));
+        mesh.name = piece.id;
+        mesh.renderOrder = 1;
+        const lines = new THREE.LineSegments(segmentGeometry(piece.isolines), isolineMat);
+        lines.name = `${piece.id}-isolines`;
+        lines.renderOrder = 3;
+        group.add(mesh, lines);
+        this._hcPieces.push({ id: piece.id, mesh, lines, on: true });
+      }
+      if (this._hcPieces.length !== 5) throw new Error("高度圆筒应该是 5 块");
+      for (const cut of cuts || []) {
+        const positions = cut?.segments?.positions;
+        if (!positions?.length) throw new Error(`切割曲线不完整 / Incomplete cut ${cut?.label || ""}`);
+        const haloGeom = new LineSegmentsGeometry();
+        haloGeom.setPositions(positions);
+        const coreGeom = new LineSegmentsGeometry();
+        coreGeom.setPositions(positions);
+        const haloMat = heightCutMaterial(0x14080c, HEIGHT_CUT_HALO_PX);
+        const coreMat = heightCutMaterial(cut.color, HEIGHT_CUT_CORE_PX);
+        this._hcLineMaterials.push(haloMat, coreMat);
+        const halo = new LineSegments2(haloGeom, haloMat);
+        halo.name = `${cut.label}-halo`;
+        halo.renderOrder = 5;
+        const core = new LineSegments2(coreGeom, coreMat);
+        core.name = `${cut.label}-core`;
+        core.renderOrder = 6;
+        const sprite = heightLabelSprite(cut.label, cut.color);
+        const at = cut.labelAt;
+        if (!at || at.length < 3) throw new Error(`切割曲线没有高度标 / Missing label ${cut?.label || ""}`);
+        sprite.position.set(at[0], at[1], at[2]);
+        sprite.name = `${cut.label}-label`;
+        group.add(halo, core, sprite);
+        this._hcCuts.push({ halo, core, sprite });
+      }
+      if (this._hcCuts.length !== 4) throw new Error("高度切割曲线应该是 4 条");
+      this._syncStitchEdgeResolution();
+      this._applyHeightCylinders();
+    } catch (err) {
+      this._disposeHeightCylinders();
+      throw err;
+    }
+  }
+
+  hasHeightCylinders() {
+    return (this._hcPieces || []).length > 0;
+  }
+
+  heightCylinderPieceVisible(id) {
+    const piece = (this._hcPieces || []).find((item) => item.id === id);
+    return piece ? piece.on !== false : false;
+  }
+
+  setHeightCylinderPieceVisible(id, on) {
+    const piece = (this._hcPieces || []).find((item) => item.id === id);
+    if (!piece) return;
+    piece.on = Boolean(on);
+    this._applyHeightCylinders();
+  }
+
+  heightCylinderCutsVisible() {
+    return this._hcCutsOn !== false && (this._hcCuts || []).length > 0;
+  }
+
+  setHeightCylinderCutsVisible(on) {
+    if (!(this._hcCuts || []).length) return;
+    this._hcCutsOn = Boolean(on);
+    this._applyHeightCylinders();
+  }
+
+  heightCylinderIsolinesVisible() {
+    return this._hcIsolinesOn !== false && (this._hcPieces || []).length > 0;
+  }
+
+  setHeightCylinderIsolinesVisible(on) {
+    if (!(this._hcPieces || []).length) return;
+    this._hcIsolinesOn = Boolean(on);
+    this._applyHeightCylinders();
+  }
+
+  _applyHeightCylinders() {
+    const linesOn = this._hcIsolinesOn !== false;
+    for (const piece of this._hcPieces || []) {
+      const on = piece.on !== false;
+      piece.mesh.visible = on;
+      piece.lines.visible = on && linesOn;
+    }
+    const cutsOn = this._hcCutsOn !== false;
+    for (const cut of this._hcCuts || []) {
+      cut.halo.visible = cutsOn;
+      cut.core.visible = cutsOn;
+      cut.sprite.visible = cutsOn;
+    }
+  }
+
+  /**
+   * Same Y-up slit view as the four-boundary stripe sheet. The group itself
+   * is not rotated; only the camera moves.
+   */
+  frameHeightCylinders() {
+    const pieces = this._hcPieces || [];
+    const bodyBox = new THREE.Box3();
+    for (const piece of pieces) {
+      if (piece.mesh) bodyBox.expandByObject(piece.mesh);
+    }
+    if (bodyBox.isEmpty()) {
+      this.fitToView();
+      return;
+    }
+    const bodyCenter = bodyBox.getCenter(new THREE.Vector3());
+    const seam = Array.isArray(this._hcSeamCenter)
+      ? new THREE.Vector3(this._hcSeamCenter[0], this._hcSeamCenter[1], this._hcSeamCenter[2])
+      : bodyCenter.clone();
+    const outward = seam.sub(bodyCenter);
+    const horizontal = Math.hypot(outward.x, outward.z);
+    const officialLift = 1.4 / Math.hypot(2.4, 3.2);
+    if (horizontal < 1e-4) outward.set(-1, officialLift, -0.55);
+    else {
+      outward.x /= horizontal;
+      outward.z /= horizontal;
+      outward.y = officialLift;
+    }
+    outward.normalize();
+    const sphere = bodyBox.getBoundingSphere(new THREE.Sphere());
+    const dist = Math.max(sphere.radius / Math.sin(THREE.MathUtils.degToRad(this.camera.fov) / 2), 0.4);
+    this.controls.target.copy(sphere.center);
+    this.camera.position.copy(sphere.center).add(outward.multiplyScalar(dist * 1.2));
+    this.camera.near = Math.max(dist / 200, 0.01);
+    this.camera.far = dist * 40;
+    this.camera.updateProjectionMatrix();
+    this.controls.update();
+    this.ground.position.y = bodyBox.min.y - 0.02;
+    const size = bodyBox.getSize(new THREE.Vector3()).length();
+    this.ground.scale.setScalar(Math.max(1, size / 8));
+  }
+
+  _disposeHeightCylinders() {
+    const group = this.heightCylinderGroup;
+    this.heightCylinderGroup = null;
+    this._hcPieces = [];
+    this._hcCuts = [];
+    this._hcLineMaterials = [];
+    this._hcIsolinesOn = true;
+    this._hcCutsOn = true;
+    this._hcSeamCenter = null;
+    if (!group) return;
+    this.root.remove(group);
+    const materials = new Set();
+    group.traverse((child) => {
+      child.geometry?.dispose();
+      if (child.material) materials.add(child.material);
+    });
+    for (const material of materials) {
+      material.map?.dispose();
+      material.dispose();
+    }
+  }
+
   frameCutSeams() {
     const seams = (this._seamMeshes || []).filter((mesh) => !mesh.name?.includes("halo"));
     const focusList = seams.length ? seams : this._seamMeshes || [];
@@ -1256,6 +1467,7 @@ export class MeshViewer {
   }
 
   clearMeshes() {
+    this._disposeHeightCylinders();
     this._disposeStripeGroup();
     this._clearSelectedOverlay();
     this._selectedStitch = null;
@@ -1330,6 +1542,49 @@ function orderColor(index, count) {
   const g = Math.round(0x5b + (0x9f - 0x5b) * t);
   const b = Math.round(0xff + (0x1c - 0xff) * t);
   return (r << 16) | (g << 8) | b;
+}
+
+function heightCutMaterial(color, linewidth) {
+  return new LineMaterial({
+    color,
+    linewidth,
+    worldUnits: false,
+    toneMapped: false,
+    depthWrite: false,
+    depthTest: true,
+    polygonOffset: true,
+    polygonOffsetFactor: -6,
+    polygonOffsetUnits: -6,
+  });
+}
+
+function heightLabelSprite(label, colorHex) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 256;
+  canvas.height = 96;
+  const ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "rgba(8, 12, 18, 0.9)";
+  ctx.fillRect(0, 8, 256, 80);
+  ctx.fillStyle = `#${Number(colorHex).toString(16).padStart(6, "0")}`;
+  ctx.fillRect(10, 20, 16, 56);
+  ctx.fillStyle = "#f4f7fb";
+  ctx.font = "bold 52px sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(String(label), 148, 48);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const material = new THREE.SpriteMaterial({
+    map: tex,
+    transparent: true,
+    depthTest: false,
+    depthWrite: false,
+  });
+  const sprite = new THREE.Sprite(material);
+  sprite.scale.set(9.5, 3.56, 1);
+  sprite.renderOrder = 12;
+  return sprite;
 }
 
 function indexSprite(label) {

@@ -1,0 +1,26 @@
+{
+  "piece": "root_low0_h0.256165",
+  "height_scale": "original_uncut_height_restricted",
+  "prominence": 0.02,
+  "counts": {
+    "markers": 0,
+    "linesWithMarkers": 0,
+    "isolines": 109
+  },
+  "markers": [],
+  "stats": {
+    "field_energy": 0.08564929246225012,
+    "eigenvalue": 0.008373308264908551,
+    "branch_nonzero": 3,
+    "stripe_nonzero": 38,
+    "polylines": 109,
+    "markers": 0,
+    "linesWithMarkers": 0,
+    "clean": 0,
+    "unclear": 0,
+    "h_lo": 0.0,
+    "h_hi": 0.25616468919242885,
+    "V": 2826,
+    "F": 5210
+  }
+}
