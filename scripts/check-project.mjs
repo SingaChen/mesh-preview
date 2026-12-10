@@ -1946,7 +1946,8 @@ async function assertOpenBoundaryStripes() {
       app.includes("cut_iteration_0_isolines.txt?url") &&
       app.includes("cut_iteration_0_mesh.txt?url") &&
       app.includes("cut_iteration_0_seams.json?url") &&
-      app.includes("cut_iteration_0_turns.json?url") &&
+      app.includes("bunny-exp-open-boundary-stripes/turns_uncut_height.json?url") &&
+      !app.includes("bunny-exp-open-boundary-stripes/cut_iteration_0_turns.json?url") &&
       !app.includes("cylinder_00_") &&
       !app.includes("cylinder_01_") &&
       !app.includes("cylinder_03_") &&
@@ -2249,8 +2250,8 @@ function assertIsolineKindPreview() {
   });
   assert(counts.monotone === 87 && counts.turn === 23 && counts.ring === 0 && counts.nearly === 0, "isoline kinds are 87 monotone, 23 turns, 0 rings, 0 nearly-rings");
   assert(kinds.counts.monotone === 87 && kinds.counts.turn === 23 && kinds.counts.ring === 0 && kinds.counts.nearly === 0, "kind summary matches the lines");
-  const height = readFileSync(join(dir, "height_field.txt"), "utf8").trim().split(/\s+/).map(Number);
-  assert(height.length === 5228 && height.some((value) => value === 0) && height.some((value) => value === 1), "height field has one value per official-cut vertex");
+  const height = readFileSync(join(dir, "height_field_uncut.txt"), "utf8").trim().split(/\s+/).map(Number);
+  assert(height.length === 5228 && height.some((value) => value === 0) && height.some((value) => value === 1), "the uncut height field has one value per cut-mesh vertex");
   const page = readFileSync(join(root, "index.html"), "utf8");
   const app = readFileSync(join(root, "src", "main.js"), "utf8");
   const viewerSrc = readFileSync(join(root, "src", "viewer.js"), "utf8");
@@ -2259,7 +2260,7 @@ function assertIsolineKindPreview() {
   assert(page.indexOf('id="stripe-base"') < page.indexOf('id="stripe-height"') && page.indexOf('id="stripe-height"') - page.indexOf('id="stripe-base"') < 400, "the base-mesh toggle sits beside the height toggle");
   assert(app.includes("setBaseMeshVisible") && app.includes("baseMeshVisible"), "the stripe sheet can hide the base mesh without touching the columns");
   assert(viewerSrc.includes("_circleSprite") && viewerSrc.includes("alphaMap: sprite"), "base-mesh points stay round sprites");
-  assert(app.includes("height_field.txt?url") && app.includes("setHeightVisible") && app.includes("optimized_columns.txt?url"), "the unitW=2 sheet loads the height field and the optimized columns");
+  assert(app.includes("height_field_uncut.txt?url") && app.includes("setHeightVisible") && app.includes("optimized_columns_uncut_height.txt?url") && !app.includes("bunny-exp-open-boundary-stripes/height_field.txt?url") && !app.includes("bunny-exp-open-boundary-stripes/optimized_columns.txt?url"), "the unitW=2 sheet loads the uncut height field and the uncut optimized columns");
 }
 
 function assertMonotoneSegments() {
@@ -2324,18 +2325,18 @@ function assertMonotoneHeightCompare() {
   const page = readFileSync(join(root, "index.html"), "utf8");
   const app = readFileSync(join(root, "src/main.js"), "utf8");
   const viewer = readFileSync(join(root, "src/viewer.js"), "utf8");
-  assert(page.includes('id="stripe-monotone-cut" type="button" hidden aria-pressed="false"') && page.includes("切开网格的高度单调段"), "the cut-mesh monotone toggle starts off");
+  assert(!page.includes('id="stripe-monotone-cut"') && !page.includes(">切开网格的高度单调段"), "the cut-mesh monotone toggle is gone");
   assert(page.includes('id="stripe-monotone-uncut" type="button" hidden aria-pressed="false"') && page.includes("未切开网格的高度单调段"), "the uncut-height monotone toggle starts off");
-  assert(!viewer.includes("this._monotoneCutOn = true") && !viewer.includes("this._monotoneUncutOn = true"), "monotone layers stay hidden until their own switches are turned on");
+  assert(!viewer.includes("this._monotoneUncutOn = true"), "the uncut monotone layer stays hidden until its switch is turned on");
   assert(page.includes('id="stripe-isolines" type="button" hidden aria-pressed="false"'), "the existing isoline toggle still starts off");
-  assert(page.indexOf('id="stripe-monotone-cut"') > page.indexOf('id="stripe-isolines"') && page.indexOf('id="stripe-monotone-uncut"') > page.indexOf('id="stripe-monotone-cut"'), "the comparison toggles sit with the isoline control");
+  assert(page.indexOf('id="stripe-monotone-uncut"') > page.indexOf('id="stripe-isolines"'), "the uncut monotone toggle sits with the isoline control");
   const start = app.indexOf("async function loadBunnyOpenBoundaryStripes");
   const end = app.indexOf("\nasync function loadSample", start);
   const fn = app.slice(start, end);
   assert(fn.includes('const isolines = await parseStripeResource(isoUrl, "segments")'), "isolines are still loaded from the piece URL, not replaced by a monotone file");
-  assert(fn.includes("monotoneCut = await parseStripeResource(monotoneCutUrl, \"segments\")") && fn.includes("monotoneUncut = await parseStripeResource(monotoneUncutUrl, \"segments\")"), "this sheet loads both monotone layers");
-  assert(app.includes("bunny-exp-open-boundary-stripes/monotone_segments.txt?url") && app.includes("bunny-exp-open-boundary-stripes/monotone_segments_uncut_height.txt?url"), "both monotone files come from the unitW=2 experiment folder");
-  assert(app.includes("setMonotoneCutVisible") && app.includes("setMonotoneUncutVisible") && viewer.includes("setMonotoneCutVisible") && viewer.includes("setMonotoneUncutVisible"), "each monotone layer has its own switch");
+  assert(!fn.includes("monotoneCut") && fn.includes("monotoneUncut = await parseStripeResource(monotoneUncutUrl, \"segments\")"), "this sheet loads only the uncut-height monotone layer");
+  assert(!app.includes("bunny-exp-open-boundary-stripes/monotone_segments.txt?url") && app.includes("bunny-exp-open-boundary-stripes/monotone_segments_uncut_height.txt?url"), "the cut monotone file is no longer loaded");
+  assert(!app.includes("setMonotoneCutVisible") && app.includes("setMonotoneUncutVisible") && viewer.includes("setMonotoneUncutVisible"), "only the uncut monotone layer keeps a switch");
   assert(viewer.includes("const MONOTONE_LINE_PX = 2.5") && viewer.includes("const MONOTONE_CUT_COLOR = 0xff2bd6") && viewer.includes("const MONOTONE_UNCUT_COLOR = 0x2ee6ff"), "the two monotone strokes are 2.5px and different colors");
   assert(viewer.includes("const STITCH_EDGE_GRAY = 0x8c8c8c") && viewer.includes("color: STITCH_EDGE_GRAY"), "stitch triangle edges stay gray");
   assert(viewer.includes('color: side === "left" ? 0xff2d3a : 0x3ec6ff') && viewer.includes("line.visible = showKinds && grown(index);") && !app.includes('seamSide: "left"'), "the left seam toggle still does not own column 0");
@@ -2377,18 +2378,18 @@ function assertFirstRowClosedHeight() {
   const page = readFileSync(join(root, "index.html"), "utf8");
   const app = readFileSync(join(root, "src/main.js"), "utf8");
   const viewer = readFileSync(join(root, "src/viewer.js"), "utf8");
-  assert(page.includes('id="stripe-first-row" type="button" hidden aria-pressed="false"') && page.includes("切开网格高度的 first_row"), "the cut-height first_row toggle starts off");
+  assert(!page.includes('id="stripe-first-row"') && !page.includes("切开网格高度的 first_row"), "the cut-height first_row toggle is gone");
   assert(page.includes('id="stripe-first-row-closed" type="button" hidden aria-pressed="false"') && page.includes("封闭网格高度的 first_row"), "the closed-height first_row toggle starts off");
   assert(page.includes('id="stripe-first-row-col0" type="button" hidden aria-pressed="true"') && page.includes("第零列改用封闭高度的 first_row"), "the column-0 closed-scale first_row toggle starts on");
-  assert(page.includes('class="fit mono-toggle" id="stripe-first-row"') && page.includes('class="fit mono-toggle" id="stripe-first-row-closed"') && page.includes('class="fit mono-toggle" id="stripe-first-row-col0"'), "the first_row toggles use the same independent toggle style");
-  assert(page.indexOf('id="stripe-first-row-col0"') > page.indexOf('id="stripe-first-row-closed"') && page.indexOf('id="stripe-first-row-closed"') > page.indexOf('id="stripe-first-row"') && page.indexOf('id="stripe-first-row"') > page.indexOf('id="stripe-monotone-uncut"'), "the first_row toggles sit with the other sheet toggles");
+  assert(page.includes('class="fit mono-toggle" id="stripe-first-row-closed"') && page.includes('class="fit mono-toggle" id="stripe-first-row-col0"'), "the remaining first_row toggles use the same independent toggle style");
+  assert(page.indexOf('id="stripe-first-row-col0"') > page.indexOf('id="stripe-first-row-closed"') && page.indexOf('id="stripe-first-row-closed"') > page.indexOf('id="stripe-monotone-uncut"'), "the first_row toggles sit with the other sheet toggles");
   assert(!page.includes("resample列·按first_row分段"), "the old first_row label is no longer the button text");
   const start = app.indexOf("async function loadBunnyOpenBoundaryStripes");
   const end = app.indexOf("\nasync function loadSample", start);
   const fn = app.slice(start, end);
-  assert(fn.includes("firstRowBands = parseColoredSegmentObj") && fn.includes("firstRowBandsClosed = parseColoredSegmentObj") && fn.includes("firstRowBandsCol0 = parseColoredSegmentObj") && fn.includes("firstRowBandsCol0Dash = parseColoredSegmentObj"), "this sheet parses each first_row OBJ as stored vertex colors");
-  assert(app.includes("bunny-exp-open-boundary-stripes/resample_cols_by_first_row.obj?url") && app.includes("bunny-exp-open-boundary-stripes/resample_cols_by_first_row_uncut_height.obj?url") && app.includes("bunny-exp-open-boundary-stripes/resample_cols_by_first_row_col0_solid.obj?url") && app.includes("bunny-exp-open-boundary-stripes/resample_cols_by_first_row_col0_gray_dashed.obj?url") && !app.includes("resample_cols_by_first_row_col0_closed_scale.obj?url"), "the column-0 layer loads the solid OBJ and the dashed prefix OBJ");
-  assert(app.includes("setFirstRowBandsVisible") && app.includes("setFirstRowBandsClosedVisible") && app.includes("setFirstRowBandsCol0Visible") && viewer.includes("setFirstRowBandsClosedVisible") && viewer.includes("setFirstRowBandsCol0Visible"), "each first_row layer has its own switch");
+  assert(!fn.includes("firstRowBands = parseColoredSegmentObj") && fn.includes("firstRowBandsClosed = parseColoredSegmentObj") && fn.includes("firstRowBandsCol0 = parseColoredSegmentObj") && fn.includes("firstRowBandsCol0Dash = parseColoredSegmentObj"), "this sheet parses the closed-height and column-0 first_row OBJs as stored vertex colors");
+  assert(!app.includes("bunny-exp-open-boundary-stripes/resample_cols_by_first_row.obj?url") && app.includes("bunny-exp-open-boundary-stripes/resample_cols_by_first_row_uncut_height.obj?url") && app.includes("bunny-exp-open-boundary-stripes/resample_cols_by_first_row_col0_solid.obj?url") && app.includes("bunny-exp-open-boundary-stripes/resample_cols_by_first_row_col0_gray_dashed.obj?url") && !app.includes("resample_cols_by_first_row_col0_closed_scale.obj?url"), "the column-0 layer loads the solid OBJ and the dashed prefix OBJ, and the cut-height first_row OBJ is not loaded");
+  assert(!app.includes("setFirstRowBandsVisible") && app.includes("setFirstRowBandsClosedVisible") && app.includes("setFirstRowBandsCol0Visible") && viewer.includes("setFirstRowBandsClosedVisible") && viewer.includes("setFirstRowBandsCol0Visible"), "the closed-height and column-0 first_row layers keep their own switches");
   assert(viewer.includes("if (this._firstRowCol0Lines.length) this._firstRowCol0On = true") && !viewer.includes("if (this._firstRowClosedLines.length) this._firstRowClosedOn = true") && !viewer.includes("if (this._firstRowLines.length) this._firstRowOn = true"), "only the column-0 closed-scale first_row layer defaults on");
   assert((viewer.split("linewidth: FIRST_ROW_LINE_PX").length - 1) === 1 && viewer.includes("const FIRST_ROW_LINE_PX = 3") && viewer.includes("polygonOffsetFactor: -4") && viewer.includes("polygonOffsetUnits: -4"), "both resample layers share the existing 3px stroke and depth offset");
   assert(viewer.includes("vertexColors: true") && viewer.includes("geom.setColors(colors)") && viewer.includes("linearizeSrgbColors(data.colors)") && !viewer.includes("FIRST_ROW_PALETTE") && !app.includes("FIRST_ROW_PALETTE"), "the preview draws OBJ vertex colors instead of a fixed 24-color palette");
@@ -2433,8 +2434,8 @@ function assertFirstRowCol0ClosedScale() {
   }
   assert(changed.length > 0 && changed.every((edge) => edge < 56), "only column 0, the first 56 edges, changes color");
   const page = readFileSync(join(root, "index.html"), "utf8");
-  assert(page.includes('id="stripe-monotone-cut" type="button" hidden aria-pressed="false"') && page.includes('id="stripe-monotone-uncut" type="button" hidden aria-pressed="false"'), "both monotone toggles stay off");
-  assert(page.includes('id="stripe-first-row" type="button" hidden aria-pressed="false"') && page.includes("切开网格高度的 first_row"), "the cut-height first_row label stays and starts off");
+  assert(!page.includes('id="stripe-monotone-cut"') && page.includes('id="stripe-monotone-uncut" type="button" hidden aria-pressed="false"'), "only the uncut monotone toggle stays, and it starts off");
+  assert(!page.includes('id="stripe-first-row"') && !page.includes("切开网格高度的 first_row"), "the cut-height first_row toggle stays off the page");
 }
 
 function isGrayFirstRowSample(colors, offset) {
@@ -2495,7 +2496,7 @@ function assertFirstRowCol0DashedPrefixes() {
   const col0Btn = page.slice(col0At, page.indexOf("</button>", col0At));
   assert(page.includes('id="stripe-first-row-col0" type="button" hidden aria-pressed="true"') && col0Btn.includes("第零列改用封闭高度的 first_row"), "the column-0 toggle stays default on");
   assert(col0Btn.includes("原先灰色的前缀") && col0Btn.includes("虚线") && col0Btn.includes("色带"), "the column-0 tooltip says former gray prefixes are dashed band-colored segments");
-  assert(page.includes("灰色是该列第一次记到 first_row 之前的一段"), "the cut-height layer still describes its own gray prefixes");
+  assert(!page.includes("灰色是该列第一次记到 first_row 之前的一段"), "the cut-height first_row description is no longer on the page");
   assert(app.includes("firstRowBandsCol0Dash,") && viewer.includes('addFirstRowBands(group, this._firstRowCol0Lines, piece, "firstRowBandsCol0Dash", "first-row-bands-col0-dash", 5.8, { dashed: true })'), "the same column-0 toggle draws the dashed prefixes above the solid lines");
   assert(viewer.includes("const FIRST_ROW_DASH_SIZE = 0.35") && viewer.includes("const FIRST_ROW_DASH_GAP = 0.25") && viewer.includes("material.dashSize = FIRST_ROW_DASH_SIZE") && viewer.includes("material.gapSize = FIRST_ROW_DASH_GAP") && viewer.includes("if (dashed) line.computeLineDistances();"), "dashed prefixes use world-space dash lengths");
   assert(viewer.includes("for (const line of this._firstRowCol0Lines || []) line.visible = col0") && viewer.includes("if (this._firstRowCol0Lines.length) this._firstRowCol0On = true"), "one switch shows both column-0 layers and starts on");
@@ -2574,8 +2575,8 @@ function assertOptimizedColumns() {
   assert(createHash("sha256").update(stitchObj).digest("hex") === "fa0664b35761aab06a897b0bbff0876f9128fe203ae9a7f3edf65b07d2bc6768" && stitchObj.length === 1939855, "the open-boundary stitchmesh matches the company-PC OBJ");
   assert(stitchObj.toString("utf8").split("\n").filter((line) => line.startsWith("f ")).length === 6435, "the open-boundary stitchmesh has 6435 faces");
   assert(page.includes('id="stripe-stitch" type="button" hidden aria-pressed="false"') && app.includes("setStripeStitchVisible") && app.includes("open_boundary_stripes_KnittingStitches.obj") && viewer.includes("setStripeStitchVisible"), "the stitchmesh toggle starts off and only this sheet loads that OBJ");
-  assert(page.includes('id="stripe-first-row" type="button" hidden aria-pressed="false"') && page.includes("切开网格高度的 first_row"), "the cut-height first_row toggle starts off");
-  assert(app.includes("setFirstRowBandsVisible") && app.includes("resample_cols_by_first_row.obj") && app.includes("firstRowBands = parseColoredSegmentObj") && viewer.includes("setFirstRowBandsVisible") && viewer.includes("vertexColors: true"), "this sheet draws the colored resample OBJ and its own switch hides only that layer");
+  assert(!page.includes('id="stripe-first-row"') && !page.includes("切开网格高度的 first_row"), "the cut-height first_row toggle is not on this sheet");
+  assert(!app.includes("setFirstRowBandsVisible") && !app.includes("bunny-exp-open-boundary-stripes/resample_cols_by_first_row.obj?url") && !app.includes("firstRowBands = parseColoredSegmentObj") && app.includes("firstRowBandsClosed = parseColoredSegmentObj") && viewer.includes("vertexColors: true"), "this sheet no longer draws the cut-height resample OBJ");
   assert(viewer.includes("new LineSegments2") && viewer.includes("linewidth: FIRST_ROW_LINE_PX") && viewer.includes("const FIRST_ROW_LINE_PX = 3") && !viewer.includes("coloredSegmentRibbon") && !viewer.includes("first-row-bands-ribbon"), "resample columns are line strokes a little thicker than isolines, not a flat ribbon");
   assert(viewer.includes("const STITCH_EDGE_GRAY = 0x8c8c8c") && viewer.includes("color: STITCH_EDGE_GRAY") && viewer.includes("const STITCH_EDGE_LINE_PX = 2") && viewer.includes("linewidth: STITCH_EDGE_LINE_PX") && viewer.includes("new LineSegments2(edgeGeom") && viewer.includes("worldUnits: false") && viewer.includes("const STITCH_EDGE_DEPTH_BIAS = 0.0012") && viewer.includes("gl_Position.z -=") && viewer.includes("depthTest: true") && viewer.includes("polygonOffsetFactor: 0") && viewer.includes("_syncStitchEdgeResolution") && viewer.includes("mesh.material.resolution.set(size.x, size.y)") && !viewer.includes("new THREE.LineSegments(edgeGeom") && !viewer.includes("data.edgeColors") && !app.includes("edgeColors"), "stitch triangle edges are 2px gray lines biased in front of the faces, not the face vertex color");
   assert(viewer.includes("line.visible = showKinds && grown(index);") && !app.includes('seamSide: "left"'), "column 0 still follows the order slider and the left seam does not own it");
@@ -2602,6 +2603,70 @@ assertFirstRowClosedHeight();
 assertFirstRowCol0ClosedScale();
 assertFirstRowCol0DashedPrefixes();
 assertOptimizedColumns();
+assertUncutHeightStripeSheet();
+
+function assertUncutHeightStripeSheet() {
+  const dir = join(root, "experiments/bunny-exp-open-boundary-stripes");
+  const shaFile = (name) => createHash("sha256").update(readFileSync(join(dir, name))).digest("hex");
+  assert(shaFile("height_field_uncut.txt") === "6694e0d365a09a2fb771bb1f1a33573e5850c841a9c46ffc77e7c63e74d7d73b", "the height button uses the attached uncut field");
+  assert(shaFile("optimized_columns_uncut_height.txt") === "6b3ca291da2e30ac9493ea11d97b8e9558cbf5433741fddba80331d1f7940a07", "isolines and order use the attached uncut columns");
+  assert(shaFile("optimized_columns_uncut_height.json") === "55be5e85ef886f33d2fead907f2a3f17d666f0fcd30e4cd16ac0577847d74ada", "the uncut column record is the attached json");
+  assert(shaFile("isolines_uncut_height.json") === "0a89754ed71df5f4c3491be5e10bd67c8636761807cfcd3c078641480a0595d2", "uncut isoline samples stay the attached file");
+  assert(shaFile("turns_uncut_height.json") === "0d9b0a054a447a34ba28dd2dfb139bd859485d60d9006b7516ee7696a80d1f71", "turn markers are the uncut-height recomputation");
+  assert(shaFile("open_boundary_stripes_KnittingStitches.obj") === "fa0664b35761aab06a897b0bbff0876f9128fe203ae9a7f3edf65b07d2bc6768", "the stitchmesh was not replaced");
+  const sums = readFileSync(join(dir, "SHA256SUMS.txt"), "utf8");
+  for (const name of ["height_field_uncut.txt", "optimized_columns_uncut_height.txt", "optimized_columns_uncut_height.json", "isolines_uncut_height.json", "turns_uncut_height.json"]) {
+    assert(sums.includes(`${shaFile(name)}  ${name}`), `${name} is listed in SHA256SUMS`);
+  }
+  const opt = JSON.parse(readFileSync(join(dir, "optimized_columns_uncut_height.json"), "utf8"));
+  const cutOpt = JSON.parse(readFileSync(join(dir, "optimized_columns.json"), "utf8"));
+  assert(opt.segments.map((seg) => seg.indexColumn).join(",") === cutOpt.segments.map((seg) => seg.indexColumn).join(","), "indexColumn stays aligned with the cut-height columns");
+  const differ = opt.segments.filter((seg, i) => seg.nVerts !== cutOpt.segments[i].nVerts).length;
+  assert(opt.segments.length === 132 && differ === 24, "24 of 132 segments change vertex count");
+  assert(opt.segments[0].type === "LEFT" && opt.segments[0].indexColumn === 0 && opt.segments[0].nVerts === 49 && opt.order.column0.role === "left-seam", "column 0 is still the stored left seam, separate from the seam overlay");
+  assert(opt.order.visibleCounts.FULL === 13 && opt.order.visibleCounts.SHORT_BEGIN === 72 && opt.order.visibleCounts.SHORT_END === 14 && opt.order.visibleCounts.SHORT_INNER === 30, "visible uncut columns keep the four type counts");
+  const height = readFileSync(join(dir, "height_field_uncut.txt"), "utf8").trim().split(/\s+/).map(Number);
+  const cutHeight = readFileSync(join(dir, "height_field.txt"), "utf8").trim().split(/\s+/).map(Number);
+  assert(height.length === 5228 && cutHeight.length === 5228 && height.some((value, i) => value !== cutHeight[i]), "the uncut field is one value per vertex and is not the cut field");
+  const turns = JSON.parse(readFileSync(join(dir, "turns_uncut_height.json"), "utf8"));
+  const isolines = JSON.parse(readFileSync(join(dir, "isolines_uncut_height.json"), "utf8"));
+  const oldTurns = JSON.parse(readFileSync(join(dir, "cut_iteration_0_turns.json"), "utf8"));
+  assert(turns.threshold.prominence === 0.02 && turns.lines.length === 110 && isolines.nLines === 110, "uncut turns cover the original 110 isolines at prominence 0.02");
+  let changedHeight = 0;
+  turns.lines.forEach((line, i) => {
+    assert(line.h.length === isolines.lines[i].h.length && line.h.every((value, k) => value === isolines.lines[i].h[k]), `line ${i} keeps the uncut height samples`);
+    assert(line.s.every((value, k) => value === isolines.lines[i].s[k]), `line ${i} keeps the uncut arc length`);
+    assert(line.sing.every((value, k) => value === oldTurns.lines[i].sing[k]), `line ${i} keeps the original singularity flags`);
+    if (line.h.some((value, k) => value !== oldTurns.lines[i].h[k])) changedHeight += 1;
+  });
+  assert(changedHeight === 110, "all 110 isolines use a different height sample than the cut-field turns");
+  const recomputed = markTurns(turns.lines);
+  assert(turns.counts.markers === 23 && turns.counts.clean === 22 && turns.counts.unclear === 1 && turns.counts.multiple === 0 && turns.counts.flat === 0 && recomputed.length === 23, "uncut turns are 22 clean and 1 unclear");
+  assert(
+    recomputed.every((mark, i) => {
+      const saved = turns.markers[i];
+      return mark.line === saved.line && mark.index === saved.index && mark.kind === saved.kind && mark.class === saved.class && Math.abs(mark.prominence - saved.prominence) < 1e-6 && saved.xyz.length === 3;
+    }),
+    "each saved uncut marker matches a recomputed extremum",
+  );
+  const oldByLine = new Map(oldTurns.markers.map((mark) => [mark.line, mark]));
+  let moved = 0;
+  for (const mark of turns.markers) {
+    const prev = oldByLine.get(mark.line);
+    assert(prev, `line ${mark.line} already had a cut-height turn`);
+    if (prev.index !== mark.index) moved += 1;
+  }
+  assert(moved === 14 && turns.markers.length === oldTurns.markers.length, "14 markers move along the same isoline and none are added or dropped");
+  const page = readFileSync(join(root, "index.html"), "utf8");
+  const app = readFileSync(join(root, "src/main.js"), "utf8");
+  const viewer = readFileSync(join(root, "src/viewer.js"), "utf8");
+  assert(page.includes("未切开网格高度场上，单调切开、优化、分类、左缝吞噬之后的列") && page.includes("未切开网格的 mean-value 调和高度") && page.includes("突出度 0.02"), "the isoline, height, and turn buttons name the uncut field");
+  assert(viewer.includes("const FIRST_ROW_DASH_SIZE = 0.35") && viewer.includes("const FIRST_ROW_DASH_GAP = 0.25") && viewer.includes("if (this._firstRowCol0Lines.length) this._firstRowCol0On = true"), "the column-0 dashed prefixes stay on and keep their dash");
+  const denseStart = app.indexOf("function loadBunnyDenseOpenBoundaryStripes");
+  const denseEnd = app.indexOf("\nasync function loadSample", denseStart);
+  const dense = app.slice(denseStart, denseEnd);
+  assert(!dense.includes("height_field_uncut") && !dense.includes("optimized_columns_uncut") && !dense.includes("turns_uncut_height"), "the dense sheet does not load these uncut-height files");
+}
 
 function assertExperimentOperationTables() {
   const sheets = [
