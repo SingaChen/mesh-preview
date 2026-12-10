@@ -1,0 +1,20 @@
+{
+  "aliases": {
+    "C0": "root_low0_h0.256165",
+    "C1": "root_high0_h0.256165_low0_h0.295924",
+    "C2": "root_high0_h0.256165_high0_h0.295924_low0_h0.358598",
+    "C3": "root_high0_h0.256165_high0_h0.295924_high0_h0.358598_low0_h0.638963",
+    "C4": "root_high0_h0.256165_high0_h0.295924_high0_h0.358598_high0_h0.638963"
+  },
+  "cut_heights": [
+    0.25616468919242885,
+    0.29592353815657163,
+    0.3585979712731602,
+    0.638963043733413
+  ],
+  "n_rounds": 4,
+  "n_final_pieces": 5,
+  "all_monotone": true,
+  "level_set_note": "Every cut had a single open left\u2192right branch; no multi-component level sets.",
+  "definition": "min height among interior extrema (prominence 0.02) on non-monotone isolines of the current piece"
+}

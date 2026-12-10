@@ -150,6 +150,14 @@ import {
   srgbChannelToLinear,
   stripeStatusUsable,
 } from "../src/stripe-field.js";
+import {
+  HEIGHT_CYLINDER_LABEL_FRACTIONS,
+  bboxCenter,
+  cutLabelPoint,
+  formatHeight,
+  liftFromCenter,
+  pointAtArcFraction,
+} from "../src/height-cylinder.js";
 import { markLineTurns, markTurns, turnCounts } from "../src/stripe-turns.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -7321,5 +7329,109 @@ function purposeFromBedNote(row) {
   const firstRowCheck = spawnSync(process.execPath, ["scripts/check-first-row-bands.mjs"], { cwd: root, encoding: "utf8" });
   assert(firstRowCheck.status === 0, `resample columns match first_rows and points_detail\n${firstRowCheck.stdout || ""}${firstRowCheck.stderr || ""}`);
 }
+
+function assertHeightCylinderSplit() {
+  const dir = join(root, "experiments/bunny-height-cylinder-split");
+  const index = JSON.parse(readFileSync(join(dir, "index.json"), "utf8"));
+  assert(index.n_rounds === 4 && index.n_final_pieces === 5 && index.all_monotone === true, "height cylinders stop at 4 cuts and 5 monotone pieces");
+  assert(index.cut_heights.length === 4, "four cut heights");
+  const shownHeights = index.cut_heights.map(formatHeight);
+  assert(
+    shownHeights.join(",") === "0.256,0.296,0.359,0.639",
+    `cut labels are the three-decimal heights, got ${shownHeights.join(",")}`,
+  );
+  const pieceExpect = [
+    ["C0", 2826, 5210, 109, 0, "0.000", "0.256"],
+    ["C1", 800, 1124, 86, 0, "0.256", "0.296"],
+    ["C2", 846, 1244, 79, 0, "0.296", "0.359"],
+    ["C3", 1430, 2484, 77, 0, "0.359", "0.639"],
+    ["C4", 944, 1685, 50, 0, "0.639", "1.000"],
+  ];
+  const meshes = [];
+  for (const [id, v, f, isolines, markers, lo, hi] of pieceExpect) {
+    const stats = JSON.parse(readFileSync(join(dir, id, "stats.json"), "utf8"));
+    const turns = JSON.parse(readFileSync(join(dir, id, "turns.json"), "utf8"));
+    assert(stats.V === v && stats.F === f, `${id} keeps the precomputed mesh size`);
+    assert(stats.polylines === isolines && stats.markers === markers, `${id} isolines and turns stay at the precomputed counts`);
+    assert(turns.counts.isolines === isolines && turns.counts.markers === markers, `${id} turns.json matches stats`);
+    assert(formatHeight(stats.h_lo) === lo && formatHeight(stats.h_hi) === hi, `${id} height range displays ${lo} to ${hi}`);
+    const mesh = parseVertexColoredTriangles(readFileSync(join(dir, id, "mesh.obj"), "utf8"));
+    const lines = parseLineSegments(readFileSync(join(dir, id, "isolines.obj"), "utf8"));
+    assert(mesh.vertexCount === v && mesh.triangleCount === f, `${id} obj faces match stats`);
+    assert(lines.segmentCount > 0, `${id} isolines are line segments`);
+    meshes.push(mesh.positions);
+  }
+  const rounds = [
+    ["round_00_h0.256165", 239, "clean"],
+    ["round_01_h0.295924", 227, "unclear"],
+    ["round_02_h0.358598", 206, "unclear"],
+    ["round_03_h0.638963", 133, "unclear"],
+  ];
+  const curves = [];
+  rounds.forEach(([name, segments, klass], i) => {
+    const turn = JSON.parse(readFileSync(join(dir, "cuts", name, "turn.json"), "utf8"));
+    const level = parseLineSegments(readFileSync(join(dir, "cuts", name, "level_set.obj"), "utf8"));
+    assert(turn.branches === 1 && turn.turn.class === klass, `${name} stays one ${klass} branch`);
+    assert(level.segmentCount === segments, `${name} keeps ${segments} level-set segments`);
+    assert(formatHeight(turn.c) === shownHeights[i], `${name} displays the same height as the index`);
+    curves.push(level.positions);
+  });
+  const fourth = JSON.parse(readFileSync(join(dir, "cuts", "round_03_h0.638963", "turn.json"), "utf8")).turn;
+  assert(fourth.class === "unclear" && Number(fourth.prominence).toFixed(2) === "0.28", "the fourth cut stays unclear with prominence 0.28");
+  const center = bboxCenter(meshes);
+  const labels = curves.map((positions, i) => cutLabelPoint(positions, center, HEIGHT_CYLINDER_LABEL_FRACTIONS[i]));
+  for (let i = 0; i < labels.length; i += 1) {
+    for (let j = i + 1; j < labels.length; j += 1) {
+      const d = Math.hypot(labels[i][0] - labels[j][0], labels[i][1] - labels[j][1], labels[i][2] - labels[j][2]);
+      assert(d > 12, `cut labels ${i} and ${j} overlap (${d})`);
+    }
+  }
+  const straight = pointAtArcFraction(new Float32Array([0, 0, 0, 10, 0, 0]), 0.5);
+  assert(Math.abs(straight[0] - 5) < 1e-9 && straight[1] === 0, "arc fraction walks the segment");
+  const lifted = liftFromCenter([10, 0, 0], [0, 0, 0], 5);
+  assert(Math.abs(lifted[0] - 15) < 1e-9, "label lift moves away from the body center");
+  const vertexLines = (path) => readFileSync(path, "utf8").split("\n").filter((line) => line.startsWith("v "));
+  assert(
+    vertexLines(join(dir, "root_mesh.obj")).join("\n") ===
+      vertexLines(join(root, "experiments/bunny-exp-open-boundary-stripes/cut_iteration_0_mesh.txt")).join("\n"),
+    "height-cylinder root mesh is the unrotated four-boundary cut_iteration_0",
+  );
+  const page = readFileSync(join(root, "index.html"), "utf8");
+  const app = readFileSync(join(root, "src", "main.js"), "utf8");
+  const viewer = readFileSync(join(root, "src", "viewer.js"), "utf8");
+  assert(page.includes('id="load-bunny-height-cylinder-split"'), "open menu lists the height-cylinder sheet");
+  assert(page.includes('id="height-cylinder-summary">4 刀 · 5 块 · 每块掉头 0'), "legend states 4 cuts, 5 pieces, 0 turns");
+  for (const id of ["c0", "c1", "c2", "c3", "c4"]) {
+    assert(page.includes(`id="hc-piece-${id}"`), `piece toggle ${id} is on the sheet`);
+  }
+  assert(page.includes('id="hc-cuts"') && page.includes('id="hc-isolines"'), "cut curves and isolines each have a toggle");
+  assert(page.includes('id="load-bunny-exp-open-boundary-stripes"') && page.includes("Bunny 四边界条纹（实验）"), "the existing four-boundary menu item stays");
+  assert(
+    page.includes('id="stripe-texture"') &&
+      page.includes('id="stripe-monotone-uncut"') &&
+      page.includes('id="stripe-first-row-col0"') &&
+      !page.includes('id="stripe-monotone-cut"') &&
+      !page.includes('id="stripe-first-row"'),
+    "the existing four-boundary toggles stay as they are",
+  );
+  const stripeStart = app.indexOf("async function loadBunnyOpenBoundaryStripes");
+  const stripeEnd = app.indexOf("\nasync function loadSample", stripeStart);
+  const stripeFn = app.slice(stripeStart, stripeEnd);
+  assert(stripeStart > 0 && stripeEnd > stripeStart && !stripeFn.includes("bunny-height-cylinder-split"), "the four-boundary loader does not take the height-cylinder files");
+  assert(app.includes('const BUNNY_HEIGHT_CYLINDER_SHEET = "bunny-height-cylinder-split"'), "height-cylinder sheet id is the query name");
+  assert(app.includes("isBunnyHeightCylinderSheet(sheetQuery())") && app.includes("loadBunnyHeightCylinderSplit"), "the query opens the height-cylinder loader");
+  assert(app.includes("setHeightCylinders") && app.includes("frameHeightCylinders"), "the preview draws and frames the precomputed cylinders");
+  assert(datForSheet("bunny-height-cylinder-split") == null, "height-cylinder sheet has no dat export");
+  assert(canonicalSheetId("bunny-height-cylinder-split") === "bunny-height-cylinder-split", "height-cylinder sheet does not canonicalize onto official Bunny");
+  const drawStart = viewer.indexOf("setHeightCylinders");
+  const drawEnd = viewer.indexOf("frameHeightCylinders", drawStart);
+  const draw = viewer.slice(drawStart, drawEnd);
+  assert(draw.includes("new THREE.LineSegments(segmentGeometry(piece.isolines), isolineMat)"), "regenerated isolines are line segments");
+  assert(draw.includes("new LineSegments2") && draw.includes("HEIGHT_CUT_CORE_PX"), "cut curves are screen-space strokes");
+  assert(!draw.includes("TubeGeometry") && !draw.includes("new THREE.LineSegments2(segmentGeometry(piece.isolines)"), "isolines are not drawn as tubes");
+  assert(draw.includes("group.rotation.set(0, 0, 0)"), "the height-cylinder group is not rotated");
+}
+
+assertHeightCylinderSplit();
 
 console.log("project checks ok");

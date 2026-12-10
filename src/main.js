@@ -42,7 +42,45 @@ import denseStripeMeshUrl from "../experiments/bunny-exp-open-boundary-stripes-d
 import denseStripeIsoUrl from "../experiments/bunny-exp-open-boundary-stripes-dense/cut_iteration_0_isolines.txt?url";
 import denseSeamUrl from "../experiments/bunny-exp-open-boundary-stripes-dense/cut_iteration_0_seams.json?url";
 import denseTurnUrl from "../experiments/bunny-exp-open-boundary-stripes-dense/cut_iteration_0_turns.json?url";
+import hcIndex from "../experiments/bunny-height-cylinder-split/index.json";
+import c0MeshUrl from "../experiments/bunny-height-cylinder-split/C0/mesh.obj?url";
+import c0IsoUrl from "../experiments/bunny-height-cylinder-split/C0/isolines.obj?url";
+import c0Stats from "../experiments/bunny-height-cylinder-split/C0/stats.json";
+import c0Turns from "../experiments/bunny-height-cylinder-split/C0/turns.json";
+import c1MeshUrl from "../experiments/bunny-height-cylinder-split/C1/mesh.obj?url";
+import c1IsoUrl from "../experiments/bunny-height-cylinder-split/C1/isolines.obj?url";
+import c1Stats from "../experiments/bunny-height-cylinder-split/C1/stats.json";
+import c1Turns from "../experiments/bunny-height-cylinder-split/C1/turns.json";
+import c2MeshUrl from "../experiments/bunny-height-cylinder-split/C2/mesh.obj?url";
+import c2IsoUrl from "../experiments/bunny-height-cylinder-split/C2/isolines.obj?url";
+import c2Stats from "../experiments/bunny-height-cylinder-split/C2/stats.json";
+import c2Turns from "../experiments/bunny-height-cylinder-split/C2/turns.json";
+import c3MeshUrl from "../experiments/bunny-height-cylinder-split/C3/mesh.obj?url";
+import c3IsoUrl from "../experiments/bunny-height-cylinder-split/C3/isolines.obj?url";
+import c3Stats from "../experiments/bunny-height-cylinder-split/C3/stats.json";
+import c3Turns from "../experiments/bunny-height-cylinder-split/C3/turns.json";
+import c4MeshUrl from "../experiments/bunny-height-cylinder-split/C4/mesh.obj?url";
+import c4IsoUrl from "../experiments/bunny-height-cylinder-split/C4/isolines.obj?url";
+import c4Stats from "../experiments/bunny-height-cylinder-split/C4/stats.json";
+import c4Turns from "../experiments/bunny-height-cylinder-split/C4/turns.json";
+import cut0Url from "../experiments/bunny-height-cylinder-split/cuts/round_00_h0.256165/level_set.obj?url";
+import cut0Turn from "../experiments/bunny-height-cylinder-split/cuts/round_00_h0.256165/turn.json";
+import cut1Url from "../experiments/bunny-height-cylinder-split/cuts/round_01_h0.295924/level_set.obj?url";
+import cut1Turn from "../experiments/bunny-height-cylinder-split/cuts/round_01_h0.295924/turn.json";
+import cut2Url from "../experiments/bunny-height-cylinder-split/cuts/round_02_h0.358598/level_set.obj?url";
+import cut2Turn from "../experiments/bunny-height-cylinder-split/cuts/round_02_h0.358598/turn.json";
+import cut3Url from "../experiments/bunny-height-cylinder-split/cuts/round_03_h0.638963/level_set.obj?url";
+import cut3Turn from "../experiments/bunny-height-cylinder-split/cuts/round_03_h0.638963/turn.json";
 import { parseColoredSegmentObj, parseStripeResource, readStripeText } from "./stripe-field.js";
+import {
+  HEIGHT_CYLINDER_LABEL_FRACTIONS,
+  HEIGHT_CYLINDER_LABEL_LIFT,
+  bboxCenter,
+  cutLabelPoint,
+  firstPoint,
+  formatHeight,
+  meanPoint,
+} from "./height-cylinder.js";
 import { NEW_SCHEDULE_ASSETS, OPTIMIZED_SCHEDULE_ASSETS } from "./row-schedule-assets.js";
 import {
   OPTIMIZED_SCHEDULES,
@@ -247,6 +285,24 @@ const BUNNY_DENSE_STRIPE_STATUS =
 const DENSE_OPEN_BOUNDARY_STRIPE_PIECES = [
   ["cut_iteration_0", "官方切口", null, denseStripeMeshUrl, denseStripeIsoUrl],
 ];
+const BUNNY_HEIGHT_CYLINDER_SHEET = "bunny-height-cylinder-split";
+const BUNNY_HEIGHT_CYLINDER_LABEL = "Bunny 最低极点高度圆筒（实验）";
+const BUNNY_HEIGHT_CYLINDER_MENU_TITLE =
+  "不单调等值线的内部极点里取高度最低的那个，沿这个高度切开。每块重跑四边界条纹，直到没有不单调等值线。不是官方 Bunny";
+const BUNNY_HEIGHT_CYLINDER_BANNER = "实验 · 按最低极点高度切开 · 不是官方 Bunny";
+const HEIGHT_CYLINDER_PIECES = [
+  { id: "C0", color: 0x7eb6ff, meshUrl: c0MeshUrl, isoUrl: c0IsoUrl, stats: c0Stats, turns: c0Turns },
+  { id: "C1", color: 0x3dce7a, meshUrl: c1MeshUrl, isoUrl: c1IsoUrl, stats: c1Stats, turns: c1Turns },
+  { id: "C2", color: 0xffd56a, meshUrl: c2MeshUrl, isoUrl: c2IsoUrl, stats: c2Stats, turns: c2Turns },
+  { id: "C3", color: 0xff9a62, meshUrl: c3MeshUrl, isoUrl: c3IsoUrl, stats: c3Stats, turns: c3Turns },
+  { id: "C4", color: 0xd9a0ff, meshUrl: c4MeshUrl, isoUrl: c4IsoUrl, stats: c4Stats, turns: c4Turns },
+];
+const HEIGHT_CYLINDER_CUTS = [
+  { url: cut0Url, turn: cut0Turn, color: 0xff2d55 },
+  { url: cut1Url, turn: cut1Turn, color: 0x00e5ff },
+  { url: cut2Url, turn: cut2Turn, color: 0xff5a1f },
+  { url: cut3Url, turn: cut3Turn, color: 0xff4ad8 },
+];
 const bunnyCorridorBtn = document.querySelector("#load-bunny-corridor-field-swallow");
 const bunnyOpenBoundaryStripeBtn = document.querySelector("#load-bunny-exp-open-boundary-stripes");
 if (bunnyOpenBoundaryStripeBtn) {
@@ -257,6 +313,11 @@ const bunnyDenseStripeBtn = document.querySelector("#load-bunny-exp-open-boundar
 if (bunnyDenseStripeBtn) {
   bunnyDenseStripeBtn.textContent = BUNNY_DENSE_STRIPE_LABEL;
   bunnyDenseStripeBtn.title = BUNNY_DENSE_STRIPE_MENU_TITLE;
+}
+const bunnyHeightCylinderBtn = document.querySelector("#load-bunny-height-cylinder-split");
+if (bunnyHeightCylinderBtn) {
+  bunnyHeightCylinderBtn.textContent = BUNNY_HEIGHT_CYLINDER_LABEL;
+  bunnyHeightCylinderBtn.title = BUNNY_HEIGHT_CYLINDER_MENU_TITLE;
 }
 const BUNNY_STRIPE_ORDER_SHEET = "bunny-exp-stripe-column-order";
 const BUNNY_STRIPE_ORDER_LABEL = "Bunny 条纹列序（实验）";
@@ -321,6 +382,14 @@ const stripeStitchValue = document.querySelector("#stripe-stitch-value");
 const stripeKindLegend = document.querySelector("#stripe-kind-legend");
 const stripeClassLegend = document.querySelector("#stripe-class-legend");
 const stripeClassExcluded = document.querySelector("#stripe-class-excluded");
+const heightCylinderLegend = document.querySelector("#height-cylinder-legend");
+const heightCylinderSummary = document.querySelector("#height-cylinder-summary");
+const heightCylinderPieces = document.querySelector("#height-cylinder-pieces");
+const heightCylinderCuts = document.querySelector("#height-cylinder-cuts");
+const heightCylinderNote = document.querySelector("#height-cylinder-note");
+const heightCylinderPieceBtns = [...document.querySelectorAll(".hc-piece")];
+const heightCylinderCutsBtn = document.querySelector("#hc-cuts");
+const heightCylinderIsolinesBtn = document.querySelector("#hc-isolines");
 let openBoundaryColumnCounts = null;
 let openBoundaryKindCounts = null;
 const slider = document.querySelector("#mesh-slider");
@@ -589,6 +658,7 @@ function updateChrome() {
   overlayBtn.disabled = !current?.overlayFile && !current?.stitchFile && !scene?.stitches;
   if (warpBtn) warpBtn.disabled = !scene?.columns?.length;
   syncStripeModeChrome();
+  syncHeightCylinderChrome();
 
   const hasCols = Boolean(scene?.columns?.length);
   const hasStitches = Boolean(scene?.stitches?.rowChunks?.length);
@@ -1810,6 +1880,54 @@ function isAnyOpenBoundaryStripeSheet(sheet = sheetQuery()) {
   return isBunnyOpenBoundaryStripeSheet(sheet) || isBunnyDenseStripeSheet(sheet);
 }
 
+function isBunnyHeightCylinderSheet(sheet = sheetQuery()) {
+  return String(sheet || "").trim().toLowerCase() === BUNNY_HEIGHT_CYLINDER_SHEET;
+}
+
+function syncHeightCylinderChrome() {
+  const on = isBunnyHeightCylinderSheet() && viewer.hasHeightCylinders();
+  if (heightCylinderLegend) heightCylinderLegend.hidden = !on;
+  if (!on) return;
+  for (const btn of heightCylinderPieceBtns) {
+    pressed(btn, viewer.heightCylinderPieceVisible(btn.dataset.piece));
+  }
+  if (heightCylinderCutsBtn) pressed(heightCylinderCutsBtn, viewer.heightCylinderCutsVisible());
+  if (heightCylinderIsolinesBtn) pressed(heightCylinderIsolinesBtn, viewer.heightCylinderIsolinesVisible());
+}
+
+function paintHeightCylinderLegend(rows, cutLabels, note) {
+  if (heightCylinderPieces) {
+    heightCylinderPieces.replaceChildren();
+    for (const row of rows) {
+      const li = document.createElement("li");
+      const swatch = document.createElement("i");
+      swatch.style.background = row.css;
+      li.append(swatch, document.createTextNode(row.text));
+      heightCylinderPieces.append(li);
+    }
+  }
+  if (heightCylinderCuts) heightCylinderCuts.textContent = `切割 ${cutLabels.join(" · ")}`;
+  if (heightCylinderNote) heightCylinderNote.textContent = note;
+  if (heightCylinderSummary) {
+    heightCylinderSummary.textContent = `${hcIndex.n_rounds} 刀 · ${hcIndex.n_final_pieces} 块 · 每块掉头 0`;
+  }
+  for (const btn of heightCylinderPieceBtns) {
+    const row = rows.find((item) => item.id === btn.dataset.piece);
+    const swatch = btn.querySelector(".hc-swatch");
+    if (row && swatch) swatch.style.background = row.css;
+    if (row) btn.title = row.text;
+    pressed(btn, true);
+  }
+  if (heightCylinderCutsBtn) {
+    heightCylinderCutsBtn.title = `显示或隐藏四条切割曲线 ${cutLabels.join("、")}`;
+    pressed(heightCylinderCutsBtn, true);
+  }
+  if (heightCylinderIsolinesBtn) {
+    heightCylinderIsolinesBtn.title = "显示或隐藏每块重新生成的等值线。线条，不是粗管。";
+    pressed(heightCylinderIsolinesBtn, true);
+  }
+}
+
 function activeStripeStatus() {
   return isBunnyDenseStripeSheet() ? BUNNY_DENSE_STRIPE_STATUS : BUNNY_OPEN_BOUNDARY_STRIPE_STATUS;
 }
@@ -2235,6 +2353,114 @@ async function loadBunnyStripeColumnOrder() {
   }
 }
 
+function cssHex(color) {
+  return `#${Number(color).toString(16).padStart(6, "0")}`;
+}
+
+async function loadBunnyHeightCylinderSplit() {
+  if (!isBunnyHeightCylinderSheet()) setSheetQuery(BUNNY_HEIGHT_CYLINDER_SHEET);
+  setStatus(`加载 ${BUNNY_HEIGHT_CYLINDER_LABEL}…`);
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  try {
+    if (hcIndex.n_rounds !== 4 || hcIndex.n_final_pieces !== 5 || hcIndex.all_monotone !== true) {
+      throw new Error("高度圆筒结果不是 4 刀 5 块");
+    }
+    if (hcIndex.cut_heights?.length !== HEIGHT_CYLINDER_CUTS.length) {
+      throw new Error("切割高度数量不对");
+    }
+    if (HEIGHT_CYLINDER_LABEL_FRACTIONS.length !== HEIGHT_CYLINDER_CUTS.length) {
+      throw new Error("切割标号位置数量不对");
+    }
+    const pieces = [];
+    const rows = [];
+    for (const spec of HEIGHT_CYLINDER_PIECES) {
+      const mesh = await parseStripeResource(spec.meshUrl, "triangles");
+      const isolines = await parseStripeResource(spec.isoUrl, "segments");
+      if (mesh.vertexCount !== spec.stats.V || mesh.triangleCount !== spec.stats.F) {
+        throw new Error(`${spec.id} 网格和 stats 不一致`);
+      }
+      if (spec.turns.counts.isolines !== spec.stats.polylines || spec.turns.counts.markers !== spec.stats.markers) {
+        throw new Error(`${spec.id} 掉头记录和 stats 不一致`);
+      }
+      if (spec.stats.markers !== 0) throw new Error(`${spec.id} 掉头不是 0`);
+      pieces.push({ id: spec.id, color: spec.color, mesh, isolines });
+      rows.push({
+        id: spec.id,
+        css: cssHex(spec.color),
+        markers: spec.stats.markers,
+        isolines: spec.stats.polylines,
+        text: `${spec.id} 高度 [${formatHeight(spec.stats.h_lo)}, ${formatHeight(spec.stats.h_hi)}] · 等值线 ${spec.stats.polylines} · 掉头 ${spec.stats.markers}`,
+      });
+    }
+    const parsedCuts = [];
+    for (let i = 0; i < HEIGHT_CYLINDER_CUTS.length; i += 1) {
+      const spec = HEIGHT_CYLINDER_CUTS[i];
+      const segments = await parseStripeResource(spec.url, "segments");
+      if (!segments.segmentCount) throw new Error(`第 ${i + 1} 刀没有曲线`);
+      if (spec.turn.branches !== 1) throw new Error(`第 ${i + 1} 刀不是 1 条开弧`);
+      if (formatHeight(spec.turn.c) !== formatHeight(hcIndex.cut_heights[i])) {
+        throw new Error(`第 ${i + 1} 刀高度和索引不一致`);
+      }
+      parsedCuts.push({ spec, segments, label: formatHeight(hcIndex.cut_heights[i]) });
+    }
+    const center = bboxCenter(pieces.map((piece) => piece.mesh.positions));
+    const seamCenter = meanPoint(parsedCuts.map((cut) => firstPoint(cut.segments.positions)));
+    const cuts = parsedCuts.map((cut, i) => ({
+      label: cut.label,
+      color: cut.spec.color,
+      segments: cut.segments,
+      labelAt: cutLabelPoint(cut.segments.positions, center, HEIGHT_CYLINDER_LABEL_FRACTIONS[i], HEIGHT_CYLINDER_LABEL_LIFT),
+    }));
+    const fourth = cut3Turn.turn;
+    const prom = Number(fourth.prominence).toFixed(2);
+    const note = fourth.class === "unclear"
+      ? `第四刀极点 unclear（落在 stripe 奇异面上），突出度 ${prom}，仍计入`
+      : `第四刀极点 ${fourth.class}，突出度 ${prom}，仍计入`;
+    const status = `${BUNNY_HEIGHT_CYLINDER_LABEL} · ${hcIndex.n_rounds} 刀 · ${hcIndex.n_final_pieces} 块 · 每块掉头 0 · ${note}`;
+    paintHeightCylinderLegend(rows, cuts.map((cut) => cut.label), note);
+    baseLayers = defaultBaseLayers();
+    viewer.setBaseLayers(baseLayers);
+    viewer.setHeightCylinders({ pieces, cuts, seamCenter });
+    syncViewportAfterLayout(() => viewer.frameHeightCylinders());
+    project = {
+      name: BUNNY_HEIGHT_CYLINDER_LABEL,
+      banner: `${BUNNY_HEIGHT_CYLINDER_BANNER} · ${hcIndex.n_rounds} 刀 · ${hcIndex.n_final_pieces} 块 · 每块掉头 0`,
+      source: "manifest",
+      warnings: [],
+      outputs: [
+        {
+          label: BUNNY_HEIGHT_CYLINDER_LABEL,
+          meshFile: null,
+          overlayFile: null,
+          stitchFile: null,
+          columnExtract: false,
+        },
+      ],
+    };
+    outputIndex = 0;
+    scene = {
+      models: [],
+      columns: null,
+      extract: null,
+      stitches: null,
+      readableMap: null,
+      knitCode: null,
+    };
+    paintStitchPick(null);
+    paintReadableMap();
+    paintBaseChecks();
+    updateChrome();
+    statsEl.textContent = `C0–C4 · 等值线 ${rows.map((row) => row.isolines).join(" · ")} · 掉头 0`;
+    if (!statusEl.classList.contains("error")) setStatus(status);
+  } catch (err) {
+    statsEl.textContent = "";
+    scene = null;
+    paintReadableMap();
+    updateChrome();
+    setStatus(err.message || String(err), true);
+  }
+}
+
 function setOpenMenu(open) {
   if (!openMenuBtn || !openMenuList) return;
   openMenuBtn.setAttribute("aria-expanded", open ? "true" : "false");
@@ -2362,6 +2588,29 @@ bunnyDenseStripeBtn?.addEventListener("click", () => {
   setOpenMenu(false);
   setSheetQuery(BUNNY_DENSE_STRIPE_SHEET);
   loadBunnyDenseOpenBoundaryStripes();
+});
+bunnyHeightCylinderBtn?.addEventListener("click", () => {
+  setOpenMenu(false);
+  setSheetQuery(BUNNY_HEIGHT_CYLINDER_SHEET);
+  loadBunnyHeightCylinderSplit();
+});
+for (const btn of heightCylinderPieceBtns) {
+  btn.addEventListener("click", () => {
+    if (!isBunnyHeightCylinderSheet() || !viewer.hasHeightCylinders()) return;
+    const id = btn.dataset.piece;
+    viewer.setHeightCylinderPieceVisible(id, !viewer.heightCylinderPieceVisible(id));
+    syncHeightCylinderChrome();
+  });
+}
+heightCylinderCutsBtn?.addEventListener("click", () => {
+  if (!isBunnyHeightCylinderSheet() || !viewer.hasHeightCylinders()) return;
+  viewer.setHeightCylinderCutsVisible(!viewer.heightCylinderCutsVisible());
+  syncHeightCylinderChrome();
+});
+heightCylinderIsolinesBtn?.addEventListener("click", () => {
+  if (!isBunnyHeightCylinderSheet() || !viewer.hasHeightCylinders()) return;
+  viewer.setHeightCylinderIsolinesVisible(!viewer.heightCylinderIsolinesVisible());
+  syncHeightCylinderChrome();
 });
 bunnyStripeOrderBtn?.addEventListener("click", () => {
   setOpenMenu(false);
@@ -4378,6 +4627,7 @@ else if (isBunnyCorridorSheet(sheetQuery())) loadBunnyCorridorFieldSwallow();
 else if (isBunnyStripeOrderSheet(sheetQuery())) loadBunnyStripeColumnOrder();
 else if (isBunnyDenseStripeSheet(sheetQuery())) loadBunnyDenseOpenBoundaryStripes();
 else if (isBunnyOpenBoundaryStripeSheet(sheetQuery())) loadBunnyOpenBoundaryStripes();
+else if (isBunnyHeightCylinderSheet(sheetQuery())) loadBunnyHeightCylinderSplit();
 else if (isDenseBunny4SplitSheet(sheetQuery())) loadDenseBunny4Split();
 else if (isDenseBunnyLeSheet(sheetQuery())) loadDenseBunnyLe();
 else if (isDenseFatSheet(sheetQuery())) loadDenseFatCylinder();

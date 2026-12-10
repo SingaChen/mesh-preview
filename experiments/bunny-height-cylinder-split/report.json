@@ -1,0 +1,516 @@
+{
+  "rule": "Cut height = minimum height-field value among all interior extrema (turns: local max and min with prominence 0.02) on non-monotone strip isolines of the current piece. Not the isoline global minimum.",
+  "height_source": "/workspace/uncut-height-monotone/uncut_height_field.txt",
+  "height_sha256": "6694e0d365a09a2fb771bb1f1a33573e5850c841a9c46ffc77e7c63e74d7d73b",
+  "mesh": "/workspace/cut-iteration-stripes/cut_iteration_0.obj",
+  "mesh_sha256": "57c203cd218bc90d29aec109f714e857081ec1153ed9e20458950a9839514114",
+  "rounds": [
+    {
+      "round": 0,
+      "cut_height": 0.25616468919242885,
+      "turn": {
+        "index": 76,
+        "kind": "max",
+        "prominence": 0.1882153882535285,
+        "h": 0.25616468919242885,
+        "endDist": 39.3897122126733,
+        "crest": 12.876584952706068,
+        "class": "clean",
+        "xyz": [
+          27.863508,
+          43.724257,
+          3.0316961
+        ],
+        "line": 24
+      },
+      "before": {
+        "piece": "root",
+        "markers": 23,
+        "linesWithMarkers": 23,
+        "isolines": 110,
+        "h_lo": 0.0,
+        "h_hi": 1.0
+      },
+      "level": {
+        "c": 0.25616468919242885,
+        "n_level_points": 240,
+        "n_level_segs": 239,
+        "n_branches": 1,
+        "branches": [
+          {
+            "n": 240,
+            "closed": false,
+            "length": 171.8862468785598
+          }
+        ],
+        "multi_cross_faces": 0,
+        "n_low_comps": 1,
+        "n_high_comps": 1,
+        "n_drop_faces": 0,
+        "subdivided_V": 5468,
+        "subdivided_F": 10615
+      },
+      "after": [
+        {
+          "pid": "root_low0_h0.256165",
+          "side": "low",
+          "comp": 0,
+          "V": 2826,
+          "F": 5210,
+          "h_lo": 0.0,
+          "h_hi": 0.25616468919242885,
+          "label_error": null,
+          "chains": {
+            "left": 14,
+            "right": 14,
+            "upper": 240,
+            "lower": 176
+          },
+          "stripes": {
+            "field_energy": 0.08564929246225012,
+            "eigenvalue": 0.008373308264908551,
+            "branch_nonzero": 3,
+            "stripe_nonzero": 38,
+            "polylines": 109,
+            "markers": 0,
+            "linesWithMarkers": 0,
+            "clean": 0,
+            "unclear": 0,
+            "h_lo": 0.0,
+            "h_hi": 0.25616468919242885,
+            "V": 2826,
+            "F": 5210
+          }
+        },
+        {
+          "pid": "root_high0_h0.256165",
+          "side": "high",
+          "comp": 0,
+          "V": 2882,
+          "F": 5405,
+          "h_lo": 0.25616468919242885,
+          "h_hi": 1.0,
+          "label_error": null,
+          "chains": {
+            "left": 37,
+            "right": 39,
+            "upper": 45,
+            "lower": 240
+          },
+          "stripes": {
+            "field_energy": 0.03156987973457942,
+            "eigenvalue": 0.017441767629940336,
+            "branch_nonzero": 5,
+            "stripe_nonzero": 67,
+            "polylines": 90,
+            "markers": 11,
+            "linesWithMarkers": 11,
+            "clean": 8,
+            "unclear": 3,
+            "h_lo": 0.25616468919242885,
+            "h_hi": 1.0,
+            "V": 2882,
+            "F": 5405
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "round": 1,
+      "cut_height": 0.29592353815657163,
+      "turn": {
+        "index": 8,
+        "kind": "max",
+        "prominence": 0.03975884896414278,
+        "h": 0.29592353815657163,
+        "endDist": 4.940780668872764,
+        "crest": 4.998784100197524,
+        "class": "unclear",
+        "xyz": [
+          3.3908792614752565,
+          32.03336022007424,
+          -22.335720374394725
+        ],
+        "line": 52
+      },
+      "before": {
+        "piece": "root_high0_h0.256165",
+        "markers": 11,
+        "linesWithMarkers": 11,
+        "isolines": 90,
+        "h_lo": 0.25616468919242885,
+        "h_hi": 1.0
+      },
+      "level": {
+        "c": 0.29592353815657163,
+        "n_level_points": 228,
+        "n_level_segs": 227,
+        "n_branches": 1,
+        "branches": [
+          {
+            "n": 228,
+            "closed": false,
+            "length": 162.48794490489593
+          }
+        ],
+        "multi_cross_faces": 0,
+        "n_low_comps": 1,
+        "n_high_comps": 1,
+        "n_drop_faces": 0,
+        "subdivided_V": 3110,
+        "subdivided_F": 5859
+      },
+      "after": [
+        {
+          "pid": "root_high0_h0.256165_low0_h0.295924",
+          "side": "low",
+          "comp": 0,
+          "V": 800,
+          "F": 1124,
+          "h_lo": 0.25616468919242885,
+          "h_hi": 0.29592353815657163,
+          "label_error": null,
+          "chains": {
+            "left": 5,
+            "right": 5,
+            "upper": 228,
+            "lower": 240
+          },
+          "stripes": {
+            "field_energy": 0.7980217377517156,
+            "eigenvalue": 0.00840205965597943,
+            "branch_nonzero": 2,
+            "stripe_nonzero": 1,
+            "polylines": 86,
+            "markers": 0,
+            "linesWithMarkers": 0,
+            "clean": 0,
+            "unclear": 0,
+            "h_lo": 0.25616468919242885,
+            "h_hi": 0.29592353815657163,
+            "V": 800,
+            "F": 1124
+          }
+        },
+        {
+          "pid": "root_high0_h0.256165_high0_h0.295924",
+          "side": "high",
+          "comp": 0,
+          "V": 2538,
+          "F": 4735,
+          "h_lo": 0.29592353815657163,
+          "h_hi": 1.0,
+          "label_error": null,
+          "chains": {
+            "left": 34,
+            "right": 36,
+            "upper": 45,
+            "lower": 228
+          },
+          "stripes": {
+            "field_energy": 0.04308983594147875,
+            "eigenvalue": 0.01456937767013406,
+            "branch_nonzero": 6,
+            "stripe_nonzero": 64,
+            "polylines": 86,
+            "markers": 6,
+            "linesWithMarkers": 6,
+            "clean": 5,
+            "unclear": 1,
+            "h_lo": 0.29592353815657163,
+            "h_hi": 1.0,
+            "V": 2538,
+            "F": 4735
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "round": 2,
+      "cut_height": 0.3585978599349336,
+      "turn": {
+        "index": 12,
+        "kind": "max",
+        "prominence": 0.06267432177836196,
+        "h": 0.3585978599349336,
+        "endDist": 9.931047366192725,
+        "crest": 4.271229826116228,
+        "class": "unclear",
+        "xyz": [
+          10.146501657363556,
+          49.07578758286367,
+          7.183547860080276
+        ],
+        "line": 49
+      },
+      "before": {
+        "piece": "root_high0_h0.256165_high0_h0.295924",
+        "markers": 6,
+        "linesWithMarkers": 6,
+        "isolines": 86,
+        "h_lo": 0.29592353815657163,
+        "h_hi": 1.0
+      },
+      "level": {
+        "c": 0.3585978599349336,
+        "n_level_points": 207,
+        "n_level_segs": 206,
+        "n_branches": 1,
+        "branches": [
+          {
+            "n": 207,
+            "closed": false,
+            "length": 148.66822452281218
+          }
+        ],
+        "multi_cross_faces": 0,
+        "n_low_comps": 1,
+        "n_high_comps": 1,
+        "n_drop_faces": 0,
+        "subdivided_V": 2745,
+        "subdivided_F": 5147
+      },
+      "after": [
+        {
+          "pid": "root_high0_h0.256165_high0_h0.295924_low0_h0.358598",
+          "side": "low",
+          "comp": 0,
+          "V": 846,
+          "F": 1244,
+          "h_lo": 0.29592353815657163,
+          "h_hi": 0.3585978599349336,
+          "label_error": null,
+          "chains": {
+            "left": 7,
+            "right": 8,
+            "upper": 207,
+            "lower": 228
+          },
+          "stripes": {
+            "field_energy": 0.06333549949076653,
+            "eigenvalue": 0.009850611091018811,
+            "branch_nonzero": 2,
+            "stripe_nonzero": 3,
+            "polylines": 79,
+            "markers": 0,
+            "linesWithMarkers": 0,
+            "clean": 0,
+            "unclear": 0,
+            "h_lo": 0.29592353815657163,
+            "h_hi": 0.3585978599349336,
+            "V": 846,
+            "F": 1244
+          }
+        },
+        {
+          "pid": "root_high0_h0.256165_high0_h0.295924_high0_h0.358598",
+          "side": "high",
+          "comp": 0,
+          "V": 2106,
+          "F": 3903,
+          "h_lo": 0.3585978599349336,
+          "h_hi": 1.0,
+          "label_error": null,
+          "chains": {
+            "left": 29,
+            "right": 30,
+            "upper": 45,
+            "lower": 207
+          },
+          "stripes": {
+            "field_energy": 0.03302432678345592,
+            "eigenvalue": 0.003723469623709376,
+            "branch_nonzero": 4,
+            "stripe_nonzero": 55,
+            "polylines": 78,
+            "markers": 1,
+            "linesWithMarkers": 1,
+            "clean": 0,
+            "unclear": 1,
+            "h_lo": 0.3585978599349336,
+            "h_hi": 1.0,
+            "V": 2106,
+            "F": 3903
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "round": 3,
+      "cut_height": 0.6389625136035261,
+      "turn": {
+        "index": 31,
+        "kind": "max",
+        "prominence": 0.2803646536685925,
+        "h": 0.6389625136035261,
+        "endDist": 21.25996294494165,
+        "crest": 1.9211156041883228,
+        "class": "unclear",
+        "xyz": [
+          -8.845803092276748,
+          48.730215951423865,
+          -0.8875933918623056
+        ],
+        "line": 31
+      },
+      "before": {
+        "piece": "root_high0_h0.256165_high0_h0.295924_high0_h0.358598",
+        "markers": 1,
+        "linesWithMarkers": 1,
+        "isolines": 78,
+        "h_lo": 0.3585978599349336,
+        "h_hi": 1.0
+      },
+      "level": {
+        "c": 0.6389625136035261,
+        "n_level_points": 134,
+        "n_level_segs": 133,
+        "n_branches": 1,
+        "branches": [
+          {
+            "n": 134,
+            "closed": false,
+            "length": 101.81459968427885
+          }
+        ],
+        "multi_cross_faces": 0,
+        "n_low_comps": 1,
+        "n_high_comps": 1,
+        "n_drop_faces": 0,
+        "subdivided_V": 2240,
+        "subdivided_F": 4169
+      },
+      "after": [
+        {
+          "pid": "root_high0_h0.256165_high0_h0.295924_high0_h0.358598_low0_h0.638963",
+          "side": "low",
+          "comp": 0,
+          "V": 1430,
+          "F": 2484,
+          "h_lo": 0.3585978599349336,
+          "h_hi": 0.6389625136035261,
+          "label_error": null,
+          "chains": {
+            "left": 18,
+            "right": 19,
+            "upper": 134,
+            "lower": 207
+          },
+          "stripes": {
+            "field_energy": 0.028645691914214875,
+            "eigenvalue": 0.0011838930964566488,
+            "branch_nonzero": 4,
+            "stripe_nonzero": 34,
+            "polylines": 77,
+            "markers": 0,
+            "linesWithMarkers": 0,
+            "clean": 0,
+            "unclear": 0,
+            "h_lo": 0.3585978599349336,
+            "h_hi": 0.6389625136035261,
+            "V": 1430,
+            "F": 2484
+          }
+        },
+        {
+          "pid": "root_high0_h0.256165_high0_h0.295924_high0_h0.358598_high0_h0.638963",
+          "side": "high",
+          "comp": 0,
+          "V": 944,
+          "F": 1685,
+          "h_lo": 0.6389625136035261,
+          "h_hi": 1.0,
+          "label_error": null,
+          "chains": {
+            "left": 13,
+            "right": 13,
+            "upper": 45,
+            "lower": 134
+          },
+          "stripes": {
+            "field_energy": 0.04310379441232042,
+            "eigenvalue": 0.02058845775224107,
+            "branch_nonzero": 1,
+            "stripe_nonzero": 22,
+            "polylines": 50,
+            "markers": 0,
+            "linesWithMarkers": 0,
+            "clean": 0,
+            "unclear": 0,
+            "h_lo": 0.6389625136035261,
+            "h_hi": 1.0,
+            "V": 944,
+            "F": 1685
+          }
+        }
+      ],
+      "error": null
+    }
+  ],
+  "final_pieces": [
+    {
+      "pid": "root_low0_h0.256165",
+      "V": 2826,
+      "F": 5210,
+      "h_lo": 0.0,
+      "h_hi": 0.25616468919242885,
+      "isolines": 109,
+      "markers": 0,
+      "nonmono_lines": 0,
+      "parent": "root",
+      "cut_from_h": 0.25616468919242885
+    },
+    {
+      "pid": "root_high0_h0.256165_low0_h0.295924",
+      "V": 800,
+      "F": 1124,
+      "h_lo": 0.25616468919242885,
+      "h_hi": 0.29592353815657163,
+      "isolines": 86,
+      "markers": 0,
+      "nonmono_lines": 0,
+      "parent": "root_high0_h0.256165",
+      "cut_from_h": 0.29592353815657163
+    },
+    {
+      "pid": "root_high0_h0.256165_high0_h0.295924_low0_h0.358598",
+      "V": 846,
+      "F": 1244,
+      "h_lo": 0.29592353815657163,
+      "h_hi": 0.3585978599349336,
+      "isolines": 79,
+      "markers": 0,
+      "nonmono_lines": 0,
+      "parent": "root_high0_h0.256165_high0_h0.295924",
+      "cut_from_h": 0.3585978599349336
+    },
+    {
+      "pid": "root_high0_h0.256165_high0_h0.295924_high0_h0.358598_low0_h0.638963",
+      "V": 1430,
+      "F": 2484,
+      "h_lo": 0.3585978599349336,
+      "h_hi": 0.6389625136035261,
+      "isolines": 77,
+      "markers": 0,
+      "nonmono_lines": 0,
+      "parent": "root_high0_h0.256165_high0_h0.295924_high0_h0.358598",
+      "cut_from_h": 0.6389625136035261
+    },
+    {
+      "pid": "root_high0_h0.256165_high0_h0.295924_high0_h0.358598_high0_h0.638963",
+      "V": 944,
+      "F": 1685,
+      "h_lo": 0.6389625136035261,
+      "h_hi": 1.0,
+      "isolines": 50,
+      "markers": 0,
+      "nonmono_lines": 0,
+      "parent": "root_high0_h0.256165_high0_h0.295924_high0_h0.358598",
+      "cut_from_h": 0.6389625136035261
+    }
+  ],
+  "stopped": "all_pieces_monotone"
+}
