@@ -10,6 +10,7 @@ import { aspectFromSize, displayedSize, needsViewportSync } from "./viewport.js"
 import { defaultBaseLayers, isBaseHidden, normalizeBaseLayers } from "./display.js";
 import { KNIT_BED_RGB } from "./excel-map.js";
 import { linearizeSrgbColors } from "./stripe-field.js";
+import { stitchDrawSpan } from "./stripe-stitch.js";
 
 const YARN = 0xe8d5c4;
 const OVERLAY = 0x5eead4;
@@ -116,6 +117,7 @@ export class MeshViewer {
     this._turnMarkersVisible = true;
     this._stripeStitchMeshes = [];
     this._stripeStitchOn = false;
+    this._stripeStitchCount = 0;
     this._firstRowLines = [];
     this._firstRowOn = false;
     this._firstRowClosedLines = [];
@@ -912,6 +914,7 @@ export class MeshViewer {
     this._turnMarkersVisible = true;
     this._stripeStitchMeshes = [];
     this._stripeStitchOn = false;
+    this._stripeStitchCount = 0;
     this._firstRowLines = [];
     this._firstRowOn = false;
     this._firstRowClosedLines = [];
@@ -944,7 +947,8 @@ export class MeshViewer {
         addOrderColumns(group, this._orderLines, this._orderSprites, piece);
         addHeightMesh(group, this._heightMeshes, piece);
         addClassifiedColumns(group, this._columnLines, piece);
-        addStripeStitch(group, this._stripeStitchMeshes, piece);
+        const stitchCount = addStripeStitch(group, this._stripeStitchMeshes, piece);
+        if (stitchCount > this._stripeStitchCount) this._stripeStitchCount = stitchCount;
         addFirstRowBands(group, this._firstRowLines, piece);
         addFirstRowBands(group, this._firstRowClosedLines, piece, "firstRowBandsClosed", "first-row-bands-closed", 5.5);
         addFirstRowBands(group, this._firstRowCol0Lines, piece, "firstRowBandsCol0", "first-row-bands-col0", 5.5);
@@ -1098,6 +1102,30 @@ export class MeshViewer {
     this._applyStripeStitch();
   }
 
+  stripeStitchCount() {
+    return this._stripeStitchCount || 0;
+  }
+
+  /**
+   * Show stitches [start, end) in KnittingStitches generation order.
+   * Faces use a vertex draw range. LineSegments2 always draws instances from 0,
+   * so the same span's segments are copied to the front of the edge buffer.
+   * The gray #8c8c8c 2px material is left alone.
+   */
+  setStripeStitchRange(start, end) {
+    for (const mesh of this._stripeStitchMeshes || []) {
+      const triOffsets = mesh.userData.triOffsets;
+      const edgeOffsets = mesh.userData.edgeOffsets;
+      if (!triOffsets || !edgeOffsets) continue;
+      const span = stitchDrawSpan(triOffsets, edgeOffsets, start, end);
+      if (mesh.userData.stripeStitch === "faces") {
+        mesh.geometry.setDrawRange(span.vertexStart, span.vertexCount);
+      } else if (mesh.userData.stripeStitch === "edges") {
+        applyStitchEdgeSpan(mesh, span);
+      }
+    }
+  }
+
   _applyStripeStitch() {
     const on = this._stripeStitchOn === true;
     for (const mesh of this._stripeStitchMeshes || []) mesh.visible = on;
@@ -1214,6 +1242,7 @@ export class MeshViewer {
     this._turnMarkersVisible = true;
     this._stripeStitchMeshes = [];
     this._stripeStitchOn = false;
+    this._stripeStitchCount = 0;
     this._firstRowLines = [];
     this._firstRowOn = false;
     this._firstRowClosedLines = [];
@@ -1400,7 +1429,7 @@ function stitchEdgeMaterial() {
 
 function addStripeStitch(group, bucket, piece) {
   const data = piece?.stitch;
-  if (!data?.positions?.length) return;
+  if (!data?.positions?.length) return 0;
   const geom = new THREE.BufferGeometry();
   geom.setAttribute("position", new THREE.Float32BufferAttribute(data.positions, 3));
   geom.setAttribute("color", new THREE.Float32BufferAttribute(data.colors, 3));
@@ -1415,18 +1444,53 @@ function addStripeStitch(group, bucket, piece) {
   }));
   mesh.visible = false;
   mesh.name = `${piece.name}-stitch`;
+  mesh.userData.stripeStitch = "faces";
+  mesh.userData.triOffsets = data.triOffsets;
+  mesh.userData.edgeOffsets = data.edgeOffsets;
   mesh.renderOrder = 2;
   bucket.push(mesh);
   group.add(mesh);
-  if (!data.edges?.length) return;
+  if (!data.edges?.length) return data.faceCount || 0;
   const edgeGeom = new LineSegmentsGeometry();
-  edgeGeom.setPositions(data.edges);
+  // Own the GPU copy. The source array stays the full generation-order span.
+  edgeGeom.setPositions(data.edges.slice());
+  edgeGeom.getAttribute("instanceStart").data.setUsage(THREE.DynamicDrawUsage);
   const edges = new LineSegments2(edgeGeom, stitchEdgeMaterial());
   edges.visible = false;
   edges.name = `${piece.name}-stitch-edges`;
+  edges.userData.stripeStitch = "edges";
+  edges.userData.triOffsets = data.triOffsets;
+  edges.userData.edgeOffsets = data.edgeOffsets;
+  edges.userData.edgeSource = data.edges;
   edges.renderOrder = 3;
   bucket.push(edges);
   group.add(edges);
+  return data.faceCount || 0;
+}
+
+function applyStitchEdgeSpan(line, span) {
+  const source = line.userData.edgeSource;
+  if (!source) return;
+  const segmentStart = span.segmentStart;
+  const segmentCount = span.segmentCount;
+  line.geometry.instanceCount = segmentCount;
+  const prev = line.userData.edgeSpan;
+  if (prev && prev[0] === segmentStart && prev[1] === segmentCount) return;
+  const buffer = line.geometry.getAttribute("instanceStart").data;
+  const gpu = buffer.array;
+  const floatStart = segmentStart * 6;
+  const floatCount = segmentCount * 6;
+  const coversAll = segmentStart === 0 && floatCount === source.length;
+  if (!coversAll) {
+    gpu.set(source.subarray(floatStart, floatStart + floatCount));
+    buffer.addUpdateRange(0, floatCount);
+    buffer.needsUpdate = true;
+  } else if (prev) {
+    gpu.set(source);
+    buffer.addUpdateRange(0, source.length);
+    buffer.needsUpdate = true;
+  }
+  line.userData.edgeSpan = [segmentStart, segmentCount];
 }
 
 function addOrderColumns(group, lines, sprites, piece) {

@@ -1032,7 +1032,7 @@ body.narrow-split.show-3d .map-pane:not([hidden]) {
   white-space: nowrap;
 }
 
-.stripe-order-slider input[type="range"] {
+#stripe-order-range {
   flex: 1 1 auto;
   width: 100%;
   min-width: 0;
@@ -1040,6 +1040,15 @@ body.narrow-split.show-3d .map-pane:not([hidden]) {
   margin: 0;
   accent-color: #4aa394;
   cursor: ew-resize;
+}
+
+#stripe-stitch-slider .dual-range {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+#stripe-stitch-value {
+  min-width: 11em;
 }
 
 .stripe-order-slider .fit {

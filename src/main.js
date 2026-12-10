@@ -112,6 +112,7 @@ import {
   parseExcelReadableMap,
 } from "./excel-map.js";
 import { bindDualRange } from "./dual-range.js";
+import { parseStitchObj } from "./stripe-stitch.js";
 import {
   activeRingIndex,
   applyDisplayModelsRange,
@@ -319,6 +320,8 @@ const stripeOrderRange = document.querySelector("#stripe-order-range");
 const stripeOrderValue = document.querySelector("#stripe-order-value");
 const stripeOrderPrev = document.querySelector("#stripe-order-prev");
 const stripeOrderNext = document.querySelector("#stripe-order-next");
+const stripeStitchSlider = document.querySelector("#stripe-stitch-slider");
+const stripeStitchValue = document.querySelector("#stripe-stitch-value");
 const stripeKindLegend = document.querySelector("#stripe-kind-legend");
 const stripeClassLegend = document.querySelector("#stripe-class-legend");
 const stripeClassExcluded = document.querySelector("#stripe-class-excluded");
@@ -407,6 +410,7 @@ const colsRange = bindDualRange(document.querySelector("#cols-range"));
 const facesRange = bindDualRange(document.querySelector("#faces-range"));
 const modelsRange = bindDualRange(document.querySelector("#models-range"));
 const termsRange = bindDualRange(document.querySelector("#terms-range"));
+const stripeStitchRange = bindDualRange(document.querySelector("#stripe-stitch-range"));
 
 let project = null;
 let outputIndex = 0;
@@ -1100,6 +1104,18 @@ termsRange.setOnChange(() => {
 modelsRange.setOnChange(() => {
   applyModelsRange();
   updateChrome();
+});
+stripeStitchRange.setOnChange(({ start, end }) => {
+  if (!isBunnyOpenBoundaryStripeSheet() || !viewer.hasStripeStitch()) return;
+  viewer.setStripeStitchRange(start, end);
+  if (!viewer.stripeStitchVisible()) viewer.setStripeStitchVisible(true);
+  syncStripeModeChrome();
+});
+document.querySelector("#stripe-stitch-range")?.addEventListener("pointerdown", () => {
+  if (!isBunnyOpenBoundaryStripeSheet() || !viewer.hasStripeStitch()) return;
+  if (viewer.stripeStitchVisible()) return;
+  viewer.setStripeStitchVisible(true);
+  syncStripeModeChrome();
 });
 
 async function showOutput(index, { fit = false } = {}) {
@@ -1825,6 +1841,7 @@ function syncStripeModeChrome() {
   if (stripeMonotoneCutBtn) stripeMonotoneCutBtn.hidden = !(texture && viewer.hasMonotoneCut());
   if (stripeMonotoneUncutBtn) stripeMonotoneUncutBtn.hidden = !(texture && viewer.hasMonotoneUncut());
   if (stripeOrderSlider) stripeOrderSlider.hidden = !texture;
+  syncStripeStitchSlider();
   if (stripeTurnsBtn) stripeTurnsBtn.hidden = !turns;
   if (stripeKindLegend) stripeKindLegend.hidden = !kindsOn;
   if (kindsOn && openBoundaryKindCounts) {
@@ -1868,56 +1885,18 @@ function syncStripeModeChrome() {
   }
 }
 
-function parseStitchObj(text) {
-  const verts = [];
-  const colors = [];
-  const faces = [];
-  for (const line of text.split("\n")) {
-    if (line.startsWith("v ")) {
-      const parts = line.trim().split(/\s+/);
-      verts.push([Number(parts[1]), Number(parts[2]), Number(parts[3])]);
-      colors.push(parts.length >= 7 ? [Number(parts[4]), Number(parts[5]), Number(parts[6])] : [0.55, 0.55, 0.55]);
-    } else if (line.startsWith("f ")) {
-      faces.push(line.trim().split(/\s+/).slice(1).map((tok) => Number(tok.split("/")[0]) - 1));
-    }
+function syncStripeStitchSlider() {
+  const show = isBunnyOpenBoundaryStripeSheet() && viewer.hasStripeStitch();
+  if (!show || !stripeStitchRange) {
+    if (stripeStitchSlider) stripeStitchSlider.hidden = true;
+    return;
   }
-  let triangles = 0;
-  let edgeFloats = 0;
-  for (const face of faces) {
-    triangles += Math.max(0, face.length - 2);
-    edgeFloats += face.length * 6;
-  }
-  const positions = new Float32Array(triangles * 9);
-  const colorAttr = new Float32Array(triangles * 9);
-  const edges = new Float32Array(edgeFloats);
-  let positionCursor = 0;
-  let colorCursor = 0;
-  let edgeCursor = 0;
-  for (const face of faces) {
-    for (let index = 1; index + 1 < face.length; index += 1) {
-      for (const id of [face[0], face[index], face[index + 1]]) {
-        const vert = verts[id];
-        const color = colors[id];
-        positions[positionCursor++] = vert[0];
-        positions[positionCursor++] = vert[1];
-        positions[positionCursor++] = vert[2];
-        colorAttr[colorCursor++] = color[0];
-        colorAttr[colorCursor++] = color[1];
-        colorAttr[colorCursor++] = color[2];
-      }
-    }
-    for (let index = 0; index < face.length; index += 1) {
-      const a = verts[face[index]];
-      const b = verts[face[(index + 1) % face.length]];
-      edges[edgeCursor++] = a[0];
-      edges[edgeCursor++] = a[1];
-      edges[edgeCursor++] = a[2];
-      edges[edgeCursor++] = b[0];
-      edges[edgeCursor++] = b[1];
-      edges[edgeCursor++] = b[2];
-    }
-  }
-  return { positions, colors: colorAttr, edges, faceCount: faces.length };
+  const n = viewer.stripeStitchCount();
+  if (n >= 1 && stripeStitchRange.n !== n) stripeStitchRange.configure(n, [0, n]);
+  const [start, end] = stripeStitchRange.value;
+  viewer.setStripeStitchRange(start, end);
+  if (stripeStitchValue) stripeStitchValue.textContent = `${start}–${end} / ${n}`;
+  if (stripeStitchSlider) stripeStitchSlider.hidden = false;
 }
 
 function polylineSegments(polyline) {

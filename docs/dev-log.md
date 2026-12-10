@@ -1,5 +1,11 @@
 # 开发日志
 
+## 2026-12-10 — 条纹预览可以按 stitchmesh 区间看针目
+
+`?sheet=bunny-exp-open-boundary-stripes` 在列顺序滑杆下面加了 stitchmesh 双滑块，样式跟现有的双柄轨道一样。区间按 `open_boundary_stripes_KnittingStitches.obj` 的生成顺序（OBJ 面顺序）计，半开 `[start, end)`。6435 个面。默认两端在全范围，读数是 `0–6435 / 6435`。针目开关仍默认关着。拖动双滑块时如果针目关着，会把它打开。
+
+面和灰色边用同一个区间裁。边仍是 `#8c8c8c`、2 像素。第零列、左缝、虚线 first_row 前缀、切开和封闭高度的 first_row，以及针目几何本身都没改。其它样品的滑块也没改。
+
 ## 2026-12-09 — 第零列的灰色前缀改成色带虚线
 
 `?sheet=bunny-exp-open-boundary-stripes` 的「第零列改用封闭高度的 first_row」不再把 first_row 命中之前的前缀涂成灰色。同一个开关同时画实线和虚线，默认开着。
