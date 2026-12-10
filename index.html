@@ -120,6 +120,15 @@
                 <button class="fit" id="stripe-order-next" type="button" aria-label="下一列">+1</button>
                 <b id="stripe-order-value">全部</b>
               </div>
+              <div class="stripe-order-slider" id="stripe-stitch-slider" hidden title="按 KnittingStitches 的生成顺序（OBJ 面顺序）显示半开区间 [start, end)。拖动时如果针目关着，会把它打开。">
+                <span class="stripe-order-label">针目 <span class="en">Stitchmesh</span></span>
+                <div class="dual-range" id="stripe-stitch-range" role="group" aria-label="stitchmesh">
+                  <div class="dual-track"><div class="dual-fill"></div></div>
+                  <input class="dual-start" type="range" min="0" max="1" value="0" step="1" aria-label="stitchmesh start" />
+                  <input class="dual-end" type="range" min="0" max="1" value="1" step="1" aria-label="stitchmesh end" />
+                </div>
+                <b id="stripe-stitch-value">0–0 / 0</b>
+              </div>
             </div>
           </section>
           <div
