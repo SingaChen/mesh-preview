@@ -1,52 +1,250 @@
 {
   "entry": "python3 scripts/drop-side-columns.py",
   "input": "experiments/bunny-height-cylinder-split/column-scale",
-  "decision": "\u8ddf scripts/order-left-swallow.py \u7684\u53bb\u7f1d\u4e00\u6837\u3002\u5230\u5de6\u5cb8\u6216\u53f3\u5cb8\u7684\u6d4b\u5730\u8ddd\u79bb\u5c0f\u4e8e 1\uff080.5\u00b7unitW\uff0cunitW = 2\uff09\u7684\u5f27\u957f\uff0c\u5360\u5230\u81ea\u8eab\u5f27\u957f\u7684 0.5 \u6216\u4ee5\u4e0a\uff0c\u6574\u6761\u5220\u9664\u3002\u53ea\u8e6d\u5230\u7aef\u70b9\u3001\u5176\u4f59\u66f4\u8fdc\u7684\u67f1\u7559\u4e0b\u3002\u5de6\u7f1d\u8fd8\u4e0d\u662f\u8fd9\u4e9b\u67f1\u91cc\u7684\u4e00\u6761\uff0c\u6240\u4ee5\u4e0d\u4f1a\u5728\u8fd9\u91cc\u88ab\u5220\u3002\u8ddd\u79bb\u662f\u5207\u5f00\u7f51\u683c\u4e0a\u7684\u6d4b\u5730\u8ddd\u79bb\uff0c\u5f00\u53e3\u9644\u8fd1\u4ece\u5de6\u5cb8\u8df3\u5230\u53f3\u5cb8\u7684\u6b65\u5df2\u7ecf\u53bb\u6389\u3002",
+  "decision": "\u4e0d\u518d\u56e0\u4e3a\u8d34\u5cb8\u628a\u6574\u6761\u67f1\u5220\u6389\u3002\u79bb\u5de6\u7f1d\u6216\u53f3\u7f1d\u7684\u6d4b\u5730\u8ddd\u79bb\u5c0f\u4e8e 1.6\uff080.8\u00b7unitW\uff0cunitW = 2\uff09\u7684\u90e8\u5206\u526a\u6389\uff0c\u5176\u4f59\u7559\u4e0b\u3002\u8ddd\u79bb\u548c scripts/order-left-swallow.py \u76f8\u540c\uff0c\u5f00\u53e3\u9644\u8fd1\u4ece\u5de6\u5cb8\u8df3\u5230\u53f3\u5cb8\u7684\u6b65\u5df2\u7ecf\u53bb\u6389\u3002\u526a\u5f00\u7684\u70b9\u662f\u8fd9\u6bb5\u6298\u7ebf\u4e0a\u8ddd\u79bb\u6070\u597d\u7b49\u4e8e 1.6 \u7684\u63d2\u503c\u70b9\uff0c\u518d\u6295\u56de\u7f51\u683c\uff1bscale \u5728\u540c\u4e00\u4e2a\u53c2\u6570\u4e0a\u63d2\u503c\uff0c\u4e0d\u91cd\u65b0\u91c7\u6837\u9ad8\u5ea6\u573a\u3002\u4e2d\u95f4\u9760\u8fd1\u7f1d\u3001\u4e24\u7aef\u90fd\u8fdc\u7684\u67f1\uff0c\u526a\u5f00\u540e\u4e24\u6bb5\u90fd\u5404\u81ea\u7559\u4e0b\u3002\u6ca1\u6709\u53e6\u52a0\u957f\u5ea6\u95e8\u69db\uff0c\u53ea\u4e22\u6389\u6ca1\u6709\u957f\u5ea6\u7684\u7ed3\u679c\u3002\u6574\u6761\u90fd\u5728 1.6 \u4ee5\u5185\u7684\u67f1\u6ca1\u6709\u5269\u4f59\u3002",
   "unitW": 2.0,
-  "seamProximity": 1.0,
-  "seamArcFraction": 0.5,
-  "predicate": "leftFrac >= 0.5 or rightFrac >= 0.5, geodesic distance along the column",
-  "before": 119,
-  "dropped": 3,
-  "after": 116,
-  "droppedColumns": [
+  "trimFactor": 0.8,
+  "limit": 1.6,
+  "predicate": "min(distance to left seam, distance to right seam) < 0.8*unitW, geodesic, opening jumps removed",
+  "cut": "linear interpolation of the sampled clearance to exactly the limit, then closest point on the mesh",
+  "scale": "interpolated at the same parameter; not resampled from the height field",
+  "splitRule": "a near run with far samples on both sides becomes two independent columns; both are kept",
+  "shortRule": "no minimum length; only a piece with no remaining length is dropped",
+  "before": 121,
+  "untouched": 109,
+  "trimmed": 8,
+  "split": 3,
+  "consumed": 4,
+  "after": 127,
+  "trimmedPolylines": 22,
+  "maxSnapGap": 0.030067693032433476,
+  "trimmedColumns": [
+    {
+      "sources": [
+        13
+      ],
+      "sides": [
+        "right"
+      ],
+      "trimmedLength": 7.200191576539646,
+      "originalLength": 60.648129253593304,
+      "sideLength": {
+        "left": 0.0,
+        "right": 7.200191576539646,
+        "left-and-right": 0.0
+      },
+      "keptPieces": 3,
+      "keptLengths": [
+        52.330004816982125,
+        0.9412629684981354,
+        0.18677456647142068
+      ]
+    },
+    {
+      "sources": [
+        27
+      ],
+      "sides": [
+        "right"
+      ],
+      "trimmedLength": 20.5575762813444,
+      "originalLength": 44.16879276626967,
+      "sideLength": {
+        "left": 0.0,
+        "right": 20.5575762813444,
+        "left-and-right": 0.0
+      },
+      "keptPieces": 1,
+      "keptLengths": [
+        23.61121648492529
+      ]
+    },
+    {
+      "sources": [
+        48
+      ],
+      "sides": [
+        "left"
+      ],
+      "trimmedLength": 0.8635539298581969,
+      "originalLength": 62.21990385676132,
+      "sideLength": {
+        "left": 0.8635539298581969,
+        "right": 0.0,
+        "left-and-right": 0.0
+      },
+      "keptPieces": 3,
+      "keptLengths": [
+        6.834571084839562,
+        0.8002947846475632,
+        53.7305294615787
+      ]
+    },
+    {
+      "sources": [
+        53,
+        100
+      ],
+      "sides": [
+        "left"
+      ],
+      "trimmedLength": 4.289158926058269,
+      "originalLength": 48.830520538043814,
+      "sideLength": {
+        "left": 4.289158926058269,
+        "right": 0.0,
+        "left-and-right": 0.0
+      },
+      "keptPieces": 1,
+      "keptLengths": [
+        44.541361611985536
+      ]
+    },
+    {
+      "sources": [
+        90
+      ],
+      "sides": [
+        "right"
+      ],
+      "trimmedLength": 3.636388151422721,
+      "originalLength": 19.267138193477372,
+      "sideLength": {
+        "left": 0.0,
+        "right": 3.636388151422721,
+        "left-and-right": 0.0
+      },
+      "keptPieces": 1,
+      "keptLengths": [
+        15.630709044101565
+      ]
+    },
+    {
+      "sources": [
+        102,
+        103
+      ],
+      "sides": [
+        "left"
+      ],
+      "trimmedLength": 2.611421456277695,
+      "originalLength": 28.772489965517167,
+      "sideLength": {
+        "left": 2.611421456277695,
+        "right": 0.0,
+        "left-and-right": 0.0
+      },
+      "keptPieces": 1,
+      "keptLengths": [
+        26.16106850923947
+      ]
+    },
+    {
+      "sources": [
+        111,
+        112
+      ],
+      "sides": [
+        "left"
+      ],
+      "trimmedLength": 4.862912592282096,
+      "originalLength": 39.80100062520323,
+      "sideLength": {
+        "left": 4.862912592282096,
+        "right": 0.0,
+        "left-and-right": 0.0
+      },
+      "keptPieces": 1,
+      "keptLengths": [
+        34.93805975794488
+      ]
+    },
+    {
+      "sources": [
+        116
+      ],
+      "sides": [
+        "left"
+      ],
+      "trimmedLength": 10.877065921468898,
+      "originalLength": 31.800643968329332,
+      "sideLength": {
+        "left": 10.877065921468898,
+        "right": 0.0,
+        "left-and-right": 0.0
+      },
+      "keptPieces": 7,
+      "keptLengths": [
+        0.4392125991559906,
+        1.051266666200473,
+        1.8225117493389886,
+        1.8863070952827738,
+        1.9164467691662508,
+        0.19461570543512674,
+        13.613169793130725
+      ]
+    }
+  ],
+  "consumedColumns": [
+    {
+      "sources": [
+        96
+      ],
+      "sides": [
+        "left"
+      ],
+      "trimmedLength": 6.06004647222614,
+      "originalLength": 6.06004647222614,
+      "sideLength": {
+        "left": 6.06004647222614,
+        "right": 0.0,
+        "left-and-right": 0.0
+      }
+    },
     {
       "sources": [
         106
       ],
-      "reason": "\u4e00\u534a\u4ee5\u4e0a\u7684\u5f27\u957f\u79bb\u5de6\u5cb8\u548c\u53f3\u5cb8\u90fd\u4e0d\u5230 0.5\u00b7unitW",
-      "side": "left-and-right",
-      "leftFrac": 1.0,
-      "rightFrac": 1.0,
-      "dLeft": 0.6375464344999585,
-      "dRight": 0.6375464344999585,
-      "vertices": 2
+      "sides": [
+        "left-and-right"
+      ],
+      "trimmedLength": 1.2561470881467294,
+      "originalLength": 1.2561470881467294,
+      "sideLength": {
+        "left": 0.0,
+        "right": 0.0,
+        "left-and-right": 1.2561470881467294
+      }
     },
     {
       "sources": [
-        108,
-        96,
-        53
+        108
       ],
-      "reason": "\u4e00\u534a\u4ee5\u4e0a\u7684\u5f27\u957f\u79bb\u53f3\u5cb8\u4e0d\u5230 0.5\u00b7unitW",
-      "side": "right",
-      "leftFrac": 0.13270725440260778,
-      "rightFrac": 0.9124149613001467,
-      "dLeft": 0.03091700641047033,
-      "dRight": 0.03091700641047033,
-      "vertices": 30
+      "sides": [
+        "left-and-right"
+      ],
+      "trimmedLength": 1.5924776936316514,
+      "originalLength": 1.5924776936316514,
+      "sideLength": {
+        "left": 0.0,
+        "right": 0.0,
+        "left-and-right": 1.5924776936316514
+      }
     },
     {
       "sources": [
         124
       ],
-      "reason": "\u4e00\u534a\u4ee5\u4e0a\u7684\u5f27\u957f\u79bb\u53f3\u5cb8\u4e0d\u5230 0.5\u00b7unitW",
-      "side": "right",
-      "leftFrac": 0.0,
-      "rightFrac": 1.0,
-      "dLeft": 43.95593078072934,
-      "dRight": 0.007477323901028536,
-      "vertices": 11
+      "sides": [
+        "right"
+      ],
+      "trimmedLength": 3.185144413152676,
+      "originalLength": 3.185144413152676,
+      "sideLength": {
+        "left": 0.0,
+        "right": 3.185144413152676,
+        "left-and-right": 0.0
+      }
     }
   ],
   "inputsRewritten": false

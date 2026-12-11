@@ -115,6 +115,12 @@ def point_segment_distance(point, a, b):
     return _dist(point, q), q
 
 
+# A point this close to a face is still on the mesh. The two copies of the
+# side seam sit about 4e-7 apart for a tip that is exactly on one copy, which
+# is larger than 1e-8 and smaller than this.
+ON_MESH = 1e-5
+
+
 @dataclass
 class Location:
     face: int
@@ -123,6 +129,9 @@ class Location:
     gap: float
     vertex: int | None = None
     edge: tuple | None = None
+    # Another face that does not share a vertex is also within ON_MESH.
+    # That is the coincident side seam. Such a point must not seed a walk.
+    ambiguous: bool = False
 
 
 class Window:
@@ -289,9 +298,10 @@ class SurfaceMesh:
         """Closest point on the surface.
 
         Vertices that coincide in space but are distinct on the mesh (the
-        left and right seams) both come back at gap 0. `near_face` keeps a
-        walk on the side that shares a real vertex with the previous face
-        instead of jumping across that slit.
+        left and right seams) both come back within ON_MESH. `near_face`
+        keeps a walk on the side that shares a real vertex with the previous
+        face. The other copy can be a few 1e-7 closer; that is still the
+        same point on this side of the slit, so it does not win.
         """
         base = tuple(int(math.floor(point[k] / self.cell)) for k in range(3))
         best_gap = INF
@@ -314,16 +324,20 @@ class SurfaceMesh:
                             if gap < best_gap:
                                 best_gap = gap
                                 best = (gap, fid, q, w)
-                            if gap <= 1e-5:
+                            if gap <= ON_MESH:
                                 hits.append((gap, fid, q, w))
             if best is not None and best_gap <= rad * self.cell:
                 break
         if best is None:
             raise RuntimeError("closest-point query missed every face")
+        # Without a previous face, only faces tied with the nearest one count.
+        # With a previous face, any face that is still on the mesh and shares
+        # a vertex with that face stays in the walk. The other seam copy is
+        # excluded because it uses the other vertex chain.
         pool = [hit for hit in hits if hit[0] <= best_gap + 1e-8] or [best]
         if near_face is not None:
             hint = set(self.F[near_face])
-            preferred = [hit for hit in pool if hint.intersection(self.F[hit[1]])]
+            preferred = [hit for hit in hits if hint.intersection(self.F[hit[1]])]
             if preferred:
                 pool = preferred
         pool.sort(key=lambda hit: (hit[0], hit[1]))
@@ -332,7 +346,12 @@ class SurfaceMesh:
         if vertex is not None:
             q = self.P[vertex]
             gap = _dist(point, q)
-        return Location(fid, bary, q, gap, vertex, edge)
+        chosen = set(self.F[fid])
+        ambiguous = any(
+            hit[1] != fid and hit[0] <= ON_MESH and not chosen.intersection(self.F[hit[1]])
+            for hit in hits
+        )
+        return Location(fid, bary, q, gap, vertex, edge, ambiguous)
 
     def incident_faces(self, loc):
         if loc.vertex is not None:
@@ -928,6 +947,29 @@ def run_self_tests():
     field = GeodesicField(cube, cube.locate(corners[0]), max_dist=1.2)
     assert field.distance_to_location(cube.locate((1.0, 0.0, 0.0))) < 1.2
     assert field.distance_to_location(cube.locate((1.0, 1.0, 1.0))) >= 1.2 - 1e-9
+
+    # Two copies of one seam edge, 4e-7 apart. The query sits on the right
+    # copy. A walk that arrived on the left copy has to stay there.
+    shift = 4.0e-7
+    lip_pts = [
+        (0.0, 0.0, 0.0),
+        (0.0, 1.0, 0.0),
+        (-1.0, 0.5, 0.0),
+        (0.0, 0.0, shift),
+        (0.0, 1.0, shift),
+        (1.0, 0.5, shift),
+    ]
+    lip = SurfaceMesh(lip_pts, [(0, 1, 2), (3, 4, 5)], cell=1.0)
+    seam_point = (0.0, 0.5, shift)
+    jumped = lip.locate(seam_point)
+    assert jumped.face == 1, jumped.face
+    kept = lip.locate(seam_point, near_face=0)
+    assert kept.face == 0, (kept.face, kept.gap)
+    assert kept.gap < ON_MESH
+    assert jumped.gap < kept.gap
+    interior = lip.locate((-0.2, 0.5, 0.0))
+    assert interior.face == 0 and not interior.ambiguous
+    assert kept.ambiguous
 
 
 if __name__ == "__main__":

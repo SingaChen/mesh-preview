@@ -5,6 +5,8 @@
       "sources": [
         0
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 60,
       "length": 38.017562954806245,
       "scale": [
@@ -69,18 +71,15 @@
         0.3356995425,
         0.3402857358
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 68.04944204578925,
-      "dRight": 38.30288143484025,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
       "id": 1,
       "sources": [
         1
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 95,
       "length": 62.09959624379226,
       "scale": [
@@ -180,18 +179,15 @@
         0.3564070647,
         0.3585978593
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 71.86456862051732,
-      "dRight": 38.02574615391047,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
       "id": 2,
       "sources": [
         2
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 53,
       "length": 33.22339319202749,
       "scale": [
@@ -249,18 +245,15 @@
         0.291449831,
         0.2959235363
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 49.03307512225674,
-      "dRight": 45.86818375376773,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
       "id": 3,
       "sources": [
         3
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 87,
       "length": 56.99037322928502,
       "scale": [
@@ -352,18 +345,15 @@
         0.4343043742,
         0.4395166196
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 60.650767324889266,
-      "dRight": 30.322726757743844,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
       "id": 4,
       "sources": [
         4
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 61,
       "length": 39.417525000290524,
       "scale": [
@@ -429,18 +419,15 @@
         0.2949290144,
         0.2959235398
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 38.7538916050388,
-      "dRight": 28.389344753097483,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
       "id": 5,
       "sources": [
         5
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 110,
       "length": 63.547419357362976,
       "scale": [
@@ -555,18 +542,15 @@
         0.7077561511,
         0.7078242754
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 29.189441227136488,
-      "dRight": 40.662647064924755,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
       "id": 6,
       "sources": [
         6
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 107,
       "length": 69.9156556270571,
       "scale": [
@@ -678,18 +662,15 @@
         0.3555088171,
         0.3585978589
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 61.55212194643203,
-      "dRight": 34.30790270764406,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
       "id": 7,
       "sources": [
         7
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 72,
       "length": 39.40383126036906,
       "scale": [
@@ -766,18 +747,15 @@
         0.4312377263,
         0.4381717714
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 8.089714069168071,
-      "dRight": 2.229175201631721,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
       "id": 8,
       "sources": [
         8
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 138,
       "length": 87.21644008502142,
       "scale": [
@@ -920,18 +898,15 @@
         0.9861468626,
         0.9999999996
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 40.878663793798005,
-      "dRight": 9.579468068762955,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
       "id": 9,
       "sources": [
         9
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 108,
       "length": 65.84230321259459,
       "scale": [
@@ -1044,18 +1019,15 @@
         0.9670497614,
         0.9999999841
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 23.234036768336626,
-      "dRight": 2.3730666657568737,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
       "id": 10,
       "sources": [
         10
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 99,
       "length": 57.098546745349296,
       "scale": [
@@ -1159,18 +1131,15 @@
         0.4064812273,
         0.4166534344
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 45.21803191325,
-      "dRight": 24.11645558111118,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
       "id": 11,
       "sources": [
         11
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 124,
       "length": 79.33853594249139,
       "scale": [
@@ -1299,18 +1268,15 @@
         0.4769100535,
         0.48804715
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 59.112212288249005,
-      "dRight": 22.361391093199313,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
       "id": 12,
       "sources": [
         12
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 127,
       "length": 82.09413102626822,
       "scale": [
@@ -1442,20 +1408,17 @@
         0.9973722516,
         0.9999999999
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 16.662764617159883,
-      "dRight": 33.79536724540106,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
       "id": 13,
       "sources": [
         13
       ],
-      "vertices": 114,
-      "length": 60.648129253593304,
+      "piece": 0,
+      "pieceCount": 3,
+      "vertices": 93,
+      "length": 52.330004816982125,
       "scale": [
         0.0,
         0.003236192311,
@@ -1549,41 +1512,50 @@
         0.6754555062,
         0.6915456185,
         0.7059728754,
-        0.7179095968,
-        0.7315903637,
-        0.7497014185,
-        0.7675097515,
-        0.783372639,
-        0.7955806256,
-        0.8072824458,
-        0.8236778139,
-        0.8440690171,
-        0.8662703233,
-        0.8818207626,
-        0.8918160371,
-        0.9070218802,
-        0.9333382705,
-        0.9612253112,
-        0.9825779305,
-        0.9918776681,
-        0.9947377521,
-        0.9967298747,
-        0.9987085828,
-        0.9997180266,
-        0.9999999954
+        0.7161006076139381
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.030187358412960632,
-      "dLeft": 14.085776809538341,
-      "dRight": 0.5316971824639548,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
       "id": 14,
       "sources": [
+        13
+      ],
+      "piece": 1,
+      "pieceCount": 3,
+      "vertices": 4,
+      "length": 0.9412629684981354,
+      "scale": [
+        0.7617802707761759,
+        0.7675097515,
+        0.783372639,
+        0.7899812056313193
+      ],
+      "scaleKind": "height-field-uncut"
+    },
+    {
+      "id": 15,
+      "sources": [
+        13
+      ],
+      "piece": 2,
+      "pieceCount": 3,
+      "vertices": 3,
+      "length": 0.18677456647142068,
+      "scale": [
+        0.8610594804365131,
+        0.8662703233,
+        0.867643754645934
+      ],
+      "scaleKind": "height-field-uncut"
+    },
+    {
+      "id": 16,
+      "sources": [
         14
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 118,
       "length": 76.47560961204812,
       "scale": [
@@ -1706,18 +1678,15 @@
         0.4228727694,
         0.4282963988
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 63.07951381991712,
-      "dRight": 29.315132792495668,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 15,
+      "id": 17,
       "sources": [
         15
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 114,
       "length": 72.09535518076335,
       "scale": [
@@ -1836,18 +1805,15 @@
         0.4142961207,
         0.4214822451
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 60.51826289591627,
-      "dRight": 27.58064923253352,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 16,
+      "id": 18,
       "sources": [
         16
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 49,
       "length": 33.57878326324502,
       "scale": [
@@ -1901,18 +1867,15 @@
         0.2554288113,
         0.2561646887
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 36.93257851444848,
-      "dRight": 31.202048591393172,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 17,
+      "id": 19,
       "sources": [
         17
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 67,
       "length": 43.31493314804898,
       "scale": [
@@ -1984,18 +1947,15 @@
         0.2530119559,
         0.2561646884
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 73.74229993485959,
-      "dRight": 54.01383355902731,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 18,
+      "id": 20,
       "sources": [
         18
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 40,
       "length": 26.23447328433555,
       "scale": [
@@ -2040,18 +2000,15 @@
         0.2510652258,
         0.2561646878
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 41.81328497253885,
-      "dRight": 51.08037606747858,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 19,
+      "id": 21,
       "sources": [
         19
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 111,
       "length": 65.11425162316952,
       "scale": [
@@ -2167,18 +2124,15 @@
         0.4223819299,
         0.4288308162
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 62.13874845195129,
-      "dRight": 28.13394083903904,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 20,
+      "id": 22,
       "sources": [
         20
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 123,
       "length": 81.1530899148956,
       "scale": [
@@ -2306,18 +2260,15 @@
         0.4284562903,
         0.4349326648
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 62.57463174742716,
-      "dRight": 28.657930139257978,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 21,
+      "id": 23,
       "sources": [
         21
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 79,
       "length": 48.97119303116846,
       "scale": [
@@ -2401,18 +2352,15 @@
         0.4799997615,
         0.4894558597
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 25.108481321016622,
-      "dRight": 12.526031420331487,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 22,
+      "id": 24,
       "sources": [
         22
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 126,
       "length": 83.0445629926485,
       "scale": [
@@ -2543,18 +2491,15 @@
         0.9704464841,
         0.9999999802
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 44.48784749893978,
-      "dRight": 5.970284363621371,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 23,
+      "id": 25,
       "sources": [
         23
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 116,
       "length": 68.9280247272181,
       "scale": [
@@ -2675,18 +2620,15 @@
         0.7933458944,
         0.8282565036
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 35.17299606797626,
-      "dRight": 5.041458381839158,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 24,
+      "id": 26,
       "sources": [
         24
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 101,
       "length": 65.74157638768187,
       "scale": [
@@ -2792,18 +2734,15 @@
         0.635001817,
         0.6389625111
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 48.56321500088445,
-      "dRight": 19.46127436110185,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 25,
+      "id": 27,
       "sources": [
         25
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 18,
       "length": 6.643740751263279,
       "scale": [
@@ -2826,18 +2765,15 @@
         0.0575115909,
         0.0585263526
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 10.543777714153842,
-      "dRight": 82.20817664835444,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 26,
+      "id": 28,
       "sources": [
         26
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 6,
       "length": 1.6360263089711358,
       "scale": [
@@ -2848,20 +2784,17 @@
         0.01247830919,
         0.01445179782
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 49.124350171272354,
-      "dRight": 75.64966941470651,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 27,
+      "id": 29,
       "sources": [
         27
       ],
-      "vertices": 99,
-      "length": 44.16879276626967,
+      "piece": 0,
+      "pieceCount": 1,
+      "vertices": 45,
+      "length": 23.61121648492529,
       "scale": [
         4.013931801e-10,
         0.002742723679,
@@ -2907,74 +2840,17 @@
         0.298743423,
         0.3015783852,
         0.3063274585,
-        0.3122408342,
-        0.3159807459,
-        0.3182235483,
-        0.3215948582,
-        0.3265721895,
-        0.3316072402,
-        0.3356283471,
-        0.338644346,
-        0.3416025195,
-        0.3465714029,
-        0.3513016308,
-        0.354715547,
-        0.3569450878,
-        0.3586989593,
-        0.3607541696,
-        0.363881309,
-        0.3686153489,
-        0.3751042107,
-        0.3826039679,
-        0.3896379105,
-        0.3956812802,
-        0.4010803591,
-        0.4063555946,
-        0.4120573436,
-        0.4191742421,
-        0.4281012724,
-        0.4365927656,
-        0.441574509,
-        0.4455675939,
-        0.4512677037,
-        0.457395765,
-        0.4631097071,
-        0.4684414819,
-        0.4734169485,
-        0.4793711739,
-        0.4852847387,
-        0.4884080639,
-        0.489750708,
-        0.4909479411,
-        0.4925277648,
-        0.4967630068,
-        0.505348479,
-        0.5156733886,
-        0.5250491655,
-        0.5336873482,
-        0.5401901378,
-        0.5453898569,
-        0.5508346482,
-        0.5570150295,
-        0.565737537,
-        0.5760199012,
-        0.5822345606,
-        0.5851840469,
-        0.588937006,
-        0.5951352431
+        0.3100638063351781
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.32796589246638613,
-      "dLeft": 3.8605853008610436,
-      "dRight": 0.0675078513123916,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 28,
+      "id": 30,
       "sources": [
         28
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 102,
       "length": 61.306778527273615,
       "scale": [
@@ -3081,18 +2957,15 @@
         0.6906710813,
         0.6949500361
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 27.22976830090023,
-      "dRight": 42.54480534471502,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 29,
+      "id": 31,
       "sources": [
         29
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 89,
       "length": 58.73935816736351,
       "scale": [
@@ -3186,18 +3059,15 @@
         0.3216282674,
         0.3236014814
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 71.10930227336837,
-      "dRight": 42.89045375722619,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 30,
+      "id": 32,
       "sources": [
         30
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 119,
       "length": 78.15565702465922,
       "scale": [
@@ -3321,18 +3191,15 @@
         0.883051853,
         0.8889054084
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 31.141227398830782,
-      "dRight": 27.72117171276064,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 31,
+      "id": 33,
       "sources": [
         31
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 10,
       "length": 4.548295140460633,
       "scale": [
@@ -3347,18 +3214,15 @@
         0.02757578933,
         0.03426150187
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 26.28671834777357,
-      "dRight": 75.10438401313864,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 32,
+      "id": 34,
       "sources": [
         32
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 105,
       "length": 66.7192199019577,
       "scale": [
@@ -3468,18 +3332,15 @@
         0.9896141779,
         0.9999999999
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 5.5654816882757325,
-      "dRight": 41.65645343550525,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 33,
+      "id": 35,
       "sources": [
         33
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 67,
       "length": 45.601530041842885,
       "scale": [
@@ -3551,18 +3412,15 @@
         0.2522999653,
         0.2561646889
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 57.6257396572353,
-      "dRight": 46.79662738864298,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 34,
+      "id": 36,
       "sources": [
         34
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 117,
       "length": 75.77599600369973,
       "scale": [
@@ -3684,18 +3542,15 @@
         0.6349347494,
         0.6389625159
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 49.29636189941204,
-      "dRight": 12.885472583775226,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 35,
+      "id": 37,
       "sources": [
         35
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 130,
       "length": 77.70271037004676,
       "scale": [
@@ -3830,18 +3685,15 @@
         0.9903849757,
         0.9999999999
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 30.480083852241073,
-      "dRight": 19.978048010319874,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 36,
+      "id": 38,
       "sources": [
         36
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 14,
       "length": 9.377514067614324,
       "scale": [
@@ -3860,18 +3712,15 @@
         0.06659208883,
         0.07514824426
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 26.788933187962922,
-      "dRight": 68.32151144391962,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 37,
+      "id": 39,
       "sources": [
         37
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 103,
       "length": 68.17155129510245,
       "scale": [
@@ -3979,18 +3828,15 @@
         0.5113013149,
         0.527812051
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 55.08138339510643,
-      "dRight": 22.937262307682495,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 38,
+      "id": 40,
       "sources": [
         38
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 112,
       "length": 71.752710059981,
       "scale": [
@@ -4107,18 +3953,15 @@
         0.9870998646,
         1.0
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 9.565415785598493,
-      "dRight": 39.692236372980084,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 39,
+      "id": 41,
       "sources": [
         39
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 98,
       "length": 65.20313583326431,
       "scale": [
@@ -4221,18 +4064,15 @@
         0.4901357919,
         0.495843236
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 57.82805335946908,
-      "dRight": 24.341730225532835,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 40,
+      "id": 42,
       "sources": [
         40
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 112,
       "length": 72.20588445512298,
       "scale": [
@@ -4349,18 +4189,15 @@
         0.9743247992,
         1.0
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 40.342756864599316,
-      "dRight": 4.1267700725232235,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 41,
+      "id": 43,
       "sources": [
         41
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 107,
       "length": 71.30075928038077,
       "scale": [
@@ -4472,18 +4309,15 @@
         0.9015106724,
         0.918989698
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 33.790084450502206,
-      "dRight": 20.551787422459387,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 42,
+      "id": 44,
       "sources": [
         42
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 106,
       "length": 70.41352013534804,
       "scale": [
@@ -4594,18 +4428,15 @@
         0.4077802636,
         0.4139182443
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 58.26126598552007,
-      "dRight": 27.040019706969122,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 43,
+      "id": 45,
       "sources": [
         43
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 101,
       "length": 64.06991823443948,
       "scale": [
@@ -4711,18 +4542,15 @@
         0.4095438462,
         0.4175401221
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 64.6051373953323,
-      "dRight": 31.58226812376914,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 44,
+      "id": 46,
       "sources": [
         44
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 79,
       "length": 49.85814259102178,
       "scale": [
@@ -4806,18 +4634,15 @@
         0.3553961112,
         0.3585978587
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 43.43858519206086,
-      "dRight": 27.978375566110707,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 45,
+      "id": 47,
       "sources": [
         45
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 126,
       "length": 83.64185085689074,
       "scale": [
@@ -4948,18 +4773,15 @@
         0.9872366752,
         1.0
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 28.68307085572712,
-      "dRight": 21.775061006833834,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 46,
+      "id": 48,
       "sources": [
         46
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 87,
       "length": 57.23424374812504,
       "scale": [
@@ -5051,18 +4873,15 @@
         0.4569743543,
         0.4594009358
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 41.739282174005965,
-      "dRight": 20.132372656702263,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 47,
+      "id": 49,
       "sources": [
         47
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 65,
       "length": 43.36676562892035,
       "scale": [
@@ -5132,20 +4951,17 @@
         0.3566718138,
         0.3585978592
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 59.17769284228919,
-      "dRight": 38.1683709037377,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 48,
+      "id": 50,
       "sources": [
         48
       ],
-      "vertices": 102,
-      "length": 62.21990385676132,
+      "piece": 0,
+      "pieceCount": 3,
+      "vertices": 13,
+      "length": 6.834571084839562,
       "scale": [
         0.0,
         0.008866276581,
@@ -5159,9 +4975,37 @@
         0.06343893546,
         0.0785984195,
         0.09182119577,
-        0.1009222181,
+        0.0966510228209025
+      ],
+      "scaleKind": "height-field-uncut"
+    },
+    {
+      "id": 51,
+      "sources": [
+        48
+      ],
+      "piece": 1,
+      "pieceCount": 3,
+      "vertices": 3,
+      "length": 0.8002947846475632,
+      "scale": [
+        0.10548252997535076,
         0.1101805819,
-        0.1224193034,
+        0.11878781982357293
+      ],
+      "scaleKind": "height-field-uncut"
+    },
+    {
+      "id": 52,
+      "sources": [
+        48
+      ],
+      "piece": 2,
+      "pieceCount": 3,
+      "vertices": 88,
+      "length": 53.7305294615787,
+      "scale": [
+        0.12417582176266831,
         0.1347537085,
         0.1448815762,
         0.1539216169,
@@ -5250,18 +5094,15 @@
         0.9939673769,
         1.0
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 1.5076615473656425,
-      "dRight": 43.66262116091178,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 49,
+      "id": 53,
       "sources": [
         49
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 74,
       "length": 47.8285886794549,
       "scale": [
@@ -5340,18 +5181,15 @@
         0.3954369142,
         0.4105191809
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 33.23644324479574,
-      "dRight": 19.52190451519264,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 50,
+      "id": 54,
       "sources": [
         50
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 73,
       "length": 46.760198539544966,
       "scale": [
@@ -5429,18 +5267,15 @@
         0.5655263705,
         0.5793075118
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 7.638626877414347,
-      "dRight": 62.32326200046949,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 51,
+      "id": 55,
       "sources": [
         51
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 35,
       "length": 24.182949716172093,
       "scale": [
@@ -5480,18 +5315,15 @@
         0.2518924889,
         0.2561646865
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 19.270775700286435,
-      "dRight": 15.776633614169024,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 52,
+      "id": 56,
       "sources": [
         52
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 126,
       "length": 77.66188809146941,
       "scale": [
@@ -5622,18 +5454,103 @@
         0.9249165062,
         0.9362293867
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 31.336110039447195,
-      "dRight": 22.39364378819635,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 53,
+      "id": 57,
+      "sources": [
+        53,
+        100
+      ],
+      "piece": 0,
+      "pieceCount": 1,
+      "vertices": 74,
+      "length": 44.541361611985536,
+      "scale": [
+        0.24089259352852121,
+        0.2459815366,
+        0.2530410752,
+        0.2580252323,
+        0.2627486217,
+        0.2678291098,
+        0.2748524022,
+        0.2843994915,
+        0.291691877,
+        0.2948764725,
+        0.2965622733,
+        0.2989097557,
+        0.3027550431,
+        0.3101167559,
+        0.3222784197,
+        0.3345049583,
+        0.3449751832,
+        0.3528235265,
+        0.3571495206,
+        0.3596204917,
+        0.3635342817,
+        0.3708581173,
+        0.3808125247,
+        0.3919958245,
+        0.4031460902,
+        0.4139151351,
+        0.4241130292,
+        0.434487554,
+        0.4449683954,
+        0.4526257685,
+        0.4587594849,
+        0.4671172147,
+        0.4782040819,
+        0.4896484461,
+        0.5005559289,
+        0.5087639913,
+        0.5157602289,
+        0.5233826291,
+        0.5316191092,
+        0.5416876349,
+        0.5531422948,
+        0.564435445,
+        0.5778202282,
+        0.5921812623,
+        0.6015918986,
+        0.6064455599,
+        0.6116226815,
+        0.6206476609,
+        0.6317088671,
+        0.6385568296,
+        0.644133515,
+        0.6552479284,
+        0.6713526436,
+        0.6827836399,
+        0.6888587362,
+        0.6966403448,
+        0.7134076889,
+        0.7393535358,
+        0.7665099836,
+        0.7881163602,
+        0.8102934543,
+        0.8353708043,
+        0.8553170582,
+        0.8723769363,
+        0.8900793026,
+        0.9088281496,
+        0.9299579924,
+        0.9513278647,
+        0.9663482695,
+        0.9761772362,
+        0.9836630989,
+        0.9887667809,
+        0.9942372466,
+        0.9999999998
+      ],
+      "scaleKind": "height-field-uncut"
+    },
+    {
+      "id": 58,
       "sources": [
         54
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 109,
       "length": 64.70804734654715,
       "scale": [
@@ -5747,18 +5664,15 @@
         0.4004027129,
         0.4100427652
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 53.523376952954386,
-      "dRight": 26.365694679928968,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 54,
+      "id": 59,
       "sources": [
         55
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 58,
       "length": 33.015952370383104,
       "scale": [
@@ -5821,18 +5735,15 @@
         0.3521278755,
         0.3585978591
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 10.237983493596728,
-      "dRight": 4.607707462244117,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 55,
+      "id": 60,
       "sources": [
         56
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 23,
       "length": 14.861406571854474,
       "scale": [
@@ -5860,18 +5771,15 @@
         0.1572806299,
         0.1657723389
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 5.817591671367987,
-      "dRight": 5.817591671367987,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 56,
+      "id": 61,
       "sources": [
         57
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 112,
       "length": 73.62322248931497,
       "scale": [
@@ -5988,18 +5896,15 @@
         0.4876279299,
         0.5015935546
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 55.375720760342446,
-      "dRight": 19.832196879489953,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 57,
+      "id": 62,
       "sources": [
         58
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 139,
       "length": 88.26549654114825,
       "scale": [
@@ -6143,18 +6048,15 @@
         0.706038192,
         0.7106911035
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 48.92924443745926,
-      "dRight": 11.035375503745172,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 58,
+      "id": 63,
       "sources": [
         59
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 5,
       "length": 2.344764938520851,
       "scale": [
@@ -6164,18 +6066,15 @@
         0.01459940455,
         0.01983348441
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 9.063665015712449,
-      "dRight": 87.3104016679869,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 59,
+      "id": 64,
       "sources": [
         60
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 98,
       "length": 63.80801746256855,
       "scale": [
@@ -6278,18 +6177,15 @@
         0.6979350215,
         0.7245007382
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 31.121318490328807,
-      "dRight": 5.668775257585912,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 60,
+      "id": 65,
       "sources": [
         61
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 123,
       "length": 76.35089581633179,
       "scale": [
@@ -6417,18 +6313,15 @@
         0.9858733784,
         0.9999999983
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 37.34695974851928,
-      "dRight": 13.111172114041715,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 61,
+      "id": 66,
       "sources": [
         62
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 60,
       "length": 41.36977304230978,
       "scale": [
@@ -6493,18 +6386,15 @@
         0.2912225583,
         0.2959235379
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 60.945049065503134,
-      "dRight": 45.653144756730846,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 62,
+      "id": 67,
       "sources": [
         63
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 111,
       "length": 68.46193402861068,
       "scale": [
@@ -6620,18 +6510,15 @@
         0.8558677981,
         0.8602724605
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 11.451826676977294,
-      "dRight": 41.97618640653762,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 63,
+      "id": 68,
       "sources": [
         65
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 69,
       "length": 43.34164629708942,
       "scale": [
@@ -6705,18 +6592,15 @@
         0.6841406168,
         0.7038986924
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 24.926760330875183,
-      "dRight": 3.548410730456549,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 64,
+      "id": 69,
       "sources": [
         66
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 44,
       "length": 29.463278538931494,
       "scale": [
@@ -6765,18 +6649,15 @@
         0.2941764149,
         0.295923534
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 21.208700434240168,
-      "dRight": 14.73770999181426,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 65,
+      "id": 70,
       "sources": [
         67
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 90,
       "length": 58.223897322181806,
       "scale": [
@@ -6871,18 +6752,15 @@
         0.4411893495,
         0.4516645667
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 60.2420185755661,
-      "dRight": 28.584703029520714,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 66,
+      "id": 71,
       "sources": [
         68
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 148,
       "length": 91.02504655055415,
       "scale": [
@@ -7035,18 +6913,15 @@
         0.9990256542,
         1.0
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 23.02857619109174,
-      "dRight": 27.429099643160463,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 67,
+      "id": 72,
       "sources": [
         69
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 130,
       "length": 82.43508153007652,
       "scale": [
@@ -7181,18 +7056,15 @@
         0.9754343112,
         0.9999999934
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 39.12581990482148,
-      "dRight": 11.33231195773954,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 68,
+      "id": 73,
       "sources": [
         70
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 65,
       "length": 41.589174388355104,
       "scale": [
@@ -7262,18 +7134,15 @@
         0.3556880791,
         0.3585978553
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 29.09284202083115,
-      "dRight": 18.936128650356473,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 69,
+      "id": 74,
       "sources": [
         71
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 91,
       "length": 55.3736956952035,
       "scale": [
@@ -7369,18 +7238,15 @@
         0.3342460844,
         0.3401044564
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 51.59479984297798,
-      "dRight": 33.83798537118738,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 70,
+      "id": 75,
       "sources": [
         72
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 119,
       "length": 75.91687288947783,
       "scale": [
@@ -7504,18 +7370,15 @@
         0.9936626548,
         1.0
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 33.84532808057703,
-      "dRight": 16.612803781983924,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 71,
+      "id": 76,
       "sources": [
         73
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 49,
       "length": 34.88287149547088,
       "scale": [
@@ -7569,18 +7432,15 @@
         0.2929464991,
         0.2959235378
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 27.045013140066644,
-      "dRight": 20.752770765322136,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 72,
+      "id": 77,
       "sources": [
         74
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 70,
       "length": 46.91199529277858,
       "scale": [
@@ -7655,18 +7515,15 @@
         0.2926492604,
         0.2959235366
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 61.596687231808424,
-      "dRight": 43.092211672849444,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 73,
+      "id": 78,
       "sources": [
         75
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 123,
       "length": 75.96560019255814,
       "scale": [
@@ -7794,18 +7651,15 @@
         0.9923847959,
         0.9999999918
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 35.5374477937074,
-      "dRight": 14.920684068853799,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 74,
+      "id": 79,
       "sources": [
         76
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 145,
       "length": 96.11310894303502,
       "scale": [
@@ -7955,18 +7809,15 @@
         0.9907678003,
         0.9999999996
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 42.68101498382482,
-      "dRight": 7.7771168787361615,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 75,
+      "id": 80,
       "sources": [
         77
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 118,
       "length": 72.69863443349416,
       "scale": [
@@ -8089,18 +7940,15 @@
         0.9915415552,
         0.9999999955
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 32.171659833478905,
-      "dRight": 18.284738315801324,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 76,
+      "id": 81,
       "sources": [
         78
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 10,
       "length": 4.31076984403073,
       "scale": [
@@ -8115,18 +7963,15 @@
         0.025574042,
         0.02973960175
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 32.15800797639767,
-      "dRight": 73.5566549570646,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 77,
+      "id": 82,
       "sources": [
         79
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 78,
       "length": 48.8365592910988,
       "scale": [
@@ -8209,18 +8054,15 @@
         0.6318039375,
         0.6389625136
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 17.400566993370234,
-      "dRight": 3.263972302424956,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 78,
+      "id": 83,
       "sources": [
         80
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 65,
       "length": 41.967161256905875,
       "scale": [
@@ -8290,18 +8132,15 @@
         0.5091160858,
         0.526061083
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 47.55695062434467,
-      "dRight": 28.335137549060825,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 79,
+      "id": 84,
       "sources": [
         81
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 71,
       "length": 42.9042091985934,
       "scale": [
@@ -8377,18 +8216,15 @@
         0.4963650942,
         0.5081143099
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 12.228576432699898,
-      "dRight": 2.5571658760366476,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 80,
+      "id": 85,
       "sources": [
         82
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 126,
       "length": 75.44686916665643,
       "scale": [
@@ -8519,18 +8355,15 @@
         0.8290597544,
         0.8364801707
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 31.356714714917278,
-      "dRight": 32.11695350254456,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 81,
+      "id": 86,
       "sources": [
         83
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 138,
       "length": 90.61916037474273,
       "scale": [
@@ -8673,18 +8506,15 @@
         0.9987114722,
         1.0
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 21.30355552223884,
-      "dRight": 29.154576340322112,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 82,
+      "id": 87,
       "sources": [
         84
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 69,
       "length": 40.450261366237285,
       "scale": [
@@ -8758,18 +8588,15 @@
         0.4878435235,
         0.4968032339
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 15.790850125659626,
-      "dRight": 6.0970703480358805,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 83,
+      "id": 88,
       "sources": [
         85
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 14,
       "length": 7.833199883026355,
       "scale": [
@@ -8788,18 +8615,15 @@
         0.05190782779,
         0.0582834258
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 27.589737608144617,
-      "dRight": 70.24693085300329,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 84,
+      "id": 89,
       "sources": [
         86
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 27,
       "length": 16.548114426001653,
       "scale": [
@@ -8831,18 +8655,15 @@
         0.1038616389,
         0.1054590206
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 66.32983271566994,
-      "dRight": 66.17129036611168,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 85,
+      "id": 90,
       "sources": [
         87
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 7,
       "length": 4.345187095646849,
       "scale": [
@@ -8854,18 +8675,15 @@
         0.02568230487,
         0.03192923918
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 11.916521136406129,
-      "dRight": 84.93538117173303,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 86,
+      "id": 91,
       "sources": [
         88
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 85,
       "length": 56.108376340290526,
       "scale": [
@@ -8955,18 +8773,15 @@
         0.2939786724,
         0.2959235368
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 69.18129697503487,
-      "dRight": 47.8054599762414,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 87,
+      "id": 92,
       "sources": [
         89
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 120,
       "length": 79.41115339202723,
       "scale": [
@@ -9091,21 +8906,17 @@
         0.8850254788,
         0.8953125016
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 19.438570731748488,
-      "dRight": 35.74848476732057,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 88,
+      "id": 93,
       "sources": [
-        90,
-        112
+        90
       ],
-      "vertices": 112,
-      "length": 59.26143339497798,
+      "piece": 0,
+      "pieceCount": 1,
+      "vertices": 30,
+      "length": 15.630709044101565,
       "scale": [
         9.638002562e-10,
         0.008685096106,
@@ -9136,102 +8947,17 @@
         0.2141950575,
         0.2213268484,
         0.2255558954,
-        0.2282181974,
-        0.2326902749,
-        0.2404468709,
-        0.2481684921,
-        0.2534332809,
-        0.2560957892,
-        0.2583097958,
-        0.2613250607,
-        0.2637068257,
-        0.2650834981,
-        0.2662904992,
-        0.267895996,
-        0.2703369837,
-        0.2737612057,
-        0.2771623087,
-        0.2815587261,
-        0.2869519063,
-        0.2906933155,
-        0.2929266918,
-        0.2944677835,
-        0.2984772995,
-        0.3040035502,
-        0.3103737718,
-        0.3147305039,
-        0.3179780103,
-        0.3232811016,
-        0.3325292181,
-        0.342520813,
-        0.3501250297,
-        0.3545202543,
-        0.3573979957,
-        0.3600158164,
-        0.3645804094,
-        0.3715744315,
-        0.3781945096,
-        0.3850763742,
-        0.3944686563,
-        0.4060380359,
-        0.4184746239,
-        0.430272504,
-        0.4409993557,
-        0.4522528872,
-        0.4618613097,
-        0.4704142068,
-        0.4803754803,
-        0.4917259828,
-        0.5013851262,
-        0.5097896313,
-        0.5163059155,
-        0.5231875208,
-        0.5335868939,
-        0.5466635042,
-        0.5593079684,
-        0.5707491869,
-        0.5828157297,
-        0.5948730798,
-        0.6066709286,
-        0.6148789581,
-        0.6229883126,
-        0.6324416422,
-        0.6387230458,
-        0.644025932,
-        0.6511661297,
-        0.6587691349,
-        0.6675266915,
-        0.6796919106,
-        0.698047859,
-        0.7193688713,
-        0.7364581977,
-        0.7531116607,
-        0.7729588007,
-        0.7925855563,
-        0.8106239943,
-        0.8250457027,
-        0.8396532253,
-        0.8580772653,
-        0.8796189634,
-        0.9025801796,
-        0.9274755165,
-        0.9506196375,
-        0.9710541006,
-        0.9870880024,
-        0.9999999865
+        0.22578405035157076
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0776565416167626,
-      "dLeft": 1.1338001174230978,
-      "dRight": 0.006647844829284719,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 89,
+      "id": 94,
       "sources": [
         91
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 74,
       "length": 48.29523787158462,
       "scale": [
@@ -9310,18 +9036,15 @@
         0.5597393787,
         0.5683736315
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 13.365936403229814,
-      "dRight": 57.275873581635885,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 90,
+      "id": 95,
       "sources": [
         92
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 44,
       "length": 25.908190268382626,
       "scale": [
@@ -9370,18 +9093,15 @@
         0.1078883078,
         0.1107467495
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 63.36988706054964,
-      "dRight": 63.31441481409068,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 91,
+      "id": 96,
       "sources": [
         93
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 134,
       "length": 87.46549121057767,
       "scale": [
@@ -9518,20 +9238,17 @@
         0.9682273624,
         0.978578914,
         0.9858737627,
-        0.9918846062
+        0.9918845952
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 20.25548737634184,
-      "dRight": 30.400898321307455,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 92,
+      "id": 97,
       "sources": [
         94
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 52,
       "length": 33.80977937539829,
       "scale": [
@@ -9588,18 +9305,15 @@
         0.2537251854,
         0.2561646884
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 56.591776845403345,
-      "dRight": 50.392291143755266,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 93,
+      "id": 98,
       "sources": [
         95
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 27,
       "length": 17.388062919482984,
       "scale": [
@@ -9631,18 +9345,15 @@
         0.10410325,
         0.1045771948
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 69.88005051347353,
-      "dRight": 69.82457826701459,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 94,
+      "id": 99,
       "sources": [
         97
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 71,
       "length": 41.96388326718495,
       "scale": [
@@ -9718,18 +9429,15 @@
         0.5501221567,
         0.5662489857
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 3.603317648565541,
-      "dRight": 62.665097224976215,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 95,
+      "id": 100,
       "sources": [
         98
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 21,
       "length": 13.026360790553623,
       "scale": [
@@ -9755,18 +9463,15 @@
         0.1000503332,
         0.1011080566
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 71.62776283884173,
-      "dRight": 71.46922048928347,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 96,
+      "id": 101,
       "sources": [
         99
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 9,
       "length": 5.997331357576601,
       "scale": [
@@ -9780,108 +9485,15 @@
         0.04294981776,
         0.05400224731
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 8.280618079058224,
-      "dRight": 83.98299811413204,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 97,
-      "sources": [
-        100
-      ],
-      "vertices": 74,
-      "length": 44.83302055604116,
-      "scale": [
-        0.2366084905,
-        0.2457062363,
-        0.2530200387,
-        0.2580252323,
-        0.2627486217,
-        0.2678291098,
-        0.2748524022,
-        0.2843994915,
-        0.291691877,
-        0.2948764725,
-        0.2965622733,
-        0.2989097557,
-        0.3027550431,
-        0.3101167559,
-        0.3222784197,
-        0.3345049583,
-        0.3449751832,
-        0.3528235265,
-        0.3571495206,
-        0.3596204917,
-        0.3635342817,
-        0.3708581173,
-        0.3808125247,
-        0.3919958245,
-        0.4031460902,
-        0.4139151351,
-        0.4241130292,
-        0.434487554,
-        0.4449683954,
-        0.4526257685,
-        0.4587594849,
-        0.4671172147,
-        0.4782040819,
-        0.4896484461,
-        0.5005559289,
-        0.5087639913,
-        0.5157602289,
-        0.5233826291,
-        0.5316191092,
-        0.5416876349,
-        0.5531422948,
-        0.564435445,
-        0.5778202282,
-        0.5921812623,
-        0.6015918986,
-        0.6064455599,
-        0.6116226815,
-        0.6206476609,
-        0.6317088671,
-        0.6385568296,
-        0.644133515,
-        0.6552479284,
-        0.6713526436,
-        0.6827836399,
-        0.6888587362,
-        0.6966403448,
-        0.7134076889,
-        0.7393535358,
-        0.7665099836,
-        0.7881163602,
-        0.8102934543,
-        0.8353708043,
-        0.8553170582,
-        0.8723769363,
-        0.8900793026,
-        0.9088281496,
-        0.9299579924,
-        0.9513278647,
-        0.9663482695,
-        0.9761772362,
-        0.9836630989,
-        0.9887667809,
-        0.9942372466,
-        0.9999999998
-      ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 1.488477835242601,
-      "dRight": 45.52229233612748,
-      "seamDropped": false
-    },
-    {
-      "id": 98,
+      "id": 102,
       "sources": [
         101
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 14,
       "length": 6.409017767821611,
       "scale": [
@@ -9900,33 +9512,20 @@
         0.05016767124,
         0.05234183474
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 29.068911591910513,
-      "dRight": 69.77482243316427,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 99,
+      "id": 103,
       "sources": [
         102,
         103
       ],
-      "vertices": 55,
-      "length": 28.772489965517167,
+      "piece": 0,
+      "pieceCount": 1,
+      "vertices": 45,
+      "length": 26.16106850923947,
       "scale": [
-        0.2460150395,
-        0.2511596274,
-        0.254155848,
-        0.2554221442,
-        0.2564429537,
-        0.2578758649,
-        0.2600385878,
-        0.2630361199,
-        0.2662217497,
-        0.2698696153,
-        0.2755864414,
+        0.28080409617275864,
         0.2836158613,
         0.2905698388,
         0.296589177,
@@ -9972,18 +9571,15 @@
         0.6369339452,
         0.6389625128
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.06848600464639956,
-      "rightFrac": 0.0,
-      "dLeft": 0.23974121383659566,
-      "dRight": 57.85321006622907,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 100,
+      "id": 104,
       "sources": [
         104
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 126,
       "length": 76.34537497442109,
       "scale": [
@@ -10114,19 +9710,16 @@
         0.9287831032,
         0.9315268142
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 15.336148265907873,
-      "dRight": 36.489183226840574,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 101,
+      "id": 105,
       "sources": [
         105,
         64
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 156,
       "length": 99.77324482415298,
       "scale": [
@@ -10287,18 +9880,15 @@
         0.8182418528,
         0.8187216697
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 45.71348316336261,
-      "dRight": 9.121117284716503,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 102,
+      "id": 106,
       "sources": [
         107
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 74,
       "length": 43.99721925810607,
       "scale": [
@@ -10377,18 +9967,15 @@
         0.8808802253,
         0.895570769
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 6.9944686861743754,
-      "dRight": 45.50905795319606,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 103,
+      "id": 107,
       "sources": [
         109
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 90,
       "length": 58.517106856179154,
       "scale": [
@@ -10483,18 +10070,15 @@
         0.9952999473,
         0.9999999994
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 14.690761488336095,
-      "dRight": 35.767370374224875,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 104,
+      "id": 108,
       "sources": [
         110
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 44,
       "length": 23.356465904509516,
       "scale": [
@@ -10543,18 +10127,86 @@
         0.5135803735,
         0.5236809217
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 26.722304787327566,
-      "dRight": 45.48049556931587,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 105,
+      "id": 109,
+      "sources": [
+        111,
+        112
+      ],
+      "piece": 0,
+      "pieceCount": 1,
+      "vertices": 57,
+      "length": 34.93805975794488,
+      "scale": [
+        0.33719720996102975,
+        0.342520813,
+        0.3501250297,
+        0.3545202543,
+        0.3573979957,
+        0.3600158164,
+        0.3645804094,
+        0.3715744315,
+        0.3781945096,
+        0.3850763742,
+        0.3944686563,
+        0.4060380359,
+        0.4184746239,
+        0.430272504,
+        0.4409993557,
+        0.4522528872,
+        0.4618613097,
+        0.4704142068,
+        0.4803754803,
+        0.4917259828,
+        0.5013851262,
+        0.5097896313,
+        0.5163059155,
+        0.5231875208,
+        0.5335868939,
+        0.5466635042,
+        0.5593079684,
+        0.5707491869,
+        0.5828157297,
+        0.5948730798,
+        0.6066709286,
+        0.6148789581,
+        0.6229883126,
+        0.6324416422,
+        0.6387230458,
+        0.644025932,
+        0.6511661297,
+        0.6587691349,
+        0.6675266915,
+        0.6796919106,
+        0.698047859,
+        0.7193688713,
+        0.7364581977,
+        0.7531116607,
+        0.7729588007,
+        0.7925855563,
+        0.8106239943,
+        0.8250457027,
+        0.8396532253,
+        0.8580772653,
+        0.8796189634,
+        0.9025801796,
+        0.9274755165,
+        0.9506196375,
+        0.9710541006,
+        0.9870880024,
+        0.9999999865
+      ],
+      "scaleKind": "height-field-uncut"
+    },
+    {
+      "id": 110,
       "sources": [
         113
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 90,
       "length": 59.89819155001942,
       "scale": [
@@ -10649,18 +10301,15 @@
         0.8873298196,
         0.8916097697
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 25.483334322567117,
-      "dRight": 32.32353275551232,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 106,
+      "id": 111,
       "sources": [
         114
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 65,
       "length": 43.704329359984186,
       "scale": [
@@ -10730,18 +10379,15 @@
         0.8757975164,
         0.8965387524
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 11.399004954152867,
-      "dRight": 42.48198342258219,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 107,
+      "id": 112,
       "sources": [
         115
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 71,
       "length": 46.29281337618232,
       "scale": [
@@ -10817,57 +10463,122 @@
         0.9981387783,
         0.9999999888
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 12.747926846962796,
-      "dRight": 37.71020501559914,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 108,
+      "id": 113,
       "sources": [
         116
       ],
-      "vertices": 63,
-      "length": 31.800643968329332,
+      "piece": 0,
+      "pieceCount": 7,
+      "vertices": 3,
+      "length": 0.4392125991559906,
       "scale": [
-        0.3585978614,
-        0.3599399186,
-        0.3620724981,
+        0.36592224376233384,
         0.366300702,
-        0.3726636031,
-        0.3799340504,
-        0.3877053035,
-        0.3938343373,
+        0.3714175468403068
+      ],
+      "scaleKind": "height-field-uncut"
+    },
+    {
+      "id": 114,
+      "sources": [
+        116
+      ],
+      "piece": 1,
+      "pieceCount": 7,
+      "vertices": 4,
+      "length": 1.051266666200473,
+      "scale": [
+        0.3959132951844778,
         0.3993442006,
         0.4060598858,
-        0.4135931928,
-        0.4218446213,
-        0.4288697953,
+        0.40921386074279864
+      ],
+      "scaleKind": "height-field-uncut"
+    },
+    {
+      "id": 115,
+      "sources": [
+        116
+      ],
+      "piece": 2,
+      "pieceCount": 7,
+      "vertices": 5,
+      "length": 1.8225117493389886,
+      "scale": [
+        0.4296139485564029,
         0.4344952887,
         0.4414826715,
         0.4497371522,
-        0.4568188537,
-        0.4632467816,
-        0.4696326453,
-        0.4763469407,
-        0.4842472303,
+        0.45345325701834943
+      ],
+      "scaleKind": "height-field-uncut"
+    },
+    {
+      "id": 116,
+      "sources": [
+        116
+      ],
+      "piece": 3,
+      "pieceCount": 7,
+      "vertices": 5,
+      "length": 1.8863070952827738,
+      "scale": [
+        0.48673625630529355,
         0.4922646117,
         0.5012099883,
         0.5107141285,
-        0.5159766534,
-        0.5187239797,
+        0.5138529605113293
+      ],
+      "scaleKind": "height-field-uncut"
+    },
+    {
+      "id": 117,
+      "sources": [
+        116
+      ],
+      "piece": 4,
+      "pieceCount": 7,
+      "vertices": 5,
+      "length": 1.9164467691662508,
+      "scale": [
+        0.5206818194718305,
         0.5244029913,
         0.5353784536,
         0.5471507002,
-        0.5558115849,
-        0.5633498596,
-        0.5708249198,
+        0.5498278391135691
+      ],
+      "scaleKind": "height-field-uncut"
+    },
+    {
+      "id": 118,
+      "sources": [
+        116
+      ],
+      "piece": 5,
+      "pieceCount": 7,
+      "vertices": 3,
+      "length": 0.19461570543512674,
+      "scale": [
+        0.5750967870926186,
         0.5761526782,
-        0.5814938244,
-        0.5892910871,
-        0.6004120364,
+        0.5784638834266881
+      ],
+      "scaleKind": "height-field-uncut"
+    },
+    {
+      "id": 119,
+      "sources": [
+        116
+      ],
+      "piece": 6,
+      "pieceCount": 7,
+      "vertices": 26,
+      "length": 13.613169793130725,
+      "scale": [
+        0.6011944623544052,
         0.6145644477,
         0.6277959101,
         0.6351201739,
@@ -10892,22 +10603,17 @@
         0.8913987237,
         0.9186121336,
         0.9492106202,
-        0.9671740835,
-        0.98078485,
-        1.0
+        0.9610354157115445
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.009894880166402002,
-      "rightFrac": 0.0,
-      "dLeft": 0.8090828461439713,
-      "dRight": 49.22419066899887,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 109,
+      "id": 120,
       "sources": [
         117
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 42,
       "length": 26.065629544730204,
       "scale": [
@@ -10954,18 +10660,15 @@
         0.7830059806,
         0.7871723992
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 37.391463645801984,
-      "dRight": 36.3510907982712,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 110,
+      "id": 121,
       "sources": [
         118
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 68,
       "length": 43.07963783481622,
       "scale": [
@@ -11038,18 +10741,15 @@
         0.9899925061,
         0.9999999999
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 26.800424098263353,
-      "dRight": 23.657707764297598,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 111,
+      "id": 122,
       "sources": [
         119
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 63,
       "length": 40.23858802346981,
       "scale": [
@@ -11117,18 +10817,15 @@
         0.9914308482,
         0.9999999955
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 24.916495959794002,
-      "dRight": 25.54163590276702,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 112,
+      "id": 123,
       "sources": [
         120
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 30,
       "length": 19.75084496185091,
       "scale": [
@@ -11163,18 +10860,15 @@
         0.7492129299,
         0.756117203
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 41.67312338535286,
-      "dRight": 38.55931528389963,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 113,
+      "id": 124,
       "sources": [
         121
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 25,
       "length": 16.450885985357946,
       "scale": [
@@ -11204,18 +10898,15 @@
         0.739643366,
         0.7448690867
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 41.0387876458965,
-      "dRight": 41.415042113345784,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 114,
+      "id": 125,
       "sources": [
         122
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 29,
       "length": 19.700508127318834,
       "scale": [
@@ -11249,18 +10940,15 @@
         0.8605716762,
         0.8617101559
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 34.44610761368933,
-      "dRight": 26.417692539749993,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     },
     {
-      "id": 115,
+      "id": 126,
       "sources": [
         123
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 50,
       "length": 30.192243597031734,
       "scale": [
@@ -11315,12 +11003,7 @@
         0.9944176483,
         1.0
       ],
-      "scaleKind": "height-field-uncut",
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 18.497982863121493,
-      "dRight": 31.960148999439458,
-      "seamDropped": false
+      "scaleKind": "height-field-uncut"
     }
   ]
 }

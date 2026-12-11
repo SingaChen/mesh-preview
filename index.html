@@ -124,7 +124,7 @@
                 </div>
                 <div class="chip column-finish-legend" id="column-finish-legend" hidden>
                   <strong id="column-finish-title">柱收尾</strong>
-                  <p id="column-finish-summary">119 条柱 · 接上 5 · 退让 15 · 退让删 1 · 贴近删 0</p>
+                  <p id="column-finish-summary">121 条柱 · 接上 4 · 退让 15 · 退让删 0 · 贴近删 0</p>
                   <p class="cb-key"><span><i class="linked"></i>保留的柱，各一条颜色</span><span><i class="removed"></i>删掉的柱，虚线</span></p>
                   <p id="column-finish-note">输入是平滑后的跨桶链。底缘上的起点和顶缘上的终点不参与收尾连接，也不退让。</p>
                   <div class="height-cylinder-actions">
@@ -136,15 +136,16 @@
                 </div>
                 <div class="chip column-order-legend" id="column-order-legend" hidden>
                   <strong id="column-order-title">柱排序</strong>
-                  <p id="column-order-summary">117 条柱 · 第 0 条是左缝 · 贴岸删 3</p>
-                  <p class="cb-key"><span><i class="order"></i>序号从蓝到琥珀</span><span><i class="seam"></i>左缝，不藏第 0 条</span></p>
-                  <p id="column-order-note">第 0 条是左缝折线，序号标在线上。左缝开关只藏红色切缝，不藏第 0 条。</p>
+                  <p id="column-order-summary">128 条柱 · 第 0 条是左缝 · 剪光 4</p>
+                  <p class="cb-key"><span><i class="order"></i>序号从蓝到琥珀</span><span><i class="seam"></i>左缝，不藏第 0 条</span><span><i class="trimmed"></i>剪掉的部分，虚线</span></p>
+                  <p id="column-order-note">第 0 条是左缝折线，序号标在线上。左缝开关只藏红色切缝，不藏第 0 条。品红虚线是离左右缝不到 0.8·unitW 被剪掉的部分。</p>
                   <div class="height-cylinder-actions">
                     <button class="fit" id="fo-columns" type="button" aria-pressed="true">柱</button>
                     <button class="fit" id="fo-labels" type="button" aria-pressed="true">序号</button>
                     <button class="fit" id="fo-left" type="button" aria-pressed="true">左缝</button>
                     <button class="fit" id="fo-right" type="button" aria-pressed="true">右缝</button>
                     <button class="fit" id="fo-mesh" type="button" aria-pressed="true">网格</button>
+                    <button class="fit" id="fo-trimmed" type="button" aria-pressed="true">剪掉</button>
                     <button class="fit" id="fo-stitch" type="button" aria-pressed="false">针目</button>
                   </div>
                 </div>
@@ -191,7 +192,7 @@
               <div class="stripe-order-slider" id="finished-order-slider" hidden>
                 <span class="stripe-order-label">列顺序 <span class="en">Order</span></span>
                 <button class="fit" id="finished-order-prev" type="button" aria-label="上一列">−1</button>
-                <input id="finished-order-range" type="range" min="0" max="116" value="116" aria-label="列顺序" />
+                <input id="finished-order-range" type="range" min="0" max="127" value="127" aria-label="列顺序" />
                 <button class="fit" id="finished-order-next" type="button" aria-label="下一列">+1</button>
                 <b id="finished-order-value">全部</b>
               </div>

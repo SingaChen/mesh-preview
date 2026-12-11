@@ -263,17 +263,29 @@ def rim_distance(point, edges):
 
 
 def snap_points(mesh, points):
+    """Locate every sample on the bank the column already occupies.
+
+    A tip that sits on the side seam is within ON_MESH of both copies.
+    The other copy can be a few 1e-7 closer, so it must not seed the walk
+    and it must not replace the face reached from the interior.
+    """
     n = len(points)
     if n == 0:
         return []
     preliminary = [mesh.locate(point) for point in points]
-    anchor = min(range(n), key=lambda i: (preliminary[i].gap, preliminary[i].vertex is not None, i))
+    anchor = min(
+        range(n),
+        key=lambda i: (preliminary[i].ambiguous, preliminary[i].gap, preliminary[i].vertex is not None, i),
+    )
     locs = [None] * n
     locs[anchor] = preliminary[anchor]
     for i in range(anchor + 1, n):
         locs[i] = mesh.locate(points[i], near_face=locs[i - 1].face)
     for i in range(anchor - 1, -1, -1):
         locs[i] = mesh.locate(points[i], near_face=locs[i + 1].face)
+    if n >= 2:
+        neighbor = 1 if anchor == 0 else anchor - 1
+        locs[anchor] = mesh.locate(points[anchor], near_face=locs[neighbor].face)
     return locs
 
 
@@ -420,8 +432,9 @@ def finishing_joins(mesh, heights, columns):
 
     A start on the bottom rim and an end on the top rim are not candidates.
     They already terminate on the model boundary. Side-seam endpoints stay
-    candidates. The bridge is the geodesic. A pair whose joined heights would
-    not stay monotone is refused and reported.
+    candidates, on the bank their own column occupies. The bridge is the
+    geodesic. A pair whose joined heights would not stay monotone is refused
+    and reported.
     """
     ends = [col for col in columns if not col["endOnTop"]]
     starts = [col for col in columns if not col["startOnBottom"]]
@@ -748,10 +761,57 @@ def drop_close(mesh, columns, index):
     return kept, deleted, fractions
 
 
+def probe_seam_pairs(mesh, columns, log=print):
+    """Surface distance of the five tips that sit on or off the side seam.
+
+    These are measured after the walk has placed every sample, so a tip that
+    used to jump to the other copy now keeps its own face.
+    """
+    by_source = {}
+    for column in columns:
+        if len(column.get("sources") or []) == 1:
+            by_source[column["sources"][0]] = column
+    pairs = (
+        (90, "high", 112, "low"),
+        (96, "high", 53, "low"),
+        (108, "high", 96, "low"),
+        (102, "high", 103, "low"),
+        (105, "high", 64, "low"),
+    )
+    rows = []
+    for source_a, end_a, source_b, end_b in pairs:
+        left = by_source.get(source_a)
+        right = by_source.get(source_b)
+        if left is None or right is None:
+            continue
+        loc_a = left["locs"][-1] if end_a == "high" else left["locs"][0]
+        loc_b = right["locs"][-1] if end_b == "high" else right["locs"][0]
+        field = GeodesicField(mesh, loc_a, max(JOIN_TOL, 160.0))
+        distance = field.distance_to_location(loc_b)
+        row = {
+            "from": [source_a],
+            "to": [source_b],
+            "fromEnd": end_a,
+            "toEnd": end_b,
+            "fromFace": loc_a.face,
+            "toFace": loc_b.face,
+            "distance": distance,
+            "chord": dist(loc_a.point, loc_b.point),
+            "withinJoin": distance < JOIN_TOL,
+        }
+        rows.append(row)
+        log(
+            f"seam tip {source_a} {end_a} face {loc_a.face} -> {source_b} {end_b} "
+            f"face {loc_b.face}: {distance:.4f}"
+        )
+    return rows
+
+
 def finish_columns(mesh, heights, columns, rims, log=print):
     before = len(columns)
     embed_stats = embed(mesh, columns, rims)
     log(f"embedded {before} columns, max snap gap {embed_stats['maxGap']:.6g}, segments {embed_stats['segments']}")
+    probes = probe_seam_pairs(mesh, columns, log)
     accepted, refused = finishing_joins(mesh, heights, columns)
     log(f"finishing joins {len(accepted)}, refused {len(refused)}")
     merged, dropped = merge_joins(columns, accepted)
@@ -775,6 +835,7 @@ def finish_columns(mesh, heights, columns, rims, log=print):
         "kept": kept,
         "joins": [{k: v for k, v in pair.items() if k not in ("bridge", "bridgeH")} for pair in accepted],
         "refused": refused,
+        "seamTipDistances": probes,
         "retreated": moved,
         "deletedRetreat": deleted_retreat,
         "deletedClose": deleted_close,
@@ -919,7 +980,11 @@ def decision_text():
         "The surface distance has to be strictly under 1.5*unitH. unitH is 2, so the limit is 3. "
         "A start that already lies on the bottom rim, and an end that already lies on the top rim, "
         "are not candidates: those tips terminate on the model boundary, and the retreat step "
-        "also leaves them in place. Side-seam endpoints stay candidates. "
+        "also leaves them in place. "
+        "Column samples are located by walking from an interior sample. "
+        "A tip on the side seam stays on the face reached from that walk, "
+        "even when the other copy of the seam is a few 1e-7 closer. "
+        "Side-seam endpoints stay candidates. "
         "The gap is bridged by the geodesic. Edge crossings are inserted so the polyline stays on the mesh. "
         "A pair is refused, and reported, when the joined uncut heights would not stay monotone "
         "at prominence 0.02. "
@@ -1021,6 +1086,7 @@ def run_bunny(split, cross, height_path, out):
         "embed": result["embed"],
         "joinPairs": result["joins"],
         "refused": result["refused"],
+        "seamTipDistances": result["seamTipDistances"],
         "retreatedDetail": result["retreated"],
         "deletedRetreatDetail": [clean_deleted(item) for item in result["deletedRetreat"]],
         "deletedCloseDetail": [clean_deleted(item) for item in result["deletedClose"]],
@@ -1081,6 +1147,20 @@ def col(cid, pts, y1, sources=None):
 
 def run_self_tests():
     geodesic_self_tests()
+    # The tip is 4e-7 onto the other copy of the seam. The walk starts in
+    # the interior and the tip has to stay on the first lip.
+    shift = 4.0e-7
+    lip_pts = [
+        (0.0, 0.0, 0.0),
+        (0.0, 1.0, 0.0),
+        (-1.0, 0.5, 0.0),
+        (0.0, 0.0, shift),
+        (0.0, 1.0, shift),
+        (1.0, 0.5, shift),
+    ]
+    lip_mesh = SurfaceMesh(lip_pts, [(0, 1, 2), (3, 4, 5)], cell=1.0)
+    stayed = snap_points(lip_mesh, [(-0.2, 0.5, 0.0), (0.0, 0.5, shift)])
+    assert stayed[0].face == 0 and stayed[1].face == 0, (stayed[0].face, stayed[1].face)
     pts, faces, heights = grid_mesh(12, 16, 24.0, 32.0)
     mesh = SurfaceMesh(pts, faces, cell=2.0)
     rims = boundary_rims(mesh, heights)

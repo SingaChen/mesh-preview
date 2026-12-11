@@ -21,7 +21,7 @@ import {
   COLUMN_FINISH_REMOVED_DASH,
   COLUMN_FINISH_REMOVED_GAP,
 } from "./column-finish.js";
-import { COLUMN_ORDER_LINE_PX } from "./column-order.js";
+import { COLUMN_ORDER_LINE_PX, TRIMMED_DASH, TRIMMED_GAP } from "./column-order.js";
 
 const YARN = 0xe8d5c4;
 const OVERLAY = 0x5eead4;
@@ -1914,7 +1914,7 @@ export class MeshViewer {
    * polyline and is a column, role "column". The red seam is role "seam".
    * Hiding the seam does not hide column 0.
    */
-  setFinishedColumnOrder({ pieces, seamCenter, columns, seams, stitch }) {
+  setFinishedColumnOrder({ pieces, seamCenter, columns, seams, trimmed, stitch }) {
     this.clearMeshes();
     const group = new THREE.Group();
     group.name = "finished-column-order";
@@ -1933,6 +1933,7 @@ export class MeshViewer {
     this._foLabelsOn = true;
     this._foLeftOn = true;
     this._foRightOn = true;
+    this._foTrimOn = true;
     this._foStitchOn = false;
     this._foLimit = null;
     this.root.add(group);
@@ -1961,6 +1962,7 @@ export class MeshViewer {
         if (!positions?.length) throw new Error("排序预览有一条空线");
         const geom = new LineSegmentsGeometry();
         geom.setPositions(positions);
+        const trimmed = layer.role === "trimmed";
         const material = new LineMaterial({
           color: layer.color,
           linewidth: COLUMN_ORDER_LINE_PX,
@@ -1971,23 +1973,29 @@ export class MeshViewer {
           polygonOffset: true,
           polygonOffsetFactor: -4,
           polygonOffsetUnits: -4,
+          dashed: trimmed,
+          dashSize: TRIMMED_DASH,
+          gapSize: TRIMMED_GAP,
         });
         // The seam lies on column 0. A larger clip bias keeps the red seam in
         // front of that column without moving either polyline.
         const bias = layer.role === "seam" ? 0.0018 : CROSS_BUCKET_DEPTH_BIAS;
         this._foLineMaterials.push(clipBiasLineMaterial(material, bias));
         const line = new LineSegments2(geom, material);
-        line.name = layer.role === "seam" ? `seam-${layer.seamSide}` : `column-${layer.index}`;
+        if (trimmed) line.computeLineDistances();
+        line.name = layer.role === "seam" ? `seam-${layer.seamSide}` : layer.role === "trimmed" ? `trimmed-${layer.index}` : `column-${layer.index}`;
         // Left and right seams coincide. Draw the left seam last so its red
         // stroke is the one in front; the right seam stays its own toggle.
         const seamOrder = layer.seamSide === "left" ? 9 : 8;
-        line.renderOrder = layer.role === "seam" ? seamOrder : 4;
+        line.renderOrder = layer.role === "seam" ? seamOrder : trimmed ? 5 : 4;
         line.userData.role = layer.role;
         if (layer.role === "column") {
           line.userData.index = layer.index;
           if (layer.seamSide) throw new Error("柱线不能带切缝开关");
-        } else {
+        } else if (layer.role === "seam") {
           line.userData.seamSide = layer.seamSide;
+        } else if (layer.role !== "trimmed") {
+          throw new Error("柱排序里有不认识的线");
         }
         group.add(line);
         this._foLines.push(line);
@@ -2017,6 +2025,10 @@ export class MeshViewer {
       }
       if (!this._foLines.some((line) => line.userData.role === "seam" && line.userData.seamSide === "left")) {
         throw new Error("排序预览没有单独的左缝");
+      }
+      for (const layer of trimmed || []) {
+        if (layer.role !== "trimmed" || layer.hidesColumn0) throw new Error("剪掉的部分不能藏第 0 条");
+        addStroke(layer);
       }
       if (stitch?.positions?.length) {
         const faces = addStripeStitch(group, this._foStitchMeshes, { name: "finished-order", stitch });
@@ -2081,6 +2093,30 @@ export class MeshViewer {
     return this._foLeftOn !== false && this.hasFinishedColumnOrder();
   }
 
+  finishedOrderTrimVisible() {
+    return this._foTrimOn !== false && this.hasFinishedColumnOrder();
+  }
+
+  setFinishedOrderTrimVisible(on) {
+    if (!this.hasFinishedColumnOrder()) return;
+    this._foTrimOn = Boolean(on);
+    this._applyFinishedColumnOrder();
+  }
+
+  frameWorldPoint(point, distance = 18) {
+    const target = new THREE.Vector3(point[0], point[1], point[2]);
+    const outward = target.clone();
+    if (outward.lengthSq() < 1e-6) outward.set(-1, 0.2, -1);
+    outward.y *= 0.15;
+    outward.normalize();
+    this.controls.target.copy(target);
+    this.camera.position.copy(target).add(outward.multiplyScalar(distance));
+    this.camera.near = Math.max(distance / 200, 0.02);
+    this.camera.far = distance * 40;
+    this.camera.updateProjectionMatrix();
+    this.controls.update();
+  }
+
   setFinishedOrderSeamVisible(side, on) {
     if (!this.hasFinishedColumnOrder()) return;
     if (side === "left") this._foLeftOn = Boolean(on);
@@ -2110,6 +2146,8 @@ export class MeshViewer {
       } else if (line.userData.role === "seam") {
         const side = line.userData.seamSide;
         line.visible = side === "left" ? this._foLeftOn !== false : this._foRightOn !== false;
+      } else if (line.userData.role === "trimmed") {
+        line.visible = this._foTrimOn !== false;
       }
     }
     for (const sprite of this._foSprites || []) {
@@ -2141,6 +2179,7 @@ export class MeshViewer {
     this._foLabelsOn = true;
     this._foLeftOn = true;
     this._foRightOn = true;
+    this._foTrimOn = true;
     this._foStitchOn = false;
     this._foLimit = null;
     if (!group) return;

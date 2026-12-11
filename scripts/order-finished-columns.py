@@ -99,9 +99,11 @@ def markdown(summary):
         f"- 收尾后: {stages['finish']['after']}",
         f"- 整体平滑后: {stages['smooth']['after']}（不删）",
         f"- 高度赋值后: {stages['scale']['after']}，单调 {stages['scale']['monotone']}",
-        f"- 贴岸删除前: {stages['side']['before']}",
-        f"- 贴岸删: {stages['side']['dropped']}",
-        f"- 贴岸后: {stages['side']['after']}",
+        f"- 贴岸修剪前: {stages['side']['before']}",
+        f"- 剪过但还有剩余: {stages['side'].get('trimmed')}",
+        f"- 分成多段: {stages['side'].get('split')}",
+        f"- 剪光: {stages['side'].get('consumed')}",
+        f"- 修剪后的列: {stages['side']['after']}",
         f"- 加上左缝第 0 条之后: {summary['after']}",
         "",
         "## 第 0 条",
@@ -114,13 +116,14 @@ def markdown(summary):
         f"- 第一轮 T: {summary['rounds'][0]['T'] if summary['rounds'] else '—'}",
         f"- 第一轮条数: {summary['rounds'][0]['count'] if summary['rounds'] else 0}",
         "",
-        "## 贴岸删掉的柱",
+        "## 剪光的列",
         "",
     ]
-    if not stages["side"]["droppedColumns"]:
+    consumed = stages["side"].get("consumedColumns") or []
+    if not consumed:
         lines.append("没有。")
-    for item in stages["side"]["droppedColumns"]:
-        lines.append(f"- sources {item['sources']}: {item['reason']}")
+    for item in consumed:
+        lines.append(f"- sources {item['sources']}: 剪掉 {item.get('sides')}，弧长 {item.get('trimmedLength')}")
     lines.extend(["", "## 最早和最晚的柱", ""])
     for item in summary["early"] + summary["late"]:
         lines.append(
@@ -146,9 +149,15 @@ def run(source, out):
     _summary, columns = load_columns(source)
     prepared = prepare_banks()
     annotate(columns, prepared)
-    leaked = [column["sources"] for column in columns if column["seamDropped"]]
-    if leaked:
-        raise SystemExit(f"side-drop output still contains bank columns: {leaked[:8]}")
+    # The trim keeps every sample at clearance >= 1.6. A remeasured minimum
+    # under 1 means the cut snapped onto the wrong side of the seam.
+    buried = [
+        column["sources"]
+        for column in columns
+        if min(column["dLeft"], column["dRight"]) < 1.0
+    ]
+    if buried:
+        raise SystemExit(f"trimmed column is still within 0.5*unitW of a bank: {buried[:8]}")
     ordered, rounds = order_kept(columns, prepared)
     if len(ordered) != len(columns):
         raise SystemExit(f"ordered {len(ordered)} of {len(columns)}")
@@ -193,6 +202,8 @@ def run(source, out):
                 "indexColumn": column["indexColumn"],
                 "type": "COLUMN",
                 "sources": column["sources"],
+                "piece": column.get("meta", {}).get("piece"),
+                "pieceCount": column.get("meta", {}).get("pieceCount"),
                 "vertices": len(column["pts"]),
                 "scaleKind": "height-field-uncut",
                 "scale": list(column["h"]),
@@ -247,9 +258,14 @@ def run(source, out):
         },
         "side": {
             "before": side.get("before"),
-            "dropped": side.get("dropped"),
             "after": side.get("after"),
-            "droppedColumns": side.get("droppedColumns") or [],
+            "untouched": side.get("untouched"),
+            "trimmed": side.get("trimmed"),
+            "split": side.get("split"),
+            "consumed": side.get("consumed"),
+            "limit": side.get("limit"),
+            "trimmedColumns": side.get("trimmedColumns") or [],
+            "consumedColumns": side.get("consumedColumns") or [],
         },
     }
     early = [
