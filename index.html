@@ -43,6 +43,7 @@
             <button class="open-item" id="load-bunny-exp-open-boundary-stripes" type="button" role="menuitem" title="实验四边界 2-RoSy 条纹，不是官方抽列，也不是官方 Bunny">Bunny 四边界条纹（实验）</button>
             <button class="open-item" id="load-bunny-exp-open-boundary-stripes-dense" type="button" role="menuitem" title="实验四边界 2-RoSy 条纹，unitW=0.2，是 unitW=2 的十分之一，只画等值线，不是官方抽列，也不是官方 Bunny">Bunny 四边界条纹 1/10 间距（实验）</button>
             <button class="open-item" id="load-bunny-height-cylinder-split" type="button" role="menuitem" title="不单调等值线的内部极点里取高度最低的那个，沿这个高度切开。每块重跑四边界条纹，直到没有不单调等值线。不是官方 Bunny">Bunny 最低极点高度圆筒（实验）</button>
+            <button class="open-item" id="load-bunny-cross-bucket-columns" type="button" role="menuitem" title="相邻高度桶沿切线把柱接起来。跨桶的链用同一种颜色穿过刀口，没接上的单桶柱是虚线。可在平滑几何和原来的分桶几何之间切换。不是官方 Bunny">Bunny 跨桶柱连接（实验）</button>
             <button class="open-item" id="load-bunny-exp-stripe-column-order" type="button" role="menuitem" title="把现有 unitW=2 条纹段从左缝往右排，不是官方抽列，也不是下架的吞噬实验">Bunny 条纹列序（实验）</button>
             <button class="open-item" id="load-dense-bunny-4split" type="button" role="menuitem">Dense Bunny 4split</button>
             <button class="open-item" id="load-dense-bunny-le" type="button" role="menuitem">Dense Bunny LE</button>
@@ -102,6 +103,21 @@
                     <button class="fit hc-piece" id="hc-piece-c4" type="button" data-piece="C4" aria-pressed="true"><i class="hc-swatch"></i>C4</button>
                     <button class="fit" id="hc-cuts" type="button" aria-pressed="true">切割曲线</button>
                     <button class="fit" id="hc-isolines" type="button" aria-pressed="true">等值线</button>
+                  </div>
+                </div>
+                <div class="chip cross-bucket-legend" id="cross-bucket-legend" hidden>
+                  <strong id="cross-bucket-title">跨高度桶的柱连接</strong>
+                  <p id="cross-bucket-summary">125 条链 · 跨桶 94 · 单桶 31 · 贯通五桶 36</p>
+                  <p class="cb-key"><span><i class="linked"></i>跨桶链，同色穿过刀口</span><span><i class="single"></i>未配对单桶，虚线</span></p>
+                  <p id="cross-bucket-cuts"></p>
+                  <p id="cross-bucket-note">第 0 列仍是柱，左缝仍是切割曲线的起点。</p>
+                  <div class="height-cylinder-actions">
+                    <button class="fit" id="cb-smoothed" type="button" aria-pressed="true">平滑几何</button>
+                    <button class="fit" id="cb-original" type="button" aria-pressed="false">原始分桶</button>
+                    <button class="fit" id="cb-linked" type="button" aria-pressed="true">跨桶链</button>
+                    <button class="fit" id="cb-single" type="button" aria-pressed="true">未配对</button>
+                    <button class="fit" id="cb-cuts" type="button" aria-pressed="true">切割曲线</button>
+                    <button class="fit" id="cb-mesh" type="button" aria-pressed="true">桶网格</button>
                   </div>
                 </div>
                 <div class="chip stitch-pick" id="stitch-pick" hidden>

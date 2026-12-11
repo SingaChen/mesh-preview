@@ -158,6 +158,20 @@ import {
   liftFromCenter,
   pointAtArcFraction,
 } from "../src/height-cylinder.js";
+import {
+  CROSS_BUCKET_COLUMN_LINE_PX,
+  CROSS_BUCKET_SHEET,
+  CROSS_BUCKET_UNPAIRED_COLOR,
+  LEFT_SEAM_IS_CUT_ARC_ORIGIN,
+  columnHeaderOrder,
+  columnLayers,
+  columnRole,
+  linkedChainColor,
+  parseObjPolylines,
+  pointDistance,
+  polylineDeviation,
+  samePolyline,
+} from "../src/cross-bucket-columns.js";
 import { markLineTurns, markTurns, turnCounts } from "../src/stripe-turns.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -7433,5 +7447,138 @@ function assertHeightCylinderSplit() {
 }
 
 assertHeightCylinderSplit();
+
+function assertCrossBucketColumns() {
+  const dir = join(root, "experiments/bunny-height-cylinder-split/cross-bucket-columns");
+  const summary = JSON.parse(readFileSync(join(dir, "summary.json"), "utf8"));
+  const chains = JSON.parse(readFileSync(join(dir, "chains.json"), "utf8")).chains;
+  assert(summary.chains.count === 125 && chains.length === 125, "125 chains");
+  assert(summary.chains.singleton === 31 && summary.chains.linked === 94 && summary.chains.fullSpan === 36, "31 single, 94 linked, 36 full span");
+  assert(summary.verification.inputsRewritten === false, "the connector did not rewrite its inputs");
+  assert(summary.verification.oneToOne === true && summary.verification.crossingFree === true, "pairing stays one-to-one and crossing-free");
+  assert(columnRole(0) === "column", "column 0 stays a column");
+  assert(CROSS_BUCKET_SHEET === "bunny-cross-bucket-columns", "sheet id is the query name");
+  assert(CROSS_BUCKET_COLUMN_LINE_PX === 3, "column strokes are 3px");
+  assert(CROSS_BUCKET_UNPAIRED_COLOR !== 0x8c8c8c, "unpaired columns are not the stitch-edge gray");
+  const tiny = parseObjPolylines("v 0 0 0\nv 1 0 0\nv 1 1 0\nl 1 2\nl 2 3\nv 0 0 1\nv 0 1 1\nl 4 5\n");
+  assert(tiny.polylines.length === 2 && tiny.extraComponents === 0, "vertex runs stay separate polylines");
+  assert(tiny.polylines[0].length === 3 && tiny.polylines[0][0][0] === 0 && tiny.polylines[0][2][1] === 1, "a run walks from its first endpoint");
+  let branched = false;
+  try {
+    parseObjPolylines("v 0 0 0\nv 1 0 0\nv 0 1 0\nv 0 0 1\nl 1 2\nl 1 3\nl 1 4\n");
+  } catch (err) {
+    branched = /分叉|重复/.test(err.message);
+  }
+  assert(branched, "a branched vertex run is refused");
+  const expectColumns = { C0: 109, C1: 86, C2: 79, C3: 77, C4: 50 };
+  const smoothed = {};
+  const original = {};
+  const splitDir = join(root, "experiments/bunny-height-cylinder-split");
+  for (const [bucket, count] of Object.entries(expectColumns)) {
+    const source = summary.sources.find((item) => item.bucket === bucket);
+    assert(source && source.kind === "isolines" && source.columns === count, `${bucket} still uses ${count} isolines`);
+    assert(source.extraComponentsInAVertexRun === 0, `${bucket} has one path per vertex run`);
+    const smoothText = readFileSync(join(dir, "smoothed", `${bucket}.obj`), "utf8");
+    const headers = columnHeaderOrder(smoothText);
+    assert(headers.length === count && headers.every((id, index) => id === index), `${bucket} columns are numbered from 0`);
+    const smoothParsed = parseObjPolylines(smoothText);
+    const isoParsed = parseObjPolylines(readFileSync(join(splitDir, bucket, "isolines.obj"), "utf8"));
+    assert(smoothParsed.polylines.length === count && isoParsed.polylines.length === count, `${bucket} polyline count matches`);
+    assert(smoothParsed.extraComponents === 0 && isoParsed.extraComponents === 0, `${bucket} parser finds no extra component`);
+    smoothed[bucket] = smoothParsed.polylines;
+    original[bucket] = isoParsed.polylines;
+  }
+  const cuts = summary.cuts;
+  assert(cuts.length === 4, "four recorded cuts");
+  const cutExpect = [
+    [0, "C0", "C1", 82, 6, 2],
+    [1, "C1", "C2", 77, 7, 2],
+    [2, "C2", "C3", 70, 6, 2],
+    [3, "C3", "C4", 47, 4, 2],
+  ];
+  const levelNames = ["round_00_h0.256165", "round_01_h0.295924", "round_02_h0.358598", "round_03_h0.638963"];
+  cuts.forEach((cut, i) => {
+    const [index, lower, upper, connected, unpairedLower, unpairedUpper] = cutExpect[i];
+    assert(cut.index === index && cut.lowerBucket === lower && cut.upperBucket === upper, `cut ${i} buckets stay ${lower}-${upper}`);
+    assert(cut.connected === connected && cut.unpaired.lower === unpairedLower && cut.unpaired.upper === unpairedUpper, `cut ${i} keeps its pair counts`);
+    assert(cut.discardedByThreshold === 0 && cut.removedForCrossing === 0, `cut ${i} dropped nothing`);
+    const detail = JSON.parse(readFileSync(join(dir, "cuts", `cut_0${i}.json`), "utf8"));
+    assert(detail.arcOrigin === LEFT_SEAM_IS_CUT_ARC_ORIGIN, `cut ${i} left seam is still the level-set start`);
+    assert(detail.pairs.length === connected, `cut ${i} pair list matches the count`);
+    const level = parseObjPolylines(readFileSync(join(splitDir, "cuts", levelNames[i], "level_set.obj"), "utf8"));
+    assert(level.polylines.length === 1, `cut ${i} level set is one open curve`);
+    for (const bucket of [lower, upper]) {
+      assert(!samePolyline(original[bucket][0], level.polylines[0], 1e-3), `${bucket} column 0 is not the cut curve`);
+      assert(!samePolyline(smoothed[bucket][0], level.polylines[0], 1e-3), `${bucket} smoothed column 0 is not the cut curve`);
+    }
+  });
+  let maxSingleton = 0;
+  let linkedMoved = 0;
+  let jointGap = 0;
+  for (const chain of chains) {
+    assert(columnRole(chain.columns[0].column) === "column", "every chain member is a column");
+    if (chain.span === 1) {
+      assert(chain.links.length === 0 && chain.columns.length === 1, `singleton ${chain.id} has one column`);
+      const item = chain.columns[0];
+      maxSingleton = Math.max(maxSingleton, polylineDeviation(original[item.bucket][item.column], smoothed[item.bucket][item.column]));
+    } else {
+      assert(chain.links.length === chain.columns.length - 1, `chain ${chain.id} links its columns`);
+      for (const item of chain.columns) {
+        const gap = polylineDeviation(original[item.bucket][item.column], smoothed[item.bucket][item.column]);
+        if (gap > 0.01) linkedMoved += 1;
+      }
+      for (const link of chain.links) {
+        const lower = smoothed[link.fromBucket][link.fromColumn];
+        const upper = smoothed[link.toBucket][link.toColumn];
+        jointGap = Math.max(jointGap, pointDistance(lower[lower.length - 1], upper[0]));
+      }
+    }
+  }
+  assert(maxSingleton < 1e-3, `unpaired columns stay on the original geometry (${maxSingleton})`);
+  assert(linkedMoved > 0, "smoothing actually moves a connected column");
+  assert(jointGap < 1e-4, `smoothed joints meet on the cut (${jointGap})`);
+  const layers = columnLayers(chains, smoothed);
+  assert(layers.linked.length === 94 && layers.single.length === 31 && layers.columns === 109 + 86 + 79 + 77 + 50, "each column is drawn once");
+  const colors = new Set(layers.linked.map((layer) => layer.color));
+  assert(colors.size === 94, "linked chains do not share a color");
+  assert(layers.single.every((layer) => layer.color === CROSS_BUCKET_UNPAIRED_COLOR && layer.dashed), "single-bucket columns share the dashed stroke");
+  assert(layers.linked.every((layer) => !layer.dashed && layer.color !== CROSS_BUCKET_UNPAIRED_COLOR), "linked chains are solid and not the unpaired color");
+  const chain0 = chains.find((chain) => chain.columns.some((item) => item.bucket === "C0" && item.column === 0));
+  assert(chain0 && chain0.span > 1 && linkedChainColor(chain0.id) !== CROSS_BUCKET_UNPAIRED_COLOR, "C0 column 0 is a linked column, not the left seam");
+  const page = readFileSync(join(root, "index.html"), "utf8");
+  const app = readFileSync(join(root, "src", "main.js"), "utf8");
+  const viewer = readFileSync(join(root, "src", "viewer.js"), "utf8");
+  assert(page.includes('id="load-bunny-cross-bucket-columns"'), "open menu lists the cross-bucket sheet");
+  assert(page.includes('id="cross-bucket-summary">125 条链 · 跨桶 94 · 单桶 31 · 贯通五桶 36'), "legend states the chain counts");
+  assert(page.includes('id="cb-smoothed"') && page.includes('id="cb-original"'), "smoothed and original geometry each have a button");
+  assert(page.includes('id="cb-linked"') && page.includes('id="cb-single"') && page.includes('id="cb-cuts"'), "chains, unpaired columns, and cuts each have a toggle");
+  assert(page.includes('id="load-bunny-height-cylinder-split"'), "the height-cylinder menu item stays");
+  assert(app.includes('const BUNNY_CROSS_BUCKET_SHEET = "bunny-cross-bucket-columns"'), "cross-bucket sheet id is the query name");
+  assert(app.includes("isBunnyCrossBucketSheet(sheetQuery())") && app.includes("loadBunnyCrossBucketColumns"), "the query opens the cross-bucket loader");
+  assert(app.includes("setCrossBucketColumns") && app.includes("frameCrossBucketColumns"), "the preview draws and frames the chains");
+  const hcStart = app.indexOf("async function loadBunnyHeightCylinderSplit");
+  const hcEnd = app.indexOf("async function loadBunnyCrossBucketColumns", hcStart);
+  const hcFn = app.slice(hcStart, hcEnd);
+  assert(hcStart > 0 && hcEnd > hcStart && !hcFn.includes("cross-bucket-columns") && !hcFn.includes("bunny-cross-bucket"), "the height-cylinder loader does not take the chain files");
+  const stripeStart = app.indexOf("async function loadBunnyOpenBoundaryStripes");
+  const stripeEnd = app.indexOf("\nasync function loadSample", stripeStart);
+  const stripeFn = app.slice(stripeStart, stripeEnd);
+  assert(!stripeFn.includes("bunny-cross-bucket-columns"), "the four-boundary loader does not take the chain files");
+  assert(datForSheet("bunny-cross-bucket-columns") == null, "cross-bucket sheet has no dat export");
+  assert(canonicalSheetId("bunny-cross-bucket-columns") === "bunny-cross-bucket-columns", "cross-bucket sheet does not canonicalize onto official Bunny");
+  const drawStart = viewer.indexOf("setCrossBucketColumns");
+  const drawEnd = viewer.indexOf("frameCrossBucketColumns", drawStart);
+  const draw = viewer.slice(drawStart, drawEnd);
+  const columnMat = viewer.slice(viewer.indexOf("function crossBucketColumnMaterial"), viewer.indexOf("function crossBucketCutMaterial"));
+  assert(columnMat.includes("linewidth: CROSS_BUCKET_COLUMN_LINE_PX"), "column strokes use the 3px width");
+  assert(draw.includes("new LineSegments2") && draw.includes("HEIGHT_CUT_CORE_PX"), "cut curves stay screen-space strokes");
+  assert(draw.includes("group.rotation.set(0, 0, 0)"), "the cross-bucket group is not rotated");
+  assert(!draw.includes("TubeGeometry"), "chains are not drawn as tubes");
+  assert(!draw.includes("column === 0") && !draw.includes("column == 0"), "column 0 is not redirected to the left seam");
+  const stitchDraw = viewer.slice(viewer.indexOf("function stitchEdgeMaterial"), viewer.indexOf("function addStripeStitch"));
+  assert(stitchDraw.includes("STITCH_EDGE_GRAY") && stitchDraw.includes("STITCH_EDGE_LINE_PX"), "stitch edges stay gray 2px where that sheet draws them");
+}
+
+assertCrossBucketColumns();
 
 console.log("project checks ok");
