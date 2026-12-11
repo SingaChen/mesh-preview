@@ -4,8 +4,11 @@
     "StripePatternExtractor._classify_column_type_from_poly",
     "KnittingItem.collapse_very_short_columns",
     "KnittingItem.parity_determine",
-    "KnittingItem.resample_cols_FULL",
+    "KnittingItem.resample_cols_FULL with short columns at floor(length/unitH)+1",
+    "discard smooth_points, scale_values_smooth, scale_field_range",
+    "force resampled FULL/SHORT_BEGIN start to 0 and FULL/SHORT_END end to 1",
     "KnittingItem.first_rows_generate",
+    "row boundaries from max recorded resampled scale",
     "KnittingItem.path_generate"
   ],
   "unitW": 2.0,
@@ -31,8 +34,14 @@
       "choice": 1
     },
     {
-      "step": "resample",
-      "expression": "int or round of length/unitH",
+      "step": "resample FULL",
+      "expression": "int(length/unitH), then the existing parity adjustment",
+      "threshold": 2.0,
+      "ran": true
+    },
+    {
+      "step": "resample short",
+      "expression": "floor(length/unitH)+1",
       "threshold": 2.0,
       "ran": true
     },
@@ -72,43 +81,802 @@
   "collapsedCount": 0,
   "collapsed": [],
   "columnsWithoutStitches": [],
-  "rows": 14,
+  "rows": 15,
   "dashBoundaryRule": "Dashed prefixes use the max recorded scale on each first_row. boundaries[0] is the start of band 0. boundaries[k+1] is the upper bound of band k.",
   "rowScales": [
     0.0,
-    0.008625,
-    0.047543,
-    0.108746,
-    0.171558,
-    0.232679,
+    0.0,
+    0.047095,
+    0.117154,
+    0.18901,
+    0.245022,
     0.30849,
-    0.364132,
-    0.424066,
-    0.475157,
-    0.531765,
+    0.362554,
+    0.416689,
+    0.466402,
+    0.533174,
     0.605715,
-    0.71363,
-    0.837716,
+    0.690177,
+    0.819269,
+    0.934627,
     1.0
   ],
   "slotMax": [
-    0.008624539017,
-    0.047542957842,
-    0.108746340927,
-    0.171557671687,
-    0.232678955687,
+    0.0,
+    0.047094593237,
+    0.117154081484,
+    0.189010151795,
+    0.245021969225,
     0.308489791048,
-    0.364132050547,
-    0.424065899747,
-    0.475157301239,
-    0.53176451153,
+    0.362554176216,
+    0.416688525887,
+    0.466401943812,
+    0.533174496229,
     0.605715212041,
-    0.713629786995,
-    0.837715716979,
+    0.690176614689,
+    0.819269353102,
+    0.93462651718,
     1.0
   ],
-  "solidEdges": 2736,
-  "dashEdges": 96,
+  "row0ScaleRange": {
+    "min": 0.0,
+    "max": 0.0,
+    "minColumn": 0,
+    "minSample": 0,
+    "maxColumn": 0,
+    "maxSample": 0,
+    "count": 84,
+    "maxTies": 84,
+    "note": "min and max scale of points recorded on first_row 0 after resampling and endpoint lock"
+  },
+  "row0Recorded": {
+    "count": 84,
+    "min": 0.0,
+    "minColumn": 0,
+    "minSample": 0,
+    "max": 0.0,
+    "maxColumn": 0,
+    "maxSample": 0,
+    "maxTies": 84
+  },
+  "column20Row0": {
+    "recorded": true,
+    "sample": 0,
+    "scale": 0.0
+  },
+  "shortColumnCount": {
+    "formula": "floor(arcLength/unitH)+1",
+    "replaces": "round(arcLength/unitH) in SingaLab knitting_item.py resample_cols_FULL",
+    "fullUnchanged": "int(arcLength/unitH) plus the parity adjustment",
+    "formulaIsOne": [
+      {
+        "column": 49,
+        "type": "SHORT_BEGIN",
+        "arcLength": 1.6360263089711358,
+        "formulaPoints": 1,
+        "actualPoints": 2,
+        "actualBecause": "floor(arc/unitH)+1 is 1, and the old row_num==1 branch keeps the first and last sample, so the column has 2 points"
+      }
+    ]
+  },
+  "firstRowsFile": "experiments/bunny-height-cylinder-split/column-order/first-rows.json",
+  "resampledPointsFile": "experiments/bunny-height-cylinder-split/column-order/resampled-points.json",
+  "endpointForce": {
+    "startTarget": 0.0,
+    "endTarget": 1.0,
+    "alreadyTolerance": 1e-12,
+    "maxAlreadyAbsDelta": 6.21852144e-13,
+    "endTargetSource": "1, the Dirichlet height of the closed-mesh upper rim. FULL and SHORT_END last resampled samples are set to this 1 even when that sample was not already 1.",
+    "counts": {
+      "FULL": {
+        "columns": 18,
+        "changedColumns": 12,
+        "startRewritten": 10,
+        "startAlready": 8,
+        "endRewritten": 11,
+        "endAlready": 7
+      },
+      "SHORT_BEGIN": {
+        "columns": 66,
+        "changedColumns": 49,
+        "startRewritten": 49,
+        "startAlready": 17,
+        "endRewritten": 0,
+        "endAlready": 0
+      },
+      "SHORT_END": {
+        "columns": 10,
+        "changedColumns": 8,
+        "startRewritten": 0,
+        "startAlready": 0,
+        "endRewritten": 8,
+        "endAlready": 2
+      },
+      "SHORT_INNER": {
+        "columns": 24,
+        "changedColumns": 0,
+        "startRewritten": 0,
+        "startAlready": 0,
+        "endRewritten": 0,
+        "endAlready": 0
+      }
+    },
+    "rewrittenStarts": [
+      {
+        "column": 6,
+        "type": "SHORT_BEGIN",
+        "before": 1.744960455e-09,
+        "after": 0.0
+      },
+      {
+        "column": 8,
+        "type": "FULL",
+        "before": 5.77384923e-12,
+        "after": 0.0
+      },
+      {
+        "column": 9,
+        "type": "SHORT_BEGIN",
+        "before": 1.106376285e-09,
+        "after": 0.0
+      },
+      {
+        "column": 11,
+        "type": "SHORT_BEGIN",
+        "before": 1.021572311e-11,
+        "after": 0.0
+      },
+      {
+        "column": 13,
+        "type": "SHORT_BEGIN",
+        "before": 9.609529744e-10,
+        "after": 0.0
+      },
+      {
+        "column": 15,
+        "type": "FULL",
+        "before": 2.54921742e-10,
+        "after": 0.0
+      },
+      {
+        "column": 17,
+        "type": "SHORT_BEGIN",
+        "before": 2.028242289e-12,
+        "after": 0.0
+      },
+      {
+        "column": 19,
+        "type": "SHORT_BEGIN",
+        "before": 1.94229857e-10,
+        "after": 0.0
+      },
+      {
+        "column": 20,
+        "type": "SHORT_BEGIN",
+        "before": 0.008624539017,
+        "after": 0.0
+      },
+      {
+        "column": 21,
+        "type": "FULL",
+        "before": 2.531620409e-09,
+        "after": 0.0
+      },
+      {
+        "column": 23,
+        "type": "SHORT_BEGIN",
+        "before": 2.212273965e-11,
+        "after": 0.0
+      },
+      {
+        "column": 24,
+        "type": "FULL",
+        "before": 5.470495839e-10,
+        "after": 0.0
+      },
+      {
+        "column": 25,
+        "type": "SHORT_BEGIN",
+        "before": 4.766983415e-10,
+        "after": 0.0
+      },
+      {
+        "column": 27,
+        "type": "SHORT_BEGIN",
+        "before": 5.027800039e-10,
+        "after": 0.0
+      },
+      {
+        "column": 30,
+        "type": "SHORT_BEGIN",
+        "before": 1.313649496e-10,
+        "after": 0.0
+      },
+      {
+        "column": 31,
+        "type": "SHORT_BEGIN",
+        "before": 1.391369767e-10,
+        "after": 0.0
+      },
+      {
+        "column": 32,
+        "type": "SHORT_BEGIN",
+        "before": 1.415278418e-10,
+        "after": 0.0
+      },
+      {
+        "column": 41,
+        "type": "SHORT_BEGIN",
+        "before": 5.441127038e-10,
+        "after": 0.0
+      },
+      {
+        "column": 46,
+        "type": "FULL",
+        "before": 4.510566957e-12,
+        "after": 0.0
+      },
+      {
+        "column": 47,
+        "type": "SHORT_BEGIN",
+        "before": 4.102159796e-10,
+        "after": 0.0
+      },
+      {
+        "column": 49,
+        "type": "SHORT_BEGIN",
+        "before": 4.549231623e-12,
+        "after": 0.0
+      },
+      {
+        "column": 50,
+        "type": "FULL",
+        "before": 6.353334998e-10,
+        "after": 0.0
+      },
+      {
+        "column": 52,
+        "type": "SHORT_BEGIN",
+        "before": 7.99489226e-11,
+        "after": 0.0
+      },
+      {
+        "column": 60,
+        "type": "SHORT_BEGIN",
+        "before": 3.943672243e-12,
+        "after": 0.0
+      },
+      {
+        "column": 61,
+        "type": "FULL",
+        "before": 2.639140652e-11,
+        "after": 0.0
+      },
+      {
+        "column": 63,
+        "type": "SHORT_BEGIN",
+        "before": 2.487067293e-09,
+        "after": 0.0
+      },
+      {
+        "column": 64,
+        "type": "FULL",
+        "before": 2.590644503e-09,
+        "after": 0.0
+      },
+      {
+        "column": 66,
+        "type": "SHORT_BEGIN",
+        "before": 4.434714087e-10,
+        "after": 0.0
+      },
+      {
+        "column": 68,
+        "type": "SHORT_BEGIN",
+        "before": 1.226297428e-09,
+        "after": 0.0
+      },
+      {
+        "column": 69,
+        "type": "SHORT_BEGIN",
+        "before": 1.134548469e-09,
+        "after": 0.0
+      },
+      {
+        "column": 70,
+        "type": "SHORT_BEGIN",
+        "before": 1.967283661e-09,
+        "after": 0.0
+      },
+      {
+        "column": 73,
+        "type": "SHORT_BEGIN",
+        "before": 2.327749957e-11,
+        "after": 0.0
+      },
+      {
+        "column": 79,
+        "type": "SHORT_BEGIN",
+        "before": 7.296789908e-10,
+        "after": 0.0
+      },
+      {
+        "column": 83,
+        "type": "SHORT_BEGIN",
+        "before": 8.198554492e-10,
+        "after": 0.0
+      },
+      {
+        "column": 86,
+        "type": "SHORT_BEGIN",
+        "before": 7.457391128e-10,
+        "after": 0.0
+      },
+      {
+        "column": 87,
+        "type": "SHORT_BEGIN",
+        "before": 3.77908356e-11,
+        "after": 0.0
+      },
+      {
+        "column": 88,
+        "type": "SHORT_BEGIN",
+        "before": 1.211269572e-09,
+        "after": 0.0
+      },
+      {
+        "column": 89,
+        "type": "SHORT_BEGIN",
+        "before": 1.012520271e-09,
+        "after": 0.0
+      },
+      {
+        "column": 90,
+        "type": "SHORT_BEGIN",
+        "before": 9.963354452e-10,
+        "after": 0.0
+      },
+      {
+        "column": 92,
+        "type": "FULL",
+        "before": 6.724289528e-10,
+        "after": 0.0
+      },
+      {
+        "column": 93,
+        "type": "SHORT_BEGIN",
+        "before": 6.495617184e-10,
+        "after": 0.0
+      },
+      {
+        "column": 94,
+        "type": "SHORT_BEGIN",
+        "before": 1.291383319e-09,
+        "after": 0.0
+      },
+      {
+        "column": 95,
+        "type": "SHORT_BEGIN",
+        "before": 1.023870387e-09,
+        "after": 0.0
+      },
+      {
+        "column": 97,
+        "type": "SHORT_BEGIN",
+        "before": 5.708807134e-10,
+        "after": 0.0
+      },
+      {
+        "column": 98,
+        "type": "SHORT_BEGIN",
+        "before": 1.111317813e-11,
+        "after": 0.0
+      },
+      {
+        "column": 99,
+        "type": "SHORT_BEGIN",
+        "before": 3.835894906e-12,
+        "after": 0.0
+      },
+      {
+        "column": 100,
+        "type": "SHORT_BEGIN",
+        "before": 8.445263028e-10,
+        "after": 0.0
+      },
+      {
+        "column": 101,
+        "type": "SHORT_BEGIN",
+        "before": 5.701536673e-10,
+        "after": 0.0
+      },
+      {
+        "column": 103,
+        "type": "SHORT_BEGIN",
+        "before": 5.096846187e-10,
+        "after": 0.0
+      },
+      {
+        "column": 104,
+        "type": "SHORT_BEGIN",
+        "before": 2.624462356e-12,
+        "after": 0.0
+      },
+      {
+        "column": 105,
+        "type": "FULL",
+        "before": 2.201279631e-10,
+        "after": 0.0
+      },
+      {
+        "column": 107,
+        "type": "SHORT_BEGIN",
+        "before": 5.786192954e-10,
+        "after": 0.0
+      },
+      {
+        "column": 109,
+        "type": "SHORT_BEGIN",
+        "before": 3.190099708e-10,
+        "after": 0.0
+      },
+      {
+        "column": 112,
+        "type": "SHORT_BEGIN",
+        "before": 2.632614591e-10,
+        "after": 0.0
+      },
+      {
+        "column": 113,
+        "type": "SHORT_BEGIN",
+        "before": 1.035048937e-09,
+        "after": 0.0
+      },
+      {
+        "column": 114,
+        "type": "SHORT_BEGIN",
+        "before": 6.415059072e-10,
+        "after": 0.0
+      },
+      {
+        "column": 115,
+        "type": "SHORT_BEGIN",
+        "before": 5.615694048e-10,
+        "after": 0.0
+      },
+      {
+        "column": 116,
+        "type": "SHORT_BEGIN",
+        "before": 4.013931801e-10,
+        "after": 0.0
+      },
+      {
+        "column": 117,
+        "type": "SHORT_BEGIN",
+        "before": 9.638002562e-10,
+        "after": 0.0
+      }
+    ],
+    "rewrittenEnds": [
+      {
+        "column": 1,
+        "type": "SHORT_END",
+        "before": 0.9610354156999998,
+        "after": 1.0
+      },
+      {
+        "column": 2,
+        "type": "SHORT_END",
+        "before": 0.9999999865,
+        "after": 1.0
+      },
+      {
+        "column": 4,
+        "type": "SHORT_END",
+        "before": 0.9999999998,
+        "after": 1.0
+      },
+      {
+        "column": 8,
+        "type": "FULL",
+        "before": 0.9999999999,
+        "after": 1.0
+      },
+      {
+        "column": 16,
+        "type": "SHORT_END",
+        "before": 0.9999999888,
+        "after": 1.0
+      },
+      {
+        "column": 18,
+        "type": "SHORT_END",
+        "before": 0.9999999993999998,
+        "after": 1.0
+      },
+      {
+        "column": 21,
+        "type": "FULL",
+        "before": 0.9999999999,
+        "after": 1.0
+      },
+      {
+        "column": 24,
+        "type": "FULL",
+        "before": 0.9918845952,
+        "after": 1.0
+      },
+      {
+        "column": 34,
+        "type": "SHORT_END",
+        "before": 0.9999999954999998,
+        "after": 1.0
+      },
+      {
+        "column": 36,
+        "type": "SHORT_END",
+        "before": 0.9999999999,
+        "after": 1.0
+      },
+      {
+        "column": 46,
+        "type": "FULL",
+        "before": 0.9999999999,
+        "after": 1.0
+      },
+      {
+        "column": 50,
+        "type": "FULL",
+        "before": 0.9999999955,
+        "after": 1.0
+      },
+      {
+        "column": 54,
+        "type": "FULL",
+        "before": 0.9999999918,
+        "after": 1.0
+      },
+      {
+        "column": 55,
+        "type": "FULL",
+        "before": 0.9999999983,
+        "after": 1.0
+      },
+      {
+        "column": 61,
+        "type": "FULL",
+        "before": 0.9999999934,
+        "after": 1.0
+      },
+      {
+        "column": 64,
+        "type": "FULL",
+        "before": 0.9999999996,
+        "after": 1.0
+      },
+      {
+        "column": 72,
+        "type": "SHORT_END",
+        "before": 0.9999999995999993,
+        "after": 1.0
+      },
+      {
+        "column": 92,
+        "type": "FULL",
+        "before": 0.9999999802,
+        "after": 1.0
+      },
+      {
+        "column": 105,
+        "type": "FULL",
+        "before": 0.9999999841,
+        "after": 1.0
+      }
+    ],
+    "nonMonotoneAfter": []
+  },
+  "shortInnerUnchanged": 24,
+  "sixDecimalRewrites": {
+    "starts": [
+      {
+        "column": 20,
+        "type": "SHORT_BEGIN",
+        "before": 0.008624539017,
+        "after": 0.0
+      }
+    ],
+    "ends": [
+      {
+        "column": 1,
+        "type": "SHORT_END",
+        "before": 0.9610354156999998,
+        "after": 1.0
+      },
+      {
+        "column": 24,
+        "type": "FULL",
+        "before": 0.9918845952,
+        "after": 1.0
+      }
+    ]
+  },
+  "watchedColumns": {
+    "0": {
+      "type": "FULL",
+      "beforeResample": {
+        "type": "FULL",
+        "sources": [],
+        "count": 49,
+        "start": 0.0,
+        "end": 1.0
+      },
+      "resampledBeforeForce": {
+        "count": 29,
+        "start": 0.0,
+        "end": 0.9999999999999997
+      },
+      "resampledAfterForce": {
+        "count": 29,
+        "start": 0.0,
+        "end": 1.0
+      },
+      "afterFirstRows": {
+        "count": 29,
+        "start": 0.0,
+        "end": 1.0
+      },
+      "pointsBeforeFirstRows": 29,
+      "pointsAfterFirstRows": 29
+    },
+    "5": {
+      "type": "FULL",
+      "beforeResample": {
+        "type": "FULL",
+        "sources": [
+          48
+        ],
+        "count": 106,
+        "start": 0.0,
+        "end": 1.0
+      },
+      "resampledBeforeForce": {
+        "count": 31,
+        "start": 0.0,
+        "end": 1.0
+      },
+      "resampledAfterForce": {
+        "count": 31,
+        "start": 0.0,
+        "end": 1.0
+      },
+      "afterFirstRows": {
+        "count": 31,
+        "start": 0.0,
+        "end": 1.0
+      },
+      "pointsBeforeFirstRows": 31,
+      "pointsAfterFirstRows": 31
+    },
+    "13": {
+      "type": "SHORT_BEGIN",
+      "beforeResample": {
+        "type": "SHORT_BEGIN",
+        "sources": [
+          87
+        ],
+        "count": 7,
+        "start": 9.609529744e-10,
+        "end": 0.03192923918
+      },
+      "resampledBeforeForce": {
+        "count": 3,
+        "start": 9.609529744e-10,
+        "end": 0.03192923918
+      },
+      "resampledAfterForce": {
+        "count": 3,
+        "start": 0.0,
+        "end": 0.03192923918
+      },
+      "afterFirstRows": {
+        "count": 3,
+        "start": 0.0,
+        "end": 0.03192923918
+      },
+      "pointsBeforeFirstRows": 3,
+      "pointsAfterFirstRows": 3
+    },
+    "20": {
+      "type": "SHORT_BEGIN",
+      "beforeResample": {
+        "type": "SHORT_BEGIN",
+        "sources": [
+          104
+        ],
+        "count": 126,
+        "start": 0.008624539017,
+        "end": 0.9315268142
+      },
+      "resampledBeforeForce": {
+        "count": 39,
+        "start": 0.008624539017,
+        "end": 0.9315268142
+      },
+      "resampledAfterForce": {
+        "count": 39,
+        "start": 0.0,
+        "end": 0.9315268142
+      },
+      "afterFirstRows": {
+        "count": 39,
+        "start": 0.0,
+        "end": 0.9315268142
+      },
+      "pointsBeforeFirstRows": 39,
+      "pointsAfterFirstRows": 39
+    },
+    "25": {
+      "type": "SHORT_BEGIN",
+      "beforeResample": {
+        "type": "SHORT_BEGIN",
+        "sources": [
+          31
+        ],
+        "count": 10,
+        "start": 4.766983415e-10,
+        "end": 0.03426150187
+      },
+      "resampledBeforeForce": {
+        "count": 3,
+        "start": 4.766983415e-10,
+        "end": 0.03426150187
+      },
+      "resampledAfterForce": {
+        "count": 3,
+        "start": 0.0,
+        "end": 0.03426150187
+      },
+      "afterFirstRows": {
+        "count": 3,
+        "start": 0.0,
+        "end": 0.03426150187
+      },
+      "pointsBeforeFirstRows": 3,
+      "pointsAfterFirstRows": 3
+    }
+  },
+  "sourcePolylineAudit": {
+    "copiedByResample": [
+      "smooth_points",
+      "scale_values_smooth",
+      "scale_field_range"
+    ],
+    "discardedBeforeFirstRows": true,
+    "readers": [
+      {
+        "step": "KnittingItem.resample_cols_FULL",
+        "readsOriginal": true,
+        "detail": "reads smooth_points and scale_values_smooth to place the resampled samples, then copies both plus scale_field_range onto the resampled column"
+      },
+      {
+        "step": "KnittingItem.first_rows_generate",
+        "readsOriginal": false,
+        "detail": "reads points and scale_values_ori only"
+      },
+      {
+        "step": "dashed preview",
+        "readsOriginal": false,
+        "detail": "dash_boundaries: boundaries[0] is the start of band 0, boundaries[k+1] is the max scale recorded on first_row k"
+      },
+      {
+        "step": "KnittingItem.path_generate",
+        "readsOriginal": false,
+        "detail": "couplers index column.points and scale_values_ori"
+      }
+    ]
+  },
+  "solidEdges": 2798,
+  "dashEdges": 106,
   "redDashEdges": 0,
   "dashPrefixes": [
     {
@@ -121,7 +889,7 @@
         {
           "band": 7,
           "scale0": 0.365922244,
-          "scale1": 0.393011716,
+          "scale1": 0.391173477,
           "rgb": [
             0.3588,
             0.95,
@@ -131,8 +899,8 @@
         },
         {
           "band": 7,
-          "scale0": 0.393011716,
-          "scale1": 0.420349018,
+          "scale0": 0.391173477,
+          "scale1": 0.416688526,
           "rgb": [
             0.3588,
             0.95,
@@ -152,7 +920,7 @@
         {
           "band": 6,
           "scale0": 0.33719721,
-          "scale1": 0.364132051,
+          "scale1": 0.362554176,
           "rgb": [
             0.2714,
             0.1125,
@@ -163,27 +931,16 @@
       ]
     },
     {
-      "column": 4,
-      "type": "SHORT_END",
+      "column": 3,
+      "type": "SHORT_INNER",
       "firstRow": 5,
-      "firstSample": 2,
-      "startScale": 0.240892594,
+      "firstSample": 1,
+      "startScale": 0.280804096,
       "segments": [
         {
           "band": 5,
-          "scale0": 0.240892594,
-          "scale1": 0.270566215,
-          "rgb": [
-            0.95,
-            0.6666,
-            0.3325
-          ],
-          "red": false
-        },
-        {
-          "band": 5,
-          "scale0": 0.270566215,
-          "scale1": 0.298223877,
+          "scale0": 0.280804096,
+          "scale1": 0.306799693,
           "rgb": [
             0.95,
             0.6666,
@@ -234,7 +991,7 @@
         {
           "band": 5,
           "scale0": 0.256164686,
-          "scale1": 0.282281102,
+          "scale1": 0.281428812,
           "rgb": [
             0.95,
             0.6666,
@@ -244,8 +1001,8 @@
         },
         {
           "band": 5,
-          "scale0": 0.282281102,
-          "scale1": 0.306914891,
+          "scale0": 0.281428812,
+          "scale1": 0.305216792,
           "rgb": [
             0.95,
             0.6666,
@@ -259,13 +1016,13 @@
       "column": 22,
       "type": "SHORT_END",
       "firstRow": 11,
-      "firstSample": 3,
+      "firstSample": 2,
       "startScale": 0.638962517,
       "segments": [
         {
           "band": 11,
           "scale0": 0.638962517,
-          "scale1": 0.662230528,
+          "scale1": 0.660730309,
           "rgb": [
             0.8205,
             0.3325,
@@ -275,19 +1032,8 @@
         },
         {
           "band": 11,
-          "scale0": 0.662230528,
-          "scale1": 0.68407948,
-          "rgb": [
-            0.8205,
-            0.3325,
-            0.95
-          ],
-          "red": false
-        },
-        {
-          "band": 11,
-          "scale0": 0.68407948,
-          "scale1": 0.705688067,
+          "scale0": 0.660730309,
+          "scale1": 0.681218281,
           "rgb": [
             0.8205,
             0.3325,
@@ -332,13 +1078,13 @@
       "column": 34,
       "type": "SHORT_END",
       "firstRow": 11,
-      "firstSample": 6,
+      "firstSample": 5,
       "startScale": 0.623820524,
       "segments": [
         {
           "band": 11,
           "scale0": 0.623820524,
-          "scale1": 0.638766491,
+          "scale1": 0.638041314,
           "rgb": [
             0.8205,
             0.3325,
@@ -348,8 +1094,8 @@
         },
         {
           "band": 11,
-          "scale0": 0.638766491,
-          "scale1": 0.652006565,
+          "scale0": 0.638041314,
+          "scale1": 0.650695708,
           "rgb": [
             0.8205,
             0.3325,
@@ -359,8 +1105,8 @@
         },
         {
           "band": 11,
-          "scale0": 0.652006565,
-          "scale1": 0.665004239,
+          "scale0": 0.650695708,
+          "scale1": 0.663038718,
           "rgb": [
             0.8205,
             0.3325,
@@ -370,8 +1116,8 @@
         },
         {
           "band": 11,
-          "scale0": 0.665004239,
-          "scale1": 0.678405586,
+          "scale0": 0.663038718,
+          "scale1": 0.67564276,
           "rgb": [
             0.8205,
             0.3325,
@@ -381,19 +1127,8 @@
         },
         {
           "band": 11,
-          "scale0": 0.678405586,
-          "scale1": 0.692266206,
-          "rgb": [
-            0.8205,
-            0.3325,
-            0.95
-          ],
-          "red": false
-        },
-        {
-          "band": 11,
-          "scale0": 0.692266206,
-          "scale1": 0.706470887,
+          "scale0": 0.67564276,
+          "scale1": 0.688666284,
           "rgb": [
             0.8205,
             0.3325,
@@ -407,13 +1142,13 @@
       "column": 37,
       "type": "SHORT_INNER",
       "firstRow": 11,
-      "firstSample": 5,
+      "firstSample": 4,
       "startScale": 0.63567829,
       "segments": [
         {
           "band": 11,
           "scale0": 0.63567829,
-          "scale1": 0.650713436,
+          "scale1": 0.648900995,
           "rgb": [
             0.8205,
             0.3325,
@@ -423,8 +1158,8 @@
         },
         {
           "band": 11,
-          "scale0": 0.650713436,
-          "scale1": 0.665573784,
+          "scale0": 0.648900995,
+          "scale1": 0.661867008,
           "rgb": [
             0.8205,
             0.3325,
@@ -434,8 +1169,8 @@
         },
         {
           "band": 11,
-          "scale0": 0.665573784,
-          "scale1": 0.68037933,
+          "scale0": 0.661867008,
+          "scale1": 0.674818077,
           "rgb": [
             0.8205,
             0.3325,
@@ -445,19 +1180,8 @@
         },
         {
           "band": 11,
-          "scale0": 0.68037933,
-          "scale1": 0.695203326,
-          "rgb": [
-            0.8205,
-            0.3325,
-            0.95
-          ],
-          "red": false
-        },
-        {
-          "band": 11,
-          "scale0": 0.695203326,
-          "scale1": 0.710668229,
+          "scale0": 0.674818077,
+          "scale1": 0.687741543,
           "rgb": [
             0.8205,
             0.3325,
@@ -471,7 +1195,7 @@
       "column": 40,
       "type": "SHORT_INNER",
       "firstRow": 11,
-      "firstSample": 6,
+      "firstSample": 5,
       "startScale": 0.614839196,
       "segments": [
         {
@@ -528,17 +1252,6 @@
             0.95
           ],
           "red": false
-        },
-        {
-          "band": 11,
-          "scale0": 0.688666684,
-          "scale1": 0.704791473,
-          "rgb": [
-            0.8205,
-            0.3325,
-            0.95
-          ],
-          "red": false
         }
       ]
     },
@@ -546,7 +1259,7 @@
       "column": 44,
       "type": "SHORT_INNER",
       "firstRow": 11,
-      "firstSample": 3,
+      "firstSample": 2,
       "startScale": 0.638962517,
       "segments": [
         {
@@ -564,17 +1277,6 @@
           "band": 11,
           "scale0": 0.665426084,
           "scale1": 0.690176615,
-          "rgb": [
-            0.8205,
-            0.3325,
-            0.95
-          ],
-          "red": false
-        },
-        {
-          "band": 11,
-          "scale0": 0.690176615,
-          "scale1": 0.713629787,
           "rgb": [
             0.8205,
             0.3325,
@@ -614,7 +1316,7 @@
         {
           "band": 1,
           "scale0": 0.023682994,
-          "scale1": 0.039719079,
+          "scale1": 0.039163291,
           "rgb": [
             0.3325,
             0.5127,
@@ -678,16 +1380,16 @@
       ]
     },
     {
-      "column": 74,
-      "type": "SHORT_INNER",
+      "column": 72,
+      "type": "SHORT_END",
       "firstRow": 2,
       "firstSample": 8,
-      "startScale": 0.042026993,
+      "startScale": 0.039306225,
       "segments": [
         {
           "band": 1,
-          "scale0": 0.042026993,
-          "scale1": 0.047542958,
+          "scale0": 0.039306225,
+          "scale1": 0.047094593,
           "rgb": [
             0.3325,
             0.5127,
@@ -697,7 +1399,115 @@
         },
         {
           "band": 2,
-          "scale0": 0.047542958,
+          "scale0": 0.047094593,
+          "scale1": 0.049458312,
+          "rgb": [
+            0.6138,
+            0.95,
+            0.1425
+          ],
+          "red": false
+        },
+        {
+          "band": 2,
+          "scale0": 0.049458312,
+          "scale1": 0.058952509,
+          "rgb": [
+            0.6138,
+            0.95,
+            0.1425
+          ],
+          "red": false
+        },
+        {
+          "band": 2,
+          "scale0": 0.058952509,
+          "scale1": 0.067882,
+          "rgb": [
+            0.6138,
+            0.95,
+            0.1425
+          ],
+          "red": false
+        },
+        {
+          "band": 2,
+          "scale0": 0.067882,
+          "scale1": 0.076022574,
+          "rgb": [
+            0.6138,
+            0.95,
+            0.1425
+          ],
+          "red": false
+        },
+        {
+          "band": 2,
+          "scale0": 0.076022574,
+          "scale1": 0.083765233,
+          "rgb": [
+            0.6138,
+            0.95,
+            0.1425
+          ],
+          "red": false
+        },
+        {
+          "band": 2,
+          "scale0": 0.083765233,
+          "scale1": 0.0911005,
+          "rgb": [
+            0.6138,
+            0.95,
+            0.1425
+          ],
+          "red": false
+        },
+        {
+          "band": 2,
+          "scale0": 0.0911005,
+          "scale1": 0.098558683,
+          "rgb": [
+            0.6138,
+            0.95,
+            0.1425
+          ],
+          "red": false
+        },
+        {
+          "band": 2,
+          "scale0": 0.098558683,
+          "scale1": 0.106753841,
+          "rgb": [
+            0.6138,
+            0.95,
+            0.1425
+          ],
+          "red": false
+        }
+      ]
+    },
+    {
+      "column": 74,
+      "type": "SHORT_INNER",
+      "firstRow": 2,
+      "firstSample": 8,
+      "startScale": 0.042026993,
+      "segments": [
+        {
+          "band": 1,
+          "scale0": 0.042026993,
+          "scale1": 0.047094593,
+          "rgb": [
+            0.3325,
+            0.5127,
+            0.95
+          ],
+          "red": false
+        },
+        {
+          "band": 2,
+          "scale0": 0.047094593,
           "scale1": 0.052617986,
           "rgb": [
             0.6138,
@@ -895,7 +1705,7 @@
       "column": 77,
       "type": "SHORT_INNER",
       "firstRow": 2,
-      "firstSample": 3,
+      "firstSample": 4,
       "startScale": 0.085789922,
       "segments": [
         {
@@ -930,6 +1740,17 @@
             0.1425
           ],
           "red": false
+        },
+        {
+          "band": 2,
+          "scale0": 0.102869297,
+          "scale1": 0.109068573,
+          "rgb": [
+            0.6138,
+            0.95,
+            0.1425
+          ],
+          "red": false
         }
       ]
     },
@@ -937,7 +1758,7 @@
       "column": 78,
       "type": "SHORT_INNER",
       "firstRow": 2,
-      "firstSample": 8,
+      "firstSample": 9,
       "startScale": 0.053090048,
       "segments": [
         {
@@ -1027,6 +1848,17 @@
             0.1425
           ],
           "red": false
+        },
+        {
+          "band": 2,
+          "scale0": 0.105388383,
+          "scale1": 0.112042199,
+          "rgb": [
+            0.6138,
+            0.95,
+            0.1425
+          ],
+          "red": false
         }
       ]
     },
@@ -1034,13 +1866,13 @@
       "column": 80,
       "type": "SHORT_INNER",
       "firstRow": 3,
-      "firstSample": 2,
+      "firstSample": 4,
       "startScale": 0.145499031,
       "segments": [
         {
           "band": 3,
           "scale0": 0.145499031,
-          "scale1": 0.156507929,
+          "scale1": 0.155942902,
           "rgb": [
             0.75,
             0.2625,
@@ -1050,8 +1882,30 @@
         },
         {
           "band": 3,
-          "scale0": 0.156507929,
-          "scale1": 0.167185715,
+          "scale0": 0.155942902,
+          "scale1": 0.166076176,
+          "rgb": [
+            0.75,
+            0.2625,
+            0.6893
+          ],
+          "red": false
+        },
+        {
+          "band": 3,
+          "scale0": 0.166076176,
+          "scale1": 0.176013656,
+          "rgb": [
+            0.75,
+            0.2625,
+            0.6893
+          ],
+          "red": false
+        },
+        {
+          "band": 3,
+          "scale0": 0.176013656,
+          "scale1": 0.185746153,
           "rgb": [
             0.75,
             0.2625,
@@ -1065,13 +1919,13 @@
       "column": 81,
       "type": "SHORT_INNER",
       "firstRow": 2,
-      "firstSample": 7,
+      "firstSample": 8,
       "startScale": 0.046947274,
       "segments": [
         {
           "band": 1,
           "scale0": 0.046947274,
-          "scale1": 0.047542958,
+          "scale1": 0.047094593,
           "rgb": [
             0.3325,
             0.5127,
@@ -1081,8 +1935,8 @@
         },
         {
           "band": 2,
-          "scale0": 0.047542958,
-          "scale1": 0.057974521,
+          "scale0": 0.047094593,
+          "scale1": 0.056763551,
           "rgb": [
             0.6138,
             0.95,
@@ -1092,8 +1946,8 @@
         },
         {
           "band": 2,
-          "scale0": 0.057974521,
-          "scale1": 0.067327923,
+          "scale0": 0.056763551,
+          "scale1": 0.065062759,
           "rgb": [
             0.6138,
             0.95,
@@ -1103,8 +1957,8 @@
         },
         {
           "band": 2,
-          "scale0": 0.067327923,
-          "scale1": 0.075659716,
+          "scale0": 0.065062759,
+          "scale1": 0.072603176,
           "rgb": [
             0.6138,
             0.95,
@@ -1114,8 +1968,8 @@
         },
         {
           "band": 2,
-          "scale0": 0.075659716,
-          "scale1": 0.083412796,
+          "scale0": 0.072603176,
+          "scale1": 0.079609727,
           "rgb": [
             0.6138,
             0.95,
@@ -1125,8 +1979,8 @@
         },
         {
           "band": 2,
-          "scale0": 0.083412796,
-          "scale1": 0.090801556,
+          "scale0": 0.079609727,
+          "scale1": 0.086198919,
           "rgb": [
             0.6138,
             0.95,
@@ -1136,8 +1990,8 @@
         },
         {
           "band": 2,
-          "scale0": 0.090801556,
-          "scale1": 0.097972795,
+          "scale0": 0.086198919,
+          "scale1": 0.092609602,
           "rgb": [
             0.6138,
             0.95,
@@ -1147,7 +2001,18 @@
         },
         {
           "band": 2,
-          "scale0": 0.097972795,
+          "scale0": 0.092609602,
+          "scale1": 0.098858475,
+          "rgb": [
+            0.6138,
+            0.95,
+            0.1425
+          ],
+          "red": false
+        },
+        {
+          "band": 2,
+          "scale0": 0.098858475,
           "scale1": 0.105459021,
           "rgb": [
             0.6138,
@@ -1162,24 +2027,13 @@
       "column": 82,
       "type": "SHORT_INNER",
       "firstRow": 2,
-      "firstSample": 8,
+      "firstSample": 9,
       "startScale": 0.047465204,
       "segments": [
         {
-          "band": 1,
+          "band": 2,
           "scale0": 0.047465204,
-          "scale1": 0.047542958,
-          "rgb": [
-            0.3325,
-            0.5127,
-            0.95
-          ],
-          "red": false
-        },
-        {
-          "band": 2,
-          "scale0": 0.047542958,
-          "scale1": 0.05710982,
+          "scale1": 0.056870059,
           "rgb": [
             0.6138,
             0.95,
@@ -1189,8 +2043,8 @@
         },
         {
           "band": 2,
-          "scale0": 0.05710982,
-          "scale1": 0.065597587,
+          "scale0": 0.056870059,
+          "scale1": 0.065140199,
           "rgb": [
             0.6138,
             0.95,
@@ -1200,8 +2054,8 @@
         },
         {
           "band": 2,
-          "scale0": 0.065597587,
-          "scale1": 0.073403115,
+          "scale0": 0.065140199,
+          "scale1": 0.072793663,
           "rgb": [
             0.6138,
             0.95,
@@ -1211,8 +2065,8 @@
         },
         {
           "band": 2,
-          "scale0": 0.073403115,
-          "scale1": 0.080608308,
+          "scale0": 0.072793663,
+          "scale1": 0.079809534,
           "rgb": [
             0.6138,
             0.95,
@@ -1222,8 +2076,8 @@
         },
         {
           "band": 2,
-          "scale0": 0.080608308,
-          "scale1": 0.087427275,
+          "scale0": 0.079809534,
+          "scale1": 0.086457624,
           "rgb": [
             0.6138,
             0.95,
@@ -1233,8 +2087,8 @@
         },
         {
           "band": 2,
-          "scale0": 0.087427275,
-          "scale1": 0.094346511,
+          "scale0": 0.086457624,
+          "scale1": 0.093168537,
           "rgb": [
             0.6138,
             0.95,
@@ -1244,8 +2098,8 @@
         },
         {
           "band": 2,
-          "scale0": 0.094346511,
-          "scale1": 0.101297036,
+          "scale0": 0.093168537,
+          "scale1": 0.099886529,
           "rgb": [
             0.6138,
             0.95,
@@ -1255,8 +2109,19 @@
         },
         {
           "band": 2,
-          "scale0": 0.101297036,
-          "scale1": 0.108746341,
+          "scale0": 0.099886529,
+          "scale1": 0.107092332,
+          "rgb": [
+            0.6138,
+            0.95,
+            0.1425
+          ],
+          "red": false
+        },
+        {
+          "band": 2,
+          "scale0": 0.107092332,
+          "scale1": 0.114487292,
           "rgb": [
             0.6138,
             0.95,
@@ -1276,7 +2141,7 @@
         {
           "band": 1,
           "scale0": 0.024952961,
-          "scale1": 0.037930748,
+          "scale1": 0.037675141,
           "rgb": [
             0.3325,
             0.5127,
@@ -1290,13 +2155,13 @@
       "column": 85,
       "type": "SHORT_INNER",
       "firstRow": 2,
-      "firstSample": 5,
+      "firstSample": 6,
       "startScale": 0.059007505,
       "segments": [
         {
           "band": 2,
           "scale0": 0.059007505,
-          "scale1": 0.06883622,
+          "scale1": 0.068406071,
           "rgb": [
             0.6138,
             0.95,
@@ -1306,8 +2171,8 @@
         },
         {
           "band": 2,
-          "scale0": 0.06883622,
-          "scale1": 0.078252016,
+          "scale0": 0.068406071,
+          "scale1": 0.077464888,
           "rgb": [
             0.6138,
             0.95,
@@ -1317,8 +2182,8 @@
         },
         {
           "band": 2,
-          "scale0": 0.078252016,
-          "scale1": 0.087806639,
+          "scale0": 0.077464888,
+          "scale1": 0.086512394,
           "rgb": [
             0.6138,
             0.95,
@@ -1328,8 +2193,8 @@
         },
         {
           "band": 2,
-          "scale0": 0.087806639,
-          "scale1": 0.09782717,
+          "scale0": 0.086512394,
+          "scale1": 0.096043879,
           "rgb": [
             0.6138,
             0.95,
@@ -1339,8 +2204,19 @@
         },
         {
           "band": 2,
-          "scale0": 0.09782717,
-          "scale1": 0.108584893,
+          "scale0": 0.096043879,
+          "scale1": 0.106214673,
+          "rgb": [
+            0.6138,
+            0.95,
+            0.1425
+          ],
+          "red": false
+        },
+        {
+          "band": 2,
+          "scale0": 0.106214673,
+          "scale1": 0.117154081,
           "rgb": [
             0.6138,
             0.95,
@@ -1360,7 +2236,7 @@
         {
           "band": 1,
           "scale0": 0.030612274,
-          "scale1": 0.047542958,
+          "scale1": 0.047094593,
           "rgb": [
             0.3325,
             0.5127,
@@ -1374,7 +2250,7 @@
       "column": 106,
       "type": "SHORT_INNER",
       "firstRow": 3,
-      "firstSample": 2,
+      "firstSample": 3,
       "startScale": 0.134079632,
       "segments": [
         {
@@ -1398,6 +2274,17 @@
             0.6893
           ],
           "red": false
+        },
+        {
+          "band": 3,
+          "scale0": 0.171557672,
+          "scale1": 0.189010152,
+          "rgb": [
+            0.75,
+            0.2625,
+            0.6893
+          ],
+          "red": false
         }
       ]
     }
@@ -1406,7 +2293,7 @@
   "resampledColumns": 118,
   "stitch": null,
   "pathGenerate": "stopped",
-  "pathGenerateStop": "path_generate made no progress at row 2: current Term type=1, direction=0, remaining Terms=294, couplers=[[8, 3], [8, 4]]; shown Sequence_row_2_all and Sequence_row_2_partial",
+  "pathGenerateStop": "path_generate made no progress at row 2: current Term type=1, direction=0, remaining Terms=327, couplers=[[8, 3], [8, 4]]; shown Sequence_row_2_all and Sequence_row_2_partial",
   "column0": "left seam, closed-mesh height, classified FULL",
   "approvedGeometry": "ordered column polylines were not rewritten"
 }

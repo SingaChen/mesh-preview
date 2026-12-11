@@ -33,6 +33,7 @@ import openBoundaryStitchUrl from "../experiments/bunny-exp-open-boundary-stripe
 import finishedOrderStitchSummary from "../experiments/bunny-height-cylinder-split/column-order/stitch-summary.json";
 import finishedOrderFirstRowUrl from "../experiments/bunny-height-cylinder-split/column-order/first_row_solid.obj?url";
 import finishedOrderFirstRowDashUrl from "../experiments/bunny-height-cylinder-split/column-order/first_row_dash.obj?url";
+import finishedOrderSamples from "../experiments/bunny-height-cylinder-split/column-order/resampled-points.json";
 import firstRowBandsClosedUrl from "../experiments/bunny-exp-open-boundary-stripes/resample_cols_by_first_row_uncut_height.obj?url";
 import firstRowBandsCol0Url from "../experiments/bunny-exp-open-boundary-stripes/resample_cols_by_first_row_col0_solid.obj?url";
 import firstRowBandsCol0DashUrl from "../experiments/bunny-exp-open-boundary-stripes/resample_cols_by_first_row_col0_gray_dashed.obj?url";
@@ -2985,6 +2986,9 @@ async function loadBunnyFinishedColumnOrder() {
     if (firstRowDash.segmentCount !== finishedOrderStitchSummary.dashEdges) {
       throw new Error(`行带虚线是 ${firstRowDash.segmentCount}`);
     }
+    if (!finishedOrderSamples?.columns || finishedOrderSamples.columns.length !== finishedOrderPreview.count) {
+      throw new Error("重采样点和柱数不一致");
+    }
     if (finishedOrderStitchSummary.pathGenerate !== "stopped" || finishedOrderStitchSummary.stitch) {
       throw new Error("unitH = 2 的针目没有按记录停住");
     }
@@ -3010,6 +3014,7 @@ async function loadBunnyFinishedColumnOrder() {
       stitch: null,
       firstRows,
       firstRowDash,
+      samples: finishedOrderSamples.columns,
     });
     const focusView = new URLSearchParams(window.location.search).get("view");
     syncViewportAfterLayout(() => {
