@@ -1,0 +1,2189 @@
+{
+  "entry": "python3 scripts/finish-connected-columns.py",
+  "input": "experiments/bunny-height-cylinder-split/cross-bucket-columns",
+  "heightField": "experiments/bunny-exp-open-boundary-stripes/height_field_uncut.txt",
+  "mesh": "experiments/bunny-height-cylinder-split/root_mesh.obj",
+  "decision": "Input geometry is the smoothed cross-bucket chains (smoothed/C*.obj and the sibling height files, assembled in chains.json order, low uncut height to high). The uncut height field is height_field_uncut.txt on root_mesh.obj, the same vertex order as the open-boundary mesh. Finishing connection measures surface distance, the geodesic on that mesh, between one column's high end and another column's low start. Mutual nearest is only among those endpoints. A start that already lies on the bottom rim, and an end that already lies on the top rim, are not candidates: those tips terminate on the model boundary, and the retreat step also leaves them in place. Side-seam endpoints stay candidates. The gap is bridged by the geodesic. Edge crossings are inserted so the polyline stays on the mesh. A pair is refused, and reported, when the joined uncut heights would not stay monotone at prominence 0.02. Clearance of a point is the geodesic from that point to the nearest point of any other column, not the straight chord. The chord is only a lower bound: when it is already at least 0.5*unitW, the surface distance is too and the geodesic is not computed. unitW is a length on the surface, and the same mesh distance is used for the join, so a fold or the open side seam cannot make two columns look crowded when the walk between them is long. Retreat is planned against the joined columns before any endpoint moves. An endpoint on the top or bottom rim does not move. Any other endpoint closer than 0.5*unitW walks back along its own column to the first place its surface clearance reaches 0.5*unitW. If the walk reaches the far end and is still too close, or the two walks consume the column, the column is deleted. The closeness check then runs on the columns that remain. A column is deleted when the portion of its own arc length that stays closer than 0.5*unitW to some other remaining column is more than one fifth. A single touching point has no length.",
+  "parameters": {
+    "unitH": 2.0,
+    "unitW": 2.0,
+    "joinTolerance": 1.0,
+    "clearance": 1.0,
+    "closeFraction": 0.2,
+    "prominence": 0.02,
+    "rimOn": 0.001,
+    "distance": "geodesic on root_mesh, capped at the threshold",
+    "clearanceDistance": "geodesic from the point to the nearest embedded point of any other column",
+    "rimRule": "starts on the bottom rim and ends on the top rim are not join candidates and are not retreated"
+  },
+  "before": 125,
+  "afterJoins": 123,
+  "after": 122,
+  "joins": 2,
+  "joinsRefused": 0,
+  "endpointsRetreated": 15,
+  "deletedRetreat": 1,
+  "deletedClose": 0,
+  "embed": {
+    "maxGap": 0.07445941680335327,
+    "vertexGap": 9.299113488193189e-07,
+    "chopLimit": 8565,
+    "segments": 90676,
+    "maxSegment": 0.2500000000000122
+  },
+  "joinPairs": [
+    {
+      "from": [
+        90
+      ],
+      "to": [
+        112
+      ],
+      "fromId": 90,
+      "toId": 112,
+      "distance": 0.3945811436057299,
+      "chord": 0.39307078083277575,
+      "height": [
+        0.2751477891,
+        0.2801192161
+      ],
+      "bridgePoints": 1,
+      "pathError": 3.3306690738754696e-16
+    },
+    {
+      "from": [
+        102
+      ],
+      "to": [
+        103
+      ],
+      "fromId": 102,
+      "toId": 103,
+      "distance": 0.18866947495812164,
+      "chord": 0.18866947495813297,
+      "height": [
+        0.2532316128,
+        0.2551749714
+      ],
+      "bridgePoints": 1,
+      "pathError": 2.7755575615628914e-17
+    }
+  ],
+  "refused": [],
+  "retreatedDetail": [
+    {
+      "sources": [
+        14
+      ],
+      "end": "high",
+      "arc": 0.9674104690551761,
+      "before": 0.15386898137681104,
+      "after": 0.9999990860133574
+    },
+    {
+      "sources": [
+        15
+      ],
+      "end": "low",
+      "arc": 0.41705989837646473,
+      "before": 0.6446146917959293,
+      "after": 0.9999991558292219
+    },
+    {
+      "sources": [
+        30
+      ],
+      "end": "high",
+      "arc": 0.8081670761108402,
+      "before": 0.23590242368596565,
+      "after": 0.9999990768528793
+    },
+    {
+      "sources": [
+        56
+      ],
+      "end": "high",
+      "arc": 0.3360853195190429,
+      "before": 0.7294220700693704,
+      "after": 0.9999991407228435
+    },
+    {
+      "sources": [
+        65
+      ],
+      "end": "high",
+      "arc": 0.2508800506591796,
+      "before": 0.7837542170188857,
+      "after": 0.999999093611545
+    },
+    {
+      "sources": [
+        67
+      ],
+      "end": "high",
+      "arc": 0.44754409790039057,
+      "before": 0.5834694263604854,
+      "after": 0.999999064362505
+    },
+    {
+      "sources": [
+        84
+      ],
+      "end": "high",
+      "arc": 0.6782155990600587,
+      "before": 0.4413400963026429,
+      "after": 0.9999991626953996
+    },
+    {
+      "sources": [
+        85
+      ],
+      "end": "high",
+      "arc": 0.1729995727539063,
+      "before": 0.9157315521461191,
+      "after": 0.9999990848581612
+    },
+    {
+      "sources": [
+        86
+      ],
+      "end": "low",
+      "arc": 1.1868799209594731,
+      "before": 0.7706668866609296,
+      "after": 0.9999991085325356
+    },
+    {
+      "sources": [
+        89
+      ],
+      "end": "high",
+      "arc": 0.1244476318359375,
+      "before": 0.9144026821474605,
+      "after": 0.9999990982797604
+    },
+    {
+      "sources": [
+        97
+      ],
+      "end": "high",
+      "arc": 0.02025108337402344,
+      "before": 0.9814926831225235,
+      "after": 0.9999990125663311
+    },
+    {
+      "sources": [
+        99
+      ],
+      "end": "high",
+      "arc": 0.05908679962158203,
+      "before": 0.9582486694410046,
+      "after": 0.9999990497604931
+    },
+    {
+      "sources": [
+        106
+      ],
+      "end": "high",
+      "arc": 0.9521614074707034,
+      "before": 0.05050849852120707,
+      "after": 0.999999091818959
+    },
+    {
+      "sources": [
+        113
+      ],
+      "end": "high",
+      "arc": 0.19447879791259765,
+      "before": 0.881771687076481,
+      "after": 0.9999990882815888
+    },
+    {
+      "sources": [
+        119
+      ],
+      "end": "low",
+      "arc": 0.19505348205566406,
+      "before": 0.8177601767258359,
+      "after": 0.9999990635399914
+    }
+  ],
+  "deletedRetreatDetail": [
+    {
+      "sources": [
+        111
+      ],
+      "low": {
+        "arc": 2.122657562535694,
+        "before": 0.4990583249209882,
+        "after": 0.3356415125847273,
+        "kind": "fail"
+      },
+      "high": {
+        "arc": 2.122657562535694,
+        "before": 0.3361125698853164,
+        "after": 0.4989996966789054,
+        "kind": "fail"
+      },
+      "length": 2.122657562535694,
+      "reason": "retreat could not reach 0.5*unitW"
+    }
+  ],
+  "deletedCloseDetail": [],
+  "chains": [
+    {
+      "id": 0,
+      "sources": [
+        0
+      ],
+      "length": 38.04009850472234,
+      "lowHeight": 0.1454990306,
+      "highHeight": 0.3402857358,
+      "startOnBottom": false,
+      "endOnTop": false,
+      "startRimDist": 23.17903159797373,
+      "endRimDist": 29.845799511674034,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 60
+    },
+    {
+      "id": 1,
+      "sources": [
+        1
+      ],
+      "length": 62.180406393125374,
+      "lowHeight": 1.215768208e-09,
+      "highHeight": 0.3585978599,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 2.0767122275510898e-07,
+      "endRimDist": 27.587535141338027,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 95
+    },
+    {
+      "id": 2,
+      "sources": [
+        2
+      ],
+      "length": 33.31429052695722,
+      "lowHeight": 9.336961388e-11,
+      "highHeight": 0.2959235382,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 8.221116523210761e-09,
+      "endRimDist": 36.525113019684966,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 53
+    },
+    {
+      "id": 3,
+      "sources": [
+        3
+      ],
+      "length": 57.11330422768765,
+      "lowHeight": 0.0,
+      "highHeight": 0.4395166196,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 4.530158956507294e-10,
+      "endRimDist": 22.42350683358743,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 87
+    },
+    {
+      "id": 4,
+      "sources": [
+        4
+      ],
+      "length": 39.464292461274106,
+      "lowHeight": 5.869195724e-10,
+      "highHeight": 0.2959235382,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 6.15875950414141e-08,
+      "endRimDist": 33.789890155374806,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 61
+    },
+    {
+      "id": 5,
+      "sources": [
+        5
+      ],
+      "length": 63.88093105051986,
+      "lowHeight": 0.0,
+      "highHeight": 0.7078242754,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 0.0,
+      "endRimDist": 23.84876710117025,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 110
+    },
+    {
+      "id": 6,
+      "sources": [
+        6
+      ],
+      "length": 70.09141455190239,
+      "lowHeight": 7.62442934e-10,
+      "highHeight": 0.3585978599,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 9.867290443780216e-08,
+      "endRimDist": 27.293115229473237,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 107
+    },
+    {
+      "id": 7,
+      "sources": [
+        7
+      ],
+      "length": 39.654647447057265,
+      "lowHeight": 5.960048653e-10,
+      "highHeight": 0.4381717714,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 6.230328043698576e-08,
+      "endRimDist": 23.60096926362765,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 72
+    },
+    {
+      "id": 8,
+      "sources": [
+        8
+      ],
+      "length": 87.3695954884695,
+      "lowHeight": 2.596925514e-09,
+      "highHeight": 0.9999999995,
+      "startOnBottom": true,
+      "endOnTop": true,
+      "startRimDist": 3.3854557322966293e-07,
+      "endRimDist": 9.701417504393177e-09,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 138
+    },
+    {
+      "id": 9,
+      "sources": [
+        9
+      ],
+      "length": 66.16647477568016,
+      "lowHeight": 2.4191988e-10,
+      "highHeight": 0.9999999842,
+      "startOnBottom": true,
+      "endOnTop": true,
+      "startRimDist": 1.995157343933523e-08,
+      "endRimDist": 2.8114146661955924e-07,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 108
+    },
+    {
+      "id": 10,
+      "sources": [
+        10
+      ],
+      "length": 57.16979997677227,
+      "lowHeight": 6.144104878e-10,
+      "highHeight": 0.4166534344,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 7.100890634602291e-08,
+      "endRimDist": 21.87078162976187,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 99
+    },
+    {
+      "id": 11,
+      "sources": [
+        11
+      ],
+      "length": 79.61055498475272,
+      "lowHeight": 0.05309004784,
+      "highHeight": 0.48804715,
+      "startOnBottom": false,
+      "endOnTop": false,
+      "startRimDist": 8.342346446282857,
+      "endRimDist": 16.2127890590208,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 124
+    },
+    {
+      "id": 12,
+      "sources": [
+        12
+      ],
+      "length": 82.32671685788617,
+      "lowHeight": 2.474939879e-09,
+      "highHeight": 1.0,
+      "startOnBottom": true,
+      "endOnTop": true,
+      "startRimDist": 2.0839309103141295e-07,
+      "endRimDist": 5.099366888224608e-09,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 127
+    },
+    {
+      "id": 13,
+      "sources": [
+        13
+      ],
+      "length": 60.76334739766662,
+      "lowHeight": 0.0,
+      "highHeight": 0.9999999954,
+      "startOnBottom": true,
+      "endOnTop": true,
+      "startRimDist": 0.0,
+      "endRimDist": 1.0816176457428526e-07,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 114
+    },
+    {
+      "id": 14,
+      "sources": [
+        14
+      ],
+      "length": 76.61578617816467,
+      "lowHeight": 0.0,
+      "highHeight": 0.42829639878332676,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 8.881784197001252e-16,
+      "endRimDist": 20.430979136009633,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 118
+    },
+    {
+      "id": 15,
+      "sources": [
+        15
+      ],
+      "length": 72.20193000241409,
+      "lowHeight": 0.04746520370146295,
+      "highHeight": 0.421482245,
+      "startOnBottom": false,
+      "endOnTop": false,
+      "startRimDist": 7.258185252314137,
+      "endRimDist": 20.540754370033675,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 114
+    },
+    {
+      "id": 16,
+      "sources": [
+        16
+      ],
+      "length": 33.600243533651835,
+      "lowHeight": 0.0,
+      "highHeight": 0.2561646859,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 1.1989090431268172e-09,
+      "endRimDist": 38.259457276930576,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 49
+    },
+    {
+      "id": 17,
+      "sources": [
+        17
+      ],
+      "length": 43.428890833155904,
+      "lowHeight": 4.412064637e-10,
+      "highHeight": 0.2561646892,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 6.641254715000638e-08,
+      "endRimDist": 43.112400923890036,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 67
+    },
+    {
+      "id": 18,
+      "sources": [
+        18
+      ],
+      "length": 26.354410880833615,
+      "lowHeight": 4.099262375e-10,
+      "highHeight": 0.2561646877,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 5.1202658315291996e-08,
+      "endRimDist": 39.15936928691267,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 40
+    },
+    {
+      "id": 19,
+      "sources": [
+        19
+      ],
+      "length": 65.4772180060814,
+      "lowHeight": 0.08578992242,
+      "highHeight": 0.4288308161,
+      "startOnBottom": false,
+      "endOnTop": false,
+      "startRimDist": 16.997079726999345,
+      "endRimDist": 19.839305970171313,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 111
+    },
+    {
+      "id": 20,
+      "sources": [
+        20
+      ],
+      "length": 81.37440286119515,
+      "lowHeight": 0.0,
+      "highHeight": 0.4349326648,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 2.5865702110974176e-09,
+      "endRimDist": 19.569414630865417,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 123
+    },
+    {
+      "id": 21,
+      "sources": [
+        21
+      ],
+      "length": 49.083381292630385,
+      "lowHeight": 0.0,
+      "highHeight": 0.4894558597,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 2.4963687064645203e-10,
+      "endRimDist": 17.464759915896888,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 79
+    },
+    {
+      "id": 22,
+      "sources": [
+        22
+      ],
+      "length": 83.26095762491373,
+      "lowHeight": 6.515876175e-10,
+      "highHeight": 0.9999999805,
+      "startOnBottom": true,
+      "endOnTop": true,
+      "startRimDist": 9.168830184026178e-08,
+      "endRimDist": 4.217885320560345e-07,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 126
+    },
+    {
+      "id": 23,
+      "sources": [
+        23
+      ],
+      "length": 69.1437408612913,
+      "lowHeight": 0.0,
+      "highHeight": 0.8282565035,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 4.109959865365333e-10,
+      "endRimDist": 3.7186365326324946,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 116
+    },
+    {
+      "id": 24,
+      "sources": [
+        24
+      ],
+      "length": 65.85043479737851,
+      "lowHeight": 2.126085222e-11,
+      "highHeight": 0.6389625052,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 0.0,
+      "endRimDist": 11.46754080022537,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 101
+    },
+    {
+      "id": 25,
+      "sources": [
+        25
+      ],
+      "length": 6.674632185518269,
+      "lowHeight": 0.0,
+      "highHeight": 0.05852635258,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 4.440892098500626e-16,
+      "endRimDist": 48.33713168117533,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 18
+    },
+    {
+      "id": 26,
+      "sources": [
+        26
+      ],
+      "length": 1.6461816039272428,
+      "lowHeight": 0.0,
+      "highHeight": 0.01445179785,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 5.038951682341719e-10,
+      "endRimDist": 61.577503155910996,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 6
+    },
+    {
+      "id": 27,
+      "sources": [
+        27
+      ],
+      "length": 44.24977392102612,
+      "lowHeight": 3.3761962e-10,
+      "highHeight": 0.5951352431,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 3.1296249113942734e-08,
+      "endRimDist": 13.993667933381849,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 99
+    },
+    {
+      "id": 28,
+      "sources": [
+        28
+      ],
+      "length": 61.66256997896125,
+      "lowHeight": 0.0,
+      "highHeight": 0.6949500362,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 0.0,
+      "endRimDist": 26.183497894279434,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 102
+    },
+    {
+      "id": 29,
+      "sources": [
+        29
+      ],
+      "length": 58.838998324715966,
+      "lowHeight": 1.113626429e-09,
+      "highHeight": 0.3236014814,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 1.7788819953910938e-07,
+      "endRimDist": 32.72322762053733,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 89
+    },
+    {
+      "id": 30,
+      "sources": [
+        30
+      ],
+      "length": 78.35594544173647,
+      "lowHeight": 2.828812828e-11,
+      "highHeight": 0.888905408160136,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 0.0,
+      "endRimDist": 6.596574210148684,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 119
+    },
+    {
+      "id": 31,
+      "sources": [
+        31
+      ],
+      "length": 4.565200397151138,
+      "lowHeight": 4.682639773e-10,
+      "highHeight": 0.03426150186,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 6.148681783307528e-08,
+      "endRimDist": 52.555007056574425,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 10
+    },
+    {
+      "id": 32,
+      "sources": [
+        32
+      ],
+      "length": 67.0353555682877,
+      "lowHeight": 0.0,
+      "highHeight": 0.9999999998,
+      "startOnBottom": true,
+      "endOnTop": true,
+      "startRimDist": 6.646374999924882e-10,
+      "endRimDist": 4.645569116474382e-09,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 105
+    },
+    {
+      "id": 33,
+      "sources": [
+        33
+      ],
+      "length": 45.65777733882466,
+      "lowHeight": 3.77908356e-11,
+      "highHeight": 0.2561646892,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 4.327677029383471e-09,
+      "endRimDist": 42.90063183851972,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 67
+    },
+    {
+      "id": 34,
+      "sources": [
+        34
+      ],
+      "length": 75.93324110845144,
+      "lowHeight": 0.0,
+      "highHeight": 0.6389625108,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 0.0,
+      "endRimDist": 8.865421863627983,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 117
+    },
+    {
+      "id": 35,
+      "sources": [
+        35
+      ],
+      "length": 77.953836240522,
+      "lowHeight": 0.0,
+      "highHeight": 1.0,
+      "startOnBottom": true,
+      "endOnTop": true,
+      "startRimDist": 5.630030068357743e-10,
+      "endRimDist": 2.516190130417005e-09,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 130
+    },
+    {
+      "id": 36,
+      "sources": [
+        36
+      ],
+      "length": 9.426854827337399,
+      "lowHeight": 1.037592764e-10,
+      "highHeight": 0.07514824431,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 2.00049030687288e-08,
+      "endRimDist": 51.23998738560802,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 14
+    },
+    {
+      "id": 37,
+      "sources": [
+        37
+      ],
+      "length": 68.46836631942075,
+      "lowHeight": 2.482891228e-09,
+      "highHeight": 0.5278120511,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 2.8472032289800075e-07,
+      "endRimDist": 15.643082223472932,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 103
+    },
+    {
+      "id": 38,
+      "sources": [
+        38
+      ],
+      "length": 72.09150747193902,
+      "lowHeight": 2.272161508e-10,
+      "highHeight": 1.0,
+      "startOnBottom": true,
+      "endOnTop": true,
+      "startRimDist": 2.940578750642862e-08,
+      "endRimDist": 4.125231926493071e-10,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 112
+    },
+    {
+      "id": 39,
+      "sources": [
+        39
+      ],
+      "length": 65.27888623138062,
+      "lowHeight": 0.05511444856,
+      "highHeight": 0.495843236,
+      "startOnBottom": false,
+      "endOnTop": false,
+      "startRimDist": 8.313550657407445,
+      "endRimDist": 16.446889611100854,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 98
+    },
+    {
+      "id": 40,
+      "sources": [
+        40
+      ],
+      "length": 72.36554439926915,
+      "lowHeight": 0.03061227425,
+      "highHeight": 1.0,
+      "startOnBottom": false,
+      "endOnTop": true,
+      "startRimDist": 3.3337732084145086,
+      "endRimDist": 0.0,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 112
+    },
+    {
+      "id": 41,
+      "sources": [
+        41
+      ],
+      "length": 71.73175051277893,
+      "lowHeight": 0.0,
+      "highHeight": 0.9189896979,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 2.220446049250313e-16,
+      "endRimDist": 3.27008378342511,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 107
+    },
+    {
+      "id": 42,
+      "sources": [
+        42
+      ],
+      "length": 70.54622202393124,
+      "lowHeight": 7.193149702e-10,
+      "highHeight": 0.4139182443,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 9.160198979372816e-08,
+      "endRimDist": 21.418993817778976,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 106
+    },
+    {
+      "id": 43,
+      "sources": [
+        43
+      ],
+      "length": 64.12973936541323,
+      "lowHeight": 0.0,
+      "highHeight": 0.4175401221,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 0.0,
+      "endRimDist": 21.856914061550253,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 101
+    },
+    {
+      "id": 44,
+      "sources": [
+        44
+      ],
+      "length": 49.90881685081058,
+      "lowHeight": 1.330126804e-09,
+      "highHeight": 0.3585978599,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 1.414691432687533e-07,
+      "endRimDist": 27.28739686056633,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 79
+    },
+    {
+      "id": 45,
+      "sources": [
+        45
+      ],
+      "length": 83.98161743898491,
+      "lowHeight": 0.0,
+      "highHeight": 1.0,
+      "startOnBottom": true,
+      "endOnTop": true,
+      "startRimDist": 8.881784197001252e-16,
+      "endRimDist": 3.3306690738754696e-16,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 126
+    },
+    {
+      "id": 46,
+      "sources": [
+        46
+      ],
+      "length": 57.370498613902136,
+      "lowHeight": 1.064109777e-09,
+      "highHeight": 0.4594009359,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 1.11770501108767e-07,
+      "endRimDist": 18.797845700663995,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 87
+    },
+    {
+      "id": 47,
+      "sources": [
+        47
+      ],
+      "length": 43.39161714227863,
+      "lowHeight": 0.03605439431,
+      "highHeight": 0.3585978599,
+      "startOnBottom": false,
+      "endOnTop": false,
+      "startRimDist": 4.023066558431947,
+      "endRimDist": 29.88404079509937,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 65
+    },
+    {
+      "id": 48,
+      "sources": [
+        48
+      ],
+      "length": 62.60354519932117,
+      "lowHeight": 0.0,
+      "highHeight": 1.0,
+      "startOnBottom": true,
+      "endOnTop": true,
+      "startRimDist": 0.0,
+      "endRimDist": 6.473816634047329e-10,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 102
+    },
+    {
+      "id": 49,
+      "sources": [
+        49
+      ],
+      "length": 47.89519547072652,
+      "lowHeight": 8.235935097e-10,
+      "highHeight": 0.4105191808,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 9.017683199903905e-08,
+      "endRimDist": 22.788509691870388,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 74
+    },
+    {
+      "id": 50,
+      "sources": [
+        50
+      ],
+      "length": 47.355326991206795,
+      "lowHeight": 0.0,
+      "highHeight": 0.5793075119,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 0.0,
+      "endRimDist": 21.084251356019188,
+      "closeLength": 0.12800903320312518,
+      "closeFraction": 0.002703160158241429,
+      "vertices": 73
+    },
+    {
+      "id": 51,
+      "sources": [
+        51
+      ],
+      "length": 24.237952271207554,
+      "lowHeight": 0.0,
+      "highHeight": 0.2561646892,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 2.220446049250313e-16,
+      "endRimDist": 35.06241049019086,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 35
+    },
+    {
+      "id": 52,
+      "sources": [
+        52
+      ],
+      "length": 77.96455847871145,
+      "lowHeight": 0.0,
+      "highHeight": 0.9362293867,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 0.0,
+      "endRimDist": 2.826800201732021,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 126
+    },
+    {
+      "id": 53,
+      "sources": [
+        53
+      ],
+      "length": 2.052308447635025,
+      "lowHeight": 0.1819500319,
+      "highHeight": 0.2117415589,
+      "startOnBottom": false,
+      "endOnTop": false,
+      "startRimDist": 11.762772254488452,
+      "endRimDist": 39.3593670570099,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 7
+    },
+    {
+      "id": 54,
+      "sources": [
+        54
+      ],
+      "length": 64.75658877937977,
+      "lowHeight": 1.019657543e-09,
+      "highHeight": 0.4100427652,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 1.7130473419506038e-07,
+      "endRimDist": 21.97539920619898,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 109
+    },
+    {
+      "id": 55,
+      "sources": [
+        55
+      ],
+      "length": 33.08794974636877,
+      "lowHeight": 1.050528479e-09,
+      "highHeight": 0.3585978599,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 1.1363070358441918e-07,
+      "endRimDist": 28.79578329263651,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 58
+    },
+    {
+      "id": 56,
+      "sources": [
+        56
+      ],
+      "length": 14.929637201940327,
+      "lowHeight": 5.847022633e-10,
+      "highHeight": 0.16577233888412407,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 5.472649844586129e-08,
+      "endRimDist": 41.581574576865606,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 23
+    },
+    {
+      "id": 57,
+      "sources": [
+        57
+      ],
+      "length": 73.75764560115772,
+      "lowHeight": 1.195232798e-09,
+      "highHeight": 0.5015935547,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 1.5258763606987486e-07,
+      "endRimDist": 15.451388406677989,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 112
+    },
+    {
+      "id": 58,
+      "sources": [
+        58
+      ],
+      "length": 88.47297948361081,
+      "lowHeight": 0.02495296143,
+      "highHeight": 0.7106911035,
+      "startOnBottom": false,
+      "endOnTop": false,
+      "startRimDist": 3.3312909951382874,
+      "endRimDist": 6.670192026523081,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 139
+    },
+    {
+      "id": 59,
+      "sources": [
+        59
+      ],
+      "length": 2.349017795195646,
+      "lowHeight": 1.133906893e-09,
+      "highHeight": 0.01983348437,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 1.273569495841264e-07,
+      "endRimDist": 50.99095690079833,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 5
+    },
+    {
+      "id": 60,
+      "sources": [
+        60
+      ],
+      "length": 63.95065873116977,
+      "lowHeight": 5.292377713e-10,
+      "highHeight": 0.7245007382,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 6.055886611998703e-08,
+      "endRimDist": 6.5920986190942115,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 98
+    },
+    {
+      "id": 61,
+      "sources": [
+        61
+      ],
+      "length": 76.47724857510742,
+      "lowHeight": 1.097553425e-11,
+      "highHeight": 0.9999999984,
+      "startOnBottom": true,
+      "endOnTop": true,
+      "startRimDist": 0.0,
+      "endRimDist": 5.330789873347096e-08,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 123
+    },
+    {
+      "id": 62,
+      "sources": [
+        62
+      ],
+      "length": 41.462987055658026,
+      "lowHeight": 0.0,
+      "highHeight": 0.2959235358,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 2.761124203355007e-11,
+      "endRimDist": 36.47636462537116,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 60
+    },
+    {
+      "id": 63,
+      "sources": [
+        63
+      ],
+      "length": 68.67478706422786,
+      "lowHeight": 0.0,
+      "highHeight": 0.8602724605,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 1.8866809419866653e-10,
+      "endRimDist": 7.1009261605574885,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 111
+    },
+    {
+      "id": 64,
+      "sources": [
+        64
+      ],
+      "length": 95.9413858207842,
+      "lowHeight": 0.04551498567,
+      "highHeight": 0.8187216696,
+      "startOnBottom": false,
+      "endOnTop": false,
+      "startRimDist": 6.8562287116584955,
+      "endRimDist": 3.8943322738918904,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 149
+    },
+    {
+      "id": 65,
+      "sources": [
+        65
+      ],
+      "length": 43.47041952345036,
+      "lowHeight": 0.1340796317,
+      "highHeight": 0.7038986920173389,
+      "startOnBottom": false,
+      "endOnTop": false,
+      "startRimDist": 12.156902372283312,
+      "endRimDist": 8.048480843670664,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 69
+    },
+    {
+      "id": 66,
+      "sources": [
+        66
+      ],
+      "length": 29.588521578055637,
+      "lowHeight": 5.361553678e-10,
+      "highHeight": 0.295923538,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 5.076245013972872e-08,
+      "endRimDist": 31.649519478011605,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 44
+    },
+    {
+      "id": 67,
+      "sources": [
+        67
+      ],
+      "length": 58.317756622110764,
+      "lowHeight": 0.02368299402,
+      "highHeight": 0.4516645666517863,
+      "startOnBottom": false,
+      "endOnTop": false,
+      "startRimDist": 2.8390792125038824,
+      "endRimDist": 20.537017460825222,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 90
+    },
+    {
+      "id": 68,
+      "sources": [
+        68
+      ],
+      "length": 91.5177941649604,
+      "lowHeight": 0.0,
+      "highHeight": 1.0,
+      "startOnBottom": true,
+      "endOnTop": true,
+      "startRimDist": 0.0,
+      "endRimDist": 1.6383779747175042e-09,
+      "closeLength": 0.0727081298828196,
+      "closeFraction": 0.0007944698683598463,
+      "vertices": 148
+    },
+    {
+      "id": 69,
+      "sources": [
+        69
+      ],
+      "length": 82.65785145165455,
+      "lowHeight": 0.0,
+      "highHeight": 0.9999999934,
+      "startOnBottom": true,
+      "endOnTop": true,
+      "startRimDist": 3.196266702899537e-09,
+      "endRimDist": 1.8540099202658315e-07,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 130
+    },
+    {
+      "id": 70,
+      "sources": [
+        70
+      ],
+      "length": 41.65034196335097,
+      "lowHeight": 0.0,
+      "highHeight": 0.3585978599,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 0.0,
+      "endRimDist": 26.880087250573045,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 65
+    },
+    {
+      "id": 71,
+      "sources": [
+        71
+      ],
+      "length": 55.41656835304465,
+      "lowHeight": 1.000055122e-09,
+      "highHeight": 0.3401044564,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 1.779586153193091e-07,
+      "endRimDist": 29.67156800435124,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 91
+    },
+    {
+      "id": 72,
+      "sources": [
+        72
+      ],
+      "length": 76.59465178213323,
+      "lowHeight": 3.871762012e-11,
+      "highHeight": 1.0,
+      "startOnBottom": true,
+      "endOnTop": true,
+      "startRimDist": 5.508314699410128e-13,
+      "endRimDist": 1.8610729195778454e-15,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 119
+    },
+    {
+      "id": 73,
+      "sources": [
+        73
+      ],
+      "length": 34.90726397021076,
+      "lowHeight": 5.185092543e-10,
+      "highHeight": 0.2959235382,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 5.167292347268758e-08,
+      "endRimDist": 31.86699872031361,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 49
+    },
+    {
+      "id": 74,
+      "sources": [
+        74
+      ],
+      "length": 47.00184691586307,
+      "lowHeight": 0.05900750515,
+      "highHeight": 0.2959235382,
+      "startOnBottom": false,
+      "endOnTop": false,
+      "startRimDist": 9.12510936350722,
+      "endRimDist": 36.89812506921217,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 70
+    },
+    {
+      "id": 75,
+      "sources": [
+        75
+      ],
+      "length": 76.15217381480373,
+      "lowHeight": 0.0,
+      "highHeight": 0.9999999918,
+      "startOnBottom": true,
+      "endOnTop": true,
+      "startRimDist": 0.0,
+      "endRimDist": 2.6256279346465105e-07,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 123
+    },
+    {
+      "id": 76,
+      "sources": [
+        76
+      ],
+      "length": 96.55077503712268,
+      "lowHeight": 0.03930622526,
+      "highHeight": 1.0,
+      "startOnBottom": false,
+      "endOnTop": true,
+      "startRimDist": 5.970335351147962,
+      "endRimDist": 6.18568383746172e-09,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 145
+    },
+    {
+      "id": 77,
+      "sources": [
+        77
+      ],
+      "length": 72.91678865075349,
+      "lowHeight": 6.565126868e-10,
+      "highHeight": 0.9999999954,
+      "startOnBottom": true,
+      "endOnTop": true,
+      "startRimDist": 7.037265641926371e-08,
+      "endRimDist": 1.6562976594123577e-07,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 118
+    },
+    {
+      "id": 78,
+      "sources": [
+        78
+      ],
+      "length": 4.321160994869577,
+      "lowHeight": 1.042030516e-10,
+      "highHeight": 0.02973960176,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 2.0454354941951598e-08,
+      "endRimDist": 54.90740186734663,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 10
+    },
+    {
+      "id": 79,
+      "sources": [
+        79
+      ],
+      "length": 49.1071532874593,
+      "lowHeight": 3.366172356e-10,
+      "highHeight": 0.6389625035,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 3.003708688694215e-08,
+      "endRimDist": 10.869071111167184,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 78
+    },
+    {
+      "id": 80,
+      "sources": [
+        80
+      ],
+      "length": 42.05288469418135,
+      "lowHeight": 0.07188198143,
+      "highHeight": 0.5260610831,
+      "startOnBottom": false,
+      "endOnTop": false,
+      "startRimDist": 6.816256409062341,
+      "endRimDist": 20.354917019957444,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 65
+    },
+    {
+      "id": 81,
+      "sources": [
+        81
+      ],
+      "length": 43.02875575076532,
+      "lowHeight": 2.566962959e-10,
+      "highHeight": 0.5081143099,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 3.0554863556325606e-08,
+      "endRimDist": 18.606028869667426,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 71
+    },
+    {
+      "id": 82,
+      "sources": [
+        82
+      ],
+      "length": 75.72740157762313,
+      "lowHeight": 5.651139565e-10,
+      "highHeight": 0.8364801707,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 4.121551075974144e-08,
+      "endRimDist": 10.938757760310747,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 126
+    },
+    {
+      "id": 83,
+      "sources": [
+        83
+      ],
+      "length": 91.32915628552092,
+      "lowHeight": 0.0,
+      "highHeight": 1.0,
+      "startOnBottom": true,
+      "endOnTop": true,
+      "startRimDist": 0.0,
+      "endRimDist": 8.951925301184145e-10,
+      "closeLength": 0.2631744384765575,
+      "closeFraction": 0.0028816037416769663,
+      "vertices": 138
+    },
+    {
+      "id": 84,
+      "sources": [
+        84
+      ],
+      "length": 40.54282128517341,
+      "lowHeight": 0.0,
+      "highHeight": 0.4968032338307047,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 5.997658933776906e-11,
+      "endRimDist": 18.45739936378244,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 69
+    },
+    {
+      "id": 85,
+      "sources": [
+        85
+      ],
+      "length": 7.854934809425042,
+      "lowHeight": 4.766062842e-10,
+      "highHeight": 0.05828342542128593,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 8.024997717510891e-08,
+      "endRimDist": 51.5900716105521,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 14
+    },
+    {
+      "id": 86,
+      "sources": [
+        86
+      ],
+      "length": 16.61398986684606,
+      "lowHeight": 0.04694727390339161,
+      "highHeight": 0.1054590206,
+      "startOnBottom": false,
+      "endOnTop": false,
+      "startRimDist": 7.082389959605525,
+      "endRimDist": 67.33449134642262,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 27
+    },
+    {
+      "id": 87,
+      "sources": [
+        87
+      ],
+      "length": 4.394565643911648,
+      "lowHeight": 9.84344239e-10,
+      "highHeight": 0.03192923914,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 1.4725370596549441e-07,
+      "endRimDist": 49.88085742576863,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 7
+    },
+    {
+      "id": 88,
+      "sources": [
+        88
+      ],
+      "length": 56.23212898636726,
+      "lowHeight": 1.99557932e-09,
+      "highHeight": 0.295923537,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 2.6140058841158153e-07,
+      "endRimDist": 37.32929505798056,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 85
+    },
+    {
+      "id": 89,
+      "sources": [
+        89
+      ],
+      "length": 79.65957608726734,
+      "lowHeight": 0.0,
+      "highHeight": 0.8953125019060116,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 2.276530045905969e-09,
+      "endRimDist": 6.262473336331527,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 120
+    },
+    {
+      "id": 90,
+      "sources": [
+        90,
+        112
+      ],
+      "length": 59.181104540190304,
+      "lowHeight": 9.38119777e-10,
+      "highHeight": 0.9999999865,
+      "startOnBottom": true,
+      "endOnTop": true,
+      "startRimDist": 6.232529394610838e-08,
+      "endRimDist": 4.7003012404411295e-07,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 112
+    },
+    {
+      "id": 91,
+      "sources": [
+        91
+      ],
+      "length": 48.463199129914926,
+      "lowHeight": 1.741103319e-10,
+      "highHeight": 0.5683736316,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 1.3145695669796949e-08,
+      "endRimDist": 24.92573484826933,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 74
+    },
+    {
+      "id": 92,
+      "sources": [
+        92
+      ],
+      "length": 26.100686097823477,
+      "lowHeight": 7.096715557e-10,
+      "highHeight": 0.1107467495,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 7.87726678071295e-08,
+      "endRimDist": 66.28324519670768,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 44
+    },
+    {
+      "id": 93,
+      "sources": [
+        93
+      ],
+      "length": 87.74631235368554,
+      "lowHeight": 5.095133814e-10,
+      "highHeight": 0.9918846062,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 6.214875052421251e-08,
+      "endRimDist": 0.41982846098782844,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 134
+    },
+    {
+      "id": 94,
+      "sources": [
+        94
+      ],
+      "length": 33.84960712547225,
+      "lowHeight": 1.95888315e-11,
+      "highHeight": 0.2561646892,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 0.0,
+      "endRimDist": 41.207457038038534,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 52
+    },
+    {
+      "id": 95,
+      "sources": [
+        95
+      ],
+      "length": 17.42977734267748,
+      "lowHeight": 0.04202699283,
+      "highHeight": 0.1045771948,
+      "startOnBottom": false,
+      "endOnTop": false,
+      "startRimDist": 6.309264068541391,
+      "endRimDist": 67.94345099743921,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 27
+    },
+    {
+      "id": 96,
+      "sources": [
+        96
+      ],
+      "length": 6.011347589155925,
+      "lowHeight": 0.07237306165,
+      "highHeight": 0.1653809327,
+      "startOnBottom": false,
+      "endOnTop": false,
+      "startRimDist": 5.037680814414034,
+      "endRimDist": 42.31247213484043,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 16
+    },
+    {
+      "id": 97,
+      "sources": [
+        97
+      ],
+      "length": 42.02795086136988,
+      "lowHeight": 1.68024249e-09,
+      "highHeight": 0.566248985668067,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 1.5898259762997203e-07,
+      "endRimDist": 19.523711197028664,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 71
+    },
+    {
+      "id": 98,
+      "sources": [
+        98
+      ],
+      "length": 13.101655009940686,
+      "lowHeight": 0.06085826407,
+      "highHeight": 0.1011080566,
+      "startOnBottom": false,
+      "endOnTop": false,
+      "startRimDist": 10.214690894182967,
+      "endRimDist": 69.51743837502585,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 21
+    },
+    {
+      "id": 99,
+      "sources": [
+        99
+      ],
+      "length": 6.047014488770036,
+      "lowHeight": 0.0,
+      "highHeight": 0.054002247297228995,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 1.2835584807901098e-09,
+      "endRimDist": 48.58478159658288,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 9
+    },
+    {
+      "id": 100,
+      "sources": [
+        100
+      ],
+      "length": 44.88191300464251,
+      "lowHeight": 0.2366084906,
+      "highHeight": 1.0,
+      "startOnBottom": false,
+      "endOnTop": true,
+      "startRimDist": 14.889470467064209,
+      "endRimDist": 5.473669783573822e-09,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 74
+    },
+    {
+      "id": 101,
+      "sources": [
+        101
+      ],
+      "length": 6.430168016211236,
+      "lowHeight": 1.452829721e-10,
+      "highHeight": 0.05234183475,
+      "startOnBottom": true,
+      "endOnTop": false,
+      "startRimDist": 1.969130264346511e-08,
+      "endRimDist": 53.0159743558042,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 14
+    },
+    {
+      "id": 102,
+      "sources": [
+        102,
+        103
+      ],
+      "length": 28.959925746002128,
+      "lowHeight": 0.2460150343,
+      "highHeight": 0.6389625136,
+      "startOnBottom": false,
+      "endOnTop": false,
+      "startRimDist": 15.860203254723233,
+      "endRimDist": 13.59245925713357,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 55
+    },
+    {
+      "id": 103,
+      "sources": [
+        104
+      ],
+      "length": 76.56050784189948,
+      "lowHeight": 0.008624538998,
+      "highHeight": 0.9315268141,
+      "startOnBottom": false,
+      "endOnTop": false,
+      "startRimDist": 0.47840755715635774,
+      "endRimDist": 3.4254027762776986,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 126
+    },
+    {
+      "id": 104,
+      "sources": [
+        105
+      ],
+      "length": 4.084035561693057,
+      "lowHeight": 0.01669233589,
+      "highHeight": 0.04009319823,
+      "startOnBottom": false,
+      "endOnTop": false,
+      "startRimDist": 2.1582510062278124,
+      "endRimDist": 73.29296366751929,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 7
+    },
+    {
+      "id": 105,
+      "sources": [
+        106
+      ],
+      "length": 0.30398568067602594,
+      "lowHeight": 0.006270412684,
+      "highHeight": 0.010566137398346248,
+      "startOnBottom": false,
+      "endOnTop": false,
+      "startRimDist": 0.428896190149089,
+      "endRimDist": 52.285713257665265,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 2
+    },
+    {
+      "id": 106,
+      "sources": [
+        107
+      ],
+      "length": 44.84475953881014,
+      "lowHeight": 0.2478572005,
+      "highHeight": 0.8955707689,
+      "startOnBottom": false,
+      "endOnTop": false,
+      "startRimDist": 13.660316367582656,
+      "endRimDist": 3.6588236522021287,
+      "closeLength": 0.052215576171875,
+      "closeFraction": 0.0011643629424902126,
+      "vertices": 74
+    },
+    {
+      "id": 107,
+      "sources": [
+        108
+      ],
+      "length": 1.5785367661864576,
+      "lowHeight": 0.02470026161,
+      "highHeight": 0.04632598679,
+      "startOnBottom": false,
+      "endOnTop": false,
+      "startRimDist": 1.7325942398173235,
+      "endRimDist": 49.81849536659619,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 5
+    },
+    {
+      "id": 108,
+      "sources": [
+        109
+      ],
+      "length": 58.706038690665814,
+      "lowHeight": 0.2561646899,
+      "highHeight": 0.9999999995,
+      "startOnBottom": false,
+      "endOnTop": true,
+      "startRimDist": 12.309562905428333,
+      "endRimDist": 2.582884763304067e-08,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 90
+    },
+    {
+      "id": 109,
+      "sources": [
+        110
+      ],
+      "length": 23.392382138212515,
+      "lowHeight": 0.2561646892,
+      "highHeight": 0.5236809217,
+      "startOnBottom": false,
+      "endOnTop": false,
+      "startRimDist": 16.208584758926733,
+      "endRimDist": 29.729295430036206,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 44
+    },
+    {
+      "id": 110,
+      "sources": [
+        113
+      ],
+      "length": 60.042090128033614,
+      "lowHeight": 0.2959235401,
+      "highHeight": 0.8916097697129524,
+      "startOnBottom": false,
+      "endOnTop": false,
+      "startRimDist": 17.04521779909987,
+      "endRimDist": 7.037312977177328,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 90
+    },
+    {
+      "id": 111,
+      "sources": [
+        114
+      ],
+      "length": 43.93701838363738,
+      "lowHeight": 0.2959235435,
+      "highHeight": 0.8965387524,
+      "startOnBottom": false,
+      "endOnTop": false,
+      "startRimDist": 14.65219260552984,
+      "endRimDist": 4.135183331908815,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 65
+    },
+    {
+      "id": 112,
+      "sources": [
+        115
+      ],
+      "length": 46.371201192867986,
+      "lowHeight": 0.358597865,
+      "highHeight": 0.9999999889,
+      "startOnBottom": false,
+      "endOnTop": true,
+      "startRimDist": 18.24083125181039,
+      "endRimDist": 5.069246456738893e-07,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 71
+    },
+    {
+      "id": 113,
+      "sources": [
+        116
+      ],
+      "length": 31.832611619665087,
+      "lowHeight": 0.3585978644,
+      "highHeight": 1.0,
+      "startOnBottom": false,
+      "endOnTop": true,
+      "startRimDist": 23.904245421229742,
+      "endRimDist": 1.7763568394002505e-15,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 63
+    },
+    {
+      "id": 114,
+      "sources": [
+        117
+      ],
+      "length": 26.25511807889176,
+      "lowHeight": 0.6022908615,
+      "highHeight": 0.7871723992,
+      "startOnBottom": false,
+      "endOnTop": false,
+      "startRimDist": 39.64073563659963,
+      "endRimDist": 15.789337949806702,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 42
+    },
+    {
+      "id": 115,
+      "sources": [
+        118
+      ],
+      "length": 44.03058753342275,
+      "lowHeight": 0.5989369007,
+      "highHeight": 1.0,
+      "startOnBottom": false,
+      "endOnTop": true,
+      "startRimDist": 39.430062038262285,
+      "endRimDist": 4.124099374492017e-09,
+      "closeLength": 0.22196044921873437,
+      "closeFraction": 0.00504105127032994,
+      "vertices": 68
+    },
+    {
+      "id": 116,
+      "sources": [
+        119
+      ],
+      "length": 40.43190214915243,
+      "lowHeight": 0.6238205234458764,
+      "highHeight": 0.9999999955,
+      "startOnBottom": false,
+      "endOnTop": true,
+      "startRimDist": 41.1348896075933,
+      "endRimDist": 2.549169140545725e-07,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 63
+    },
+    {
+      "id": 117,
+      "sources": [
+        120
+      ],
+      "length": 19.852306423554985,
+      "lowHeight": 0.6148391964,
+      "highHeight": 0.7561172031,
+      "startOnBottom": false,
+      "endOnTop": false,
+      "startRimDist": 41.305844619087274,
+      "endRimDist": 18.65914195365116,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 30
+    },
+    {
+      "id": 118,
+      "sources": [
+        121
+      ],
+      "length": 16.55558327348652,
+      "lowHeight": 0.6356782902,
+      "highHeight": 0.7448690867,
+      "startOnBottom": false,
+      "endOnTop": false,
+      "startRimDist": 42.75652641430272,
+      "endRimDist": 20.595238661565453,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 25
+    },
+    {
+      "id": 119,
+      "sources": [
+        122
+      ],
+      "length": 19.74657600933469,
+      "lowHeight": 0.6389625136,
+      "highHeight": 0.861710156,
+      "startOnBottom": false,
+      "endOnTop": false,
+      "startRimDist": 46.15477041523417,
+      "endRimDist": 7.722545137633142,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 29
+    },
+    {
+      "id": 120,
+      "sources": [
+        123
+      ],
+      "length": 30.590323096161306,
+      "lowHeight": 0.6389625136,
+      "highHeight": 1.0,
+      "startOnBottom": false,
+      "endOnTop": true,
+      "startRimDist": 43.45500226162199,
+      "endRimDist": 1.578283840167714e-09,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 50
+    },
+    {
+      "id": 121,
+      "sources": [
+        124
+      ],
+      "length": 3.194537392214607,
+      "lowHeight": 0.6446513254,
+      "highHeight": 0.7188634305,
+      "startOnBottom": false,
+      "endOnTop": false,
+      "startRimDist": 41.97720109746198,
+      "endRimDist": 8.538722232988782,
+      "closeLength": 0.0,
+      "closeFraction": 0.0,
+      "vertices": 11
+    }
+  ],
+  "inputsRewritten": false
+}

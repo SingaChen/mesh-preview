@@ -1,5 +1,11 @@
 # 开发日志
 
+## 2026-12-11 — 跨桶柱的收尾
+
+新表 `?sheet=bunny-column-finish`。读 `experiments/bunny-height-cylinder-split/column-finish/`，预览不再连接、退让或删除。切开、条纹、各桶优化和跨桶连接的结果都没改。
+
+输入是跨桶连接平滑后的链。125 条里有 2 对接上，15 个端点沿自身退让，1 条因为退到头仍贴着别的柱而被删掉，贴近超过自身长度 1/5 的是 0 条。剩下 122 条。底缘上的起点和顶缘上的终点不参与收尾连接，也不退让。删掉的柱是粉色虚线。网格不旋转。
+
 ## 2026-12-11 — 跨高度桶柱连接的预览
 
 新表 `?sheet=bunny-cross-bucket-columns`。读 `experiments/bunny-height-cylinder-split/cross-bucket-columns/` 里已经接好的链，预览不再配对，也不改切开、条纹或各桶自己的优化。
