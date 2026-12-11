@@ -9,11 +9,16 @@ forced to 0. FULL and SHORT_END last resampled samples are forced to 1.
 That 1 is the closed-mesh upper-rim Dirichlet height. SHORT_INNER is
 unchanged. Short columns are resampled with floor(length / unitH) + 1
 samples instead of round(length / unitH). FULL keeps its parity rule.
-Dashed prefixes use each first_row's recorded slot max, not column 0.
-boundaries[0] starts band 0. boundaries[k+1] is the slot max of row k.
-The reported row-0 range is the min and max scale of points recorded on
-row 0 after the endpoint lock. Ordered column geometry is not
-rewritten. If path_generate stops, the first_row lines are still written.
+Dashed band 0 runs from the minimum scale to the highest scale at the
+next resampled sample of the columns recorded on first_row 0. After the
+endpoint lock that cell is sample 0 to sample 1. It is not column 0's
+own next sample, and it is not the slot max of first_row 0 (every
+recorded point there is scale 0) or of first_row 1 (that max includes
+columns that are not on the red solid cell). For k >= 1,
+boundaries[k+1] is still the slot max of first_row k. The reported
+row-0 range is the min and max scale of points recorded on row 0 after
+the endpoint lock. Ordered column geometry is not rewritten. If
+path_generate stops, the first_row lines are still written.
 """
 
 from __future__ import annotations
@@ -393,15 +398,64 @@ def _recorded_scales(resampled, row):
     ]
 
 
+def _band0_cell_ends(resampled, rows):
+    """Scale at the far end of each solid band-0 cell.
+
+    The 0th circle is one resampled cell: the sample recorded on
+    first_row 0, then the next resampled sample. Endpoint locking puts
+    every recorded first_row 0 scale at 0, so that row's slot max is the
+    bottom of the cell. The top is the scale at the next sample. Columns
+    first recorded on a later row are not on this solid cell, so their
+    scales do not move the boundary.
+    """
+    if len(rows) < 2:
+        raise SystemExit("band 0 needs a following first_row")
+    found = []
+    for col_index, mark in enumerate(rows[0]):
+        sample = int(mark)
+        if sample < 0:
+            continue
+        if sample != 0:
+            raise SystemExit(
+                f"column {col_index} first_row 0 is sample {sample}, not sample 0"
+            )
+        nxt = sample + 1
+        scales = resampled[col_index].scale_values_ori
+        if nxt >= len(scales):
+            raise SystemExit(
+                f"column {col_index} has no resampled sample after first_row 0"
+            )
+        row1 = int(rows[1][col_index])
+        if row1 != nxt:
+            raise SystemExit(
+                f"column {col_index} first_row 1 sample {row1} is not sample {nxt}"
+            )
+        found.append(
+            {
+                "column": col_index,
+                "type": resampled[col_index].column_type.name,
+                "fromSample": sample,
+                "sample": nxt,
+                "scale": float(scales[nxt]),
+            }
+        )
+    if not found:
+        raise SystemExit("first_row 0 recorded no column")
+    found.sort(key=lambda item: (item["scale"], item["column"]))
+    return found
+
+
 def dash_boundaries(resampled, rows):
     """Scale cuts for dashed SHORT_END / SHORT_INNER prefixes.
 
-    Band k ends at the maximum scale recorded on first_row k. The old
-    open-boundary prefixes use that same slot max: the band is
-    count(threshold < scale). ``_band_index`` does not read the slot-max
-    list in place. ``boundaries[0]`` is only the start of band 0, and
-    ``boundaries[k + 1]`` is band k's upper bound. Putting row k's max
-    at ``boundaries[k]`` would paint band 0 up to row 1.
+    ``boundaries[0]`` is only the start of band 0. ``boundaries[1]`` is
+    the highest scale at the upper end of the solid band-0 cell, not the
+    slot max of first_row 0 and not the slot max of first_row 1. For
+    ``k >= 1``, ``boundaries[k + 1]`` stays the maximum scale recorded on
+    first_row k. Putting first_row 1's slot max at ``boundaries[1]``
+    would paint band 0 up through columns that are not on the red solid
+    cell. Putting first_row 0's slot max there collapses band 0, because
+    the endpoint lock records scale 0 on every point of that row.
     """
     slot_maxes = []
     for row_index, row in enumerate(rows):
@@ -412,8 +466,25 @@ def dash_boundaries(resampled, rows):
     for previous, nxt in zip(slot_maxes, slot_maxes[1:]):
         if nxt + 1e-12 < previous:
             raise SystemExit(f"first_row slot max decreased from {previous} to {nxt}")
+    cells = _band0_cell_ends(resampled, rows)
+    band0_upper = cells[-1]["scale"]
     start = min(float(value) for column in resampled for value in column.scale_values_ori)
-    return [start, *slot_maxes]
+    if band0_upper + 1e-12 < start:
+        raise SystemExit(f"band 0 upper {band0_upper} is below the start {start}")
+    later = slot_maxes[1:]
+    if later and later[0] + 1e-12 < band0_upper:
+        raise SystemExit(
+            f"band 0 upper {band0_upper} is above the first_row 1 slot max {later[0]}"
+        )
+    boundaries = [start, band0_upper, *later]
+    for previous, nxt in zip(boundaries, boundaries[1:]):
+        if nxt + 1e-12 < previous:
+            raise SystemExit(f"dashed boundary decreased from {previous} to {nxt}")
+    return boundaries, {
+        "slotMax": slot_maxes,
+        "band0Columns": len(cells),
+        "band0Upper": cells[-1],
+    }
 
 
 def _prefix_segment(scale0, scale1, band):
@@ -431,11 +502,12 @@ def first_row_edges(resampled, rows):
     """Solid band edges, and dashed prefixes for SHORT_END / SHORT_INNER.
 
     Solid edges keep the row index of the sample recorded on that column.
-    Dashed prefixes are cut on the shared first_row slot-max boundaries.
+    Dashed prefixes are cut on dash_boundaries. Band 0 ends at the solid
+    cell's upper scale. Later bands still end at each row's slot max.
     """
     if rows[0][0] < 0:
         raise SystemExit("column 0 is missing from the first first_row")
-    boundaries = dash_boundaries(resampled, rows)
+    boundaries, band_info = dash_boundaries(resampled, rows)
     solid = []
     dashed = []
     prefixes = []
@@ -478,7 +550,7 @@ def first_row_edges(resampled, rows):
                     break
             solid.append((points[index], points[index + 1], band_color(band)))
     dashed = [(a, b, band_color(band)) for a, b, band in dashed]
-    return solid, dashed, boundaries, prefixes
+    return solid, dashed, boundaries, prefixes, band_info
 
 
 def write_stitch_obj(path, rings, cols_resample):
@@ -650,7 +722,7 @@ def main():
     after_rows = {
         str(index): endpoint_scales(resampled[index], "scale_values_ori") for index in watched
     }
-    solid, dashed, boundaries, prefixes = first_row_edges(resampled, rows)
+    solid, dashed, boundaries, prefixes, band_info = first_row_edges(resampled, rows)
     solid_count = write_colored_edges(OUT / "first_row_solid.obj", solid)
     dash_count = write_colored_edges(OUT / "first_row_dash.obj", dashed)
     print("first_rows", len(rows), "solid", solid_count, "dash", dash_count, "parity", parity)
@@ -721,7 +793,7 @@ def main():
             "discard smooth_points, scale_values_smooth, scale_field_range",
             "force resampled FULL/SHORT_BEGIN start to 0 and FULL/SHORT_END end to 1",
             "KnittingItem.first_rows_generate",
-            "row boundaries from max recorded resampled scale",
+            "dashed band 0 ends at the next-sample max of the solid columns; later rows keep the recorded slot max",
             "KnittingItem.path_generate",
         ],
         "unitW": UNIT_W,
@@ -745,11 +817,26 @@ def main():
         "columnsWithoutStitches": missing,
         "rows": len(rows),
         "dashBoundaryRule": (
-            "Dashed prefixes use the max recorded scale on each first_row. "
-            "boundaries[0] is the start of band 0. boundaries[k+1] is the upper bound of band k."
+            "Band 0 runs from the minimum resampled scale to the highest scale "
+            "at the next resampled sample of columns recorded on first_row 0. "
+            "boundaries[0] is that start. boundaries[1] is that cell's upper end. "
+            "For k >= 1, boundaries[k+1] is the max recorded scale on first_row k."
         ),
         "rowScales": [round(value, 6) for value in boundaries],
-        "slotMax": [round(value, 12) for value in boundaries[1:]],
+        "slotMax": [round(value, 12) for value in band_info["slotMax"]],
+        "band0Upper": {
+            "scale": band_info["band0Upper"]["scale"],
+            "column": band_info["band0Upper"]["column"],
+            "type": band_info["band0Upper"]["type"],
+            "fromSample": band_info["band0Upper"]["fromSample"],
+            "sample": band_info["band0Upper"]["sample"],
+            "columns": band_info["band0Columns"],
+            "note": (
+                "Highest scale at resampled sample 1 among the columns recorded "
+                "on first_row 0. Those columns form the red solid band 0. "
+                "Not column 0's own sample 1, and not the max recorded scale on first_row 1."
+            ),
+        },
         "row0ScaleRange": {
             "min": None if row0 is None else row0["min"],
             "max": None if row0 is None else row0["max"],
@@ -814,7 +901,12 @@ def main():
                 {
                     "step": "dashed preview",
                     "readsOriginal": False,
-                    "detail": "dash_boundaries: boundaries[0] is the start of band 0, boundaries[k+1] is the max scale recorded on first_row k",
+                    "detail": (
+                        "dash_boundaries: boundaries[0] starts band 0; "
+                        "boundaries[1] is the max scale at the next resampled sample "
+                        "of columns recorded on first_row 0; for k >= 1, "
+                        "boundaries[k+1] is the max scale recorded on first_row k"
+                    ),
                 },
                 {
                     "step": "KnittingItem.path_generate",
@@ -868,8 +960,33 @@ def main():
         "endTarget": force_report["endTarget"],
         "nonMonotoneAfter": force_report["nonMonotoneAfter"],
         "watchedColumns": summary["watchedColumns"],
-        "boundaries0": boundaries[0],
-        "slotMax0": boundaries[1],
+        "boundaries": [round(value, 6) for value in boundaries],
+        "band0Upper": summary["band0Upper"],
+        "slotMax0": band_info["slotMax"][0],
+        "redDashEdges": summary["redDashEdges"],
+        "watchedPrefixes": {
+            str(index): next(
+                (
+                    {
+                        "type": row["type"],
+                        "startScale": row["startScale"],
+                        "segments": [
+                            {
+                                "band": segment["band"],
+                                "scale0": segment["scale0"],
+                                "scale1": segment["scale1"],
+                                "red": segment["red"],
+                            }
+                            for segment in row["segments"]
+                        ],
+                    }
+                    for row in prefixes
+                    if row["column"] == index
+                ),
+                None,
+            )
+            for index in (75, 62, 84, 96, 72)
+        },
         "row0ScaleRange": summary["row0ScaleRange"],
         "formulaIsOne": [
             {

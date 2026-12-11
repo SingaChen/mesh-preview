@@ -8,7 +8,7 @@
     "discard smooth_points, scale_values_smooth, scale_field_range",
     "force resampled FULL/SHORT_BEGIN start to 0 and FULL/SHORT_END end to 1",
     "KnittingItem.first_rows_generate",
-    "row boundaries from max recorded resampled scale",
+    "dashed band 0 ends at the next-sample max of the solid columns; later rows keep the recorded slot max",
     "KnittingItem.path_generate"
   ],
   "unitW": 2.0,
@@ -82,10 +82,10 @@
   "collapsed": [],
   "columnsWithoutStitches": [],
   "rows": 15,
-  "dashBoundaryRule": "Dashed prefixes use the max recorded scale on each first_row. boundaries[0] is the start of band 0. boundaries[k+1] is the upper bound of band k.",
+  "dashBoundaryRule": "Band 0 runs from the minimum resampled scale to the highest scale at the next resampled sample of columns recorded on first_row 0. boundaries[0] is that start. boundaries[1] is that cell's upper end. For k >= 1, boundaries[k+1] is the max recorded scale on first_row k.",
   "rowScales": [
     0.0,
-    0.0,
+    0.037903,
     0.047095,
     0.117154,
     0.18901,
@@ -118,6 +118,15 @@
     0.93462651718,
     1.0
   ],
+  "band0Upper": {
+    "scale": 0.03790315335008975,
+    "column": 20,
+    "type": "SHORT_BEGIN",
+    "fromSample": 0,
+    "sample": 1,
+    "columns": 84,
+    "note": "Highest scale at resampled sample 1 among the columns recorded on first_row 0. Those columns form the red solid band 0. Not column 0's own sample 1, and not the max recorded scale on first_row 1."
+  },
   "row0ScaleRange": {
     "min": 0.0,
     "max": 0.0,
@@ -866,7 +875,7 @@
       {
         "step": "dashed preview",
         "readsOriginal": false,
-        "detail": "dash_boundaries: boundaries[0] is the start of band 0, boundaries[k+1] is the max scale recorded on first_row k"
+        "detail": "dash_boundaries: boundaries[0] starts band 0; boundaries[1] is the max scale at the next resampled sample of columns recorded on first_row 0; for k >= 1, boundaries[k+1] is the max scale recorded on first_row k"
       },
       {
         "step": "KnittingItem.path_generate",
@@ -876,8 +885,8 @@
     ]
   },
   "solidEdges": 2798,
-  "dashEdges": 106,
-  "redDashEdges": 0,
+  "dashEdges": 109,
+  "redDashEdges": 5,
   "dashPrefixes": [
     {
       "column": 1,
@@ -1314,8 +1323,19 @@
       "startScale": 0.023682994,
       "segments": [
         {
-          "band": 1,
+          "band": 0,
           "scale0": 0.023682994,
+          "scale1": 0.037903153,
+          "rgb": [
+            0.75,
+            0.1125,
+            0.1125
+          ],
+          "red": true
+        },
+        {
+          "band": 1,
+          "scale0": 0.037903153,
           "scale1": 0.039163291,
           "rgb": [
             0.3325,
@@ -1603,19 +1623,30 @@
       "startScale": 0.016692336,
       "segments": [
         {
-          "band": 1,
+          "band": 0,
           "scale0": 0.016692336,
           "scale1": 0.029821497,
           "rgb": [
-            0.3325,
-            0.5127,
-            0.95
+            0.75,
+            0.1125,
+            0.1125
           ],
-          "red": false
+          "red": true
+        },
+        {
+          "band": 0,
+          "scale0": 0.029821497,
+          "scale1": 0.037903153,
+          "rgb": [
+            0.75,
+            0.1125,
+            0.1125
+          ],
+          "red": true
         },
         {
           "band": 1,
-          "scale0": 0.029821497,
+          "scale0": 0.037903153,
           "scale1": 0.041816217,
           "rgb": [
             0.3325,
@@ -2139,15 +2170,15 @@
       "startScale": 0.024952961,
       "segments": [
         {
-          "band": 1,
+          "band": 0,
           "scale0": 0.024952961,
           "scale1": 0.037675141,
           "rgb": [
-            0.3325,
-            0.5127,
-            0.95
+            0.75,
+            0.1125,
+            0.1125
           ],
-          "red": false
+          "red": true
         }
       ]
     },
@@ -2234,8 +2265,19 @@
       "startScale": 0.030612274,
       "segments": [
         {
-          "band": 1,
+          "band": 0,
           "scale0": 0.030612274,
+          "scale1": 0.037903153,
+          "rgb": [
+            0.75,
+            0.1125,
+            0.1125
+          ],
+          "red": true
+        },
+        {
+          "band": 1,
+          "scale0": 0.037903153,
           "scale1": 0.047094593,
           "rgb": [
             0.3325,
