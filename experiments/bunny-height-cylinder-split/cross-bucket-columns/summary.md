@@ -5,7 +5,7 @@ Stripe phase of a tip is its arc length on the cut, measured from the left-seam 
 ## Run
 
 - Entry: `python3 scripts/connect-cross-bucket-columns.py`
-- Threshold: 0.93 (along-cut arc length; pairs with distance greater than this are discarded)
+- Threshold: 1.0 = 0.5 * unitW (unitW = 2.0). Along-cut arc length; a mutual pair whose distance is greater than this is discarded. The limit is half a stripe spacing, independent of any one model.
 - On-cut distance: 0.01
 - Height tolerance: 0.001 (uncut height versus the cut value)
 - Blend length: 4.0
