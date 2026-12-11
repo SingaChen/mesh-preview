@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Order the columns that survived the bank test, and insert the left seam.
 
-Column 0 is the left seam. Its scale is the arc-length parameter along that
-seam, 0 at the lower rim and 1 at the upper rim, not the mesh height. Every
-other column keeps the closed-mesh height scale from the previous stage.
+Column 0 is the left seam. Its scale is the closed-mesh height field sampled
+on that seam, the same field as every other column. The polyline is still the
+seam, low rim to high rim. Every other column keeps the scale written by the
+height stage.
 
 The remaining columns are numbered by the absolute-bandwidth swallow in
 scripts/order-left-swallow.py. d∞ is the farthest sample's geodesic distance
@@ -38,6 +39,7 @@ from column_stage import (  # noqa: E402
     dist,
     finish_module,
     load_columns,
+    read_scalars,
     rel,
     watch,
     write_obj,
@@ -47,7 +49,7 @@ from column_stage import (  # noqa: E402
 BAND = 0.8
 
 
-def seam_column(seams, fin):
+def orient_left_seam(seams):
     points = [tuple(point) for point in seams["left"]]
     lower = tuple(seams["lower"][0])
     upper = tuple(seams["upper"][0])
@@ -56,6 +58,10 @@ def seam_column(seams, fin):
             points.reverse()
         else:
             raise SystemExit("left seam does not run from the lower rim to the upper rim")
+    return points
+
+
+def seam_arc_scale(points, fin):
     arc = fin.arc_of(points)
     total = arc[-1]
     if total <= 1e-8:
@@ -63,13 +69,58 @@ def seam_column(seams, fin):
     scale = [value / total for value in arc]
     scale[0] = 0.0
     scale[-1] = 1.0
+    return scale
+
+
+def sample_left_seam_height(points):
+    """Closed-mesh height on the left copy of the seam.
+
+    Two seam vertices can share one position. The lower index is the left
+    bank. The walk starts on a face of that vertex and keeps the previous
+    face, the same locate rule as the other columns.
+    """
+    fin = finish_module()
+    verts, _faces = fin.load_mesh(MESH_PATH)
+    field = read_scalars(HEIGHT_FIELD)
+    if len(field) != len(verts):
+        raise SystemExit(f"height field {len(field)} != mesh {len(verts)}")
+
+    def copies(point):
+        return [index for index, vert in enumerate(verts) if dist(point, vert) <= 1e-5]
+
+    values = []
+    for point in points:
+        hits = copies(point)
+        if not hits:
+            raise SystemExit("left seam sample is not a mesh vertex")
+        # The lower index is the left bank. Both copies store the same
+        # closed-mesh height; write that vertex value. The point is the
+        # vertex, so this is the barycentric sample with weight 1.
+        left_vertex = min(hits)
+        for other in hits:
+            if abs(field[other] - field[left_vertex]) > 1e-8:
+                raise SystemExit("seam copies disagree on the closed-mesh height")
+        values.append(float(field[left_vertex]))
+    return values, 0.0
+
+
+def seam_column(seams, fin, height=None):
+    points = orient_left_seam(seams)
+    if height is None:
+        scale = seam_arc_scale(points, fin)
+        kind = "seam-arc-parameter"
+    else:
+        if len(height) != len(points):
+            raise SystemExit("left seam height does not match the seam polyline")
+        scale = [float(value) for value in height]
+        kind = "height-field-uncut"
     return {
         "id": 0,
         "sources": [],
         "pts": points,
         "h": scale,
         "scale": scale,
-        "scaleKind": "seam-arc-parameter",
+        "scaleKind": kind,
         "type": "LEFT",
         "indexColumn": 0,
     }
@@ -112,7 +163,7 @@ def markdown(summary):
         "",
         "## 第 0 条",
         "",
-        "左缝。scale 是沿缝弧长参数 0 到 1，低端在下缘，高端在上缘。不是网格高度。",
+        "左缝。scale 是封闭网格高度场在这条缝上的采样，和其他柱同一个场。折线仍是左缝，低端在下缘，高端在上缘。",
         "",
         "## 批次",
         "",
@@ -139,7 +190,7 @@ def markdown(summary):
 
 def decision_text():
     return (
-        "左缝是第 0 条列。它的 scale 沿缝的弧长从 0 到 1，不是高度场。"
+        "左缝是第 0 条列。它的 scale 是封闭网格高度场在左缝上的采样，和其他柱同一个场。"
         "其余柱用 scripts/order-left-swallow.py 的绝对带宽吞噬："
         "从左岸顶点出发，d∞ 是柱上采样到当前已编号部分的最大测地距离，"
         "T 是还没编号的柱里最小的 d∞，d∞ 不超过 T+0.8·unitW 的归为同一批，"
@@ -181,7 +232,13 @@ def run(source, out):
     for rnd in rounds:
         rnd["indexFrom"] += 1
         rnd["indexTo"] += 1
-    seam = seam_column(prepared["seams"], fin)
+    seam_height, seam_gap = sample_left_seam_height(orient_left_seam(prepared["seams"]))
+    if seam_gap > 1e-4:
+        raise SystemExit(f"left seam height sample is {seam_gap} off the mesh")
+    seam = seam_column(prepared["seams"], fin, height=seam_height)
+    arc = seam_arc_scale(seam["pts"], fin)
+    if max(abs(a - b) for a, b in zip(seam["scale"], arc)) < 1e-3:
+        raise SystemExit("column 0 scale is still the seam arc length")
     stored = [seam]
     brief = [
         {
@@ -189,7 +246,7 @@ def run(source, out):
             "type": "LEFT",
             "sources": [],
             "vertices": len(seam["pts"]),
-            "scaleKind": "seam-arc-parameter",
+            "scaleKind": seam["scaleKind"],
             "scale": seam["scale"],
         }
     ]
@@ -221,8 +278,10 @@ def run(source, out):
         )
     if [row["indexColumn"] for row in brief] != list(range(len(brief))):
         raise SystemExit("column indices are not 0..n-1")
-    if brief[0]["scale"][0] != 0.0 or brief[0]["scale"][-1] != 1.0:
-        raise SystemExit("column 0 scale is not the seam parameter")
+    if brief[0]["scaleKind"] != "height-field-uncut":
+        raise SystemExit("column 0 scale is not the closed-mesh height")
+    if not fin.monotone(brief[0]["scale"]):
+        raise SystemExit("column 0 height scale is not monotone")
     finish = read_summary(FINISH_DIR)
     smooth = read_summary(SMOOTH_DIR)
     scale = read_summary(SCALE_DIR)
@@ -319,7 +378,7 @@ def run(source, out):
             "indexColumn": 0,
             "type": "LEFT",
             "role": "left-seam",
-            "scaleKind": "seam-arc-parameter",
+            "scaleKind": "height-field-uncut",
             "nVerts": len(seam["pts"]),
         },
         "before": len(columns),

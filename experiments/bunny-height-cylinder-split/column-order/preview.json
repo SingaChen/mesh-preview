@@ -5,7 +5,7 @@
     "indexColumn": 0,
     "type": "LEFT",
     "role": "left-seam",
-    "scaleKind": "seam-arc-parameter",
+    "scaleKind": "height-field-uncut",
     "nVerts": 49
   },
   "source116": {
@@ -23,7 +23,7 @@
       "type": "LEFT",
       "sources": [],
       "vertices": 49,
-      "scaleKind": "seam-arc-parameter",
+      "scaleKind": "height-field-uncut",
       "dInf": null
     },
     {

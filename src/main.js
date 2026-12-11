@@ -30,8 +30,9 @@ import optimizedColumnsUrl from "../experiments/bunny-exp-open-boundary-stripes/
 import optimizedStatsUrl from "../experiments/bunny-exp-open-boundary-stripes/optimized_columns_uncut_height.json?url";
 import heightFieldUrl from "../experiments/bunny-exp-open-boundary-stripes/height_field_uncut.txt?url";
 import openBoundaryStitchUrl from "../experiments/bunny-exp-open-boundary-stripes/open_boundary_stripes_KnittingStitches.obj?url";
-import finishedOrderStitchUrl from "../experiments/bunny-height-cylinder-split/column-order/KnittingStitches.obj?url";
 import finishedOrderStitchSummary from "../experiments/bunny-height-cylinder-split/column-order/stitch-summary.json";
+import finishedOrderFirstRowUrl from "../experiments/bunny-height-cylinder-split/column-order/first_row_solid.obj?url";
+import finishedOrderFirstRowDashUrl from "../experiments/bunny-height-cylinder-split/column-order/first_row_dash.obj?url";
 import firstRowBandsClosedUrl from "../experiments/bunny-exp-open-boundary-stripes/resample_cols_by_first_row_uncut_height.obj?url";
 import firstRowBandsCol0Url from "../experiments/bunny-exp-open-boundary-stripes/resample_cols_by_first_row_col0_solid.obj?url";
 import firstRowBandsCol0DashUrl from "../experiments/bunny-exp-open-boundary-stripes/resample_cols_by_first_row_col0_gray_dashed.obj?url";
@@ -488,6 +489,7 @@ const columnOrderLeftBtn = document.querySelector("#fo-left");
 const columnOrderRightBtn = document.querySelector("#fo-right");
 const columnOrderMeshBtn = document.querySelector("#fo-mesh");
 const columnOrderTrimBtn = document.querySelector("#fo-trimmed");
+const columnOrderRowsBtn = document.querySelector("#fo-rows");
 const columnOrderStitchBtn = document.querySelector("#fo-stitch");
 const finishedOrderSlider = document.querySelector("#finished-order-slider");
 const finishedOrderRange = document.querySelector("#finished-order-range");
@@ -2146,6 +2148,7 @@ function syncFinishedColumnOrderChrome() {
   if (columnOrderRightBtn) pressed(columnOrderRightBtn, viewer.finishedOrderSeamVisible("right"));
   if (columnOrderMeshBtn) pressed(columnOrderMeshBtn, viewer.finishedOrderMeshVisible());
   if (columnOrderTrimBtn) pressed(columnOrderTrimBtn, viewer.finishedOrderTrimVisible());
+  if (columnOrderRowsBtn) pressed(columnOrderRowsBtn, viewer.finishedOrderRowsVisible());
   if (columnOrderStitchBtn) pressed(columnOrderStitchBtn, viewer.finishedOrderStitchVisible());
   if (finishedOrderRange && finishedOrderValue) {
     const max = Math.max(0, viewer.finishedOrderColumnCount() - 1);
@@ -2167,7 +2170,7 @@ function paintFinishedOrderLegend() {
   if (columnOrderSummaryEl) columnOrderSummaryEl.textContent = finishedOrderSummaryText();
   if (columnOrderNote) {
     columnOrderNote.textContent =
-      "第 0 条是左缝折线，序号标在线上。左缝开关只藏红色切缝，不藏第 0 条。品红虚线是离左右缝不到 0.8·unitW 被剪掉的部分。针目开关画出这 118 条列生成的 stitchmesh，边是 #8c8c8c、2 像素。柱线 3 像素。";
+      "第 0 条是左缝折线，scale 和其他柱一样是封闭网格高度。左缝开关只藏红色切缝，不藏第 0 条。行带是 first_row 色带，3 像素；短列开始前的一段用同色虚线。unitH = 2 的针目在第 3 行停住，没有面。柱线 3 像素。";
   }
 }
 
@@ -2948,11 +2951,12 @@ async function loadBunnyFinishedColumnOrder() {
     if (finishedOrderSummary.column0?.type !== "LEFT" || finishedOrderSummary.column0?.indexColumn !== 0) {
       throw new Error("summary 里的第 0 条不是左缝");
     }
-    const [columnText, seamText, stitchText, trimmedText] = await Promise.all([
+    const [columnText, seamText, trimmedText, firstRowText, firstRowDashText] = await Promise.all([
       readStripeText(finishedOrderColumnsUrl),
       readStripeText(bodySeamUrl),
-      readStripeText(finishedOrderStitchUrl),
       readStripeText(trimmedColumnsUrl),
+      readStripeText(finishedOrderFirstRowUrl),
+      readStripeText(finishedOrderFirstRowDashUrl),
     ]);
     const parsed = parseObjPolylines(columnText);
     if (parsed.extraComponents) throw new Error("排序后的柱不是一条折线");
@@ -2973,9 +2977,16 @@ async function loadBunnyFinishedColumnOrder() {
     if (seamLayers.some((layer) => layer.hidesColumn0 || layer.role !== "seam")) {
       throw new Error("左缝叠线和第 0 条绑在一起了");
     }
-    const stitch = parseStitchObj(stitchText);
-    if (stitch.faceCount !== finishedOrderStitchSummary.stitch.faces) {
-      throw new Error(`针目网格面数是 ${stitch.faceCount}`);
+    const firstRows = parseColoredSegmentObj(firstRowText);
+    const firstRowDash = parseColoredSegmentObj(firstRowDashText);
+    if (firstRows.segmentCount !== finishedOrderStitchSummary.solidEdges) {
+      throw new Error(`行带实线是 ${firstRows.segmentCount}`);
+    }
+    if (firstRowDash.segmentCount !== finishedOrderStitchSummary.dashEdges) {
+      throw new Error(`行带虚线是 ${firstRowDash.segmentCount}`);
+    }
+    if (finishedOrderStitchSummary.pathGenerate !== "stopped" || finishedOrderStitchSummary.stitch) {
+      throw new Error("unitH = 2 的针目没有按记录停住");
     }
     const pieces = [];
     for (const spec of HEIGHT_CYLINDER_PIECES) {
@@ -2990,7 +3001,16 @@ async function loadBunnyFinishedColumnOrder() {
     paintFinishedOrderLegend();
     baseLayers = defaultBaseLayers();
     viewer.setBaseLayers(baseLayers);
-    viewer.setFinishedColumnOrder({ pieces, seamCenter, columns, seams: seamLayers, trimmed, stitch });
+    viewer.setFinishedColumnOrder({
+      pieces,
+      seamCenter,
+      columns,
+      seams: seamLayers,
+      trimmed,
+      stitch: null,
+      firstRows,
+      firstRowDash,
+    });
     const focusView = new URLSearchParams(window.location.search).get("view");
     syncViewportAfterLayout(() => {
       if (focusView === "source-116" && finishedOrderPreview.source116) {
@@ -3284,6 +3304,11 @@ columnOrderMeshBtn?.addEventListener("click", () => {
 columnOrderTrimBtn?.addEventListener("click", () => {
   if (!isBunnyFinishedOrderSheet() || !viewer.hasFinishedColumnOrder()) return;
   viewer.setFinishedOrderTrimVisible(!viewer.finishedOrderTrimVisible());
+  syncFinishedColumnOrderChrome();
+});
+columnOrderRowsBtn?.addEventListener("click", () => {
+  if (!isBunnyFinishedOrderSheet() || !viewer.hasFinishedColumnOrder()) return;
+  viewer.setFinishedOrderRowsVisible(!viewer.finishedOrderRowsVisible());
   syncFinishedColumnOrderChrome();
 });
 columnOrderStitchBtn?.addEventListener("click", () => {
