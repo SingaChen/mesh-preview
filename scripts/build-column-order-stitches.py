@@ -125,7 +125,15 @@ def _split_by_scale(p0, s0, p1, s1, boundaries):
         if right - left <= 1e-8:
             continue
         mid = s0 + 0.5 * (left + right) * span
-        pieces.append((_lerp(p0, p1, left), _lerp(p0, p1, right), _band_index(mid, boundaries)))
+        pieces.append(
+            (
+                _lerp(p0, p1, left),
+                _lerp(p0, p1, right),
+                _band_index(mid, boundaries),
+                s0 + left * span,
+                s0 + right * span,
+            )
+        )
     return pieces
 
 
@@ -141,13 +149,60 @@ def write_colored_edges(path, edges):
     return len(edges)
 
 
+def _recorded_scales(resampled, row):
+    return [
+        float(resampled[col_index].scale_values_ori[mark])
+        for col_index, mark in enumerate(row)
+        if mark >= 0
+    ]
+
+
+def dash_boundaries(resampled, rows):
+    """Scale cuts for dashed SHORT_END / SHORT_INNER prefixes.
+
+    Band k ends at the maximum scale recorded on first_row k. The old
+    open-boundary prefixes use that same slot max: the band is
+    count(threshold < scale). ``_band_index`` does not read the slot-max
+    list in place. ``boundaries[0]`` is only the start of band 0, and
+    ``boundaries[k + 1]`` is band k's upper bound. Putting row k's max
+    at ``boundaries[k]`` would paint band 0 up to row 1.
+    """
+    slot_maxes = []
+    for row_index, row in enumerate(rows):
+        recorded = _recorded_scales(resampled, row)
+        if not recorded:
+            raise SystemExit(f"first_row {row_index} has no recorded sample")
+        slot_maxes.append(max(recorded))
+    for previous, nxt in zip(slot_maxes, slot_maxes[1:]):
+        if nxt + 1e-12 < previous:
+            raise SystemExit(f"first_row slot max decreased from {previous} to {nxt}")
+    start = min(float(value) for column in resampled for value in column.scale_values_ori)
+    return [start, *slot_maxes]
+
+
+def _prefix_segment(scale0, scale1, band):
+    rgb = band_color(band)
+    return {
+        "band": band,
+        "scale0": round(scale0, 9),
+        "scale1": round(scale1, 9),
+        "rgb": [round(channel, 4) for channel in rgb],
+        "red": all(abs(channel - target) < 5e-5 for channel, target in zip(rgb, band_color(0))),
+    }
+
+
 def first_row_edges(resampled, rows):
-    """Solid band edges, and dashed prefixes for SHORT_END / SHORT_INNER."""
+    """Solid band edges, and dashed prefixes for SHORT_END / SHORT_INNER.
+
+    Solid edges keep the row index of the sample recorded on that column.
+    Dashed prefixes are cut on the shared first_row slot-max boundaries.
+    """
     if rows[0][0] < 0:
         raise SystemExit("column 0 is missing from the first first_row")
-    boundaries = [float(resampled[0].scale_values_ori[row[0]]) for row in rows]
+    boundaries = dash_boundaries(resampled, rows)
     solid = []
     dashed = []
+    prefixes = []
     for col_index, column in enumerate(resampled):
         points = [tuple(map(float, point)) for point in column.points]
         scales = [float(value) for value in column.scale_values_ori]
@@ -157,11 +212,26 @@ def first_row_edges(resampled, rows):
             continue
         first_sample = recorded[0][1]
         kind = column.column_type.name
+        segments = []
         if kind in ("SHORT_END", "SHORT_INNER") and first_sample > 0:
             for index in range(first_sample):
-                dashed.extend(
-                    _split_by_scale(points[index], scales[index], points[index + 1], scales[index + 1], boundaries)
+                pieces = _split_by_scale(
+                    points[index], scales[index], points[index + 1], scales[index + 1], boundaries
                 )
+                for p0, p1, band, scale0, scale1 in pieces:
+                    dashed.append((p0, p1, band))
+                    segments.append(_prefix_segment(scale0, scale1, band))
+        if segments:
+            prefixes.append(
+                {
+                    "column": col_index,
+                    "type": kind,
+                    "firstRow": recorded[0][0],
+                    "firstSample": first_sample,
+                    "startScale": round(scales[0], 9),
+                    "segments": segments,
+                }
+            )
         anchors = recorded
         for index in range(first_sample, len(points) - 1):
             band = anchors[0][0]
@@ -172,7 +242,7 @@ def first_row_edges(resampled, rows):
                     break
             solid.append((points[index], points[index + 1], band_color(band)))
     dashed = [(a, b, band_color(band)) for a, b, band in dashed]
-    return solid, dashed, boundaries
+    return solid, dashed, boundaries, prefixes
 
 
 def write_stitch_obj(path, rings, cols_resample):
@@ -275,7 +345,7 @@ def main():
     rows = item.first_rows_generate(resampled)
     if not rows:
         raise SystemExit("first_rows_generate returned nothing")
-    solid, dashed, boundaries = first_row_edges(resampled, rows)
+    solid, dashed, boundaries, prefixes = first_row_edges(resampled, rows)
     solid_count = write_colored_edges(OUT / "first_row_solid.obj", solid)
     dash_count = write_colored_edges(OUT / "first_row_dash.obj", dashed)
     print("first_rows", len(rows), "solid", solid_count, "dash", dash_count, "parity", parity)
@@ -339,9 +409,16 @@ def main():
         "collapsed": collapsed,
         "columnsWithoutStitches": missing,
         "rows": len(rows),
+        "dashBoundaryRule": (
+            "Dashed prefixes use the max recorded scale on each first_row. "
+            "boundaries[0] is the start of band 0. boundaries[k+1] is the upper bound of band k."
+        ),
         "rowScales": [round(value, 6) for value in boundaries],
+        "slotMax": [round(value, 12) for value in boundaries[1:]],
         "solidEdges": solid_count,
         "dashEdges": dash_count,
+        "redDashEdges": sum(1 for row in prefixes for segment in row["segments"] if segment["red"]),
+        "dashPrefixes": prefixes,
         "terms": None if paths is None else sum(len(row) for row in paths),
         "resampledColumns": len(resampled),
         "stitch": stitch,
