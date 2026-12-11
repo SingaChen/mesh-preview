@@ -1914,7 +1914,7 @@ export class MeshViewer {
    * polyline and is a column, role "column". The red seam is role "seam".
    * Hiding the seam does not hide column 0.
    */
-  setFinishedColumnOrder({ pieces, seamCenter, columns, seams, trimmed, stitch }) {
+  setFinishedColumnOrder({ pieces, seamCenter, columns, seams, trimmed, stitch, firstRows, firstRowDash }) {
     this.clearMeshes();
     const group = new THREE.Group();
     group.name = "finished-column-order";
@@ -1927,6 +1927,8 @@ export class MeshViewer {
     this._foSprites = [];
     this._foLineMaterials = [];
     this._foStitchMeshes = [];
+    this._foRowLines = [];
+    this._foRowsOn = true;
     this._foSeamCenter = seamCenter || null;
     this._foMeshOn = true;
     this._foColumnsOn = true;
@@ -2037,6 +2039,17 @@ export class MeshViewer {
           if (mesh.material?.isLineMaterial) this._foLineMaterials.push(mesh.material);
         }
       }
+      if (firstRows?.positions?.length) {
+        addFirstRowBands(group, this._foRowLines, { name: "finished-order", firstRowBands: firstRows });
+      }
+      if (firstRowDash?.positions?.length) {
+        addFirstRowBands(group, this._foRowLines, { name: "finished-order", firstRowBands: firstRowDash }, "firstRowBands", "first-row-bands-dash", 6, { dashed: true });
+      }
+      if (!this._foRowLines.length) throw new Error("排序预览没有行带");
+      for (const line of this._foRowLines) {
+        line.userData.role = "first-row";
+        if (line.material?.isLineMaterial) this._foLineMaterials.push(line.material);
+      }
       this._syncStitchEdgeResolution();
       this._applyFinishedColumnOrder();
     } catch (err) {
@@ -2124,6 +2137,16 @@ export class MeshViewer {
     this._applyFinishedColumnOrder();
   }
 
+  finishedOrderRowsVisible() {
+    return this._foRowsOn !== false && (this._foRowLines || []).length > 0;
+  }
+
+  setFinishedOrderRowsVisible(on) {
+    if (!(this._foRowLines || []).length) return;
+    this._foRowsOn = Boolean(on);
+    this._applyFinishedColumnOrder();
+  }
+
   finishedOrderStitchVisible() {
     return this._foStitchOn === true && (this._foStitchMeshes || []).length > 0;
   }
@@ -2155,6 +2178,8 @@ export class MeshViewer {
     }
     const stitchOn = this._foStitchOn === true;
     for (const mesh of this._foStitchMeshes || []) mesh.visible = stitchOn;
+    const rowsOn = this._foRowsOn !== false;
+    for (const line of this._foRowLines || []) line.visible = rowsOn;
   }
 
   frameFinishedColumnOrder() {
@@ -2173,6 +2198,8 @@ export class MeshViewer {
     this._foSprites = [];
     this._foLineMaterials = [];
     this._foStitchMeshes = [];
+    this._foRowLines = [];
+    this._foRowsOn = true;
     this._foSeamCenter = null;
     this._foMeshOn = true;
     this._foColumnsOn = true;

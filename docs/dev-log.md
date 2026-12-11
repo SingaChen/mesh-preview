@@ -1,5 +1,13 @@
 # 开发日志
 
+## 2026-12-11 — 第 0 列改用封闭网格高度，并画出 first_row 色带
+
+排序后的第 0 条原先是左缝弧长 0 到 1。同一位置上，弧长 0.739 对应的封闭网格高度是 0.5845，和旁边柱的高度对不上。现在第 0 条的 scale 改成 `height_field_uncut.txt` 在左缝顶点上的值，折线不动。低端仍是 0，高端仍是 1，中间跟邻近柱的高度一致。例如缝上 0.414 旁边来源 116 是 0.424，缝上 0.748 旁边来源 13 是 0.755。
+
+`unitW = 2`、`unitH = 2` 再跑 `extractRows`。分类阈值是 1·unitH = 2，极短列阈值是 0.5·unitH = 1，重采样间距是 2。118 条的类型是 FULL 18、SHORT_BEGIN 66、SHORT_END 10、SHORT_INNER 24。来源 116 因为高端离上缘在 1 和 2 之间，从 SHORT_INNER 变成 SHORT_END。没有列被收成质心。`first_rows_generate` 得到 14 行。`path_generate` 不读 unitH，它在第 3 行（下标 2）停住：Term 类型 1，没有进展，coupler 是列 8 的采样 3 和 4。没有写出针目面，也没有改连接规则。
+
+行带画在 `?sheet=bunny-column-finish-order`，默认开着。实线 2736 条，短列记到 first_row 之前的虚线 114 条。颜色和开放边界那张表的色带相同，3 像素。左缝开关仍不藏第 0 条。
+
 ## 2026-12-11 — 用现有 extractRows 给排序后的 118 条列生成 stitchmesh
 
 针目来自 SingaLab `dependence/func_knitting_deps/knitting_item.py` 的 `extractRows`。Bunny 在 `knittingMapGenerate_Auto` 里传的是 `unit_w=2, unit_h=1`，这次沿用这个值，没有改成列管道里的 unitH = 2。重采样间距是这条 unitH = 1。分类用 `StripePatternExtractor._classify_column_type_from_poly`：端点到下缘、上缘折线的距离 ≤ `1·unitH` = 1。scale 用列上已经赋好的值，第 0 条仍是左缝弧长 0 到 1。已认可的柱几何没有改。

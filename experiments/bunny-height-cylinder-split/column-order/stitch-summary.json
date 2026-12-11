@@ -1,5 +1,5 @@
 {
-  "generator": "SingaLab dependence/func_knitting_deps/knitting_item.py extractRows",
+  "generator": "SingaLab dependence/func_knitting_deps/knitting_item.py",
   "steps": [
     "StripePatternExtractor._classify_column_type_from_poly",
     "KnittingItem.collapse_very_short_columns",
@@ -9,41 +9,93 @@
     "KnittingItem.path_generate"
   ],
   "unitW": 2.0,
-  "unitH": 1.0,
+  "unitH": 2.0,
+  "unitHUses": [
+    {
+      "step": "classify",
+      "expression": "1*unitH",
+      "threshold": 2.0,
+      "ran": true
+    },
+    {
+      "step": "collapse",
+      "expression": "0.5*unitH",
+      "threshold": 1.0,
+      "ran": true
+    },
+    {
+      "step": "parity",
+      "expression": "target segment unitH",
+      "threshold": 2.0,
+      "ran": true,
+      "choice": 1
+    },
+    {
+      "step": "resample",
+      "expression": "int or round of length/unitH",
+      "threshold": 2.0,
+      "ran": true
+    },
+    {
+      "step": "FULL shorter than two samples",
+      "expression": "2*unitH",
+      "threshold": 4.0,
+      "ran": true
+    },
+    {
+      "step": "first_rows_generate",
+      "expression": "does not read unitH",
+      "threshold": null,
+      "ran": true
+    },
+    {
+      "step": "path_generate",
+      "expression": "does not read unitH",
+      "threshold": null,
+      "ran": true
+    },
+    {
+      "step": "short merge",
+      "expression": "2*unitH, skipped after numbering",
+      "threshold": 4.0,
+      "ran": false
+    }
+  ],
   "classification": "endpoint distance to the lower/upper seam polylines <= 1*unitH",
   "columns": 118,
   "typeCounts": {
     "FULL": 18,
-    "SHORT_INNER": 25,
-    "SHORT_END": 9,
+    "SHORT_END": 10,
+    "SHORT_INNER": 24,
     "SHORT_BEGIN": 66
   },
+  "collapsedCount": 0,
   "collapsed": [],
   "columnsWithoutStitches": [],
-  "rows": 27,
-  "terms": 6574,
+  "rows": 14,
+  "rowScales": [
+    0.0,
+    0.027993,
+    0.055773,
+    0.150007,
+    0.18124,
+    0.265545,
+    0.339643,
+    0.414773,
+    0.441135,
+    0.528455,
+    0.56059,
+    0.679356,
+    0.729463,
+    1.0
+  ],
+  "solidEdges": 2736,
+  "dashEdges": 114,
+  "terms": null,
   "resampledColumns": 118,
-  "stitch": {
-    "vertices": 24869,
-    "faces": 6574,
-    "typeHist": {
-      "0": 4925,
-      "1": 776,
-      "2": 750,
-      "3": 80,
-      "4": 17,
-      "5": 12,
-      "6": 14
-    }
-  },
-  "column0": "left seam, scale is the seam arc parameter, classified FULL",
-  "approvedGeometry": "ordered column polylines were not rewritten",
-  "singaLab": {
-    "repo": "SingaChen/SingaLab",
-    "knittingItem": "dependence/func_knitting_deps/knitting_item.py",
-    "knittingItemSha": "3dac7e21d48ed9aea770879f55e7cad6adb07eeb",
-    "classifier": "dependence/func_knitting_deps/stripe_pattern_extractor.py",
-    "bunnyCall": "knittingMapGenerate_Auto(unit_w=2, unit_h=1)",
-    "readableMap": "extractRows tried to export a readable map after path_generate; that module was not loaded, and the stitch faces were already returned"
-  }
+  "stitch": null,
+  "pathGenerate": "stopped",
+  "pathGenerateStop": "path_generate made no progress at row 2: current Term type=1, direction=0, remaining Terms=294, couplers=[[8, 3], [8, 4]]; shown Sequence_row_2_all and Sequence_row_2_partial",
+  "column0": "left seam, closed-mesh height, classified FULL",
+  "approvedGeometry": "ordered column polylines were not rewritten"
 }

@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Run SingaLab extractRows on the approved ordered columns.
+"""Run SingaLab extractRows pieces on the approved ordered columns.
 
-unitW and unitH are the Bunny values in knittingMapGenerate_Auto:
-unit_w=2, unit_h=1. Classification is StripePatternExtractor's
-polyline test, distance <= 1*unitH. Scales already on the columns
-are kept.
+unitW = 2 and unitH = 2. Classification, the short-column collapse,
+and resampling all read that unitH. first_rows and path_generate do
+not read it. Scales already on the columns are kept. Geometry is not
+rewritten. If path_generate stops, the first_row lines are still written.
 """
 
 from __future__ import annotations
 
+import colorsys
 import json
 import os
 import sys
@@ -51,7 +52,8 @@ from dependence.func_knitting_deps.stripe_pattern_extractor import (  # noqa: E4
 )
 
 UNIT_W = 2.0
-UNIT_H = 1.0
+UNIT_H = 2.0
+GOLDEN = 0.6180339887498949
 ORDER = ROOT / "experiments/bunny-height-cylinder-split/column-order"
 SEAMS = ROOT / "experiments/bunny-exp-open-boundary-stripes/cut_iteration_0_seams.json"
 OUT = ORDER
@@ -85,24 +87,101 @@ def classify(points_bank, lower_ids, upper_ids, poly, unit_h):
     )
 
 
+def band_color(index):
+    """Same hue walk as the open-boundary first_row bands.
+
+    hue steps by the golden-ratio conjugate. Even bands use saturation
+    0.85 and odd bands 0.65. Value is 0.75 when the index mod 6 is 0 or
+    3, otherwise 0.95. The first 24 colors match the stored OBJ.
+    """
+    hue = (index * GOLDEN) % 1.0
+    saturation = 0.85 if index % 2 == 0 else 0.65
+    value = 0.75 if index % 6 in (0, 3) else 0.95
+    return colorsys.hsv_to_rgb(hue, saturation, value)
+
+
+def _lerp(a, b, t):
+    return tuple(a[k] + (b[k] - a[k]) * t for k in range(3))
+
+
+def _band_index(scale, boundaries):
+    for index in range(len(boundaries) - 1):
+        if scale < boundaries[index + 1] - 1e-9:
+            return index
+    return max(0, len(boundaries) - 2)
+
+
+def _split_by_scale(p0, s0, p1, s1, boundaries):
+    cuts = [0.0]
+    span = s1 - s0
+    if abs(span) > 1e-12:
+        for boundary in boundaries:
+            if min(s0, s1) + 1e-9 < boundary < max(s0, s1) - 1e-9:
+                cuts.append((boundary - s0) / span)
+    cuts.append(1.0)
+    cuts = sorted(set(round(cut, 8) for cut in cuts))
+    pieces = []
+    for left, right in zip(cuts, cuts[1:]):
+        if right - left <= 1e-8:
+            continue
+        mid = s0 + 0.5 * (left + right) * span
+        pieces.append((_lerp(p0, p1, left), _lerp(p0, p1, right), _band_index(mid, boundaries)))
+    return pieces
+
+
+def write_colored_edges(path, edges):
+    lines = ["# first_row bands. rgb is the band color. one edge per l."]
+    index = 1
+    for p0, p1, rgb in edges:
+        lines.append(f"v {p0[0]:.8f} {p0[1]:.8f} {p0[2]:.8f} {rgb[0]:.4f} {rgb[1]:.4f} {rgb[2]:.4f}")
+        lines.append(f"v {p1[0]:.8f} {p1[1]:.8f} {p1[2]:.8f} {rgb[0]:.4f} {rgb[1]:.4f} {rgb[2]:.4f}")
+        lines.append(f"l {index} {index + 1}")
+        index += 2
+    Path(path).write_text("\n".join(lines) + "\n")
+    return len(edges)
+
+
+def first_row_edges(resampled, rows):
+    """Solid band edges, and dashed prefixes for SHORT_END / SHORT_INNER."""
+    if rows[0][0] < 0:
+        raise SystemExit("column 0 is missing from the first first_row")
+    boundaries = [float(resampled[0].scale_values_ori[row[0]]) for row in rows]
+    solid = []
+    dashed = []
+    for col_index, column in enumerate(resampled):
+        points = [tuple(map(float, point)) for point in column.points]
+        scales = [float(value) for value in column.scale_values_ori]
+        marks = [row[col_index] for row in rows]
+        recorded = [(row_index, mark) for row_index, mark in enumerate(marks) if mark >= 0]
+        if len(points) < 2 or not recorded:
+            continue
+        first_sample = recorded[0][1]
+        kind = column.column_type.name
+        if kind in ("SHORT_END", "SHORT_INNER") and first_sample > 0:
+            for index in range(first_sample):
+                dashed.extend(
+                    _split_by_scale(points[index], scales[index], points[index + 1], scales[index + 1], boundaries)
+                )
+        anchors = recorded
+        for index in range(first_sample, len(points) - 1):
+            band = anchors[0][0]
+            for row_index, mark in anchors:
+                if mark <= index:
+                    band = row_index
+                else:
+                    break
+            solid.append((points[index], points[index + 1], band_color(band)))
+    dashed = [(a, b, band_color(band)) for a, b, band in dashed]
+    return solid, dashed, boundaries
+
+
 def write_stitch_obj(path, rings, cols_resample):
-    colors = {
-        0: (0.55, 0.55, 0.55),
-        1: (1.0, 1.0, 1.0),
-        2: (0.0, 0.0, 0.0),
-        3: (1.0, 0.0, 0.0),
-        4: (0.0, 1.0, 0.0),
-        5: (1.0, 1.0, 0.0),
-        6: (0.0, 0.0, 1.0),
-        7: (1.0, 0.4, 0.7),
-        8: (1.0, 0.4, 0.7),
-        9: (1.0, 0.4, 0.7),
-    }
     ps = []
     faces = []
     rgbs = []
     hist = {}
-    for ring in rings:
+    for ring_index, ring in enumerate(rings):
+        rgb = band_color(ring_index)
         for term in ring:
             pts = getattr(term, "points", None) or []
             if len(pts) < 3:
@@ -115,7 +194,7 @@ def write_stitch_obj(path, rings, cols_resample):
                 point = cols_resample[int(coupler[0])].points[int(coupler[1])]
                 ps.append(np.asarray(point, dtype=float).reshape(3))
             faces.append(idxs)
-            rgbs.append(colors.get(kind, (1.0, 0.35, 0.8)))
+            rgbs.append(rgb)
     vert_rgb = [(0.55, 0.55, 0.55)] * len(ps)
     for idxs, rgb in zip(faces, rgbs):
         for vi in idxs:
@@ -190,29 +269,49 @@ def main():
 
     print("types", type_counts, "n", len(built))
     os.makedirs(parent.knittingCase.output_folder, exist_ok=True)
-    paths, resampled = item.extractRows(built)
-    if paths is None or resampled is None:
-        raise SystemExit("extractRows returned None")
-    used = set()
-    for ring in paths:
-        for term in ring:
-            for coupler in getattr(term, "points", None) or []:
-                used.add(int(coupler[0]))
+    collapsed_count = item.collapse_very_short_columns(built)
+    parity = item.parity_determine(built)
+    resampled = item.resample_cols_FULL(built, parity)
+    rows = item.first_rows_generate(resampled)
+    if not rows:
+        raise SystemExit("first_rows_generate returned nothing")
+    solid, dashed, boundaries = first_row_edges(resampled, rows)
+    solid_count = write_colored_edges(OUT / "first_row_solid.obj", solid)
+    dash_count = write_colored_edges(OUT / "first_row_dash.obj", dashed)
+    print("first_rows", len(rows), "solid", solid_count, "dash", dash_count, "parity", parity)
+    paths = None
+    stop = None
+    try:
+        paths = item.path_generate(resampled, rows)
+    except RuntimeError as exc:
+        stop = str(exc)
+        print(stop)
     missing = []
-    for index, col in enumerate(resampled):
-        if index not in used:
-            missing.append(
-                {
-                    "indexColumn": index,
-                    "type": col.column_type.name,
-                    "sources": list(getattr(built[index], "sources", []) or []),
-                    "resampledPoints": len(col.points),
-                }
-            )
+    stitch = None
+    if paths:
+        used = set()
+        for ring in paths:
+            for term in ring:
+                for coupler in getattr(term, "points", None) or []:
+                    used.add(int(coupler[0]))
+        for index, col in enumerate(resampled):
+            if index not in used:
+                missing.append(
+                    {
+                        "indexColumn": index,
+                        "type": col.column_type.name,
+                        "sources": list(getattr(built[index], "sources", []) or []),
+                        "resampledPoints": len(col.points),
+                    }
+                )
+        stitch = write_stitch_obj(OUT / "KnittingStitches.obj", paths, resampled)
+    else:
+        stale = OUT / "KnittingStitches.obj"
+        if stale.is_file():
+            stale.unlink()
     collapsed = list(getattr(item, "short_column_collapse_log", []) or [])
-    stitch = write_stitch_obj(OUT / "KnittingStitches.obj", paths, resampled)
     summary = {
-        "generator": "SingaLab dependence/func_knitting_deps/knitting_item.py extractRows",
+        "generator": "SingaLab dependence/func_knitting_deps/knitting_item.py",
         "steps": [
             "StripePatternExtractor._classify_column_type_from_poly",
             "KnittingItem.collapse_very_short_columns",
@@ -223,16 +322,32 @@ def main():
         ],
         "unitW": UNIT_W,
         "unitH": UNIT_H,
+        "unitHUses": [
+            {"step": "classify", "expression": "1*unitH", "threshold": UNIT_H, "ran": True},
+            {"step": "collapse", "expression": "0.5*unitH", "threshold": 0.5 * UNIT_H, "ran": True},
+            {"step": "parity", "expression": "target segment unitH", "threshold": UNIT_H, "ran": True, "choice": parity},
+            {"step": "resample", "expression": "int or round of length/unitH", "threshold": UNIT_H, "ran": True},
+            {"step": "FULL shorter than two samples", "expression": "2*unitH", "threshold": 2 * UNIT_H, "ran": True},
+            {"step": "first_rows_generate", "expression": "does not read unitH", "threshold": None, "ran": True},
+            {"step": "path_generate", "expression": "does not read unitH", "threshold": None, "ran": True},
+            {"step": "short merge", "expression": "2*unitH, skipped after numbering", "threshold": 2 * UNIT_H, "ran": False},
+        ],
         "classification": "endpoint distance to the lower/upper seam polylines <= 1*unitH",
         "columns": len(built),
         "typeCounts": type_counts,
+        "collapsedCount": collapsed_count,
         "collapsed": collapsed,
         "columnsWithoutStitches": missing,
-        "rows": len(paths),
-        "terms": sum(len(row) for row in paths),
+        "rows": len(rows),
+        "rowScales": [round(value, 6) for value in boundaries],
+        "solidEdges": solid_count,
+        "dashEdges": dash_count,
+        "terms": None if paths is None else sum(len(row) for row in paths),
         "resampledColumns": len(resampled),
         "stitch": stitch,
-        "column0": "left seam, scale is the seam arc parameter, classified FULL",
+        "pathGenerate": "ok" if paths else "stopped",
+        "pathGenerateStop": stop,
+        "column0": "left seam, closed-mesh height, classified FULL",
         "approvedGeometry": "ordered column polylines were not rewritten",
     }
     (OUT / "stitch-summary.json").write_text(json.dumps(summary, indent=2) + "\n")
