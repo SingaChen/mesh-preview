@@ -1,29 +1,43 @@
 # Column finish
 
-Input geometry is the smoothed cross-bucket chains (smoothed/C*.obj and the sibling height files, assembled in chains.json order, low uncut height to high). The uncut height field is height_field_uncut.txt on root_mesh.obj, the same vertex order as the open-boundary mesh. Finishing connection measures surface distance, the geodesic on that mesh, between one column's high end and another column's low start. Mutual nearest is only among those endpoints. A start that already lies on the bottom rim, and an end that already lies on the top rim, are not candidates: those tips terminate on the model boundary, and the retreat step also leaves them in place. Side-seam endpoints stay candidates. The gap is bridged by the geodesic. Edge crossings are inserted so the polyline stays on the mesh. A pair is refused, and reported, when the joined uncut heights would not stay monotone at prominence 0.02. Clearance of a point is the geodesic from that point to the nearest point of any other column, not the straight chord. The chord is only a lower bound: when it is already at least 0.5*unitW, the surface distance is too and the geodesic is not computed. unitW is a length on the surface, and the same mesh distance is used for the join, so a fold or the open side seam cannot make two columns look crowded when the walk between them is long. Retreat is planned against the joined columns before any endpoint moves. An endpoint on the top or bottom rim does not move. Any other endpoint closer than 0.5*unitW walks back along its own column to the first place its surface clearance reaches 0.5*unitW. If the walk reaches the far end and is still too close, or the two walks consume the column, the column is deleted. The closeness check then runs on the columns that remain. A column is deleted when the portion of its own arc length that stays closer than 0.5*unitW to some other remaining column is more than one fifth. A single touching point has no length.
+Input geometry is the smoothed cross-bucket chains (smoothed/C*.obj and the sibling height files, assembled in chains.json order, low uncut height to high). The uncut height field is height_field_uncut.txt on root_mesh.obj, the same vertex order as the open-boundary mesh. Finishing connection measures surface distance, the geodesic on that mesh, between one column's high end and another column's low start. Mutual nearest is only among those endpoints. The surface distance has to be strictly under 1.5*unitH. unitH is 2, so the limit is 3. A start that already lies on the bottom rim, and an end that already lies on the top rim, are not candidates: those tips terminate on the model boundary, and the retreat step also leaves them in place. Side-seam endpoints stay candidates. The gap is bridged by the geodesic. Edge crossings are inserted so the polyline stays on the mesh. A pair is refused, and reported, when the joined uncut heights would not stay monotone at prominence 0.02. Clearance of a point is the geodesic from that point to the nearest point of any other column, not the straight chord. The chord is only a lower bound: when it is already at least 0.5*unitW, the surface distance is too and the geodesic is not computed. unitW is a length on the surface, and the same mesh distance is used for the join, so a fold or the open side seam cannot make two columns look crowded when the walk between them is long. Retreat is planned against the joined columns before any endpoint moves. An endpoint on the top or bottom rim does not move. Any other endpoint closer than 0.5*unitW walks back along its own column to the first place its surface clearance reaches 0.5*unitW. If the walk reaches the far end and is still too close, or the two walks consume the column, the column is deleted. The closeness check then runs on the columns that remain. A column is deleted when the portion of its own arc length that stays closer than 0.5*unitW to some other remaining column is more than one fifth. A single touching point has no length.
 
 ## Run
 
 - Entry: `python3 scripts/finish-connected-columns.py`
 - Input: `experiments/bunny-height-cylinder-split/cross-bucket-columns`
-- Join threshold: 1.0 = 0.5 * unitH, unitH = 2.0, strict surface distance
+- Join threshold: 3.0 = 1.5 * unitH, unitH = 2.0, strict surface distance
 - Clearance: 1.0 = 0.5 * unitW, unitW = 2.0
 - Close fraction: more than 0.2 of the column's own arc length
 
 ## Counts
 
 - Chains before: 125
-- Finishing joins: 2
+- Finishing joins: 5
 - Joins refused: 0
-- Chains after joins: 123
+- Chains after joins: 120
 - Endpoints retreated: 15
 - Columns deleted because retreat could not reach 0.5*unitW: 1
 - Columns deleted by the 1/5 closeness check: 0
-- Chains after: 122
+- Chains after: 119
 
 ## Refused joins
 
 None.
+
+## Accepted joins
+
+- [90] -> [112]: surface distance 0.3946 (already connected at 0.5*unitH)
+- [96] -> [53]: surface distance 1.0974 (new at 1.5*unitH)
+- [102] -> [103]: surface distance 0.1887 (already connected at 0.5*unitH)
+- [105] -> [64]: surface distance 1.5496 (new at 1.5*unitH)
+- [108] -> [96]: surface distance 1.7391 (new at 1.5*unitH)
+
+## Joins new at 1.5*unitH
+
+- [96] -> [53]: surface distance 1.0974
+- [105] -> [64]: surface distance 1.5496
+- [108] -> [96]: surface distance 1.7391
 
 ## Retreat
 

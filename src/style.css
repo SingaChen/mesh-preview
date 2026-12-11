@@ -1212,7 +1212,8 @@ body.narrow-split.show-3d .map-pane:not([hidden]) {
 
 .chip.height-cylinder-legend,
 .chip.cross-bucket-legend,
-.chip.column-finish-legend {
+.chip.column-finish-legend,
+.chip.column-order-legend {
   width: min(100%, 460px);
   max-height: min(52vh, 440px);
   overflow: auto;
@@ -1220,20 +1221,23 @@ body.narrow-split.show-3d .map-pane:not([hidden]) {
 
 .chip.height-cylinder-legend[hidden],
 .chip.cross-bucket-legend[hidden],
-.chip.column-finish-legend[hidden] {
+.chip.column-finish-legend[hidden],
+.chip.column-order-legend[hidden] {
   display: none;
 }
 
 .height-cylinder-legend p,
 .height-cylinder-legend ul,
 .cross-bucket-legend p,
-.column-finish-legend p {
+.column-finish-legend p,
+.column-order-legend p {
   margin: 4px 0 0;
 }
 
 .cross-bucket-legend #cross-bucket-cuts,
 .cross-bucket-legend #cross-bucket-note,
-.column-finish-legend #column-finish-note {
+.column-finish-legend #column-finish-note,
+.column-order-legend #column-order-note {
   white-space: pre-line;
 }
 
@@ -1262,6 +1266,14 @@ body.narrow-split.show-3d .map-pane:not([hidden]) {
 
 .cb-key .removed {
   background: repeating-linear-gradient(90deg, #ff5c8a 0 6px, transparent 6px 10px);
+}
+
+.cb-key .order {
+  background: linear-gradient(90deg, #245bff, #ff9f1c);
+}
+
+.cb-key .seam {
+  background: #ff2d3a;
 }
 
 .height-cylinder-legend ul {

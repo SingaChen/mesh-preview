@@ -45,6 +45,7 @@
             <button class="open-item" id="load-bunny-height-cylinder-split" type="button" role="menuitem" title="不单调等值线的内部极点里取高度最低的那个，沿这个高度切开。每块重跑四边界条纹，直到没有不单调等值线。不是官方 Bunny">Bunny 最低极点高度圆筒（实验）</button>
             <button class="open-item" id="load-bunny-cross-bucket-columns" type="button" role="menuitem" title="相邻高度桶沿切线把柱接起来。跨桶的链用同一种颜色穿过刀口，没接上的单桶柱是虚线。可在平滑几何和原来的分桶几何之间切换。不是官方 Bunny">Bunny 跨桶柱连接（实验）</button>
             <button class="open-item" id="load-bunny-column-finish" type="button" role="menuitem" title="跨桶链收尾：端点沿曲面相接，挤在一起的端点沿自身退让，贴得太近的柱删掉。不是官方 Bunny">Bunny 柱收尾（实验）</button>
+            <button class="open-item" id="load-bunny-column-order" type="button" role="menuitem" title="收尾、平滑、赋上封闭网格高度，再去掉贴左右岸的柱，按左缝吞噬编号。第 0 条是左缝。不是官方 Bunny">Bunny 柱排序（实验）</button>
             <button class="open-item" id="load-bunny-exp-stripe-column-order" type="button" role="menuitem" title="把现有 unitW=2 条纹段从左缝往右排，不是官方抽列，也不是下架的吞噬实验">Bunny 条纹列序（实验）</button>
             <button class="open-item" id="load-dense-bunny-4split" type="button" role="menuitem">Dense Bunny 4split</button>
             <button class="open-item" id="load-dense-bunny-le" type="button" role="menuitem">Dense Bunny LE</button>
@@ -123,7 +124,7 @@
                 </div>
                 <div class="chip column-finish-legend" id="column-finish-legend" hidden>
                   <strong id="column-finish-title">柱收尾</strong>
-                  <p id="column-finish-summary">122 条柱 · 接上 2 · 退让 15 · 退让删 1 · 贴近删 0</p>
+                  <p id="column-finish-summary">119 条柱 · 接上 5 · 退让 15 · 退让删 1 · 贴近删 0</p>
                   <p class="cb-key"><span><i class="linked"></i>保留的柱，各一条颜色</span><span><i class="removed"></i>删掉的柱，虚线</span></p>
                   <p id="column-finish-note">输入是平滑后的跨桶链。底缘上的起点和顶缘上的终点不参与收尾连接，也不退让。</p>
                   <div class="height-cylinder-actions">
@@ -131,6 +132,20 @@
                     <button class="fit" id="cf-removed" type="button" aria-pressed="true">删掉的柱</button>
                     <button class="fit" id="cf-cuts" type="button" aria-pressed="true">切割曲线</button>
                     <button class="fit" id="cf-mesh" type="button" aria-pressed="true">桶网格</button>
+                  </div>
+                </div>
+                <div class="chip column-order-legend" id="column-order-legend" hidden>
+                  <strong id="column-order-title">柱排序</strong>
+                  <p id="column-order-summary">117 条柱 · 第 0 条是左缝 · 贴岸删 3</p>
+                  <p class="cb-key"><span><i class="order"></i>序号从蓝到琥珀</span><span><i class="seam"></i>左缝，不藏第 0 条</span></p>
+                  <p id="column-order-note">第 0 条是左缝折线，序号标在线上。左缝开关只藏红色切缝，不藏第 0 条。</p>
+                  <div class="height-cylinder-actions">
+                    <button class="fit" id="fo-columns" type="button" aria-pressed="true">柱</button>
+                    <button class="fit" id="fo-labels" type="button" aria-pressed="true">序号</button>
+                    <button class="fit" id="fo-left" type="button" aria-pressed="true">左缝</button>
+                    <button class="fit" id="fo-right" type="button" aria-pressed="true">右缝</button>
+                    <button class="fit" id="fo-mesh" type="button" aria-pressed="true">网格</button>
+                    <button class="fit" id="fo-stitch" type="button" aria-pressed="false">针目</button>
                   </div>
                 </div>
                 <div class="chip stitch-pick" id="stitch-pick" hidden>
@@ -172,6 +187,13 @@
                   <input class="dual-end" type="range" min="0" max="1" value="1" step="1" aria-label="stitchmesh end" />
                 </div>
                 <b id="stripe-stitch-value">0–0 / 0</b>
+              </div>
+              <div class="stripe-order-slider" id="finished-order-slider" hidden>
+                <span class="stripe-order-label">列顺序 <span class="en">Order</span></span>
+                <button class="fit" id="finished-order-prev" type="button" aria-label="上一列">−1</button>
+                <input id="finished-order-range" type="range" min="0" max="116" value="116" aria-label="列顺序" />
+                <button class="fit" id="finished-order-next" type="button" aria-label="下一列">+1</button>
+                <b id="finished-order-value">全部</b>
               </div>
             </div>
           </section>

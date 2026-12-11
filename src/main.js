@@ -103,6 +103,15 @@ import {
   finishKeptLayers,
   finishRemovedLayers,
 } from "./column-finish.js";
+import finishedOrderPreview from "../experiments/bunny-height-cylinder-split/column-order/preview.json";
+import finishedOrderSummary from "../experiments/bunny-height-cylinder-split/column-order/summary.json";
+import finishedOrderColumnsUrl from "../experiments/bunny-height-cylinder-split/column-order/columns.obj?url";
+import {
+  COLUMN_ORDER_SHEET,
+  orderColumnLayers,
+  samePointList,
+  seamOverlay,
+} from "./column-order.js";
 import { NEW_SCHEDULE_ASSETS, OPTIMIZED_SCHEDULE_ASSETS } from "./row-schedule-assets.js";
 import {
   OPTIMIZED_SCHEDULES,
@@ -352,6 +361,16 @@ if (bunnyColumnFinishBtn) {
   bunnyColumnFinishBtn.textContent = BUNNY_COLUMN_FINISH_LABEL;
   bunnyColumnFinishBtn.title = BUNNY_COLUMN_FINISH_MENU_TITLE;
 }
+const BUNNY_COLUMN_ORDER_SHEET = "bunny-column-finish-order";
+const BUNNY_COLUMN_ORDER_LABEL = "Bunny 柱排序（实验）";
+const BUNNY_COLUMN_ORDER_MENU_TITLE =
+  "收尾、平滑、赋上封闭网格高度，再去掉贴左右岸的柱，按左缝吞噬编号。第 0 条是左缝。不是官方 Bunny";
+const BUNNY_COLUMN_ORDER_BANNER = "实验 · 柱排序 · 不是官方 Bunny";
+const bunnyColumnOrderBtn = document.querySelector("#load-bunny-column-order");
+if (bunnyColumnOrderBtn) {
+  bunnyColumnOrderBtn.textContent = BUNNY_COLUMN_ORDER_LABEL;
+  bunnyColumnOrderBtn.title = BUNNY_COLUMN_ORDER_MENU_TITLE;
+}
 const bunnyCorridorBtn = document.querySelector("#load-bunny-corridor-field-swallow");
 const bunnyOpenBoundaryStripeBtn = document.querySelector("#load-bunny-exp-open-boundary-stripes");
 if (bunnyOpenBoundaryStripeBtn) {
@@ -456,6 +475,18 @@ const columnFinishKeptBtn = document.querySelector("#cf-kept");
 const columnFinishRemovedBtn = document.querySelector("#cf-removed");
 const columnFinishCutsBtn = document.querySelector("#cf-cuts");
 const columnFinishMeshBtn = document.querySelector("#cf-mesh");
+const columnOrderLegend = document.querySelector("#column-order-legend");
+const columnOrderSummaryEl = document.querySelector("#column-order-summary");
+const columnOrderNote = document.querySelector("#column-order-note");
+const columnOrderColumnsBtn = document.querySelector("#fo-columns");
+const columnOrderLabelsBtn = document.querySelector("#fo-labels");
+const columnOrderLeftBtn = document.querySelector("#fo-left");
+const columnOrderRightBtn = document.querySelector("#fo-right");
+const columnOrderMeshBtn = document.querySelector("#fo-mesh");
+const columnOrderStitchBtn = document.querySelector("#fo-stitch");
+const finishedOrderSlider = document.querySelector("#finished-order-slider");
+const finishedOrderRange = document.querySelector("#finished-order-range");
+const finishedOrderValue = document.querySelector("#finished-order-value");
 let openBoundaryColumnCounts = null;
 let openBoundaryKindCounts = null;
 const slider = document.querySelector("#mesh-slider");
@@ -727,6 +758,7 @@ function updateChrome() {
   syncHeightCylinderChrome();
   syncCrossBucketChrome();
   syncColumnFinishChrome();
+  syncFinishedColumnOrderChrome();
 
   const hasCols = Boolean(scene?.columns?.length);
   const hasStitches = Boolean(scene?.stitches?.rowChunks?.length);
@@ -2088,6 +2120,50 @@ function paintColumnFinishLegend() {
   }
 }
 
+function isBunnyFinishedOrderSheet(sheet = sheetQuery()) {
+  return String(sheet || "").trim().toLowerCase() === BUNNY_COLUMN_ORDER_SHEET;
+}
+
+function finishedOrderSummaryText() {
+  const dropped = finishedOrderSummary.stages?.side?.dropped ?? 0;
+  return `${finishedOrderSummary.after} 条柱 · 第 0 条是左缝 · 贴岸删 ${dropped}`;
+}
+
+function syncFinishedColumnOrderChrome() {
+  const on = isBunnyFinishedOrderSheet() && viewer.hasFinishedColumnOrder();
+  if (columnOrderLegend) columnOrderLegend.hidden = !on;
+  if (finishedOrderSlider) finishedOrderSlider.hidden = !on;
+  if (!on) return;
+  if (columnOrderColumnsBtn) pressed(columnOrderColumnsBtn, viewer.finishedOrderColumnsVisible());
+  if (columnOrderLabelsBtn) pressed(columnOrderLabelsBtn, viewer.finishedOrderLabelsVisible());
+  if (columnOrderLeftBtn) pressed(columnOrderLeftBtn, viewer.finishedOrderSeamVisible("left"));
+  if (columnOrderRightBtn) pressed(columnOrderRightBtn, viewer.finishedOrderSeamVisible("right"));
+  if (columnOrderMeshBtn) pressed(columnOrderMeshBtn, viewer.finishedOrderMeshVisible());
+  if (columnOrderStitchBtn) pressed(columnOrderStitchBtn, viewer.finishedOrderStitchVisible());
+  if (finishedOrderRange && finishedOrderValue) {
+    const max = Math.max(0, viewer.finishedOrderColumnCount() - 1);
+    if (finishedOrderRange.dataset.ready !== "1") {
+      finishedOrderRange.max = String(max);
+      finishedOrderRange.value = String(max);
+      finishedOrderRange.dataset.ready = "1";
+      viewer.setFinishedColumnOrderLimit(null);
+    } else {
+      finishedOrderRange.max = String(max);
+      if (Number(finishedOrderRange.value) > max) finishedOrderRange.value = String(max);
+    }
+    const value = Number(finishedOrderRange.value);
+    finishedOrderValue.textContent = value >= max ? "全部" : String(value);
+  }
+}
+
+function paintFinishedOrderLegend() {
+  if (columnOrderSummaryEl) columnOrderSummaryEl.textContent = finishedOrderSummaryText();
+  if (columnOrderNote) {
+    columnOrderNote.textContent =
+      "第 0 条是左缝折线，序号标在线上。左缝开关只藏红色切缝，不藏第 0 条。柱线 3 像素。针目边是 #8c8c8c、2 像素。";
+  }
+}
+
 function crossBucketStatus(mode) {
   const chains = crossBucketSummary.chains;
   const geometry = mode === "original" ? "原始分桶" : "平滑几何";
@@ -2854,6 +2930,94 @@ async function loadBunnyColumnFinish() {
   }
 }
 
+async function loadBunnyFinishedColumnOrder() {
+  if (!isBunnyFinishedOrderSheet()) setSheetQuery(BUNNY_COLUMN_ORDER_SHEET);
+  setStatus(`加载 ${BUNNY_COLUMN_ORDER_LABEL}…`);
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  try {
+    if (BUNNY_COLUMN_ORDER_SHEET !== COLUMN_ORDER_SHEET) throw new Error("柱排序预览的表名不一致");
+    if (finishedOrderPreview.sheet !== COLUMN_ORDER_SHEET) throw new Error("排序预览的 sheet 不对");
+    if (finishedOrderSummary.after !== finishedOrderPreview.count) throw new Error("排序条数和 summary 不一致");
+    if (finishedOrderSummary.column0?.type !== "LEFT" || finishedOrderSummary.column0?.indexColumn !== 0) {
+      throw new Error("summary 里的第 0 条不是左缝");
+    }
+    const [columnText, seamText, stitchText] = await Promise.all([
+      readStripeText(finishedOrderColumnsUrl),
+      readStripeText(bodySeamUrl),
+      readStripeText(openBoundaryStitchUrl),
+    ]);
+    const parsed = parseObjPolylines(columnText);
+    if (parsed.extraComponents) throw new Error("排序后的柱不是一条折线");
+    const columns = orderColumnLayers(parsed.polylines, finishedOrderPreview.columns);
+    if (columns.length !== finishedOrderPreview.count) throw new Error("画出来的柱和 preview 对不上");
+    if (columns[0].index !== 0 || columns[0].role !== "column" || columns[0].seamSide) {
+      throw new Error("第 0 条被画成了切缝");
+    }
+    const seams = JSON.parse(seamText);
+    if (!samePointList(parsed.polylines[0], seams.left)) {
+      throw new Error("第 0 条和左缝几何不重合");
+    }
+    const seamLayers = [seamOverlay(seams.left, "left"), seamOverlay(seams.right, "right")];
+    if (seamLayers.some((layer) => layer.hidesColumn0 || layer.role !== "seam")) {
+      throw new Error("左缝叠线和第 0 条绑在一起了");
+    }
+    const stitch = parseStitchObj(stitchText);
+    if (stitch.faceCount !== 6435) throw new Error(`针目网格面数是 ${stitch.faceCount}`);
+    const pieces = [];
+    for (const spec of HEIGHT_CYLINDER_PIECES) {
+      const mesh = await parseStripeResource(spec.meshUrl, "triangles");
+      if (mesh.vertexCount !== spec.stats.V || mesh.triangleCount !== spec.stats.F) {
+        throw new Error(`${spec.id} 网格和 stats 不一致`);
+      }
+      pieces.push({ id: spec.id, color: spec.color, mesh });
+    }
+    const seamCenter = meanPoint(seams.left);
+    if (finishedOrderRange) finishedOrderRange.dataset.ready = "";
+    paintFinishedOrderLegend();
+    baseLayers = defaultBaseLayers();
+    viewer.setBaseLayers(baseLayers);
+    viewer.setFinishedColumnOrder({ pieces, seamCenter, columns, seams: seamLayers, stitch });
+    syncViewportAfterLayout(() => viewer.frameFinishedColumnOrder());
+    const summaryText = finishedOrderSummaryText();
+    project = {
+      name: BUNNY_COLUMN_ORDER_LABEL,
+      banner: `${BUNNY_COLUMN_ORDER_BANNER} · ${summaryText}`,
+      source: "manifest",
+      warnings: [],
+      outputs: [
+        {
+          label: BUNNY_COLUMN_ORDER_LABEL,
+          meshFile: null,
+          overlayFile: null,
+          stitchFile: null,
+          columnExtract: false,
+        },
+      ],
+    };
+    outputIndex = 0;
+    scene = {
+      models: [],
+      columns: null,
+      extract: null,
+      stitches: null,
+      readableMap: null,
+      knitCode: null,
+    };
+    paintStitchPick(null);
+    paintReadableMap();
+    paintBaseChecks();
+    updateChrome();
+    statsEl.textContent = summaryText;
+    if (!statusEl.classList.contains("error")) setStatus(`${BUNNY_COLUMN_ORDER_LABEL} · ${summaryText}`);
+  } catch (err) {
+    statsEl.textContent = "";
+    scene = null;
+    paintReadableMap();
+    updateChrome();
+    setStatus(err.message || String(err), true);
+  }
+}
+
 function setOpenMenu(open) {
   if (!openMenuBtn || !openMenuList) return;
   openMenuBtn.setAttribute("aria-expanded", open ? "true" : "false");
@@ -2997,6 +3161,11 @@ bunnyColumnFinishBtn?.addEventListener("click", () => {
   setSheetQuery(BUNNY_COLUMN_FINISH_SHEET);
   loadBunnyColumnFinish();
 });
+bunnyColumnOrderBtn?.addEventListener("click", () => {
+  setOpenMenu(false);
+  setSheetQuery(BUNNY_COLUMN_ORDER_SHEET);
+  loadBunnyFinishedColumnOrder();
+});
 for (const btn of heightCylinderPieceBtns) {
   btn.addEventListener("click", () => {
     if (!isBunnyHeightCylinderSheet() || !viewer.hasHeightCylinders()) return;
@@ -3066,6 +3235,56 @@ columnFinishMeshBtn?.addEventListener("click", () => {
   if (!isBunnyColumnFinishSheet() || !viewer.hasColumnFinish()) return;
   viewer.setColumnFinishMeshVisible(!viewer.columnFinishMeshVisible());
   syncColumnFinishChrome();
+});
+columnOrderColumnsBtn?.addEventListener("click", () => {
+  if (!isBunnyFinishedOrderSheet() || !viewer.hasFinishedColumnOrder()) return;
+  viewer.setFinishedOrderColumnsVisible(!viewer.finishedOrderColumnsVisible());
+  syncFinishedColumnOrderChrome();
+});
+columnOrderLabelsBtn?.addEventListener("click", () => {
+  if (!isBunnyFinishedOrderSheet() || !viewer.hasFinishedColumnOrder()) return;
+  viewer.setFinishedOrderLabelsVisible(!viewer.finishedOrderLabelsVisible());
+  syncFinishedColumnOrderChrome();
+});
+columnOrderLeftBtn?.addEventListener("click", () => {
+  if (!isBunnyFinishedOrderSheet() || !viewer.hasFinishedColumnOrder()) return;
+  viewer.setFinishedOrderSeamVisible("left", !viewer.finishedOrderSeamVisible("left"));
+  syncFinishedColumnOrderChrome();
+});
+columnOrderRightBtn?.addEventListener("click", () => {
+  if (!isBunnyFinishedOrderSheet() || !viewer.hasFinishedColumnOrder()) return;
+  viewer.setFinishedOrderSeamVisible("right", !viewer.finishedOrderSeamVisible("right"));
+  syncFinishedColumnOrderChrome();
+});
+columnOrderMeshBtn?.addEventListener("click", () => {
+  if (!isBunnyFinishedOrderSheet() || !viewer.hasFinishedColumnOrder()) return;
+  viewer.setFinishedOrderMeshVisible(!viewer.finishedOrderMeshVisible());
+  syncFinishedColumnOrderChrome();
+});
+columnOrderStitchBtn?.addEventListener("click", () => {
+  if (!isBunnyFinishedOrderSheet() || !viewer.hasFinishedColumnOrder()) return;
+  viewer.setFinishedOrderStitchVisible(!viewer.finishedOrderStitchVisible());
+  syncFinishedColumnOrderChrome();
+});
+function commitFinishedOrderSlider(value) {
+  if (!finishedOrderRange) return;
+  const max = Number(finishedOrderRange.max);
+  const next = Math.max(0, Math.min(max, value));
+  finishedOrderRange.value = String(next);
+  viewer.setFinishedColumnOrderLimit(next >= max ? null : next);
+  syncFinishedColumnOrderChrome();
+}
+finishedOrderRange?.addEventListener("input", () => {
+  if (!isBunnyFinishedOrderSheet()) return;
+  commitFinishedOrderSlider(Number(finishedOrderRange.value));
+});
+document.querySelector("#finished-order-prev")?.addEventListener("click", () => {
+  if (!isBunnyFinishedOrderSheet() || !finishedOrderRange) return;
+  commitFinishedOrderSlider(Number(finishedOrderRange.value) - 1);
+});
+document.querySelector("#finished-order-next")?.addEventListener("click", () => {
+  if (!isBunnyFinishedOrderSheet() || !finishedOrderRange) return;
+  commitFinishedOrderSlider(Number(finishedOrderRange.value) + 1);
 });
 bunnyStripeOrderBtn?.addEventListener("click", () => {
   setOpenMenu(false);
@@ -5082,6 +5301,7 @@ else if (isBunnyCorridorSheet(sheetQuery())) loadBunnyCorridorFieldSwallow();
 else if (isBunnyStripeOrderSheet(sheetQuery())) loadBunnyStripeColumnOrder();
 else if (isBunnyDenseStripeSheet(sheetQuery())) loadBunnyDenseOpenBoundaryStripes();
 else if (isBunnyOpenBoundaryStripeSheet(sheetQuery())) loadBunnyOpenBoundaryStripes();
+else if (isBunnyFinishedOrderSheet(sheetQuery())) loadBunnyFinishedColumnOrder();
 else if (isBunnyColumnFinishSheet(sheetQuery())) loadBunnyColumnFinish();
 else if (isBunnyCrossBucketSheet(sheetQuery())) loadBunnyCrossBucketColumns();
 else if (isBunnyHeightCylinderSheet(sheetQuery())) loadBunnyHeightCylinderSplit();

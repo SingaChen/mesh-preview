@@ -1,0 +1,18 @@
+{
+  "entry": "python3 scripts/assign-column-scale.py",
+  "input": "experiments/bunny-height-cylinder-split/column-smooth",
+  "heightField": "experiments/bunny-exp-open-boundary-stripes/height_field_uncut.txt",
+  "mesh": "experiments/bunny-height-cylinder-split/root_mesh.obj",
+  "decision": "\u6bcf\u4e2a\u91c7\u6837\u70b9\u7684 scale \u662f\u5c01\u95ed\u7f51\u683c\u9ad8\u5ea6\u573a\u5728\u8be5\u70b9\u7684\u503c\u3002\u6587\u4ef6\u662f experiments/bunny-exp-open-boundary-stripes/height_field_uncut.txt\u3002\u8fd9\u662f\u672a\u5207\u5f00\uff08\u5c01\u95ed\uff09\u7f51\u683c\u4e0a\u7684 mean-value \u8c03\u548c\u9ad8\u5ea6\uff0c\u6309\u5207\u5f00\u7f51\u683c root_mesh \u7684\u9876\u70b9\u987a\u5e8f\u5b58\u653e\uff0c\u548c\u6536\u5c3e\u3001\u8de8\u6876\u8fde\u63a5\u7528\u7684\u662f\u540c\u4e00\u4e2a\u6587\u4ef6\u3002\u91c7\u6837\u65b9\u6cd5\u548c\u6536\u5c3e\u6865\u63a5\u76f8\u540c\uff1a\u5728 root_mesh \u4e0a\u7528 SurfaceMesh.locate \u627e\u70b9\u6240\u5728\u7684\u9762\uff0c\u6cbf\u6298\u7ebf\u628a\u4e0a\u4e00\u9762\u5f53\u4f5c near_face\uff0c\u907f\u514d\u5de6\u53f3\u7f1d\u91cd\u5408\u65f6\u8df3\u5230\u53e6\u4e00\u4fa7\uff0c\u518d\u7528\u8fd9\u4e2a\u9762\u7684\u91cd\u5fc3\u5750\u6807\u63d2\u503c\u9876\u70b9\u4e0a\u7684\u9ad8\u5ea6\u3002\u51e0\u4f55\u4e0d\u6539\u3002\u5de6\u7f1d\u7b2c 0 \u5217\u4e0d\u5728\u8fd9\u4e00\u6b65\uff1b\u5b83\u7684 scale \u4e0d\u662f\u7f51\u683c\u9ad8\u5ea6\u3002",
+  "method": "SurfaceMesh.locate with the previous sample's face as near_face, then barycentric interpolation of height_field_uncut.txt. Same sampler as the geodesic bridge in scripts/finish-connected-columns.py.",
+  "before": 119,
+  "after": 119,
+  "deleted": 0,
+  "monotone": 119,
+  "notMonotone": 0,
+  "notMonotoneColumns": [],
+  "maxGap": 7.010767291039252e-07,
+  "maxDiffFromSmoothCheck": 2.767333029396468e-10,
+  "leftSeamScale": "not assigned here; column 0 uses seam arc length 0 to 1 at the order stage",
+  "inputsRewritten": false
+}

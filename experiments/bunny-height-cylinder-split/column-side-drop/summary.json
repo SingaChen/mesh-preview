@@ -1,0 +1,53 @@
+{
+  "entry": "python3 scripts/drop-side-columns.py",
+  "input": "experiments/bunny-height-cylinder-split/column-scale",
+  "decision": "\u8ddf scripts/order-left-swallow.py \u7684\u53bb\u7f1d\u4e00\u6837\u3002\u5230\u5de6\u5cb8\u6216\u53f3\u5cb8\u7684\u6d4b\u5730\u8ddd\u79bb\u5c0f\u4e8e 1\uff080.5\u00b7unitW\uff0cunitW = 2\uff09\u7684\u5f27\u957f\uff0c\u5360\u5230\u81ea\u8eab\u5f27\u957f\u7684 0.5 \u6216\u4ee5\u4e0a\uff0c\u6574\u6761\u5220\u9664\u3002\u53ea\u8e6d\u5230\u7aef\u70b9\u3001\u5176\u4f59\u66f4\u8fdc\u7684\u67f1\u7559\u4e0b\u3002\u5de6\u7f1d\u8fd8\u4e0d\u662f\u8fd9\u4e9b\u67f1\u91cc\u7684\u4e00\u6761\uff0c\u6240\u4ee5\u4e0d\u4f1a\u5728\u8fd9\u91cc\u88ab\u5220\u3002\u8ddd\u79bb\u662f\u5207\u5f00\u7f51\u683c\u4e0a\u7684\u6d4b\u5730\u8ddd\u79bb\uff0c\u5f00\u53e3\u9644\u8fd1\u4ece\u5de6\u5cb8\u8df3\u5230\u53f3\u5cb8\u7684\u6b65\u5df2\u7ecf\u53bb\u6389\u3002",
+  "unitW": 2.0,
+  "seamProximity": 1.0,
+  "seamArcFraction": 0.5,
+  "predicate": "leftFrac >= 0.5 or rightFrac >= 0.5, geodesic distance along the column",
+  "before": 119,
+  "dropped": 3,
+  "after": 116,
+  "droppedColumns": [
+    {
+      "sources": [
+        106
+      ],
+      "reason": "\u4e00\u534a\u4ee5\u4e0a\u7684\u5f27\u957f\u79bb\u5de6\u5cb8\u548c\u53f3\u5cb8\u90fd\u4e0d\u5230 0.5\u00b7unitW",
+      "side": "left-and-right",
+      "leftFrac": 1.0,
+      "rightFrac": 1.0,
+      "dLeft": 0.6375464344999585,
+      "dRight": 0.6375464344999585,
+      "vertices": 2
+    },
+    {
+      "sources": [
+        108,
+        96,
+        53
+      ],
+      "reason": "\u4e00\u534a\u4ee5\u4e0a\u7684\u5f27\u957f\u79bb\u53f3\u5cb8\u4e0d\u5230 0.5\u00b7unitW",
+      "side": "right",
+      "leftFrac": 0.13270725440260778,
+      "rightFrac": 0.9124149613001467,
+      "dLeft": 0.03091700641047033,
+      "dRight": 0.03091700641047033,
+      "vertices": 30
+    },
+    {
+      "sources": [
+        124
+      ],
+      "reason": "\u4e00\u534a\u4ee5\u4e0a\u7684\u5f27\u957f\u79bb\u53f3\u5cb8\u4e0d\u5230 0.5\u00b7unitW",
+      "side": "right",
+      "leftFrac": 0.0,
+      "rightFrac": 1.0,
+      "dLeft": 43.95593078072934,
+      "dRight": 0.007477323901028536,
+      "vertices": 11
+    }
+  ],
+  "inputsRewritten": false
+}

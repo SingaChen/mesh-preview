@@ -7,7 +7,8 @@ connection. Height is the uncut field on the root mesh. Distance between an
 end and a start is the geodesic on that mesh. Clearance to another column is
 the same geodesic, from the sample to the nearest point of the other column.
 
-unitH = unitW = 2. Thresholds are half of those lengths, both numerically 1.
+unitH = unitW = 2. A finishing join requires surface distance strictly under
+1.5*unitH (3). Clearance and the closeness check stay at 0.5*unitW (1).
 """
 
 from __future__ import annotations
@@ -32,7 +33,8 @@ from surface_geodesic import (  # noqa: E402
 
 UNIT_H = 2.0
 UNIT_W = 2.0
-JOIN_TOL = 0.5 * UNIT_H
+JOIN_FACTOR = 1.5
+JOIN_TOL = JOIN_FACTOR * UNIT_H
 CLEAR = 0.5 * UNIT_W
 CLOSE_FRACTION = 1.0 / 5.0
 PROM = 0.02
@@ -414,7 +416,7 @@ def column_at(mesh, col, target):
 
 
 def finishing_joins(mesh, heights, columns):
-    """Mutual nearest open end/start pairs closer than 0.5*unitH on the surface.
+    """Mutual nearest open end/start pairs closer than 1.5*unitH on the surface.
 
     A start on the bottom rim and an end on the top rim are not candidates.
     They already terminate on the model boundary. Side-seam endpoints stay
@@ -851,7 +853,7 @@ def render_summary(payload):
         "",
         f"- Entry: `{payload['entry']}`",
         f"- Input: `{payload['input']}`",
-        f"- Join threshold: {JOIN_TOL} = 0.5 * unitH, unitH = {UNIT_H}, strict surface distance",
+        f"- Join threshold: {JOIN_TOL} = {JOIN_FACTOR} * unitH, unitH = {UNIT_H}, strict surface distance",
         f"- Clearance: {CLEAR} = 0.5 * unitW, unitW = {UNIT_W}",
         f"- Close fraction: more than {CLOSE_FRACTION} of the column's own arc length",
         "",
@@ -876,6 +878,24 @@ def render_summary(payload):
             f"- {item['from']} -> {item['to']}: {item['reason']}, surface distance {item.get('distance', float('nan')):.4f}, "
             f"heights {item.get('height')}"
         )
+    lines.extend(["", "## Accepted joins", ""])
+    compared = {tuple(item["from"] + item["to"]): item for item in payload.get("joinPairsCompared") or []}
+    if not payload["joinPairs"]:
+        lines.append("None.")
+    for item in payload["joinPairs"]:
+        key = tuple(list(item["from"]) + list(item["to"]))
+        mark = "new at 1.5*unitH" if compared.get(key, {}).get("newSinceHalfUnitH") else "already connected at 0.5*unitH"
+        lines.append(
+            f"- {item['from']} -> {item['to']}: surface distance {item['distance']:.4f} ({mark})"
+        )
+    lines.extend(["", "## Joins new at 1.5*unitH", ""])
+    fresh = payload.get("newJoins") or []
+    if not fresh:
+        lines.append("None. Every accepted pair was already connected at 0.5*unitH.")
+    for item in fresh:
+        lines.append(
+            f"- {item['from']} -> {item['to']}: surface distance {item['distance']:.4f}"
+        )
     lines.extend(["", "## Retreat", ""])
     if not payload["retreatedDetail"]:
         lines.append("No endpoint moved.")
@@ -896,6 +916,7 @@ def decision_text():
         "Finishing connection measures surface distance, the geodesic on that mesh, "
         "between one column's high end and another column's low start. "
         "Mutual nearest is only among those endpoints. "
+        "The surface distance has to be strictly under 1.5*unitH. unitH is 2, so the limit is 3. "
         "A start that already lies on the bottom rim, and an end that already lies on the top rim, "
         "are not candidates: those tips terminate on the model boundary, and the retreat step "
         "also leaves them in place. Side-seam endpoints stay candidates. "
@@ -978,7 +999,9 @@ def run_bunny(split, cross, height_path, out):
         "parameters": {
             "unitH": UNIT_H,
             "unitW": UNIT_W,
+            "joinFactor": JOIN_FACTOR,
             "joinTolerance": JOIN_TOL,
+            "joinToleranceExpression": "1.5 * unitH",
             "clearance": CLEAR,
             "closeFraction": CLOSE_FRACTION,
             "prominence": PROM,
@@ -1003,7 +1026,26 @@ def run_bunny(split, cross, height_path, out):
         "deletedCloseDetail": [clean_deleted(item) for item in result["deletedClose"]],
         "chains": chain_records,
         "inputsRewritten": False,
+        "previousJoinTolerance": 1.0,
+        "previousJoinPairs": [
+            {"from": [90], "to": [112]},
+            {"from": [102], "to": [103]},
+        ],
     }
+    previous = {tuple(item["from"] + item["to"]) for item in payload["previousJoinPairs"]}
+    current = []
+    for pair in result["joins"]:
+        key = tuple(list(pair["from"]) + list(pair["to"]))
+        current.append(
+            {
+                "from": pair["from"],
+                "to": pair["to"],
+                "distance": pair["distance"],
+                "newSinceHalfUnitH": key not in previous,
+            }
+        )
+    payload["joinPairsCompared"] = current
+    payload["newJoins"] = [item for item in current if item["newSinceHalfUnitH"]]
     (out / "summary.json").write_text(json.dumps(payload, indent=2) + "\n")
     (out / "summary.md").write_text(render_summary(payload))
     (out / "chains.json").write_text(json.dumps({"chains": chain_records}, indent=2) + "\n")
@@ -1058,6 +1100,28 @@ def run_self_tests():
     assert joined["after"] == 1, joined["after"]
     assert monotone(joined["kept"][0]["h"])
     assert abs(joined["joins"][0]["distance"] - 0.4) < 1e-3
+
+    # A gap between the old 0.5*unitH limit and the current 1.5*unitH limit joins.
+    wider = go(
+        [
+            col(0, [(2, 2, 0), (2, 6, 0)], y1),
+            col(1, [(2, 8.5, 0), (2, 14, 0)], y1),
+        ]
+    )
+    assert len(wider["joins"]) == 1, wider["joins"]
+    assert wider["after"] == 1
+    assert abs(wider["joins"][0]["distance"] - 2.5) < 2e-2
+    assert monotone(wider["kept"][0]["h"])
+
+    # The comparison is strict. A chord of exactly 1.5*unitH is not a join.
+    exact = go(
+        [
+            col(0, [(4, 2, 0), (4, 6, 0)], y1),
+            col(1, [(4, 9.0, 0), (4, 14, 0)], y1),
+        ]
+    )
+    assert exact["joins"] == [] or len(exact["joins"]) == 0
+    assert exact["after"] == 2
 
     refused = go(
         [
