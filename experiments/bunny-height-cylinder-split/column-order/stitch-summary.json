@@ -1,0 +1,49 @@
+{
+  "generator": "SingaLab dependence/func_knitting_deps/knitting_item.py extractRows",
+  "steps": [
+    "StripePatternExtractor._classify_column_type_from_poly",
+    "KnittingItem.collapse_very_short_columns",
+    "KnittingItem.parity_determine",
+    "KnittingItem.resample_cols_FULL",
+    "KnittingItem.first_rows_generate",
+    "KnittingItem.path_generate"
+  ],
+  "unitW": 2.0,
+  "unitH": 1.0,
+  "classification": "endpoint distance to the lower/upper seam polylines <= 1*unitH",
+  "columns": 118,
+  "typeCounts": {
+    "FULL": 18,
+    "SHORT_INNER": 25,
+    "SHORT_END": 9,
+    "SHORT_BEGIN": 66
+  },
+  "collapsed": [],
+  "columnsWithoutStitches": [],
+  "rows": 27,
+  "terms": 6574,
+  "resampledColumns": 118,
+  "stitch": {
+    "vertices": 24869,
+    "faces": 6574,
+    "typeHist": {
+      "0": 4925,
+      "1": 776,
+      "2": 750,
+      "3": 80,
+      "4": 17,
+      "5": 12,
+      "6": 14
+    }
+  },
+  "column0": "left seam, scale is the seam arc parameter, classified FULL",
+  "approvedGeometry": "ordered column polylines were not rewritten",
+  "singaLab": {
+    "repo": "SingaChen/SingaLab",
+    "knittingItem": "dependence/func_knitting_deps/knitting_item.py",
+    "knittingItemSha": "3dac7e21d48ed9aea770879f55e7cad6adb07eeb",
+    "classifier": "dependence/func_knitting_deps/stripe_pattern_extractor.py",
+    "bunnyCall": "knittingMapGenerate_Auto(unit_w=2, unit_h=1)",
+    "readableMap": "extractRows tried to export a readable map after path_generate; that module was not loaded, and the stitch faces were already returned"
+  }
+}

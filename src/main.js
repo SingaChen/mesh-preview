@@ -30,6 +30,8 @@ import optimizedColumnsUrl from "../experiments/bunny-exp-open-boundary-stripes/
 import optimizedStatsUrl from "../experiments/bunny-exp-open-boundary-stripes/optimized_columns_uncut_height.json?url";
 import heightFieldUrl from "../experiments/bunny-exp-open-boundary-stripes/height_field_uncut.txt?url";
 import openBoundaryStitchUrl from "../experiments/bunny-exp-open-boundary-stripes/open_boundary_stripes_KnittingStitches.obj?url";
+import finishedOrderStitchUrl from "../experiments/bunny-height-cylinder-split/column-order/KnittingStitches.obj?url";
+import finishedOrderStitchSummary from "../experiments/bunny-height-cylinder-split/column-order/stitch-summary.json";
 import firstRowBandsClosedUrl from "../experiments/bunny-exp-open-boundary-stripes/resample_cols_by_first_row_uncut_height.obj?url";
 import firstRowBandsCol0Url from "../experiments/bunny-exp-open-boundary-stripes/resample_cols_by_first_row_col0_solid.obj?url";
 import firstRowBandsCol0DashUrl from "../experiments/bunny-exp-open-boundary-stripes/resample_cols_by_first_row_col0_gray_dashed.obj?url";
@@ -2165,7 +2167,7 @@ function paintFinishedOrderLegend() {
   if (columnOrderSummaryEl) columnOrderSummaryEl.textContent = finishedOrderSummaryText();
   if (columnOrderNote) {
     columnOrderNote.textContent =
-      "第 0 条是左缝折线，序号标在线上。左缝开关只藏红色切缝，不藏第 0 条。品红虚线是离左右缝不到 0.8·unitW 被剪掉的部分。被剪开的段按 2·unitH 再接上，测地线桥可以穿过这块。柱线 3 像素。针目边是 #8c8c8c、2 像素。";
+      "第 0 条是左缝折线，序号标在线上。左缝开关只藏红色切缝，不藏第 0 条。品红虚线是离左右缝不到 0.8·unitW 被剪掉的部分。针目开关画出这 118 条列生成的 stitchmesh，边是 #8c8c8c、2 像素。柱线 3 像素。";
   }
 }
 
@@ -2949,7 +2951,7 @@ async function loadBunnyFinishedColumnOrder() {
     const [columnText, seamText, stitchText, trimmedText] = await Promise.all([
       readStripeText(finishedOrderColumnsUrl),
       readStripeText(bodySeamUrl),
-      readStripeText(openBoundaryStitchUrl),
+      readStripeText(finishedOrderStitchUrl),
       readStripeText(trimmedColumnsUrl),
     ]);
     const parsed = parseObjPolylines(columnText);
@@ -2972,7 +2974,9 @@ async function loadBunnyFinishedColumnOrder() {
       throw new Error("左缝叠线和第 0 条绑在一起了");
     }
     const stitch = parseStitchObj(stitchText);
-    if (stitch.faceCount !== 6435) throw new Error(`针目网格面数是 ${stitch.faceCount}`);
+    if (stitch.faceCount !== finishedOrderStitchSummary.stitch.faces) {
+      throw new Error(`针目网格面数是 ${stitch.faceCount}`);
+    }
     const pieces = [];
     for (const spec of HEIGHT_CYLINDER_PIECES) {
       const mesh = await parseStripeResource(spec.meshUrl, "triangles");

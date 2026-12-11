@@ -7696,6 +7696,12 @@ function assertFinishedColumnOrder() {
   assert(page.includes('id="load-bunny-column-order"'), "open menu lists the ordered-column sheet");
   assert(page.includes(`id="column-order-summary">${summaryText}`), "legend states the order counts");
   assert(page.includes('id="fo-left"') && page.includes('id="fo-mesh"') && page.includes('id="fo-trimmed"') && page.includes('id="fo-stitch"'), "seam, mesh, trimmed parts, and stitches each have a toggle");
+  const stitchSummary = JSON.parse(readFileSync(join(dir, "stitch-summary.json"), "utf8"));
+  const stitchFaces = readFileSync(join(dir, "KnittingStitches.obj"), "utf8").split("\n").filter((line) => line.startsWith("f ")).length;
+  assert(stitchSummary.unitH === 1 && stitchSummary.unitW === 2, "stitch resampling uses the Bunny generator unitH 1 and unitW 2");
+  assert(stitchSummary.columns === 118 && stitchSummary.columnsWithoutStitches.length === 0, "every ordered column goes into the stitch generator");
+  assert(stitchFaces === stitchSummary.stitch.faces && stitchFaces === 6574, "the ordered-column stitchmesh face count is recorded");
+  assert(app.includes("finishedOrderStitchUrl") && app.includes("column-order/KnittingStitches.obj"), "the order sheet loads this stitchmesh");
   const trimmed = trimmedLayers(parseObjPolylines(readFileSync(join(root, "experiments/bunny-height-cylinder-split/column-side-drop/trimmed.obj"), "utf8")).polylines);
   assert(trimmed.length > 0 && trimmed.every((layer) => layer.role === "trimmed" && layer.hidesColumn0 === false && layer.color === TRIMMED_COLOR), "trimmed parts are a separate dashed layer");
   assert(app.includes('const BUNNY_COLUMN_ORDER_SHEET = "bunny-column-finish-order"'), "order sheet id is the query name");

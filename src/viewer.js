@@ -2032,7 +2032,7 @@ export class MeshViewer {
       }
       if (stitch?.positions?.length) {
         const faces = addStripeStitch(group, this._foStitchMeshes, { name: "finished-order", stitch });
-        if (faces !== 6435) throw new Error(`针目网格面数是 ${faces}`);
+        if (!faces) throw new Error("排序预览没有针目面");
         for (const mesh of this._foStitchMeshes) {
           if (mesh.material?.isLineMaterial) this._foLineMaterials.push(mesh.material);
         }
