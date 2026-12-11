@@ -851,6 +851,23 @@
     {
       "id": 53,
       "sources": [
+        53,
+        100
+      ],
+      "vertices": 85,
+      "length": 48.83052053533152,
+      "hotSamples": 1,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.5830542316028793,
+      "preSnapGap": 0.21096578036005872,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 54,
+      "sources": [
         54
       ],
       "vertices": 109,
@@ -865,7 +882,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 54,
+      "id": 55,
       "sources": [
         55
       ],
@@ -881,7 +898,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 55,
+      "id": 56,
       "sources": [
         56
       ],
@@ -897,7 +914,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 56,
+      "id": 57,
       "sources": [
         57
       ],
@@ -913,7 +930,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 57,
+      "id": 58,
       "sources": [
         58
       ],
@@ -929,7 +946,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 58,
+      "id": 59,
       "sources": [
         59
       ],
@@ -945,7 +962,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 59,
+      "id": 60,
       "sources": [
         60
       ],
@@ -961,7 +978,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 60,
+      "id": 61,
       "sources": [
         61
       ],
@@ -977,7 +994,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 61,
+      "id": 62,
       "sources": [
         62
       ],
@@ -993,7 +1010,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 62,
+      "id": 63,
       "sources": [
         63
       ],
@@ -1009,7 +1026,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 63,
+      "id": 64,
       "sources": [
         65
       ],
@@ -1025,7 +1042,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 64,
+      "id": 65,
       "sources": [
         66
       ],
@@ -1041,7 +1058,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 65,
+      "id": 66,
       "sources": [
         67
       ],
@@ -1057,7 +1074,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 66,
+      "id": 67,
       "sources": [
         68
       ],
@@ -1073,7 +1090,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 67,
+      "id": 68,
       "sources": [
         69
       ],
@@ -1089,7 +1106,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 68,
+      "id": 69,
       "sources": [
         70
       ],
@@ -1105,7 +1122,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 69,
+      "id": 70,
       "sources": [
         71
       ],
@@ -1121,7 +1138,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 70,
+      "id": 71,
       "sources": [
         72
       ],
@@ -1137,7 +1154,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 71,
+      "id": 72,
       "sources": [
         73
       ],
@@ -1153,7 +1170,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 72,
+      "id": 73,
       "sources": [
         74
       ],
@@ -1169,7 +1186,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 73,
+      "id": 74,
       "sources": [
         75
       ],
@@ -1185,7 +1202,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 74,
+      "id": 75,
       "sources": [
         76
       ],
@@ -1201,7 +1218,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 75,
+      "id": 76,
       "sources": [
         77
       ],
@@ -1217,7 +1234,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 76,
+      "id": 77,
       "sources": [
         78
       ],
@@ -1233,7 +1250,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 77,
+      "id": 78,
       "sources": [
         79
       ],
@@ -1249,7 +1266,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 78,
+      "id": 79,
       "sources": [
         80
       ],
@@ -1265,7 +1282,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 79,
+      "id": 80,
       "sources": [
         81
       ],
@@ -1281,7 +1298,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 80,
+      "id": 81,
       "sources": [
         82
       ],
@@ -1297,7 +1314,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 81,
+      "id": 82,
       "sources": [
         83
       ],
@@ -1313,7 +1330,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 82,
+      "id": 83,
       "sources": [
         84
       ],
@@ -1329,7 +1346,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 83,
+      "id": 84,
       "sources": [
         85
       ],
@@ -1345,7 +1362,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 84,
+      "id": 85,
       "sources": [
         86
       ],
@@ -1361,7 +1378,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 85,
+      "id": 86,
       "sources": [
         87
       ],
@@ -1377,7 +1394,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 86,
+      "id": 87,
       "sources": [
         88
       ],
@@ -1393,7 +1410,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 87,
+      "id": 88,
       "sources": [
         89
       ],
@@ -1409,24 +1426,23 @@
       "monotoneAfter": true
     },
     {
-      "id": 88,
+      "id": 89,
       "sources": [
-        90,
-        112
+        90
       ],
-      "vertices": 112,
-      "length": 59.261433398698586,
+      "vertices": 43,
+      "length": 19.26713819211248,
       "hotSamples": 0,
       "iterationsBackedOff": 0,
-      "maxMove": 0.4052096852752249,
-      "preSnapGap": 0.34361800972541673,
+      "maxMove": 0.3562390257287792,
+      "preSnapGap": 0.023873757093326963,
       "reversalBefore": 0.0,
       "reversalAfter": 0.0,
       "monotoneBefore": true,
       "monotoneAfter": true
     },
     {
-      "id": 89,
+      "id": 90,
       "sources": [
         91
       ],
@@ -1442,7 +1458,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 90,
+      "id": 91,
       "sources": [
         92
       ],
@@ -1458,7 +1474,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 91,
+      "id": 92,
       "sources": [
         93
       ],
@@ -1474,7 +1490,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 92,
+      "id": 93,
       "sources": [
         94
       ],
@@ -1490,7 +1506,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 93,
+      "id": 94,
       "sources": [
         95
       ],
@@ -1506,7 +1522,23 @@
       "monotoneAfter": true
     },
     {
-      "id": 94,
+      "id": 95,
+      "sources": [
+        96
+      ],
+      "vertices": 16,
+      "length": 6.0600464689277915,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.4265714849002986,
+      "preSnapGap": 0.293983416181492,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 96,
       "sources": [
         97
       ],
@@ -1522,7 +1554,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 95,
+      "id": 97,
       "sources": [
         98
       ],
@@ -1538,7 +1570,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 96,
+      "id": 98,
       "sources": [
         99
       ],
@@ -1554,23 +1586,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 97,
-      "sources": [
-        100
-      ],
-      "vertices": 74,
-      "length": 44.8330205541389,
-      "hotSamples": 1,
-      "iterationsBackedOff": 0,
-      "maxMove": 0.5830542316028793,
-      "preSnapGap": 0.03845586690106867,
-      "reversalBefore": 0.0,
-      "reversalAfter": 0.0,
-      "monotoneBefore": true,
-      "monotoneAfter": true
-    },
-    {
-      "id": 98,
+      "id": 99,
       "sources": [
         101
       ],
@@ -1586,7 +1602,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 99,
+      "id": 100,
       "sources": [
         102,
         103
@@ -1603,7 +1619,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 100,
+      "id": 101,
       "sources": [
         104
       ],
@@ -1619,7 +1635,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 101,
+      "id": 102,
       "sources": [
         105,
         64
@@ -1636,23 +1652,23 @@
       "monotoneAfter": true
     },
     {
-      "id": 102,
+      "id": 103,
       "sources": [
         106
       ],
       "vertices": 2,
-      "length": 0.30398568063023806,
+      "length": 1.2561470881467294,
       "hotSamples": 0,
       "iterationsBackedOff": 0,
       "maxMove": 0.0,
-      "preSnapGap": 1.0430565682665088e-08,
+      "preSnapGap": 3.4581956785262154e-07,
       "reversalBefore": 0.0,
       "reversalAfter": 0.0,
       "monotoneBefore": true,
       "monotoneAfter": true
     },
     {
-      "id": 103,
+      "id": 104,
       "sources": [
         107
       ],
@@ -1668,25 +1684,23 @@
       "monotoneAfter": true
     },
     {
-      "id": 104,
+      "id": 105,
       "sources": [
-        108,
-        96,
-        53
+        108
       ],
-      "vertices": 30,
-      "length": 12.468887415287663,
+      "vertices": 5,
+      "length": 1.592477693347793,
       "hotSamples": 0,
       "iterationsBackedOff": 0,
-      "maxMove": 0.4192684699384911,
-      "preSnapGap": 0.09639223703880709,
+      "maxMove": 0.2985552093576779,
+      "preSnapGap": 0.08855088677139732,
       "reversalBefore": 0.0,
       "reversalAfter": 0.0,
       "monotoneBefore": true,
       "monotoneAfter": true
     },
     {
-      "id": 105,
+      "id": 106,
       "sources": [
         109
       ],
@@ -1702,7 +1716,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 106,
+      "id": 107,
       "sources": [
         110
       ],
@@ -1718,7 +1732,24 @@
       "monotoneAfter": true
     },
     {
-      "id": 107,
+      "id": 108,
+      "sources": [
+        111,
+        112
+      ],
+      "vertices": 71,
+      "length": 39.801000625941924,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.7776833582895981,
+      "preSnapGap": 0.030392517828611926,
+      "reversalBefore": 0.013829598222346362,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 109,
       "sources": [
         113
       ],
@@ -1734,7 +1765,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 108,
+      "id": 110,
       "sources": [
         114
       ],
@@ -1750,7 +1781,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 109,
+      "id": 111,
       "sources": [
         115
       ],
@@ -1766,7 +1797,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 110,
+      "id": 112,
       "sources": [
         116
       ],
@@ -1782,7 +1813,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 111,
+      "id": 113,
       "sources": [
         117
       ],
@@ -1798,7 +1829,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 112,
+      "id": 114,
       "sources": [
         118
       ],
@@ -1814,7 +1845,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 113,
+      "id": 115,
       "sources": [
         119
       ],
@@ -1830,7 +1861,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 114,
+      "id": 116,
       "sources": [
         120
       ],
@@ -1846,7 +1877,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 115,
+      "id": 117,
       "sources": [
         121
       ],
@@ -1862,7 +1893,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 116,
+      "id": 118,
       "sources": [
         122
       ],
@@ -1878,7 +1909,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 117,
+      "id": 119,
       "sources": [
         123
       ],
@@ -1894,7 +1925,7 @@
       "monotoneAfter": true
     },
     {
-      "id": 118,
+      "id": 120,
       "sources": [
         124
       ],

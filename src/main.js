@@ -106,11 +106,13 @@ import {
 import finishedOrderPreview from "../experiments/bunny-height-cylinder-split/column-order/preview.json";
 import finishedOrderSummary from "../experiments/bunny-height-cylinder-split/column-order/summary.json";
 import finishedOrderColumnsUrl from "../experiments/bunny-height-cylinder-split/column-order/columns.obj?url";
+import trimmedColumnsUrl from "../experiments/bunny-height-cylinder-split/column-side-drop/trimmed.obj?url";
 import {
   COLUMN_ORDER_SHEET,
   orderColumnLayers,
   samePointList,
   seamOverlay,
+  trimmedLayers,
 } from "./column-order.js";
 import { NEW_SCHEDULE_ASSETS, OPTIMIZED_SCHEDULE_ASSETS } from "./row-schedule-assets.js";
 import {
@@ -483,6 +485,7 @@ const columnOrderLabelsBtn = document.querySelector("#fo-labels");
 const columnOrderLeftBtn = document.querySelector("#fo-left");
 const columnOrderRightBtn = document.querySelector("#fo-right");
 const columnOrderMeshBtn = document.querySelector("#fo-mesh");
+const columnOrderTrimBtn = document.querySelector("#fo-trimmed");
 const columnOrderStitchBtn = document.querySelector("#fo-stitch");
 const finishedOrderSlider = document.querySelector("#finished-order-slider");
 const finishedOrderRange = document.querySelector("#finished-order-range");
@@ -2125,8 +2128,8 @@ function isBunnyFinishedOrderSheet(sheet = sheetQuery()) {
 }
 
 function finishedOrderSummaryText() {
-  const dropped = finishedOrderSummary.stages?.side?.dropped ?? 0;
-  return `${finishedOrderSummary.after} 条柱 · 第 0 条是左缝 · 贴岸删 ${dropped}`;
+  const consumed = finishedOrderSummary.stages?.side?.consumed ?? 0;
+  return `${finishedOrderSummary.after} 条柱 · 第 0 条是左缝 · 剪光 ${consumed}`;
 }
 
 function syncFinishedColumnOrderChrome() {
@@ -2139,6 +2142,7 @@ function syncFinishedColumnOrderChrome() {
   if (columnOrderLeftBtn) pressed(columnOrderLeftBtn, viewer.finishedOrderSeamVisible("left"));
   if (columnOrderRightBtn) pressed(columnOrderRightBtn, viewer.finishedOrderSeamVisible("right"));
   if (columnOrderMeshBtn) pressed(columnOrderMeshBtn, viewer.finishedOrderMeshVisible());
+  if (columnOrderTrimBtn) pressed(columnOrderTrimBtn, viewer.finishedOrderTrimVisible());
   if (columnOrderStitchBtn) pressed(columnOrderStitchBtn, viewer.finishedOrderStitchVisible());
   if (finishedOrderRange && finishedOrderValue) {
     const max = Math.max(0, viewer.finishedOrderColumnCount() - 1);
@@ -2160,7 +2164,7 @@ function paintFinishedOrderLegend() {
   if (columnOrderSummaryEl) columnOrderSummaryEl.textContent = finishedOrderSummaryText();
   if (columnOrderNote) {
     columnOrderNote.textContent =
-      "第 0 条是左缝折线，序号标在线上。左缝开关只藏红色切缝，不藏第 0 条。柱线 3 像素。针目边是 #8c8c8c、2 像素。";
+      "第 0 条是左缝折线，序号标在线上。左缝开关只藏红色切缝，不藏第 0 条。品红虚线是离左右缝不到 0.8·unitW 被剪掉的部分。柱线 3 像素。针目边是 #8c8c8c、2 像素。";
   }
 }
 
@@ -2941,10 +2945,11 @@ async function loadBunnyFinishedColumnOrder() {
     if (finishedOrderSummary.column0?.type !== "LEFT" || finishedOrderSummary.column0?.indexColumn !== 0) {
       throw new Error("summary 里的第 0 条不是左缝");
     }
-    const [columnText, seamText, stitchText] = await Promise.all([
+    const [columnText, seamText, stitchText, trimmedText] = await Promise.all([
       readStripeText(finishedOrderColumnsUrl),
       readStripeText(bodySeamUrl),
       readStripeText(openBoundaryStitchUrl),
+      readStripeText(trimmedColumnsUrl),
     ]);
     const parsed = parseObjPolylines(columnText);
     if (parsed.extraComponents) throw new Error("排序后的柱不是一条折线");
@@ -2956,6 +2961,10 @@ async function loadBunnyFinishedColumnOrder() {
     const seams = JSON.parse(seamText);
     if (!samePointList(parsed.polylines[0], seams.left)) {
       throw new Error("第 0 条和左缝几何不重合");
+    }
+    const trimmed = trimmedLayers(parseObjPolylines(trimmedText).polylines);
+    if (trimmed.some((layer) => layer.hidesColumn0 || layer.role !== "trimmed")) {
+      throw new Error("剪掉的部分把第 0 条藏起来了");
     }
     const seamLayers = [seamOverlay(seams.left, "left"), seamOverlay(seams.right, "right")];
     if (seamLayers.some((layer) => layer.hidesColumn0 || layer.role !== "seam")) {
@@ -2976,8 +2985,12 @@ async function loadBunnyFinishedColumnOrder() {
     paintFinishedOrderLegend();
     baseLayers = defaultBaseLayers();
     viewer.setBaseLayers(baseLayers);
-    viewer.setFinishedColumnOrder({ pieces, seamCenter, columns, seams: seamLayers, stitch });
-    syncViewportAfterLayout(() => viewer.frameFinishedColumnOrder());
+    viewer.setFinishedColumnOrder({ pieces, seamCenter, columns, seams: seamLayers, trimmed, stitch });
+    const focusSideJoin = new URLSearchParams(window.location.search).get("view") === "side-join";
+    syncViewportAfterLayout(() => {
+      if (focusSideJoin) viewer.frameWorldPoint([-16.684, 18.118, -14.823], 18);
+      else viewer.frameFinishedColumnOrder();
+    });
     const summaryText = finishedOrderSummaryText();
     project = {
       name: BUNNY_COLUMN_ORDER_LABEL,
@@ -3259,6 +3272,11 @@ columnOrderRightBtn?.addEventListener("click", () => {
 columnOrderMeshBtn?.addEventListener("click", () => {
   if (!isBunnyFinishedOrderSheet() || !viewer.hasFinishedColumnOrder()) return;
   viewer.setFinishedOrderMeshVisible(!viewer.finishedOrderMeshVisible());
+  syncFinishedColumnOrderChrome();
+});
+columnOrderTrimBtn?.addEventListener("click", () => {
+  if (!isBunnyFinishedOrderSheet() || !viewer.hasFinishedColumnOrder()) return;
+  viewer.setFinishedOrderTrimVisible(!viewer.finishedOrderTrimVisible());
   syncFinishedColumnOrderChrome();
 });
 columnOrderStitchBtn?.addEventListener("click", () => {

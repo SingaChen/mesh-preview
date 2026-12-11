@@ -10,6 +10,9 @@ export const COLUMN_ORDER_SHEET = "bunny-column-finish-order";
 export const COLUMN_ORDER_LINE_PX = 3;
 export const LEFT_SEAM_COLOR = 0xff2d3a;
 export const RIGHT_SEAM_COLOR = 0x3ec6ff;
+export const TRIMMED_COLOR = 0xff4fd8;
+export const TRIMMED_DASH = 0.55;
+export const TRIMMED_GAP = 0.38;
 
 export function orderRamp(index, count) {
   const t = count <= 1 ? 0 : index / (count - 1);
@@ -40,6 +43,18 @@ export function orderColumnLayers(polylines, columns) {
       positions: polylineToSegments(points),
     };
   });
+}
+
+export function trimmedLayers(polylines) {
+  return (polylines || []).map((points, index) => ({
+    index,
+    role: "trimmed",
+    seamSide: null,
+    hidesColumn0: false,
+    dashed: true,
+    color: TRIMMED_COLOR,
+    positions: polylineToSegments(points),
+  }));
 }
 
 export function seamOverlay(points, side) {

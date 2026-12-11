@@ -184,10 +184,12 @@ import {
   COLUMN_ORDER_LINE_PX,
   COLUMN_ORDER_SHEET,
   LEFT_SEAM_COLOR,
+  TRIMMED_COLOR,
   orderColumnLayers,
   orderRamp,
   samePointList,
   seamOverlay,
+  trimmedLayers,
 } from "../src/column-order.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -7604,12 +7606,15 @@ function assertColumnFinish() {
   assert(summary.inputsRewritten === false, "column finish did not rewrite its inputs");
   assert(summary.before === 125 && summary.after === chains.length, "finish counts match the chain list");
   assert(summary.parameters.joinTolerance === 3 && summary.parameters.joinFactor === 1.5, "join limit is 1.5*unitH");
-  assert(summary.joins === 5 && summary.joinsRefused === 0, "five finishing joins, none refused");
+  assert(summary.joins === 4 && summary.joinsRefused === 0, "four finishing joins, none refused");
   assert(summary.endpointsRetreated === 15, "fifteen endpoints retreated");
-  assert(summary.deletedRetreat === 1 && summary.deletedClose === 0, "one retreat deletion and no closeness deletion");
-  assert(summary.afterJoins === 120 && summary.after === 119, "five joins then one deletion");
-  const fresh = (summary.newJoins || []).map((item) => item.from[0]);
-  assert(fresh.includes(96) && fresh.includes(105) && fresh.includes(108), "joins past the old 0.5*unitH limit are recorded");
+  assert(summary.deletedRetreat === 0 && summary.deletedClose === 0, "retreat and closeness delete nothing");
+  assert(summary.afterJoins === 121 && summary.after === 121, "four joins and no deletion");
+  const tips = Object.fromEntries((summary.seamTipDistances || []).map((row) => [`${row.from[0]}->${row.to[0]}`, row]));
+  assert(tips["90->112"].fromFace === 6689 && tips["90->112"].distance > 100 && tips["90->112"].withinJoin === false, "source 90 stays on face 6689 and is not joined to 112");
+  assert(tips["96->53"].toFace === 10090 && tips["96->53"].distance > 100 && tips["96->53"].withinJoin === false, "source 53 stays on face 10090 and is not joined to 96");
+  assert(tips["108->96"].toFace === 9413 && tips["108->96"].distance > 100 && tips["108->96"].withinJoin === false, "source 96 low tip stays on its own bank and is not joined to 108");
+  assert(tips["102->103"].withinJoin === true && tips["105->64"].withinJoin === true, "same-bank and off-seam pairs still join");
   assert(COLUMN_FINISH_SHEET === "bunny-column-finish", "finish sheet id is the query name");
   assert(COLUMN_FINISH_LINE_PX === 3, "finished columns are 3px");
   assert(COLUMN_FINISH_REMOVED_COLOR !== 0x8c8c8c, "removed columns are not the stitch-edge gray");
@@ -7661,7 +7666,8 @@ function assertFinishedColumnOrder() {
   assert(summary.column0.scaleKind === "seam-arc-parameter", "column 0 scale is the seam parameter");
   assert(scale.heightField.endsWith("height_field_uncut.txt"), "scale uses the closed-mesh height field");
   assert(scale.notMonotone === 0 && smooth.monotoneAfter === smooth.after, "smoothing left the height field monotone");
-  assert(side.before - side.dropped === side.after, "side drop counts add up");
+  assert(side.untouched + side.trimmed + side.consumed === side.before, "every column is untouched, trimmed, or consumed");
+  assert(side.limit === 1.6 && side.trimFactor === 0.8, "bank trim is 0.8*unitW");
   assert(summary.after === side.after + 1, "ordering adds the left seam and nothing else");
   const parsed = parseObjPolylines(readFileSync(join(dir, "columns.obj"), "utf8"));
   const seams = JSON.parse(readFileSync(join(root, "experiments/bunny-exp-open-boundary-stripes/cut_iteration_0_seams.json"), "utf8"));
@@ -7677,10 +7683,12 @@ function assertFinishedColumnOrder() {
   const page = readFileSync(join(root, "index.html"), "utf8");
   const app = readFileSync(join(root, "src", "main.js"), "utf8");
   const viewer = readFileSync(join(root, "src", "viewer.js"), "utf8");
-  const summaryText = `${summary.after} 条柱 · 第 0 条是左缝 · 贴岸删 ${summary.stages.side.dropped}`;
+  const summaryText = `${summary.after} 条柱 · 第 0 条是左缝 · 剪光 ${summary.stages.side.consumed}`;
   assert(page.includes('id="load-bunny-column-order"'), "open menu lists the ordered-column sheet");
   assert(page.includes(`id="column-order-summary">${summaryText}`), "legend states the order counts");
-  assert(page.includes('id="fo-left"') && page.includes('id="fo-mesh"') && page.includes('id="fo-stitch"'), "seam, mesh, and stitches each have a toggle");
+  assert(page.includes('id="fo-left"') && page.includes('id="fo-mesh"') && page.includes('id="fo-trimmed"') && page.includes('id="fo-stitch"'), "seam, mesh, trimmed parts, and stitches each have a toggle");
+  const trimmed = trimmedLayers(parseObjPolylines(readFileSync(join(root, "experiments/bunny-height-cylinder-split/column-side-drop/trimmed.obj"), "utf8")).polylines);
+  assert(trimmed.length > 0 && trimmed.every((layer) => layer.role === "trimmed" && layer.hidesColumn0 === false && layer.color === TRIMMED_COLOR), "trimmed parts are a separate dashed layer");
   assert(app.includes('const BUNNY_COLUMN_ORDER_SHEET = "bunny-column-finish-order"'), "order sheet id is the query name");
   assert(app.includes("isBunnyFinishedOrderSheet(sheetQuery())") && app.includes("loadBunnyFinishedColumnOrder"), "the query opens the order loader");
   assert(app.includes("samePointList(parsed.polylines[0], seams.left)"), "the loader checks that column 0 coincides with the seam");
@@ -7691,7 +7699,7 @@ function assertFinishedColumnOrder() {
   const draw = viewer.slice(drawStart, drawEnd);
   assert(draw.includes("linewidth: COLUMN_ORDER_LINE_PX"), "ordered columns use the 3px width");
   assert(draw.includes("group.rotation.set(0, 0, 0)"), "the order group is not rotated");
-  assert(draw.includes('line.userData.role === "column"') && draw.includes('line.userData.role === "seam"'), "seam visibility is separate from column visibility");
+  assert(draw.includes('line.userData.role === "column"') && draw.includes('line.userData.role === "seam"') && draw.includes('line.userData.role === "trimmed"'), "seam visibility is separate from column 0 and from the trimmed parts");
   assert(draw.includes("addStripeStitch"), "the order sheet can draw the stitch mesh");
   assert(!draw.includes("TubeGeometry"), "ordered columns are not drawn as tubes");
   const finishDrawEnd = viewer.indexOf("frameColumnFinish", viewer.indexOf("setColumnFinish"));

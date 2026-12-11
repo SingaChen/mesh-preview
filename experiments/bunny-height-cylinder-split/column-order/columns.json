@@ -64,45 +64,166 @@
       "sources": [
         116
       ],
-      "vertices": 63,
+      "piece": 5,
+      "pieceCount": 7,
+      "vertices": 3,
       "scaleKind": "height-field-uncut",
       "scale": [
-        0.3585978614,
-        0.3599399186,
-        0.3620724981,
+        0.5750967871,
+        0.5761526782,
+        0.5784638834
+      ],
+      "dInf": 1.6718095534362591,
+      "leftFrac": 0.0,
+      "rightFrac": 0.0,
+      "dLeft": 1.407051305257111,
+      "dRight": 62.460267388247516
+    },
+    {
+      "indexColumn": 2,
+      "type": "COLUMN",
+      "sources": [
+        116
+      ],
+      "piece": 0,
+      "pieceCount": 7,
+      "vertices": 3,
+      "scaleKind": "height-field-uncut",
+      "scale": [
+        0.3659222438,
         0.366300702,
-        0.3726636031,
-        0.3799340504,
-        0.3877053035,
-        0.3938343373,
-        0.3993442006,
-        0.4060598858,
-        0.4135931928,
-        0.4218446213,
-        0.4288697953,
+        0.3714175468
+      ],
+      "dInf": 1.6838462501549427,
+      "leftFrac": 0.0,
+      "rightFrac": 0.0,
+      "dLeft": 1.5551090282308753,
+      "dRight": 76.23261040707445
+    },
+    {
+      "indexColumn": 3,
+      "type": "COLUMN",
+      "sources": [
+        48
+      ],
+      "piece": 1,
+      "pieceCount": 3,
+      "vertices": 3,
+      "scaleKind": "height-field-uncut",
+      "scale": [
+        0.10548253,
+        0.1101805819,
+        0.1187878198
+      ],
+      "dInf": 1.695127451142716,
+      "leftFrac": 0.0,
+      "rightFrac": 0.0,
+      "dLeft": 1.555633409473678,
+      "dRight": 84.62449422636504
+    },
+    {
+      "indexColumn": 4,
+      "type": "COLUMN",
+      "sources": [
+        116
+      ],
+      "piece": 2,
+      "pieceCount": 7,
+      "vertices": 5,
+      "scaleKind": "height-field-uncut",
+      "scale": [
+        0.4296139486,
         0.4344952887,
         0.4414826715,
         0.4497371522,
-        0.4568188537,
-        0.4632467816,
-        0.4696326453,
-        0.4763469407,
-        0.4842472303,
-        0.4922646117,
-        0.5012099883,
-        0.5107141285,
-        0.5159766534,
-        0.5187239797,
+        0.453453257
+      ],
+      "dInf": 1.8339057793241809,
+      "leftFrac": 0.0,
+      "rightFrac": 0.0,
+      "dLeft": 1.4900258340802286,
+      "dRight": 70.2484327810667
+    },
+    {
+      "indexColumn": 5,
+      "type": "COLUMN",
+      "sources": [
+        116
+      ],
+      "piece": 4,
+      "pieceCount": 7,
+      "vertices": 5,
+      "scaleKind": "height-field-uncut",
+      "scale": [
+        0.5206818195,
         0.5244029913,
         0.5353784536,
         0.5471507002,
-        0.5558115849,
-        0.5633498596,
-        0.5708249198,
-        0.5761526782,
-        0.5814938244,
-        0.5892910871,
-        0.6004120364,
+        0.5498278391
+      ],
+      "dInf": 1.912716894076965,
+      "leftFrac": 0.0,
+      "rightFrac": 0.0,
+      "dLeft": 1.548562036214173,
+      "dRight": 64.14392412062547
+    },
+    {
+      "indexColumn": 6,
+      "type": "COLUMN",
+      "sources": [
+        116
+      ],
+      "piece": 1,
+      "pieceCount": 7,
+      "vertices": 4,
+      "scaleKind": "height-field-uncut",
+      "scale": [
+        0.3959132952,
+        0.3993442006,
+        0.4060598858,
+        0.4092138607
+      ],
+      "dInf": 1.941426078574187,
+      "leftFrac": 0.0,
+      "rightFrac": 0.0,
+      "dLeft": 1.3336621306858003,
+      "dRight": 73.51587699092775
+    },
+    {
+      "indexColumn": 7,
+      "type": "COLUMN",
+      "sources": [
+        116
+      ],
+      "piece": 3,
+      "pieceCount": 7,
+      "vertices": 5,
+      "scaleKind": "height-field-uncut",
+      "scale": [
+        0.4867362563,
+        0.4922646117,
+        0.5012099883,
+        0.5107141285,
+        0.5138529605
+      ],
+      "dInf": 2.049625413879104,
+      "leftFrac": 0.0,
+      "rightFrac": 0.0,
+      "dLeft": 1.4355924426948188,
+      "dRight": 65.82206773668653
+    },
+    {
+      "indexColumn": 8,
+      "type": "COLUMN",
+      "sources": [
+        116
+      ],
+      "piece": 6,
+      "pieceCount": 7,
+      "vertices": 26,
+      "scaleKind": "height-field-uncut",
+      "scale": [
+        0.6011944624,
         0.6145644477,
         0.6277959101,
         0.6351201739,
@@ -127,37 +248,103 @@
         0.8913987237,
         0.9186121336,
         0.9492106202,
-        0.9671740835,
-        0.98078485,
-        1.0
+        0.9610354157
       ],
       "dInf": 2.4156227677289293,
-      "leftFrac": 0.009894880166402002,
+      "leftFrac": 0.0,
       "rightFrac": 0.0,
-      "dLeft": 0.8090828461439713,
-      "dRight": 49.22419066899887
+      "dLeft": 1.5546007727595113,
+      "dRight": 49.65236434946739
     },
     {
-      "indexColumn": 2,
+      "indexColumn": 9,
+      "type": "COLUMN",
+      "sources": [
+        111,
+        112
+      ],
+      "piece": 0,
+      "pieceCount": 1,
+      "vertices": 57,
+      "scaleKind": "height-field-uncut",
+      "scale": [
+        0.33719721,
+        0.342520813,
+        0.3501250297,
+        0.3545202543,
+        0.3573979957,
+        0.3600158164,
+        0.3645804094,
+        0.3715744315,
+        0.3781945096,
+        0.3850763742,
+        0.3944686563,
+        0.4060380359,
+        0.4184746239,
+        0.430272504,
+        0.4409993557,
+        0.4522528872,
+        0.4618613097,
+        0.4704142068,
+        0.4803754803,
+        0.4917259828,
+        0.5013851262,
+        0.5097896313,
+        0.5163059155,
+        0.5231875208,
+        0.5335868939,
+        0.5466635042,
+        0.5593079684,
+        0.5707491869,
+        0.5828157297,
+        0.5948730798,
+        0.6066709286,
+        0.6148789581,
+        0.6229883126,
+        0.6324416422,
+        0.6387230458,
+        0.644025932,
+        0.6511661297,
+        0.6587691349,
+        0.6675266915,
+        0.6796919106,
+        0.698047859,
+        0.7193688713,
+        0.7364581977,
+        0.7531116607,
+        0.7729588007,
+        0.7925855563,
+        0.8106239943,
+        0.8250457027,
+        0.8396532253,
+        0.8580772653,
+        0.8796189634,
+        0.9025801796,
+        0.9274755165,
+        0.9506196375,
+        0.9710541006,
+        0.9870880024,
+        0.9999999865
+      ],
+      "dInf": 3.0746345319495054,
+      "leftFrac": 0.0,
+      "rightFrac": 0.0,
+      "dLeft": 1.5681420395095316,
+      "dRight": 47.391799857187046
+    },
+    {
+      "indexColumn": 10,
       "type": "COLUMN",
       "sources": [
         102,
         103
       ],
-      "vertices": 55,
+      "piece": 0,
+      "pieceCount": 1,
+      "vertices": 45,
       "scaleKind": "height-field-uncut",
       "scale": [
-        0.2460150395,
-        0.2511596274,
-        0.254155848,
-        0.2554221442,
-        0.2564429537,
-        0.2578758649,
-        0.2600385878,
-        0.2630361199,
-        0.2662217497,
-        0.2698696153,
-        0.2755864414,
+        0.2808040962,
         0.2836158613,
         0.2905698388,
         0.296589177,
@@ -203,24 +390,27 @@
         0.6369339452,
         0.6389625128
       ],
-      "dInf": 4.872308262687229,
-      "leftFrac": 0.06848600464639956,
+      "dInf": 3.529305884430119,
+      "leftFrac": 0.0,
       "rightFrac": 0.0,
-      "dLeft": 0.23974121383659566,
+      "dLeft": 1.5981604917211332,
       "dRight": 57.85321006622907
     },
     {
-      "indexColumn": 3,
+      "indexColumn": 11,
       "type": "COLUMN",
       "sources": [
+        53,
         100
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 74,
       "scaleKind": "height-field-uncut",
       "scale": [
-        0.2366084905,
-        0.2457062363,
-        0.2530200387,
+        0.2408925935,
+        0.2459815366,
+        0.2530410752,
         0.2580252323,
         0.2627486217,
         0.2678291098,
@@ -293,36 +483,24 @@
         0.9942372466,
         0.9999999998
       ],
-      "dInf": 4.730299697296648,
+      "dInf": 2.9374818466557997,
       "leftFrac": 0.0,
       "rightFrac": 0.0,
-      "dLeft": 1.488477835242601,
+      "dLeft": 1.578489886173608,
       "dRight": 45.52229233612748
     },
     {
-      "indexColumn": 4,
+      "indexColumn": 12,
       "type": "COLUMN",
       "sources": [
         48
       ],
-      "vertices": 102,
+      "piece": 2,
+      "pieceCount": 3,
+      "vertices": 88,
       "scaleKind": "height-field-uncut",
       "scale": [
-        0.0,
-        0.008866276581,
-        0.01467214419,
-        0.01901090331,
-        0.02704578812,
-        0.0387880517,
-        0.04627411738,
-        0.04938977665,
-        0.05353211325,
-        0.06343893546,
-        0.0785984195,
-        0.09182119577,
-        0.1009222181,
-        0.1101805819,
-        0.1224193034,
+        0.1241758218,
         0.1347537085,
         0.1448815762,
         0.1539216169,
@@ -411,105 +589,20 @@
         0.9939673769,
         1.0
       ],
-      "dInf": 5.7598877047614625,
+      "dInf": 3.3132743669274465,
       "leftFrac": 0.0,
       "rightFrac": 0.0,
-      "dLeft": 1.5076615473656425,
+      "dLeft": 1.5756395313950633,
       "dRight": 43.66262116091178
     },
     {
-      "indexColumn": 5,
-      "type": "COLUMN",
-      "sources": [
-        97
-      ],
-      "vertices": 71,
-      "scaleKind": "height-field-uncut",
-      "scale": [
-        1.744960455e-09,
-        0.005704171756,
-        0.01193687822,
-        0.01775827991,
-        0.02143504913,
-        0.0244757878,
-        0.03029270379,
-        0.03919778131,
-        0.04846788085,
-        0.05842458944,
-        0.06886930184,
-        0.08168050998,
-        0.09609503234,
-        0.1104552839,
-        0.1235862009,
-        0.1375651977,
-        0.152143114,
-        0.1653796643,
-        0.1772265525,
-        0.1895918382,
-        0.2021668559,
-        0.2154691846,
-        0.2269076405,
-        0.2352787616,
-        0.2403858919,
-        0.2442538584,
-        0.2487893892,
-        0.2542659042,
-        0.2600577878,
-        0.2676566506,
-        0.2775553736,
-        0.2883729638,
-        0.2962615523,
-        0.3025946773,
-        0.3107262941,
-        0.3213030061,
-        0.3295167743,
-        0.3345233071,
-        0.3388104796,
-        0.3441234485,
-        0.35057886,
-        0.355031098,
-        0.3573363228,
-        0.3586272634,
-        0.3596745382,
-        0.3610692254,
-        0.364082573,
-        0.3703497868,
-        0.3797240517,
-        0.3898429819,
-        0.399854895,
-        0.408689165,
-        0.4172136488,
-        0.4238885601,
-        0.4274535503,
-        0.4303296815,
-        0.4363609575,
-        0.4466702064,
-        0.4579668989,
-        0.4682969487,
-        0.4750464118,
-        0.4799267622,
-        0.4866669505,
-        0.4955601519,
-        0.5045048928,
-        0.5143071661,
-        0.5243440399,
-        0.5318213126,
-        0.5389275953,
-        0.5501221567,
-        0.5662489857
-      ],
-      "dInf": 7.087945093562854,
-      "leftFrac": 0.0,
-      "rightFrac": 0.0,
-      "dLeft": 3.603317648565541,
-      "dRight": 62.665097224976215
-    },
-    {
-      "indexColumn": 6,
+      "indexColumn": 13,
       "type": "COLUMN",
       "sources": [
         107
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 74,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -588,18 +681,140 @@
         0.8808802253,
         0.895570769
       ],
-      "dInf": 7.192849861782512,
+      "dInf": 4.944710508547237,
       "leftFrac": 0.0,
       "rightFrac": 0.0,
       "dLeft": 6.9944686861743754,
       "dRight": 45.50905795319606
     },
     {
-      "indexColumn": 7,
+      "indexColumn": 14,
+      "type": "COLUMN",
+      "sources": [
+        48
+      ],
+      "piece": 0,
+      "pieceCount": 3,
+      "vertices": 13,
+      "scaleKind": "height-field-uncut",
+      "scale": [
+        0.0,
+        0.008866276581,
+        0.01467214419,
+        0.01901090331,
+        0.02704578812,
+        0.0387880517,
+        0.04627411738,
+        0.04938977665,
+        0.05353211325,
+        0.06343893546,
+        0.0785984195,
+        0.09182119577,
+        0.09665102282
+      ],
+      "dInf": 5.7598877047614625,
+      "leftFrac": 0.0,
+      "rightFrac": 0.0,
+      "dLeft": 1.5782436638446828,
+      "dRight": 85.33477344342913
+    },
+    {
+      "indexColumn": 15,
+      "type": "COLUMN",
+      "sources": [
+        97
+      ],
+      "piece": 0,
+      "pieceCount": 1,
+      "vertices": 71,
+      "scaleKind": "height-field-uncut",
+      "scale": [
+        1.744960455e-09,
+        0.005704171756,
+        0.01193687822,
+        0.01775827991,
+        0.02143504913,
+        0.0244757878,
+        0.03029270379,
+        0.03919778131,
+        0.04846788085,
+        0.05842458944,
+        0.06886930184,
+        0.08168050998,
+        0.09609503234,
+        0.1104552839,
+        0.1235862009,
+        0.1375651977,
+        0.152143114,
+        0.1653796643,
+        0.1772265525,
+        0.1895918382,
+        0.2021668559,
+        0.2154691846,
+        0.2269076405,
+        0.2352787616,
+        0.2403858919,
+        0.2442538584,
+        0.2487893892,
+        0.2542659042,
+        0.2600577878,
+        0.2676566506,
+        0.2775553736,
+        0.2883729638,
+        0.2962615523,
+        0.3025946773,
+        0.3107262941,
+        0.3213030061,
+        0.3295167743,
+        0.3345233071,
+        0.3388104796,
+        0.3441234485,
+        0.35057886,
+        0.355031098,
+        0.3573363228,
+        0.3586272634,
+        0.3596745382,
+        0.3610692254,
+        0.364082573,
+        0.3703497868,
+        0.3797240517,
+        0.3898429819,
+        0.399854895,
+        0.408689165,
+        0.4172136488,
+        0.4238885601,
+        0.4274535503,
+        0.4303296815,
+        0.4363609575,
+        0.4466702064,
+        0.4579668989,
+        0.4682969487,
+        0.4750464118,
+        0.4799267622,
+        0.4866669505,
+        0.4955601519,
+        0.5045048928,
+        0.5143071661,
+        0.5243440399,
+        0.5318213126,
+        0.5389275953,
+        0.5501221567,
+        0.5662489857
+      ],
+      "dInf": 2.8861338561114835,
+      "leftFrac": 0.0,
+      "rightFrac": 0.0,
+      "dLeft": 3.603317648565541,
+      "dRight": 62.665097224976215
+    },
+    {
+      "indexColumn": 16,
       "type": "COLUMN",
       "sources": [
         32
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 105,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -716,11 +931,13 @@
       "dRight": 41.65645343550525
     },
     {
-      "indexColumn": 8,
+      "indexColumn": 17,
       "type": "COLUMN",
       "sources": [
         59
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 5,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -737,11 +954,13 @@
       "dRight": 87.3104016679869
     },
     {
-      "indexColumn": 9,
+      "indexColumn": 18,
       "type": "COLUMN",
       "sources": [
         114
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 65,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -818,11 +1037,13 @@
       "dRight": 42.48198342258219
     },
     {
-      "indexColumn": 10,
+      "indexColumn": 19,
       "type": "COLUMN",
       "sources": [
         99
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 9,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -843,11 +1064,13 @@
       "dRight": 83.98299811413204
     },
     {
-      "indexColumn": 11,
+      "indexColumn": 20,
       "type": "COLUMN",
       "sources": [
         50
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 73,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -932,11 +1155,13 @@
       "dRight": 62.32326200046949
     },
     {
-      "indexColumn": 12,
+      "indexColumn": 21,
       "type": "COLUMN",
       "sources": [
         87
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 7,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -955,11 +1180,13 @@
       "dRight": 84.93538117173303
     },
     {
-      "indexColumn": 13,
+      "indexColumn": 22,
       "type": "COLUMN",
       "sources": [
         25
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 18,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -989,11 +1216,13 @@
       "dRight": 82.20817664835444
     },
     {
-      "indexColumn": 14,
+      "indexColumn": 23,
       "type": "COLUMN",
       "sources": [
         38
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 112,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -1117,11 +1346,13 @@
       "dRight": 39.692236372980084
     },
     {
-      "indexColumn": 15,
+      "indexColumn": 24,
       "type": "COLUMN",
       "sources": [
         115
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 71,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -1204,11 +1435,13 @@
       "dRight": 37.71020501559914
     },
     {
-      "indexColumn": 16,
+      "indexColumn": 25,
       "type": "COLUMN",
       "sources": [
         63
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 111,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -1331,11 +1564,13 @@
       "dRight": 41.97618640653762
     },
     {
-      "indexColumn": 17,
+      "indexColumn": 26,
       "type": "COLUMN",
       "sources": [
         109
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 90,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -1437,11 +1672,13 @@
       "dRight": 35.767370374224875
     },
     {
-      "indexColumn": 18,
+      "indexColumn": 27,
       "type": "COLUMN",
       "sources": [
         91
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 74,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -1527,11 +1764,13 @@
       "dRight": 57.275873581635885
     },
     {
-      "indexColumn": 19,
+      "indexColumn": 28,
       "type": "COLUMN",
       "sources": [
         104
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 126,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -1669,11 +1908,13 @@
       "dRight": 36.489183226840574
     },
     {
-      "indexColumn": 20,
+      "indexColumn": 29,
       "type": "COLUMN",
       "sources": [
         12
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 127,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -1812,11 +2053,13 @@
       "dRight": 33.79536724540106
     },
     {
-      "indexColumn": 21,
+      "indexColumn": 30,
       "type": "COLUMN",
       "sources": [
         123
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 50,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -1878,11 +2121,13 @@
       "dRight": 31.960148999439458
     },
     {
-      "indexColumn": 22,
+      "indexColumn": 31,
       "type": "COLUMN",
       "sources": [
         89
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 120,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -2014,11 +2259,13 @@
       "dRight": 35.74848476732057
     },
     {
-      "indexColumn": 23,
+      "indexColumn": 32,
       "type": "COLUMN",
       "sources": [
         93
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 134,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -2155,7 +2402,7 @@
         0.9682273624,
         0.978578914,
         0.9858737627,
-        0.9918846062
+        0.9918845952
       ],
       "dInf": 3.044048371184216,
       "leftFrac": 0.0,
@@ -2164,11 +2411,13 @@
       "dRight": 30.400898321307455
     },
     {
-      "indexColumn": 24,
+      "indexColumn": 33,
       "type": "COLUMN",
       "sources": [
         31
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 10,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -2190,11 +2439,13 @@
       "dRight": 75.10438401313864
     },
     {
-      "indexColumn": 25,
+      "indexColumn": 34,
       "type": "COLUMN",
       "sources": [
         83
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 138,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -2344,11 +2595,13 @@
       "dRight": 29.154576340322112
     },
     {
-      "indexColumn": 26,
+      "indexColumn": 35,
       "type": "COLUMN",
       "sources": [
         85
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 14,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -2374,11 +2627,13 @@
       "dRight": 70.24693085300329
     },
     {
-      "indexColumn": 27,
+      "indexColumn": 36,
       "type": "COLUMN",
       "sources": [
         113
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 90,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -2480,11 +2735,13 @@
       "dRight": 32.32353275551232
     },
     {
-      "indexColumn": 28,
+      "indexColumn": 37,
       "type": "COLUMN",
       "sources": [
         110
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 44,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -2540,11 +2797,13 @@
       "dRight": 45.48049556931587
     },
     {
-      "indexColumn": 29,
+      "indexColumn": 38,
       "type": "COLUMN",
       "sources": [
         36
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 14,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -2570,11 +2829,13 @@
       "dRight": 68.32151144391962
     },
     {
-      "indexColumn": 30,
+      "indexColumn": 39,
       "type": "COLUMN",
       "sources": [
         78
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 10,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -2596,11 +2857,13 @@
       "dRight": 73.5566549570646
     },
     {
-      "indexColumn": 31,
+      "indexColumn": 40,
       "type": "COLUMN",
       "sources": [
         101
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 14,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -2626,11 +2889,13 @@
       "dRight": 69.77482243316427
     },
     {
-      "indexColumn": 32,
+      "indexColumn": 41,
       "type": "COLUMN",
       "sources": [
         68
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 148,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -2790,11 +3055,13 @@
       "dRight": 27.429099643160463
     },
     {
-      "indexColumn": 33,
+      "indexColumn": 42,
       "type": "COLUMN",
       "sources": [
         119
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 63,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -2869,11 +3136,13 @@
       "dRight": 25.54163590276702
     },
     {
-      "indexColumn": 34,
+      "indexColumn": 43,
       "type": "COLUMN",
       "sources": [
         28
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 102,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -2987,11 +3256,13 @@
       "dRight": 42.54480534471502
     },
     {
-      "indexColumn": 35,
+      "indexColumn": 44,
       "type": "COLUMN",
       "sources": [
         118
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 68,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -3071,11 +3342,13 @@
       "dRight": 23.657707764297598
     },
     {
-      "indexColumn": 36,
+      "indexColumn": 45,
       "type": "COLUMN",
       "sources": [
         121
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 25,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -3112,11 +3385,13 @@
       "dRight": 41.415042113345784
     },
     {
-      "indexColumn": 37,
+      "indexColumn": 46,
       "type": "COLUMN",
       "sources": [
         117
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 42,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -3170,11 +3445,13 @@
       "dRight": 36.3510907982712
     },
     {
-      "indexColumn": 38,
+      "indexColumn": 47,
       "type": "COLUMN",
       "sources": [
         5
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 110,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -3296,11 +3573,13 @@
       "dRight": 40.662647064924755
     },
     {
-      "indexColumn": 39,
+      "indexColumn": 48,
       "type": "COLUMN",
       "sources": [
         120
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 30,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -3342,11 +3621,13 @@
       "dRight": 38.55931528389963
     },
     {
-      "indexColumn": 40,
+      "indexColumn": 49,
       "type": "COLUMN",
       "sources": [
         82
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 126,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -3484,11 +3765,13 @@
       "dRight": 32.11695350254456
     },
     {
-      "indexColumn": 41,
+      "indexColumn": 50,
       "type": "COLUMN",
       "sources": [
         30
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 119,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -3619,11 +3902,13 @@
       "dRight": 27.72117171276064
     },
     {
-      "indexColumn": 42,
+      "indexColumn": 51,
       "type": "COLUMN",
       "sources": [
         45
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 126,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -3761,11 +4046,13 @@
       "dRight": 21.775061006833834
     },
     {
-      "indexColumn": 43,
+      "indexColumn": 52,
       "type": "COLUMN",
       "sources": [
         122
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 29,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -3806,11 +4093,13 @@
       "dRight": 26.417692539749993
     },
     {
-      "indexColumn": 44,
+      "indexColumn": 53,
       "type": "COLUMN",
       "sources": [
         52
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 126,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -3948,11 +4237,13 @@
       "dRight": 22.39364378819635
     },
     {
-      "indexColumn": 45,
+      "indexColumn": 54,
       "type": "COLUMN",
       "sources": [
         35
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 130,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -4094,11 +4385,13 @@
       "dRight": 19.978048010319874
     },
     {
-      "indexColumn": 46,
+      "indexColumn": 55,
       "type": "COLUMN",
       "sources": [
         18
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 40,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -4150,11 +4443,13 @@
       "dRight": 51.08037606747858
     },
     {
-      "indexColumn": 47,
+      "indexColumn": 56,
       "type": "COLUMN",
       "sources": [
         41
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 107,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -4273,11 +4568,13 @@
       "dRight": 20.551787422459387
     },
     {
-      "indexColumn": 48,
+      "indexColumn": 57,
       "type": "COLUMN",
       "sources": [
         26
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 6,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -4295,11 +4592,13 @@
       "dRight": 75.64966941470651
     },
     {
-      "indexColumn": 49,
+      "indexColumn": 58,
       "type": "COLUMN",
       "sources": [
         77
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 118,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -4429,11 +4728,13 @@
       "dRight": 18.284738315801324
     },
     {
-      "indexColumn": 50,
+      "indexColumn": 59,
       "type": "COLUMN",
       "sources": [
         80
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 65,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -4510,11 +4811,13 @@
       "dRight": 28.335137549060825
     },
     {
-      "indexColumn": 51,
+      "indexColumn": 60,
       "type": "COLUMN",
       "sources": [
         2
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 53,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -4579,11 +4882,13 @@
       "dRight": 45.86818375376773
     },
     {
-      "indexColumn": 52,
+      "indexColumn": 61,
       "type": "COLUMN",
       "sources": [
         72
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 119,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -4714,11 +5019,13 @@
       "dRight": 16.612803781983924
     },
     {
-      "indexColumn": 53,
+      "indexColumn": 62,
       "type": "COLUMN",
       "sources": [
         75
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 123,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -4853,11 +5160,13 @@
       "dRight": 14.920684068853799
     },
     {
-      "indexColumn": 54,
+      "indexColumn": 63,
       "type": "COLUMN",
       "sources": [
         61
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 123,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -4992,11 +5301,13 @@
       "dRight": 13.111172114041715
     },
     {
-      "indexColumn": 55,
+      "indexColumn": 64,
       "type": "COLUMN",
       "sources": [
         94
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 52,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -5060,11 +5371,13 @@
       "dRight": 50.392291143755266
     },
     {
-      "indexColumn": 56,
+      "indexColumn": 65,
       "type": "COLUMN",
       "sources": [
         24
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 101,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -5177,11 +5490,13 @@
       "dRight": 19.46127436110185
     },
     {
-      "indexColumn": 57,
+      "indexColumn": 66,
       "type": "COLUMN",
       "sources": [
         47
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 65,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -5258,11 +5573,13 @@
       "dRight": 38.1683709037377
     },
     {
-      "indexColumn": 58,
+      "indexColumn": 67,
       "type": "COLUMN",
       "sources": [
         62
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 60,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -5334,11 +5651,13 @@
       "dRight": 45.653144756730846
     },
     {
-      "indexColumn": 59,
+      "indexColumn": 68,
       "type": "COLUMN",
       "sources": [
         3
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 87,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -5437,11 +5756,13 @@
       "dRight": 30.322726757743844
     },
     {
-      "indexColumn": 60,
+      "indexColumn": 69,
       "type": "COLUMN",
       "sources": [
         69
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 130,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -5583,11 +5904,13 @@
       "dRight": 11.33231195773954
     },
     {
-      "indexColumn": 61,
+      "indexColumn": 70,
       "type": "COLUMN",
       "sources": [
         67
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 90,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -5689,11 +6012,13 @@
       "dRight": 28.584703029520714
     },
     {
-      "indexColumn": 62,
+      "indexColumn": 71,
       "type": "COLUMN",
       "sources": [
         37
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 103,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -5808,11 +6133,13 @@
       "dRight": 22.937262307682495
     },
     {
-      "indexColumn": 63,
+      "indexColumn": 72,
       "type": "COLUMN",
       "sources": [
         8
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 138,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -5962,11 +6289,13 @@
       "dRight": 9.579468068762955
     },
     {
-      "indexColumn": 64,
+      "indexColumn": 73,
       "type": "COLUMN",
       "sources": [
         43
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 101,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -6079,11 +6408,13 @@
       "dRight": 31.58226812376914
     },
     {
-      "indexColumn": 65,
+      "indexColumn": 74,
       "type": "COLUMN",
       "sources": [
         17
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 67,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -6162,11 +6493,13 @@
       "dRight": 54.01383355902731
     },
     {
-      "indexColumn": 66,
+      "indexColumn": 75,
       "type": "COLUMN",
       "sources": [
         39
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 98,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -6276,11 +6609,13 @@
       "dRight": 24.341730225532835
     },
     {
-      "indexColumn": 67,
+      "indexColumn": 76,
       "type": "COLUMN",
       "sources": [
         1
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 95,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -6387,11 +6722,13 @@
       "dRight": 38.02574615391047
     },
     {
-      "indexColumn": 68,
+      "indexColumn": 77,
       "type": "COLUMN",
       "sources": [
         29
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 89,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -6492,11 +6829,13 @@
       "dRight": 42.89045375722619
     },
     {
-      "indexColumn": 69,
+      "indexColumn": 78,
       "type": "COLUMN",
       "sources": [
         88
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 85,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -6593,11 +6932,13 @@
       "dRight": 47.8054599762414
     },
     {
-      "indexColumn": 70,
+      "indexColumn": 79,
       "type": "COLUMN",
       "sources": [
         14
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 118,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -6727,11 +7068,13 @@
       "dRight": 29.315132792495668
     },
     {
-      "indexColumn": 71,
+      "indexColumn": 80,
       "type": "COLUMN",
       "sources": [
         76
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 145,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -6888,11 +7231,13 @@
       "dRight": 7.7771168787361615
     },
     {
-      "indexColumn": 72,
+      "indexColumn": 81,
       "type": "COLUMN",
       "sources": [
         20
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 123,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -7027,11 +7372,13 @@
       "dRight": 28.657930139257978
     },
     {
-      "indexColumn": 73,
+      "indexColumn": 82,
       "type": "COLUMN",
       "sources": [
         95
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 27,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -7070,12 +7417,14 @@
       "dRight": 69.82457826701459
     },
     {
-      "indexColumn": 74,
+      "indexColumn": 83,
       "type": "COLUMN",
       "sources": [
         105,
         64
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 156,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -7243,11 +7592,13 @@
       "dRight": 9.121117284716503
     },
     {
-      "indexColumn": 75,
+      "indexColumn": 84,
       "type": "COLUMN",
       "sources": [
         98
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 21,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -7280,11 +7631,13 @@
       "dRight": 71.46922048928347
     },
     {
-      "indexColumn": 76,
+      "indexColumn": 85,
       "type": "COLUMN",
       "sources": [
         19
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 111,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -7407,11 +7760,13 @@
       "dRight": 28.13394083903904
     },
     {
-      "indexColumn": 77,
+      "indexColumn": 86,
       "type": "COLUMN",
       "sources": [
         11
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 124,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -7547,11 +7902,13 @@
       "dRight": 22.361391093199313
     },
     {
-      "indexColumn": 78,
+      "indexColumn": 87,
       "type": "COLUMN",
       "sources": [
         92
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 44,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -7607,11 +7964,13 @@
       "dRight": 63.31441481409068
     },
     {
-      "indexColumn": 79,
+      "indexColumn": 88,
       "type": "COLUMN",
       "sources": [
         0
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 60,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -7683,11 +8042,13 @@
       "dRight": 38.30288143484025
     },
     {
-      "indexColumn": 80,
+      "indexColumn": 89,
       "type": "COLUMN",
       "sources": [
         86
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 27,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -7726,11 +8087,13 @@
       "dRight": 66.17129036611168
     },
     {
-      "indexColumn": 81,
+      "indexColumn": 90,
       "type": "COLUMN",
       "sources": [
         15
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 114,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -7856,11 +8219,13 @@
       "dRight": 27.58064923253352
     },
     {
-      "indexColumn": 82,
+      "indexColumn": 91,
       "type": "COLUMN",
       "sources": [
         6
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 107,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -7979,11 +8344,13 @@
       "dRight": 34.30790270764406
     },
     {
-      "indexColumn": 83,
+      "indexColumn": 92,
       "type": "COLUMN",
       "sources": [
         58
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 139,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -8134,11 +8501,13 @@
       "dRight": 11.035375503745172
     },
     {
-      "indexColumn": 84,
+      "indexColumn": 93,
       "type": "COLUMN",
       "sources": [
         74
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 70,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -8220,11 +8589,13 @@
       "dRight": 43.092211672849444
     },
     {
-      "indexColumn": 85,
+      "indexColumn": 94,
       "type": "COLUMN",
       "sources": [
         42
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 106,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -8342,11 +8713,13 @@
       "dRight": 27.040019706969122
     },
     {
-      "indexColumn": 86,
+      "indexColumn": 95,
       "type": "COLUMN",
       "sources": [
         33
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 67,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -8425,11 +8798,13 @@
       "dRight": 46.79662738864298
     },
     {
-      "indexColumn": 87,
+      "indexColumn": 96,
       "type": "COLUMN",
       "sources": [
         57
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 112,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -8553,11 +8928,13 @@
       "dRight": 19.832196879489953
     },
     {
-      "indexColumn": 88,
+      "indexColumn": 97,
       "type": "COLUMN",
       "sources": [
         54
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 109,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -8678,11 +9055,13 @@
       "dRight": 26.365694679928968
     },
     {
-      "indexColumn": 89,
+      "indexColumn": 98,
       "type": "COLUMN",
       "sources": [
         71
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 91,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -8785,11 +9164,13 @@
       "dRight": 33.83798537118738
     },
     {
-      "indexColumn": 90,
+      "indexColumn": 99,
       "type": "COLUMN",
       "sources": [
         34
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 117,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -8918,11 +9299,13 @@
       "dRight": 12.885472583775226
     },
     {
-      "indexColumn": 91,
+      "indexColumn": 100,
       "type": "COLUMN",
       "sources": [
         22
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 126,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -9060,11 +9443,13 @@
       "dRight": 5.970284363621371
     },
     {
-      "indexColumn": 92,
+      "indexColumn": 101,
       "type": "COLUMN",
       "sources": [
         10
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 99,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -9175,11 +9560,13 @@
       "dRight": 24.11645558111118
     },
     {
-      "indexColumn": 93,
+      "indexColumn": 102,
       "type": "COLUMN",
       "sources": [
         44
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 79,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -9270,11 +9657,13 @@
       "dRight": 27.978375566110707
     },
     {
-      "indexColumn": 94,
+      "indexColumn": 103,
       "type": "COLUMN",
       "sources": [
         46
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 87,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -9373,11 +9762,13 @@
       "dRight": 20.132372656702263
     },
     {
-      "indexColumn": 95,
+      "indexColumn": 104,
       "type": "COLUMN",
       "sources": [
         40
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 112,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -9501,11 +9892,13 @@
       "dRight": 4.1267700725232235
     },
     {
-      "indexColumn": 96,
+      "indexColumn": 105,
       "type": "COLUMN",
       "sources": [
         4
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 61,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -9578,11 +9971,13 @@
       "dRight": 28.389344753097483
     },
     {
-      "indexColumn": 97,
+      "indexColumn": 106,
       "type": "COLUMN",
       "sources": [
         16
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 49,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -9643,11 +10038,13 @@
       "dRight": 31.202048591393172
     },
     {
-      "indexColumn": 98,
+      "indexColumn": 107,
       "type": "COLUMN",
       "sources": [
         23
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 116,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -9775,11 +10172,13 @@
       "dRight": 5.041458381839158
     },
     {
-      "indexColumn": 99,
+      "indexColumn": 108,
       "type": "COLUMN",
       "sources": [
         49
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 74,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -9865,11 +10264,34 @@
       "dRight": 19.52190451519264
     },
     {
-      "indexColumn": 100,
+      "indexColumn": 109,
+      "type": "COLUMN",
+      "sources": [
+        13
+      ],
+      "piece": 2,
+      "pieceCount": 3,
+      "vertices": 3,
+      "scaleKind": "height-field-uncut",
+      "scale": [
+        0.8610594804,
+        0.8662703233,
+        0.8676437546
+      ],
+      "dInf": 3.893331610034955,
+      "leftFrac": 0.0,
+      "rightFrac": 0.0,
+      "dLeft": 52.22302506539374,
+      "dRight": 1.6240194087460882
+    },
+    {
+      "indexColumn": 110,
       "type": "COLUMN",
       "sources": [
         60
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 98,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -9979,11 +10401,35 @@
       "dRight": 5.668775257585912
     },
     {
-      "indexColumn": 101,
+      "indexColumn": 111,
+      "type": "COLUMN",
+      "sources": [
+        13
+      ],
+      "piece": 1,
+      "pieceCount": 3,
+      "vertices": 4,
+      "scaleKind": "height-field-uncut",
+      "scale": [
+        0.7617802708,
+        0.7675097515,
+        0.783372639,
+        0.7899812056
+      ],
+      "dInf": 3.8056507311907906,
+      "leftFrac": 0.0,
+      "rightFrac": 0.0,
+      "dLeft": 49.688393984314274,
+      "dRight": 1.2994246488652152
+    },
+    {
+      "indexColumn": 112,
       "type": "COLUMN",
       "sources": [
         70
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 65,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -10060,11 +10506,13 @@
       "dRight": 18.936128650356473
     },
     {
-      "indexColumn": 102,
+      "indexColumn": 113,
       "type": "COLUMN",
       "sources": [
         73
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 49,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -10125,11 +10573,13 @@
       "dRight": 20.752770765322136
     },
     {
-      "indexColumn": 103,
+      "indexColumn": 114,
       "type": "COLUMN",
       "sources": [
         21
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 79,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -10220,11 +10670,13 @@
       "dRight": 12.526031420331487
     },
     {
-      "indexColumn": 104,
+      "indexColumn": 115,
       "type": "COLUMN",
       "sources": [
         9
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 108,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -10344,11 +10796,13 @@
       "dRight": 2.3730666657568737
     },
     {
-      "indexColumn": 105,
+      "indexColumn": 116,
       "type": "COLUMN",
       "sources": [
         65
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 69,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -10429,11 +10883,13 @@
       "dRight": 3.548410730456549
     },
     {
-      "indexColumn": 106,
+      "indexColumn": 117,
       "type": "COLUMN",
       "sources": [
         66
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 44,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -10489,11 +10945,13 @@
       "dRight": 14.73770999181426
     },
     {
-      "indexColumn": 107,
+      "indexColumn": 118,
       "type": "COLUMN",
       "sources": [
         51
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 35,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -10540,11 +10998,13 @@
       "dRight": 15.776633614169024
     },
     {
-      "indexColumn": 108,
+      "indexColumn": 119,
       "type": "COLUMN",
       "sources": [
         79
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 78,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -10634,11 +11094,13 @@
       "dRight": 3.263972302424956
     },
     {
-      "indexColumn": 109,
+      "indexColumn": 120,
       "type": "COLUMN",
       "sources": [
         84
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 69,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -10719,12 +11181,14 @@
       "dRight": 6.0970703480358805
     },
     {
-      "indexColumn": 110,
+      "indexColumn": 121,
       "type": "COLUMN",
       "sources": [
         13
       ],
-      "vertices": 114,
+      "piece": 0,
+      "pieceCount": 3,
+      "vertices": 93,
       "scaleKind": "height-field-uncut",
       "scale": [
         0.0,
@@ -10819,41 +11283,22 @@
         0.6754555062,
         0.6915456185,
         0.7059728754,
-        0.7179095968,
-        0.7315903637,
-        0.7497014185,
-        0.7675097515,
-        0.783372639,
-        0.7955806256,
-        0.8072824458,
-        0.8236778139,
-        0.8440690171,
-        0.8662703233,
-        0.8818207626,
-        0.8918160371,
-        0.9070218802,
-        0.9333382705,
-        0.9612253112,
-        0.9825779305,
-        0.9918776681,
-        0.9947377521,
-        0.9967298747,
-        0.9987085828,
-        0.9997180266,
-        0.9999999954
+        0.7161006076
       ],
       "dInf": 3.2846481238837466,
       "leftFrac": 0.0,
-      "rightFrac": 0.030187358412960632,
+      "rightFrac": 0.0,
       "dLeft": 14.085776809538341,
-      "dRight": 0.5316971824639548
+      "dRight": 1.5588641253624378
     },
     {
-      "indexColumn": 111,
+      "indexColumn": 122,
       "type": "COLUMN",
       "sources": [
         81
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 71,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -10936,11 +11381,13 @@
       "dRight": 2.5571658760366476
     },
     {
-      "indexColumn": 112,
+      "indexColumn": 123,
       "type": "COLUMN",
       "sources": [
         55
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 58,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -11010,11 +11457,13 @@
       "dRight": 4.607707462244117
     },
     {
-      "indexColumn": 113,
+      "indexColumn": 124,
       "type": "COLUMN",
       "sources": [
         7
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 72,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -11098,11 +11547,13 @@
       "dRight": 2.229175201631721
     },
     {
-      "indexColumn": 114,
+      "indexColumn": 125,
       "type": "COLUMN",
       "sources": [
         56
       ],
+      "piece": 0,
+      "pieceCount": 1,
       "vertices": 23,
       "scaleKind": "height-field-uncut",
       "scale": [
@@ -11137,12 +11588,14 @@
       "dRight": 5.817591671367987
     },
     {
-      "indexColumn": 115,
+      "indexColumn": 126,
       "type": "COLUMN",
       "sources": [
         27
       ],
-      "vertices": 99,
+      "piece": 0,
+      "pieceCount": 1,
+      "vertices": 45,
       "scaleKind": "height-field-uncut",
       "scale": [
         4.013931801e-10,
@@ -11189,76 +11642,23 @@
         0.298743423,
         0.3015783852,
         0.3063274585,
-        0.3122408342,
-        0.3159807459,
-        0.3182235483,
-        0.3215948582,
-        0.3265721895,
-        0.3316072402,
-        0.3356283471,
-        0.338644346,
-        0.3416025195,
-        0.3465714029,
-        0.3513016308,
-        0.354715547,
-        0.3569450878,
-        0.3586989593,
-        0.3607541696,
-        0.363881309,
-        0.3686153489,
-        0.3751042107,
-        0.3826039679,
-        0.3896379105,
-        0.3956812802,
-        0.4010803591,
-        0.4063555946,
-        0.4120573436,
-        0.4191742421,
-        0.4281012724,
-        0.4365927656,
-        0.441574509,
-        0.4455675939,
-        0.4512677037,
-        0.457395765,
-        0.4631097071,
-        0.4684414819,
-        0.4734169485,
-        0.4793711739,
-        0.4852847387,
-        0.4884080639,
-        0.489750708,
-        0.4909479411,
-        0.4925277648,
-        0.4967630068,
-        0.505348479,
-        0.5156733886,
-        0.5250491655,
-        0.5336873482,
-        0.5401901378,
-        0.5453898569,
-        0.5508346482,
-        0.5570150295,
-        0.565737537,
-        0.5760199012,
-        0.5822345606,
-        0.5851840469,
-        0.588937006,
-        0.5951352431
+        0.3100638063
       ],
-      "dInf": 3.036130369672178,
+      "dInf": 2.975064484013537,
       "leftFrac": 0.0,
-      "rightFrac": 0.32796589246638613,
+      "rightFrac": 0.0,
       "dLeft": 3.8605853008610436,
-      "dRight": 0.0675078513123916
+      "dRight": 1.6273413121999611
     },
     {
-      "indexColumn": 116,
+      "indexColumn": 127,
       "type": "COLUMN",
       "sources": [
-        90,
-        112
+        90
       ],
-      "vertices": 112,
+      "piece": 0,
+      "pieceCount": 1,
+      "vertices": 30,
       "scaleKind": "height-field-uncut",
       "scale": [
         9.638002562e-10,
@@ -11290,95 +11690,13 @@
         0.2141950575,
         0.2213268484,
         0.2255558954,
-        0.2282181974,
-        0.2326902749,
-        0.2404468709,
-        0.2481684921,
-        0.2534332809,
-        0.2560957892,
-        0.2583097958,
-        0.2613250607,
-        0.2637068257,
-        0.2650834981,
-        0.2662904992,
-        0.267895996,
-        0.2703369837,
-        0.2737612057,
-        0.2771623087,
-        0.2815587261,
-        0.2869519063,
-        0.2906933155,
-        0.2929266918,
-        0.2944677835,
-        0.2984772995,
-        0.3040035502,
-        0.3103737718,
-        0.3147305039,
-        0.3179780103,
-        0.3232811016,
-        0.3325292181,
-        0.342520813,
-        0.3501250297,
-        0.3545202543,
-        0.3573979957,
-        0.3600158164,
-        0.3645804094,
-        0.3715744315,
-        0.3781945096,
-        0.3850763742,
-        0.3944686563,
-        0.4060380359,
-        0.4184746239,
-        0.430272504,
-        0.4409993557,
-        0.4522528872,
-        0.4618613097,
-        0.4704142068,
-        0.4803754803,
-        0.4917259828,
-        0.5013851262,
-        0.5097896313,
-        0.5163059155,
-        0.5231875208,
-        0.5335868939,
-        0.5466635042,
-        0.5593079684,
-        0.5707491869,
-        0.5828157297,
-        0.5948730798,
-        0.6066709286,
-        0.6148789581,
-        0.6229883126,
-        0.6324416422,
-        0.6387230458,
-        0.644025932,
-        0.6511661297,
-        0.6587691349,
-        0.6675266915,
-        0.6796919106,
-        0.698047859,
-        0.7193688713,
-        0.7364581977,
-        0.7531116607,
-        0.7729588007,
-        0.7925855563,
-        0.8106239943,
-        0.8250457027,
-        0.8396532253,
-        0.8580772653,
-        0.8796189634,
-        0.9025801796,
-        0.9274755165,
-        0.9506196375,
-        0.9710541006,
-        0.9870880024,
-        0.9999999865
+        0.2257840504
       ],
-      "dInf": 2.9004852384418114,
+      "dInf": 2.5562375319755057,
       "leftFrac": 0.0,
-      "rightFrac": 0.0776565416167626,
-      "dLeft": 1.1338001174230978,
-      "dRight": 0.006647844829284719
+      "rightFrac": 0.0,
+      "dLeft": 1.8100926421317636,
+      "dRight": 1.6284410225594952
     }
   ]
 }
