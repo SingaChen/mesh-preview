@@ -2,17 +2,25 @@
 """Run SingaLab extractRows pieces on the approved ordered columns.
 
 unitW = 2 and unitH = 2. Classification, the short-column collapse,
-and resampling all read that unitH. first_rows and path_generate do
-not read it. Scales already on the columns are kept. Geometry is not
-rewritten. If path_generate stops, the first_row lines are still written.
+and resampling all read that unitH. first_rows does not. Dashed
+SHORT_END / SHORT_INNER prefixes are colored from the ring
+path_generate actually connects each sample into. That run uses
+scripts/path-generate-finished-column.patch on a copy of SingaLab so
+the generator can finish; the stitch mesh from that run is not written.
+The unpatched path_generate still stops, and the preview keeps no faces.
+Scales already on the columns are kept. Geometry is not rewritten.
 """
 
 from __future__ import annotations
 
 import colorsys
+import copy
 import json
 import os
+import shutil
+import subprocess
 import sys
+import tempfile
 import types
 from pathlib import Path
 
@@ -20,12 +28,45 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 SINGA = Path(os.environ.get("SINGALAB_ROOT", "")).expanduser()
+PATCH = ROOT / "scripts" / "path-generate-finished-column.patch"
+BANDS_ONLY = "--connection-bands" in sys.argv
 if not (SINGA / "dependence" / "func_knitting_deps" / "knitting_item.py").is_file():
     raise SystemExit(
         "SINGALAB_ROOT must point at SingaChen/SingaLab. "
         "This script only calls extractRows there; it does not invent stitches."
     )
-sys.path.insert(0, str(SINGA))
+if BANDS_ONLY and not PATCH.is_file():
+    raise SystemExit(f"missing {PATCH}")
+
+
+def patched_singalab(upstream: Path) -> Path:
+    """Copy SingaLab's dependence package and apply the finish patch."""
+    work = Path(tempfile.mkdtemp(prefix="singalab-dash-"))
+    shutil.copytree(
+        upstream / "dependence",
+        work / "dependence",
+        ignore=shutil.ignore_patterns("__pycache__"),
+    )
+    result = subprocess.run(
+        ["patch", "-d", str(work), "-p1", "--forward", "--batch"],
+        input=PATCH.read_text(),
+        text=True,
+        capture_output=True,
+    )
+    if result.returncode != 0:
+        raise SystemExit(
+            "path_generate patch did not apply to this SingaLab checkout.\n"
+            + result.stdout
+            + result.stderr
+        )
+    return work
+
+
+# This file lives next to scripts/dependence, a regular package. That
+# package would hide SingaLab's namespace package of the same name.
+_SCRIPT_DIR = str(Path(__file__).resolve().parent)
+sys.path[:] = [entry for entry in sys.path if entry != _SCRIPT_DIR]
+sys.path.insert(0, str(patched_singalab(SINGA) if BANDS_ONLY else SINGA))
 
 ui = types.ModuleType("ui")
 ui_components = types.ModuleType("ui.ui_components")
@@ -63,7 +104,8 @@ class Case:
     def __init__(self):
         self.unitW = UNIT_W
         self.unitH = UNIT_H
-        self.output_folder = str(OUT / "stitch-work")
+        # Stuck-row dumps stay out of the preview tree. The stitch mesh is not written.
+        self.output_folder = "/tmp/column-order-connection-bands" if BANDS_ONLY else "/tmp/column-order-stitch-work"
 
 
 class Parent:
@@ -100,35 +142,6 @@ def band_color(index):
     return colorsys.hsv_to_rgb(hue, saturation, value)
 
 
-def _lerp(a, b, t):
-    return tuple(a[k] + (b[k] - a[k]) * t for k in range(3))
-
-
-def _band_index(scale, boundaries):
-    for index in range(len(boundaries) - 1):
-        if scale < boundaries[index + 1] - 1e-9:
-            return index
-    return max(0, len(boundaries) - 2)
-
-
-def _split_by_scale(p0, s0, p1, s1, boundaries):
-    cuts = [0.0]
-    span = s1 - s0
-    if abs(span) > 1e-12:
-        for boundary in boundaries:
-            if min(s0, s1) + 1e-9 < boundary < max(s0, s1) - 1e-9:
-                cuts.append((boundary - s0) / span)
-    cuts.append(1.0)
-    cuts = sorted(set(round(cut, 8) for cut in cuts))
-    pieces = []
-    for left, right in zip(cuts, cuts[1:]):
-        if right - left <= 1e-8:
-            continue
-        mid = s0 + 0.5 * (left + right) * span
-        pieces.append((_lerp(p0, p1, left), _lerp(p0, p1, right), _band_index(mid, boundaries)))
-    return pieces
-
-
 def write_colored_edges(path, edges):
     lines = ["# first_row bands. rgb is the band color. one edge per l."]
     index = 1
@@ -141,8 +154,14 @@ def write_colored_edges(path, edges):
     return len(edges)
 
 
-def first_row_edges(resampled, rows):
-    """Solid band edges, and dashed prefixes for SHORT_END / SHORT_INNER."""
+def first_row_edges(resampled, rows, sample_bands):
+    """Solid band edges, and dashed prefixes for SHORT_END / SHORT_INNER.
+
+    Solid edges keep the recorded first_row index. A dashed sample takes
+    the band in ``sample_bands``, which comes from the path_generate ring
+    that contains that sample. The edge from sample i to i + 1 uses the
+    band of sample i, the same lower-end rule as the solid edges.
+    """
     if rows[0][0] < 0:
         raise SystemExit("column 0 is missing from the first first_row")
     boundaries = [float(resampled[0].scale_values_ori[row[0]]) for row in rows]
@@ -150,7 +169,6 @@ def first_row_edges(resampled, rows):
     dashed = []
     for col_index, column in enumerate(resampled):
         points = [tuple(map(float, point)) for point in column.points]
-        scales = [float(value) for value in column.scale_values_ori]
         marks = [row[col_index] for row in rows]
         recorded = [(row_index, mark) for row_index, mark in enumerate(marks) if mark >= 0]
         if len(points) < 2 or not recorded:
@@ -159,9 +177,10 @@ def first_row_edges(resampled, rows):
         kind = column.column_type.name
         if kind in ("SHORT_END", "SHORT_INNER") and first_sample > 0:
             for index in range(first_sample):
-                dashed.extend(
-                    _split_by_scale(points[index], scales[index], points[index + 1], scales[index + 1], boundaries)
-                )
+                band = sample_bands.get((col_index, index))
+                if band is None:
+                    raise SystemExit(f"column {col_index} sample {index} has no path_generate ring")
+                dashed.append((points[index], points[index + 1], band))
         anchors = recorded
         for index in range(first_sample, len(points) - 1):
             band = anchors[0][0]
@@ -213,7 +232,7 @@ def write_stitch_obj(path, rings, cols_resample):
     return {"vertices": len(ps), "faces": len(faces), "typeHist": {str(k): hist[k] for k in sorted(hist)}}
 
 
-def main():
+def assemble():
     seams = json.loads(SEAMS.read_text())
     lower = [tuple(p) for p in seams["lower"]]
     upper = [tuple(p) for p in seams["upper"]]
@@ -267,7 +286,7 @@ def main():
         if index == 0 and kind is not ColumnType.FULL:
             raise SystemExit(f"column 0 classified {kind}")
 
-    print("types", type_counts, "n", len(built))
+    print("types", type_counts, "n", len(built), file=sys.stderr)
     os.makedirs(parent.knittingCase.output_folder, exist_ok=True)
     collapsed_count = item.collapse_very_short_columns(built)
     parity = item.parity_determine(built)
@@ -275,7 +294,114 @@ def main():
     rows = item.first_rows_generate(resampled)
     if not rows:
         raise SystemExit("first_rows_generate returned nothing")
-    solid, dashed, boundaries = first_row_edges(resampled, rows)
+    return item, built, type_counts, collapsed_count, parity, resampled, rows
+
+
+def ring_owners(paths):
+    """Map (column, sample) to the faces_allin rings whose faces include it.
+
+    Ring k is built at path_generate index_r = k + 1, the segment between
+    first_row k and first_row k + 1. Solid coloring uses k as the band.
+    """
+    owners = {}
+    for ring_index, ring in enumerate(paths):
+        for term in ring:
+            seen = set()
+            for coupler in getattr(term, "points", None) or []:
+                key = (int(coupler[0]), int(coupler[1]))
+                if key in seen:
+                    continue
+                seen.add(key)
+                owners.setdefault(key, set()).add(ring_index)
+    return owners
+
+
+def dashed_column_report(built, resampled, rows, owners, scales_before):
+    """Band of every dashed prefix sample.
+
+    One ring: that ring. A sample shared by two rings is the junction and
+    belongs to the later ring, the next segment up the column.
+    """
+    columns = []
+    for col_index, column in enumerate(resampled):
+        marks = [row[col_index] for row in rows]
+        recorded = [(row_index, mark) for row_index, mark in enumerate(marks) if mark >= 0]
+        if len(column.points) < 2 or not recorded:
+            continue
+        first_sample = recorded[0][1]
+        kind = column.column_type.name
+        if kind not in ("SHORT_END", "SHORT_INNER") or first_sample <= 0:
+            continue
+        scales = scales_before[col_index]
+        samples = []
+        for sample in range(first_sample):
+            rings = sorted(owners.get((col_index, sample), ()))
+            if not rings:
+                raise SystemExit(f"column {col_index} sample {sample} is not in any path_generate ring")
+            samples.append(
+                {
+                    "sample": sample,
+                    "scale": round(scales[sample], 6),
+                    "rings": rings,
+                    "band": max(rings),
+                }
+            )
+        columns.append(
+            {
+                "column": col_index,
+                "type": kind,
+                "sources": list(getattr(built[col_index], "sources", []) or []),
+                "firstSample": first_sample,
+                "firstRow": recorded[0][0],
+                "samples": samples,
+            }
+        )
+    return columns
+
+
+def emit_connection_bands():
+    item, built, _type_counts, _collapsed_count, _parity, resampled, rows = assemble()
+    # path_generate rewrites first_rows and some scales. The dashed prefix is
+    # the samples before the first recorded mark on the rows it was given.
+    rows_before = copy.deepcopy(rows)
+    scales_before = {
+        index: [float(value) for value in column.scale_values_ori]
+        for index, column in enumerate(resampled)
+    }
+    paths = item.path_generate(resampled, rows)
+    if not paths:
+        raise SystemExit("patched path_generate returned nothing")
+    report = dashed_column_report(built, resampled, rows_before, ring_owners(paths), scales_before)
+    json.dump({"rings": len(paths), "columns": report}, sys.stdout)
+    sys.stdout.write("\n")
+
+
+def load_connection_bands():
+    env = os.environ.copy()
+    env["SINGALAB_ROOT"] = str(SINGA)
+    proc = subprocess.run(
+        [sys.executable, str(Path(__file__).resolve()), "--connection-bands"],
+        check=False,
+        capture_output=True,
+        text=True,
+        env=env,
+    )
+    if proc.returncode != 0:
+        raise SystemExit(proc.stderr or proc.stdout or "connection-bands failed")
+    try:
+        return json.loads(proc.stdout)
+    except json.JSONDecodeError as exc:
+        raise SystemExit(f"connection-bands did not return JSON: {exc}\n{proc.stdout}\n{proc.stderr}") from exc
+
+
+def main():
+    item, built, type_counts, collapsed_count, parity, resampled, rows = assemble()
+    connection = load_connection_bands()
+    sample_bands = {}
+    for column in connection["columns"]:
+        for sample in column["samples"]:
+            sample_bands[(column["column"], sample["sample"])] = sample["band"]
+    solid, dashed, boundaries = first_row_edges(resampled, rows, sample_bands)
     solid_count = write_colored_edges(OUT / "first_row_solid.obj", solid)
     dash_count = write_colored_edges(OUT / "first_row_dash.obj", dashed)
     print("first_rows", len(rows), "solid", solid_count, "dash", dash_count, "parity", parity)
@@ -342,6 +468,15 @@ def main():
         "rowScales": [round(value, 6) for value in boundaries],
         "solidEdges": solid_count,
         "dashEdges": dash_count,
+        "dashAttribution": (
+            "Each dashed prefix sample takes the path_generate ring that contains it. "
+            "faces_allin[k] is the segment between first_row k and first_row k+1, "
+            "and k is the solid band. A sample shared by two rings is the junction "
+            "and belongs to the later ring. "
+            "scripts/path-generate-finished-column.patch is applied only on a copy "
+            "so this membership can be read; that run does not write a stitch mesh."
+        ),
+        "dashBands": connection["columns"],
         "terms": None if paths is None else sum(len(row) for row in paths),
         "resampledColumns": len(resampled),
         "stitch": stitch,
@@ -358,4 +493,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if BANDS_ONLY:
+        emit_connection_bands()
+    else:
+        main()
