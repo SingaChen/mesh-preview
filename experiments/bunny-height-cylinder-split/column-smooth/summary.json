@@ -1,0 +1,1944 @@
+{
+  "entry": "python3 scripts/smooth-finished-columns.py",
+  "input": "experiments/bunny-height-cylinder-split/column-finish",
+  "heightField": "experiments/bunny-exp-open-boundary-stripes/height_field_uncut.txt",
+  "mesh": "experiments/bunny-height-cylinder-split/root_mesh.obj",
+  "singularities": "experiments/bunny-exp-open-boundary-stripes/cut_iteration_0_turns.json",
+  "decision": "\u5bf9\u6536\u5c3e\u540e\u7559\u4e0b\u7684\u6bcf\u4e00\u6761\u67f1\u5404\u505a\u4e00\u6b21\u6574\u4f53\u5e73\u6ed1\uff0c\u4e0d\u91cd\u505a\u8de8\u6876\u76f8\u4f4d\u5bf9\u9f50\u3002\u505a\u6cd5\u8ddf scripts/build-optimized-columns.py \u7684\u5217\u5e73\u6ed1\u76f8\u540c\uff1a\u4e09\u904d\u4e09\u70b9\u62c9\u666e\u62c9\u65af\uff0c\u7aef\u70b9\u9489\u4f4f\uff0c\u79bb\u6761\u7eb9\u5947\u5f02\u70b9 1.5 \u4ee5\u5185\u7684\u91c7\u6837\u7528 0.85\uff0c\u5176\u4f59\u7528 0.35\u3002\u5947\u5f02\u70b9\u4ecd\u662f cut_iteration_0 \u7b49\u503c\u7ebf\u4e0a\u7684 sing \u6807\u8bb0\u3002\u62c9\u666e\u62c9\u65af\u662f\u7a7a\u95f4\u91cc\u7684\u5f26\uff0c\u4f1a\u79bb\u5f00\u8868\u9762\u3002\u8de8\u6876\u76f8\u4f4d\u5e73\u6ed1\u4f1a\u628a\u79fb\u52a8\u540e\u7684\u70b9\u6295\u56de\u7f51\u683c\uff0c\u6240\u4ee5\u8fd9\u91cc\u6bcf\u4e00\u904d\u4e4b\u540e\u4e5f\u6295\u56de\u53bb\uff1a\u4f18\u5148\u7528\u4e0a\u4e00\u91c7\u6837\u6240\u5728\u9762\u7684\u4e24\u5708\u90bb\u57df\uff0c\u907f\u514d\u5f00\u7f1d\u4e24\u4fa7\u8d34\u5728\u4e00\u8d77\u65f6\u8df3\u5230\u53e6\u4e00\u4fa7\uff1b\u5199\u51fa\u7684\u5750\u6807\u5c31\u662f\u8fd9\u4e2a\u8868\u9762\u4e0a\u7684\u70b9\u3002\u9ad8\u5ea6\u7528\u672a\u5207\u5f00\u7f51\u683c\u7684\u9ad8\u5ea6\u573a\u505a\u68c0\u67e5\u3002\u539f\u6765\u5355\u8c03\u7684\u67f1\uff0c\u5e73\u6ed1\u540e\u5fc5\u987b\u4ecd\u7136\u5355\u8c03\uff08\u7a81\u51fa\u5ea6 0.02\uff0c\u8ddf\u6536\u5c3e\u76f8\u540c\uff09\u3002\u539f\u6765\u5c31\u4e0d\u5355\u8c03\u7684\uff0c\u53cd\u5411\u4e0d\u80fd\u53d8\u5f97\u66f4\u5927\u3002\u505a\u4e0d\u5230\u5c31\u7f29\u5c0f\u8fd9\u4e00\u904d\u7684\u6b65\u957f\uff0c\u7f29\u5230 0 \u5c31\u4fdd\u6301\u539f\u6837\u3002\u8fd9\u4e00\u6b65\u4e0d\u6539 scale \u7684\u6b63\u5f0f\u8d4b\u503c\u3002",
+  "method": {
+    "iterations": 3,
+    "lambda": 0.35,
+    "lambdaNearSingularity": 0.85,
+    "singularityRadius": 1.5,
+    "endpoints": "pinned to the finish polyline",
+    "projection": "closest point on the 2-ring of the previous face when it is within 0.35 of the global closest point; otherwise the global closest point",
+    "monotonicity": "prominence 0.02 on the uncut height field; a monotone column must stay monotone",
+    "scale": "not assigned here"
+  },
+  "before": 119,
+  "after": 119,
+  "deleted": 0,
+  "singularSamples": 103,
+  "hotSamples": 419,
+  "columnsBackedOff": 0,
+  "monotoneBefore": 119,
+  "monotoneAfter": 119,
+  "moveMedian": 0.13491322639376338,
+  "moveP90": 0.3766466708814168,
+  "moveMax": 1.0827574582882427,
+  "preSnapGap": 0.34361800972541673,
+  "onSurface": true,
+  "finishAfter": 119,
+  "columns": [
+    {
+      "id": 0,
+      "sources": [
+        0
+      ],
+      "vertices": 60,
+      "length": 38.01756295599907,
+      "hotSamples": 1,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.5956847525894807,
+      "preSnapGap": 0.022443111029370896,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 1,
+      "sources": [
+        1
+      ],
+      "vertices": 95,
+      "length": 62.09959624424254,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.5209831725033391,
+      "preSnapGap": 0.03410493844921447,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 2,
+      "sources": [
+        2
+      ],
+      "vertices": 53,
+      "length": 33.22339318941723,
+      "hotSamples": 5,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.6542651761541387,
+      "preSnapGap": 0.05307405178340742,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 3,
+      "sources": [
+        3
+      ],
+      "vertices": 87,
+      "length": 56.990373227184485,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.6410779364644809,
+      "preSnapGap": 0.05617585901695692,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 4,
+      "sources": [
+        4
+      ],
+      "vertices": 61,
+      "length": 39.41752500451006,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.4794134308361351,
+      "preSnapGap": 0.030327237035095867,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 5,
+      "sources": [
+        5
+      ],
+      "vertices": 110,
+      "length": 63.54741935045746,
+      "hotSamples": 20,
+      "iterationsBackedOff": 0,
+      "maxMove": 1.0827574582882427,
+      "preSnapGap": 0.07413131903995211,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 6,
+      "sources": [
+        6
+      ],
+      "vertices": 107,
+      "length": 69.91565561901484,
+      "hotSamples": 14,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.7770592205729616,
+      "preSnapGap": 0.06913875683399584,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 7,
+      "sources": [
+        7
+      ],
+      "vertices": 72,
+      "length": 39.4038312605771,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.6080316388353635,
+      "preSnapGap": 0.04541217286979197,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 8,
+      "sources": [
+        8
+      ],
+      "vertices": 138,
+      "length": 87.21644008918425,
+      "hotSamples": 1,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.7251459007680804,
+      "preSnapGap": 0.15890938692429749,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 9,
+      "sources": [
+        9
+      ],
+      "vertices": 108,
+      "length": 65.84230321947246,
+      "hotSamples": 5,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.6887714812680431,
+      "preSnapGap": 0.09921970293171521,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 10,
+      "sources": [
+        10
+      ],
+      "vertices": 99,
+      "length": 57.098546746636394,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.5889624062682656,
+      "preSnapGap": 0.06908815387866264,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 11,
+      "sources": [
+        11
+      ],
+      "vertices": 124,
+      "length": 79.33853594284332,
+      "hotSamples": 9,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.7319019221651317,
+      "preSnapGap": 0.08316852409548285,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 12,
+      "sources": [
+        12
+      ],
+      "vertices": 127,
+      "length": 82.09413102267513,
+      "hotSamples": 6,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.7155267831082789,
+      "preSnapGap": 0.11241908767669732,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 13,
+      "sources": [
+        13
+      ],
+      "vertices": 114,
+      "length": 60.64812925143205,
+      "hotSamples": 5,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.5327406643250607,
+      "preSnapGap": 0.07716680697910332,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 14,
+      "sources": [
+        14
+      ],
+      "vertices": 118,
+      "length": 76.47560961864848,
+      "hotSamples": 4,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.6392377387902322,
+      "preSnapGap": 0.06516837804039356,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 15,
+      "sources": [
+        15
+      ],
+      "vertices": 114,
+      "length": 72.0953551831991,
+      "hotSamples": 16,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.743064946221327,
+      "preSnapGap": 0.05115587993492231,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 16,
+      "sources": [
+        16
+      ],
+      "vertices": 49,
+      "length": 33.57878326523677,
+      "hotSamples": 3,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.6152969662425831,
+      "preSnapGap": 0.054892015060253416,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 17,
+      "sources": [
+        17
+      ],
+      "vertices": 67,
+      "length": 43.314933144745815,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.6893795279590472,
+      "preSnapGap": 0.027962800240727188,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 18,
+      "sources": [
+        18
+      ],
+      "vertices": 40,
+      "length": 26.234473283464105,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.4944273152770917,
+      "preSnapGap": 0.08482502737093148,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 19,
+      "sources": [
+        19
+      ],
+      "vertices": 111,
+      "length": 65.11425162602696,
+      "hotSamples": 25,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.6384921571585991,
+      "preSnapGap": 0.1338651561351231,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 20,
+      "sources": [
+        20
+      ],
+      "vertices": 123,
+      "length": 81.15308990787031,
+      "hotSamples": 3,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.6762605633524171,
+      "preSnapGap": 0.06133992034315543,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 21,
+      "sources": [
+        21
+      ],
+      "vertices": 79,
+      "length": 48.971193034167605,
+      "hotSamples": 4,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.5158632159480253,
+      "preSnapGap": 0.11644479781404413,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 22,
+      "sources": [
+        22
+      ],
+      "vertices": 126,
+      "length": 83.04456299166918,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.5943308830599635,
+      "preSnapGap": 0.05406502963326375,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 23,
+      "sources": [
+        23
+      ],
+      "vertices": 116,
+      "length": 68.92802472937748,
+      "hotSamples": 2,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.518186940691755,
+      "preSnapGap": 0.07035499588419844,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 24,
+      "sources": [
+        24
+      ],
+      "vertices": 101,
+      "length": 65.7415763899045,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.5490129788908591,
+      "preSnapGap": 0.04584945055564146,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 25,
+      "sources": [
+        25
+      ],
+      "vertices": 18,
+      "length": 6.643740752133664,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.42674064428351616,
+      "preSnapGap": 0.03840901252079096,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 26,
+      "sources": [
+        26
+      ],
+      "vertices": 6,
+      "length": 1.6360263094320142,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.11873485700009925,
+      "preSnapGap": 0.007205202821797337,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 27,
+      "sources": [
+        27
+      ],
+      "vertices": 99,
+      "length": 44.16879276837979,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.48997392375947557,
+      "preSnapGap": 0.05072354449090401,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 28,
+      "sources": [
+        28
+      ],
+      "vertices": 102,
+      "length": 61.30677852418459,
+      "hotSamples": 17,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.6236971642215593,
+      "preSnapGap": 0.04781380020563052,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 29,
+      "sources": [
+        29
+      ],
+      "vertices": 89,
+      "length": 58.73935816760637,
+      "hotSamples": 3,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.6869407507571077,
+      "preSnapGap": 0.04332119406904909,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 30,
+      "sources": [
+        30
+      ],
+      "vertices": 119,
+      "length": 78.15565702533121,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.6072805154195267,
+      "preSnapGap": 0.10689828062918215,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 31,
+      "sources": [
+        31
+      ],
+      "vertices": 10,
+      "length": 4.54829514052138,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.318376270484632,
+      "preSnapGap": 0.051750181798386606,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 32,
+      "sources": [
+        32
+      ],
+      "vertices": 105,
+      "length": 66.71921989981072,
+      "hotSamples": 6,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.5392463679043278,
+      "preSnapGap": 0.07890098299293832,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 33,
+      "sources": [
+        33
+      ],
+      "vertices": 67,
+      "length": 45.60153004295817,
+      "hotSamples": 6,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.6428081514897519,
+      "preSnapGap": 0.13148113803315578,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 34,
+      "sources": [
+        34
+      ],
+      "vertices": 117,
+      "length": 75.77599600282146,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.6998706609492676,
+      "preSnapGap": 0.0440733827816345,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 35,
+      "sources": [
+        35
+      ],
+      "vertices": 130,
+      "length": 77.70271036278105,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.6280175835778349,
+      "preSnapGap": 0.07892101466126374,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 36,
+      "sources": [
+        36
+      ],
+      "vertices": 14,
+      "length": 9.377514068658886,
+      "hotSamples": 3,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.5725655186619925,
+      "preSnapGap": 0.11044253868381358,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 37,
+      "sources": [
+        37
+      ],
+      "vertices": 103,
+      "length": 68.17155129579545,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.6434817296709316,
+      "preSnapGap": 0.04798238803395447,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 38,
+      "sources": [
+        38
+      ],
+      "vertices": 112,
+      "length": 71.75271006457213,
+      "hotSamples": 6,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.7109718307129405,
+      "preSnapGap": 0.10842193566229892,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 39,
+      "sources": [
+        39
+      ],
+      "vertices": 98,
+      "length": 65.20313583238163,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.7371462025665249,
+      "preSnapGap": 0.04271412528469771,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 40,
+      "sources": [
+        40
+      ],
+      "vertices": 112,
+      "length": 72.20588445582213,
+      "hotSamples": 4,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.6824271379449572,
+      "preSnapGap": 0.07173121042366426,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 41,
+      "sources": [
+        41
+      ],
+      "vertices": 107,
+      "length": 71.30075927935553,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.7544198875036437,
+      "preSnapGap": 0.08252442743507955,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 42,
+      "sources": [
+        42
+      ],
+      "vertices": 106,
+      "length": 70.4135201364474,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.6873262912081319,
+      "preSnapGap": 0.062374709738907325,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 43,
+      "sources": [
+        43
+      ],
+      "vertices": 101,
+      "length": 64.06991823750903,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.5316593212534559,
+      "preSnapGap": 0.03292348336110757,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 44,
+      "sources": [
+        44
+      ],
+      "vertices": 79,
+      "length": 49.85814258994355,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.5756441262369628,
+      "preSnapGap": 0.055910568581587855,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 45,
+      "sources": [
+        45
+      ],
+      "vertices": 126,
+      "length": 83.64185084824145,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.5144485967552229,
+      "preSnapGap": 0.06288004657955217,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 46,
+      "sources": [
+        46
+      ],
+      "vertices": 87,
+      "length": 57.23424374878669,
+      "hotSamples": 2,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.46350021987069007,
+      "preSnapGap": 0.06020389308438185,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 47,
+      "sources": [
+        47
+      ],
+      "vertices": 65,
+      "length": 43.36676563065019,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.585583056196265,
+      "preSnapGap": 0.0824942487834309,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 48,
+      "sources": [
+        48
+      ],
+      "vertices": 102,
+      "length": 62.219903855397895,
+      "hotSamples": 5,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.6638830292804914,
+      "preSnapGap": 0.09814641018502217,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 49,
+      "sources": [
+        49
+      ],
+      "vertices": 74,
+      "length": 47.8285886764892,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.6098655972001024,
+      "preSnapGap": 0.07977770256441273,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 50,
+      "sources": [
+        50
+      ],
+      "vertices": 73,
+      "length": 46.760198545903904,
+      "hotSamples": 10,
+      "iterationsBackedOff": 0,
+      "maxMove": 1.0191755362299828,
+      "preSnapGap": 0.17729692761237215,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 51,
+      "sources": [
+        51
+      ],
+      "vertices": 35,
+      "length": 24.18294971571165,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.4522250811486972,
+      "preSnapGap": 0.04258915389296436,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 52,
+      "sources": [
+        52
+      ],
+      "vertices": 126,
+      "length": 77.66188809217928,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.488169304363206,
+      "preSnapGap": 0.06488659188289274,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 53,
+      "sources": [
+        54
+      ],
+      "vertices": 109,
+      "length": 64.70804734557565,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.5110742911843758,
+      "preSnapGap": 0.033844676709108644,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 54,
+      "sources": [
+        55
+      ],
+      "vertices": 58,
+      "length": 33.015952372539246,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.5556551920876718,
+      "preSnapGap": 0.04892792182504982,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 55,
+      "sources": [
+        56
+      ],
+      "vertices": 23,
+      "length": 14.861406567813273,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.43186980440918804,
+      "preSnapGap": 0.07390971949356816,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 56,
+      "sources": [
+        57
+      ],
+      "vertices": 112,
+      "length": 73.62322248909881,
+      "hotSamples": 2,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.6845543800954174,
+      "preSnapGap": 0.11891726525474637,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 57,
+      "sources": [
+        58
+      ],
+      "vertices": 139,
+      "length": 88.26549653725544,
+      "hotSamples": 8,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.6256076560080834,
+      "preSnapGap": 0.07982234438782301,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 58,
+      "sources": [
+        59
+      ],
+      "vertices": 5,
+      "length": 2.3447649387187406,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.34610906139208064,
+      "preSnapGap": 0.0027009262337430104,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 59,
+      "sources": [
+        60
+      ],
+      "vertices": 98,
+      "length": 63.80801746376663,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.7283364952881674,
+      "preSnapGap": 0.0389330524462508,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 60,
+      "sources": [
+        61
+      ],
+      "vertices": 123,
+      "length": 76.35089581731998,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.6318974303811848,
+      "preSnapGap": 0.07726111288342885,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 61,
+      "sources": [
+        62
+      ],
+      "vertices": 60,
+      "length": 41.369773042148076,
+      "hotSamples": 4,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.8216179309201865,
+      "preSnapGap": 0.10980391840614835,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 62,
+      "sources": [
+        63
+      ],
+      "vertices": 111,
+      "length": 68.46193403030712,
+      "hotSamples": 5,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.5935456293431598,
+      "preSnapGap": 0.09676661105867874,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 63,
+      "sources": [
+        65
+      ],
+      "vertices": 69,
+      "length": 43.34164629427134,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.48828940380632496,
+      "preSnapGap": 0.047506626300714,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 64,
+      "sources": [
+        66
+      ],
+      "vertices": 44,
+      "length": 29.46327853963161,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.38144750648281955,
+      "preSnapGap": 0.0325368508787956,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 65,
+      "sources": [
+        67
+      ],
+      "vertices": 90,
+      "length": 58.223897320696025,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.6467737414904564,
+      "preSnapGap": 0.08221076143797049,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 66,
+      "sources": [
+        68
+      ],
+      "vertices": 148,
+      "length": 91.0250465459109,
+      "hotSamples": 9,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.5194446666541516,
+      "preSnapGap": 0.07734698265384643,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 67,
+      "sources": [
+        69
+      ],
+      "vertices": 130,
+      "length": 82.4350815349779,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.5946649880345306,
+      "preSnapGap": 0.05515648710752222,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 68,
+      "sources": [
+        70
+      ],
+      "vertices": 65,
+      "length": 41.589174387080845,
+      "hotSamples": 2,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.42867994995843467,
+      "preSnapGap": 0.1069899940674642,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 69,
+      "sources": [
+        71
+      ],
+      "vertices": 91,
+      "length": 55.37369569794805,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.5339915306442667,
+      "preSnapGap": 0.025260286163432986,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 70,
+      "sources": [
+        72
+      ],
+      "vertices": 119,
+      "length": 75.91687289486335,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.6178189947009374,
+      "preSnapGap": 0.13828394754474074,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 71,
+      "sources": [
+        73
+      ],
+      "vertices": 49,
+      "length": 34.882871493164416,
+      "hotSamples": 4,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.6945514071448871,
+      "preSnapGap": 0.04877889808790997,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 72,
+      "sources": [
+        74
+      ],
+      "vertices": 70,
+      "length": 46.91199529067142,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.48600542375365713,
+      "preSnapGap": 0.055047451015848584,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 73,
+      "sources": [
+        75
+      ],
+      "vertices": 123,
+      "length": 75.96560019132946,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.5696437460922202,
+      "preSnapGap": 0.07887360605414483,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 74,
+      "sources": [
+        76
+      ],
+      "vertices": 145,
+      "length": 96.11310894805368,
+      "hotSamples": 7,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.5429680357380156,
+      "preSnapGap": 0.09068431803231101,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 75,
+      "sources": [
+        77
+      ],
+      "vertices": 118,
+      "length": 72.698634433483,
+      "hotSamples": 3,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.6670412053496062,
+      "preSnapGap": 0.08617316834812914,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 76,
+      "sources": [
+        78
+      ],
+      "vertices": 10,
+      "length": 4.310769845847144,
+      "hotSamples": 1,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.33488113753607457,
+      "preSnapGap": 0.0352323644320249,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 77,
+      "sources": [
+        79
+      ],
+      "vertices": 78,
+      "length": 48.83655929022875,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.41407454380821207,
+      "preSnapGap": 0.07302868835799305,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 78,
+      "sources": [
+        80
+      ],
+      "vertices": 65,
+      "length": 41.96716125578192,
+      "hotSamples": 1,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.5382568222416657,
+      "preSnapGap": 0.04309982250672159,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 79,
+      "sources": [
+        81
+      ],
+      "vertices": 71,
+      "length": 42.9042092001975,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.815989496954195,
+      "preSnapGap": 0.04194345982815853,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 80,
+      "sources": [
+        82
+      ],
+      "vertices": 126,
+      "length": 75.44686916550857,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.7447047336647203,
+      "preSnapGap": 0.05558123549864035,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 81,
+      "sources": [
+        83
+      ],
+      "vertices": 138,
+      "length": 90.61916037269678,
+      "hotSamples": 30,
+      "iterationsBackedOff": 0,
+      "maxMove": 1.0346579372154847,
+      "preSnapGap": 0.14959903613873188,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 82,
+      "sources": [
+        84
+      ],
+      "vertices": 69,
+      "length": 40.45026137090433,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.4953205272826598,
+      "preSnapGap": 0.04486921887342853,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 83,
+      "sources": [
+        85
+      ],
+      "vertices": 14,
+      "length": 7.833199883719283,
+      "hotSamples": 1,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.5742257976285413,
+      "preSnapGap": 0.038920747996018426,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 84,
+      "sources": [
+        86
+      ],
+      "vertices": 27,
+      "length": 16.5481144245662,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.38622011938083806,
+      "preSnapGap": 0.03901764769486007,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 85,
+      "sources": [
+        87
+      ],
+      "vertices": 7,
+      "length": 4.3451870940403055,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.22395515888785295,
+      "preSnapGap": 0.052851486011329586,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 86,
+      "sources": [
+        88
+      ],
+      "vertices": 85,
+      "length": 56.10837634152059,
+      "hotSamples": 6,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.5732352317240826,
+      "preSnapGap": 0.06786831546885415,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 87,
+      "sources": [
+        89
+      ],
+      "vertices": 120,
+      "length": 79.41115339216103,
+      "hotSamples": 2,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.5855556894707052,
+      "preSnapGap": 0.09323775297338217,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 88,
+      "sources": [
+        90,
+        112
+      ],
+      "vertices": 112,
+      "length": 59.261433398698586,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.4052096852752249,
+      "preSnapGap": 0.34361800972541673,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 89,
+      "sources": [
+        91
+      ],
+      "vertices": 74,
+      "length": 48.29523786800754,
+      "hotSamples": 3,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.7781622154630156,
+      "preSnapGap": 0.14979611684313743,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 90,
+      "sources": [
+        92
+      ],
+      "vertices": 44,
+      "length": 25.90819026991553,
+      "hotSamples": 6,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.46782685405210106,
+      "preSnapGap": 0.15799569822973072,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 91,
+      "sources": [
+        93
+      ],
+      "vertices": 134,
+      "length": 87.46549120562379,
+      "hotSamples": 18,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.9829200118221422,
+      "preSnapGap": 0.10974471830307941,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 92,
+      "sources": [
+        94
+      ],
+      "vertices": 52,
+      "length": 33.8097793738,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.5680899365251869,
+      "preSnapGap": 0.07346787514896778,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 93,
+      "sources": [
+        95
+      ],
+      "vertices": 27,
+      "length": 17.388062917317512,
+      "hotSamples": 6,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.4782851666936556,
+      "preSnapGap": 0.029967740051567927,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 94,
+      "sources": [
+        97
+      ],
+      "vertices": 71,
+      "length": 41.96388326652815,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.4706663458411034,
+      "preSnapGap": 0.06760105457078378,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 95,
+      "sources": [
+        98
+      ],
+      "vertices": 21,
+      "length": 13.02636078784071,
+      "hotSamples": 3,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.6314466267912141,
+      "preSnapGap": 0.0378409140841286,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 96,
+      "sources": [
+        99
+      ],
+      "vertices": 9,
+      "length": 5.99733135831187,
+      "hotSamples": 1,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.8205669388777475,
+      "preSnapGap": 0.08364957427067425,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 97,
+      "sources": [
+        100
+      ],
+      "vertices": 74,
+      "length": 44.8330205541389,
+      "hotSamples": 1,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.5830542316028793,
+      "preSnapGap": 0.03845586690106867,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 98,
+      "sources": [
+        101
+      ],
+      "vertices": 14,
+      "length": 6.409017768473634,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.2812019418392276,
+      "preSnapGap": 0.05760869595907417,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 99,
+      "sources": [
+        102,
+        103
+      ],
+      "vertices": 55,
+      "length": 28.772489961334383,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.5751741572453053,
+      "preSnapGap": 0.015842061463389897,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 100,
+      "sources": [
+        104
+      ],
+      "vertices": 126,
+      "length": 76.3453749753332,
+      "hotSamples": 11,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.5526121444293807,
+      "preSnapGap": 0.088935328848688,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 101,
+      "sources": [
+        105,
+        64
+      ],
+      "vertices": 156,
+      "length": 99.77324482707357,
+      "hotSamples": 32,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.8660828977473366,
+      "preSnapGap": 0.18026343128310987,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 102,
+      "sources": [
+        106
+      ],
+      "vertices": 2,
+      "length": 0.30398568063023806,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.0,
+      "preSnapGap": 1.0430565682665088e-08,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 103,
+      "sources": [
+        107
+      ],
+      "vertices": 74,
+      "length": 43.99721926333848,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.6362330928170304,
+      "preSnapGap": 0.020039548113692643,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 104,
+      "sources": [
+        108,
+        96,
+        53
+      ],
+      "vertices": 30,
+      "length": 12.468887415287663,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.4192684699384911,
+      "preSnapGap": 0.09639223703880709,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 105,
+      "sources": [
+        109
+      ],
+      "vertices": 90,
+      "length": 58.51710686122774,
+      "hotSamples": 4,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.7056622497618379,
+      "preSnapGap": 0.10952110291130929,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 106,
+      "sources": [
+        110
+      ],
+      "vertices": 44,
+      "length": 23.356465904943143,
+      "hotSamples": 3,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.5151612497368597,
+      "preSnapGap": 0.019274132437150183,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 107,
+      "sources": [
+        113
+      ],
+      "vertices": 90,
+      "length": 59.89819154799662,
+      "hotSamples": 7,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.6132458574739518,
+      "preSnapGap": 0.06586157824586988,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 108,
+      "sources": [
+        114
+      ],
+      "vertices": 65,
+      "length": 43.70432936047059,
+      "hotSamples": 5,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.7338291311991528,
+      "preSnapGap": 0.05258999901606179,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 109,
+      "sources": [
+        115
+      ],
+      "vertices": 71,
+      "length": 46.29281337723001,
+      "hotSamples": 5,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.6307608472691537,
+      "preSnapGap": 0.060175845926785446,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 110,
+      "sources": [
+        116
+      ],
+      "vertices": 63,
+      "length": 31.800643971341394,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.4658860839278917,
+      "preSnapGap": 0.0245242840317016,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 111,
+      "sources": [
+        117
+      ],
+      "vertices": 42,
+      "length": 26.065629545595996,
+      "hotSamples": 18,
+      "iterationsBackedOff": 0,
+      "maxMove": 1.0385709887397905,
+      "preSnapGap": 0.10562491643682773,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 112,
+      "sources": [
+        118
+      ],
+      "vertices": 68,
+      "length": 43.07963783861702,
+      "hotSamples": 8,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.8856299135595481,
+      "preSnapGap": 0.03819431329224745,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 113,
+      "sources": [
+        119
+      ],
+      "vertices": 63,
+      "length": 40.238588025399096,
+      "hotSamples": 8,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.6097042683811454,
+      "preSnapGap": 0.060758894428315946,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 114,
+      "sources": [
+        120
+      ],
+      "vertices": 30,
+      "length": 19.750844961909248,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.5025360092835263,
+      "preSnapGap": 0.026847297852950966,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 115,
+      "sources": [
+        121
+      ],
+      "vertices": 25,
+      "length": 16.4508859841028,
+      "hotSamples": 6,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.7611513444001535,
+      "preSnapGap": 0.10418455104216845,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 116,
+      "sources": [
+        122
+      ],
+      "vertices": 29,
+      "length": 19.700508127078642,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.44628644772514287,
+      "preSnapGap": 0.03958079707825999,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 117,
+      "sources": [
+        123
+      ],
+      "vertices": 50,
+      "length": 30.192243591337352,
+      "hotSamples": 4,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.6945200541027903,
+      "preSnapGap": 0.060725762046664626,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    },
+    {
+      "id": 118,
+      "sources": [
+        124
+      ],
+      "vertices": 11,
+      "length": 3.1851444142358045,
+      "hotSamples": 0,
+      "iterationsBackedOff": 0,
+      "maxMove": 0.48385803838062413,
+      "preSnapGap": 0.04250314171914252,
+      "reversalBefore": 0.0,
+      "reversalAfter": 0.0,
+      "monotoneBefore": true,
+      "monotoneAfter": true
+    }
+  ],
+  "inputsRewritten": false
+}

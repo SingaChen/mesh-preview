@@ -21,6 +21,7 @@ import {
   COLUMN_FINISH_REMOVED_DASH,
   COLUMN_FINISH_REMOVED_GAP,
 } from "./column-finish.js";
+import { COLUMN_ORDER_LINE_PX } from "./column-order.js";
 
 const YARN = 0xe8d5c4;
 const OVERLAY = 0x5eead4;
@@ -231,6 +232,9 @@ export class MeshViewer {
       if (material?.resolution) material.resolution.set(size.x, size.y);
     }
     for (const material of this._cfLineMaterials || []) {
+      if (material?.resolution) material.resolution.set(size.x, size.y);
+    }
+    for (const material of this._foLineMaterials || []) {
       if (material?.resolution) material.resolution.set(size.x, size.y);
     }
   }
@@ -1905,7 +1909,255 @@ export class MeshViewer {
     this._monotoneUncutOn = false;
   }
 
+  /**
+   * Ordered columns after the finish pipeline. Column 0 is the left seam
+   * polyline and is a column, role "column". The red seam is role "seam".
+   * Hiding the seam does not hide column 0.
+   */
+  setFinishedColumnOrder({ pieces, seamCenter, columns, seams, stitch }) {
+    this.clearMeshes();
+    const group = new THREE.Group();
+    group.name = "finished-column-order";
+    group.rotation.set(0, 0, 0);
+    group.position.set(0, 0, 0);
+    group.scale.set(1, 1, 1);
+    this.finishedOrderGroup = group;
+    this._foPieces = [];
+    this._foLines = [];
+    this._foSprites = [];
+    this._foLineMaterials = [];
+    this._foStitchMeshes = [];
+    this._foSeamCenter = seamCenter || null;
+    this._foMeshOn = true;
+    this._foColumnsOn = true;
+    this._foLabelsOn = true;
+    this._foLeftOn = true;
+    this._foRightOn = true;
+    this._foStitchOn = false;
+    this._foLimit = null;
+    this.root.add(group);
+    try {
+      for (const piece of pieces || []) {
+        if (!piece?.mesh?.triangleCount) throw new Error(`圆筒网格不完整 / Incomplete cylinder ${piece?.id || ""}`);
+        const color = new THREE.Color(piece.color);
+        const mesh = new THREE.Mesh(plainMeshGeometry(piece.mesh), new THREE.MeshStandardMaterial({
+          color,
+          emissive: color.clone().multiplyScalar(0.16),
+          roughness: 0.62,
+          metalness: 0,
+          side: THREE.DoubleSide,
+          polygonOffset: true,
+          polygonOffsetFactor: 1,
+          polygonOffsetUnits: 1,
+        }));
+        mesh.name = piece.id;
+        mesh.renderOrder = 1;
+        group.add(mesh);
+        this._foPieces.push({ id: piece.id, mesh });
+      }
+      if (this._foPieces.length !== 5) throw new Error("排序预览应该是 5 块");
+      const addStroke = (layer) => {
+        const positions = layer?.positions;
+        if (!positions?.length) throw new Error("排序预览有一条空线");
+        const geom = new LineSegmentsGeometry();
+        geom.setPositions(positions);
+        const material = new LineMaterial({
+          color: layer.color,
+          linewidth: COLUMN_ORDER_LINE_PX,
+          worldUnits: false,
+          toneMapped: false,
+          depthTest: true,
+          depthWrite: false,
+          polygonOffset: true,
+          polygonOffsetFactor: -4,
+          polygonOffsetUnits: -4,
+        });
+        // The seam lies on column 0. A larger clip bias keeps the red seam in
+        // front of that column without moving either polyline.
+        const bias = layer.role === "seam" ? 0.0018 : CROSS_BUCKET_DEPTH_BIAS;
+        this._foLineMaterials.push(clipBiasLineMaterial(material, bias));
+        const line = new LineSegments2(geom, material);
+        line.name = layer.role === "seam" ? `seam-${layer.seamSide}` : `column-${layer.index}`;
+        // Left and right seams coincide. Draw the left seam last so its red
+        // stroke is the one in front; the right seam stays its own toggle.
+        const seamOrder = layer.seamSide === "left" ? 9 : 8;
+        line.renderOrder = layer.role === "seam" ? seamOrder : 4;
+        line.userData.role = layer.role;
+        if (layer.role === "column") {
+          line.userData.index = layer.index;
+          if (layer.seamSide) throw new Error("柱线不能带切缝开关");
+        } else {
+          line.userData.seamSide = layer.seamSide;
+        }
+        group.add(line);
+        this._foLines.push(line);
+        return line;
+      };
+      let columnCount = 0;
+      for (const layer of columns || []) {
+        if (layer.role !== "column") throw new Error("排序柱的角色不对");
+        addStroke(layer);
+        columnCount += 1;
+        const positions = layer.positions;
+        const segments = positions.length / 6;
+        const mid = Math.floor((segments - 1) / 2) * 6;
+        const sprite = indexSprite(layer.index);
+        sprite.userData.index = layer.index;
+        sprite.userData.role = "column";
+        sprite.renderOrder = 12;
+        sprite.position.set(positions[mid], positions[mid + 1], positions[mid + 2]);
+        sprite.name = `index-${layer.index}`;
+        group.add(sprite);
+        this._foSprites.push(sprite);
+      }
+      if (!columnCount || this._foLines[0]?.userData.index !== 0) throw new Error("排序预览没有第 0 条");
+      for (const layer of seams || []) {
+        if (layer.role !== "seam" || layer.hidesColumn0) throw new Error("切缝叠线不能藏第 0 条");
+        addStroke(layer);
+      }
+      if (!this._foLines.some((line) => line.userData.role === "seam" && line.userData.seamSide === "left")) {
+        throw new Error("排序预览没有单独的左缝");
+      }
+      if (stitch?.positions?.length) {
+        const faces = addStripeStitch(group, this._foStitchMeshes, { name: "finished-order", stitch });
+        if (faces !== 6435) throw new Error(`针目网格面数是 ${faces}`);
+        for (const mesh of this._foStitchMeshes) {
+          if (mesh.material?.isLineMaterial) this._foLineMaterials.push(mesh.material);
+        }
+      }
+      this._syncStitchEdgeResolution();
+      this._applyFinishedColumnOrder();
+    } catch (err) {
+      this._disposeFinishedColumnOrder();
+      throw err;
+    }
+  }
+
+  hasFinishedColumnOrder() {
+    return (this._foPieces || []).length > 0;
+  }
+
+  finishedOrderColumnCount() {
+    return (this._foSprites || []).length;
+  }
+
+  setFinishedColumnOrderLimit(limit) {
+    this._foLimit = Number.isInteger(limit) ? limit : null;
+    this._applyFinishedColumnOrder();
+  }
+
+  finishedOrderMeshVisible() {
+    return this._foMeshOn !== false && this.hasFinishedColumnOrder();
+  }
+
+  setFinishedOrderMeshVisible(on) {
+    if (!this.hasFinishedColumnOrder()) return;
+    this._foMeshOn = Boolean(on);
+    this._applyFinishedColumnOrder();
+  }
+
+  finishedOrderColumnsVisible() {
+    return this._foColumnsOn !== false && this.hasFinishedColumnOrder();
+  }
+
+  setFinishedOrderColumnsVisible(on) {
+    if (!this.hasFinishedColumnOrder()) return;
+    this._foColumnsOn = Boolean(on);
+    this._applyFinishedColumnOrder();
+  }
+
+  finishedOrderLabelsVisible() {
+    return this._foLabelsOn !== false && this.hasFinishedColumnOrder();
+  }
+
+  setFinishedOrderLabelsVisible(on) {
+    if (!this.hasFinishedColumnOrder()) return;
+    this._foLabelsOn = Boolean(on);
+    this._applyFinishedColumnOrder();
+  }
+
+  finishedOrderSeamVisible(side) {
+    if (side === "right") return this._foRightOn !== false && this.hasFinishedColumnOrder();
+    return this._foLeftOn !== false && this.hasFinishedColumnOrder();
+  }
+
+  setFinishedOrderSeamVisible(side, on) {
+    if (!this.hasFinishedColumnOrder()) return;
+    if (side === "left") this._foLeftOn = Boolean(on);
+    else if (side === "right") this._foRightOn = Boolean(on);
+    this._applyFinishedColumnOrder();
+  }
+
+  finishedOrderStitchVisible() {
+    return this._foStitchOn === true && (this._foStitchMeshes || []).length > 0;
+  }
+
+  setFinishedOrderStitchVisible(on) {
+    if (!(this._foStitchMeshes || []).length) return;
+    this._foStitchOn = Boolean(on);
+    this._applyFinishedColumnOrder();
+  }
+
+  _applyFinishedColumnOrder() {
+    const meshOn = this._foMeshOn !== false;
+    for (const piece of this._foPieces || []) piece.mesh.visible = meshOn;
+    const columnsOn = this._foColumnsOn !== false;
+    const labelsOn = this._foLabelsOn !== false && columnsOn;
+    const grown = (index) => this._foLimit == null || (Number.isInteger(index) && index <= this._foLimit);
+    for (const line of this._foLines || []) {
+      if (line.userData.role === "column") {
+        line.visible = columnsOn && grown(line.userData.index);
+      } else if (line.userData.role === "seam") {
+        const side = line.userData.seamSide;
+        line.visible = side === "left" ? this._foLeftOn !== false : this._foRightOn !== false;
+      }
+    }
+    for (const sprite of this._foSprites || []) {
+      sprite.visible = labelsOn && grown(sprite.userData.index);
+    }
+    const stitchOn = this._foStitchOn === true;
+    for (const mesh of this._foStitchMeshes || []) mesh.visible = stitchOn;
+  }
+
+  frameFinishedColumnOrder() {
+    const meshes = [];
+    for (const piece of this._foPieces || []) {
+      if (piece.mesh) meshes.push(piece.mesh);
+    }
+    this._frameOpenSeam(meshes, this._foSeamCenter);
+  }
+
+  _disposeFinishedColumnOrder() {
+    const group = this.finishedOrderGroup;
+    this.finishedOrderGroup = null;
+    this._foPieces = [];
+    this._foLines = [];
+    this._foSprites = [];
+    this._foLineMaterials = [];
+    this._foStitchMeshes = [];
+    this._foSeamCenter = null;
+    this._foMeshOn = true;
+    this._foColumnsOn = true;
+    this._foLabelsOn = true;
+    this._foLeftOn = true;
+    this._foRightOn = true;
+    this._foStitchOn = false;
+    this._foLimit = null;
+    if (!group) return;
+    this.root.remove(group);
+    const materials = new Set();
+    group.traverse((child) => {
+      child.geometry?.dispose();
+      if (child.material) materials.add(child.material);
+    });
+    for (const material of materials) {
+      material.map?.dispose();
+      material.dispose();
+    }
+  }
+
   clearMeshes() {
+    this._disposeFinishedColumnOrder();
     this._disposeColumnFinish();
     this._disposeCrossBucketColumns();
     this._disposeHeightCylinders();
