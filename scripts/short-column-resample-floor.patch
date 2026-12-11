@@ -1,0 +1,43 @@
+--- a/dependence/func_knitting_deps/knitting_item.py
++++ b/dependence/func_knitting_deps/knitting_item.py
+@@ -5351,9 +5351,12 @@
+                     col_resample.points.append(interpolated_point)
+                     col_resample.scale_values_ori.append(interpolated_scale)
+             else:
+-                # SHORT COLUMN 不考虑奇偶性
+-                row_num = round(column_length / unitH)
+-                if row_num == 0:
++                # SHORT COLUMN 不考虑奇偶性。
++                # 点数是 floor(弧长 / unitH) + 1，至少为 1。
++                # floor+1 == 1 只保留这 1 个点，不再走旧的 row_num == 1 首尾两点。
++                # 不额外强制端点 scale。FULL 列仍用上面的 int 与奇偶规则。
++                row_num = int(column_length / unitH) + 1
++                if row_num == 1:
+                     if col_resample.smooth_points:
+                         col_resample.points.append(
+                             np.mean(col_resample.smooth_points, axis=0)
+@@ -5366,24 +5369,6 @@
+                         )
+                     else:
+                         col_resample.scale_values_ori.append(0.5)
+-                elif row_num == 1:
+-                    # 单段短列需要保留首尾两个点，后续才能形成一个有效段。
+-                    start_point, start_scale = interpolate_cached(
+-                        col_resample.smooth_points,
+-                        col_resample.scale_values_smooth,
+-                        cumulative_distances,
+-                        0.0,
+-                    )
+-                    end_point, end_scale = interpolate_cached(
+-                        col_resample.smooth_points,
+-                        col_resample.scale_values_smooth,
+-                        cumulative_distances,
+-                        column_length,
+-                    )
+-                    col_resample.points.append(start_point)
+-                    col_resample.points.append(end_point)
+-                    col_resample.scale_values_ori.append(start_scale)
+-                    col_resample.scale_values_ori.append(end_scale)
+                 else:
+                     for i in range(row_num):
+                         target_distance = i * float(column_length / (row_num - 1))

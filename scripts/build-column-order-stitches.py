@@ -2,27 +2,26 @@
 """Run SingaLab extractRows pieces on the approved ordered columns.
 
 unitW = 2 and unitH = 2. Classification, the short-column collapse,
-and resampling all read that unitH. first_rows and path_generate do
-not read it. After resampling, the copied source polyline and its scale
-arrays are discarded. FULL and SHORT_BEGIN first resampled samples are
-forced to 0. FULL and SHORT_END last resampled samples are forced to 1.
-That 1 is the closed-mesh upper-rim Dirichlet height. SHORT_INNER is
-unchanged. Short columns are resampled with floor(length / unitH) + 1
-samples instead of round(length / unitH). FULL keeps its parity rule.
-Dashed prefixes use each first_row's recorded slot max, not column 0.
-boundaries[0] starts band 0. boundaries[k+1] is the slot max of row k.
-The reported row-0 range is the min and max scale of points recorded on
-row 0 after the endpoint lock. Ordered column geometry is not
-rewritten. If path_generate stops, the first_row lines are still written.
+and resampling all read that unitH. Short columns take
+floor(arc length / unitH) + 1 points. That rule is
+scripts/short-column-resample-floor.patch, applied to a copy of
+SingaLab knitting_item.py before import. FULL columns keep
+int(length / unitH) and the existing parity adjustment. A short
+column whose floor count is 1 stays one point. Endpoint scales are
+not forced. first_rows and path_generate do not read unitH. Scales
+already on the columns are kept. Geometry is not rewritten. If
+path_generate stops, the first_row lines are still written.
 """
 
 from __future__ import annotations
 
 import colorsys
 import json
-import math
 import os
+import shutil
+import subprocess
 import sys
+import tempfile
 import types
 from pathlib import Path
 
@@ -30,12 +29,65 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 SINGA = Path(os.environ.get("SINGALAB_ROOT", "")).expanduser()
+PATCH = ROOT / "scripts" / "short-column-resample-floor.patch"
+FULL_COUNT = "row_num = int(column_length / unitH)\n"
+SHORT_ROUND = "row_num = round(column_length / unitH)"
+SHORT_FLOOR = "row_num = int(column_length / unitH) + 1"
 if not (SINGA / "dependence" / "func_knitting_deps" / "knitting_item.py").is_file():
     raise SystemExit(
         "SINGALAB_ROOT must point at SingaChen/SingaLab. "
         "This script only calls extractRows there; it does not invent stitches."
     )
-sys.path.insert(0, str(SINGA))
+if not PATCH.is_file():
+    raise SystemExit(f"missing short-column resample patch: {PATCH}")
+
+
+def patched_singalab_root(singa: Path) -> Path:
+    """Copy SingaLab's knitting package and apply the short-column count patch.
+
+    mesh-preview does not contain knitting_item.py. The copy is a regular
+    package so it is imported ahead of scripts/dependence. SingaLab itself
+    is not modified. FULL's int line is checked before and after the patch.
+    """
+    dest = Path(tempfile.mkdtemp(prefix="mesh-preview-short-resample-"))
+    package = dest / "dependence"
+    package.mkdir()
+    (package / "__init__.py").write_text("")
+    shutil.copytree(
+        singa / "dependence" / "func_knitting_deps",
+        package / "func_knitting_deps",
+        ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
+    )
+    init = package / "func_knitting_deps" / "__init__.py"
+    if not init.exists():
+        init.write_text("")
+    source_path = package / "func_knitting_deps" / "knitting_item.py"
+    source = source_path.read_text()
+    if SHORT_ROUND not in source:
+        raise SystemExit(
+            "SingaLab short-column resample is not round(column_length / unitH)"
+        )
+    if source.count(FULL_COUNT) != 1:
+        raise SystemExit("FULL resample is not a single int(column_length / unitH)")
+    proc = subprocess.run(
+        ["patch", "--forward", "--batch", "-p1", "-d", str(dest), "-i", str(PATCH)],
+        check=False,
+        capture_output=True,
+    )
+    if proc.returncode != 0:
+        detail = (proc.stdout + proc.stderr).decode()
+        raise SystemExit(f"short-column resample patch failed:\n{detail}")
+    patched = source_path.read_text()
+    if SHORT_ROUND in patched or SHORT_FLOOR not in patched:
+        raise SystemExit("short-column floor+1 count was not installed")
+    if patched.count(FULL_COUNT) != 1:
+        raise SystemExit("FULL int(column_length / unitH) line changed")
+    if "单段短列需要保留首尾两个点" in patched:
+        raise SystemExit("old two-point short-column branch is still present")
+    return dest
+
+
+sys.path.insert(0, str(patched_singalab_root(SINGA)))
 
 ui = types.ModuleType("ui")
 ui_components = types.ModuleType("ui.ui_components")
@@ -51,39 +103,12 @@ sys.modules["ui"] = ui
 sys.modules["ui.ui_components"] = ui_components
 sys.modules["ui.ui_components.tree_widget_item"] = tree
 
-# SingaLab resample_cols_FULL, short-column branch, the old line 5355:
-#   row_num = round(column_length / unitH)
-# Point count is floor(arc length / unitH) + 1. FULL still uses
-# int(length / unitH) and the parity adjustment above that line.
-_SHORT_COUNT_OLD = "                row_num = round(column_length / unitH)\n"
-_SHORT_COUNT_NEW = "                row_num = int(math.floor(column_length / unitH)) + 1\n"
-
-
-def _load_knitting_item():
-    path = SINGA / "dependence/func_knitting_deps/knitting_item.py"
-    text = path.read_text()
-    found = text.count(_SHORT_COUNT_OLD)
-    if found != 1:
-        raise SystemExit(
-            "expected the short-column round(column_length / unitH) "
-            f"once in {path}, found {found}"
-        )
-    if "row_num = int(column_length / unitH)\n" not in text:
-        raise SystemExit("FULL resample count is missing; parity rule was not left in place")
-    patched = text.replace(_SHORT_COUNT_OLD, _SHORT_COUNT_NEW, 1)
-    name = "dependence.func_knitting_deps.knitting_item"
-    module = types.ModuleType(name)
-    module.__file__ = str(path)
-    sys.modules[name] = module
-    exec(compile(patched, str(path), "exec"), module.__dict__)
-    return module
-
-
-_knitting = _load_knitting_item()
-Column = _knitting.Column
-ColumnType = _knitting.ColumnType
-KnittingItem = _knitting.KnittingItem
-KnittingType = _knitting.KnittingType
+from dependence.func_knitting_deps.knitting_item import (  # noqa: E402
+    Column,
+    ColumnType,
+    KnittingItem,
+    KnittingType,
+)
 from dependence.func_knitting_deps.stripe_pattern_extractor import (  # noqa: E402
     StripePatternExtractor,
 )
@@ -162,15 +187,7 @@ def _split_by_scale(p0, s0, p1, s1, boundaries):
         if right - left <= 1e-8:
             continue
         mid = s0 + 0.5 * (left + right) * span
-        pieces.append(
-            (
-                _lerp(p0, p1, left),
-                _lerp(p0, p1, right),
-                _band_index(mid, boundaries),
-                s0 + left * span,
-                s0 + right * span,
-            )
-        )
+        pieces.append((_lerp(p0, p1, left), _lerp(p0, p1, right), _band_index(mid, boundaries)))
     return pieces
 
 
@@ -186,259 +203,13 @@ def write_colored_edges(path, edges):
     return len(edges)
 
 
-class OriginalPolylineRead(Exception):
-    """A post-resample step touched the discarded source polyline or scale."""
-
-
-class DiscardedSource:
-    """Source polyline or scale removed after resampling."""
-
-    def __init__(self, name):
-        self.name = name
-
-    def _reject(self, *_args, **_kwargs):
-        raise OriginalPolylineRead(
-            f"original {self.name} was read after resampling; use points and scale_values_ori"
-        )
-
-    def __iter__(self):
-        self._reject()
-
-    def __len__(self):
-        self._reject()
-
-    def __getitem__(self, _item):
-        self._reject()
-
-    def __bool__(self):
-        self._reject()
-
-    def copy(self):
-        self._reject()
-
-    def __getattr__(self, _item):
-        self._reject()
-
-
-def discard_source_polyline(columns):
-    """Drop the source copies resample_cols_FULL leaves on each column."""
-    for column in columns:
-        column.smooth_points = DiscardedSource("smooth_points")
-        column.scale_values_smooth = DiscardedSource("scale_values_smooth")
-        column.scale_field_range = DiscardedSource("scale_field_range")
-
-
-FORCE_ALREADY = 1e-12
-
-
-def _near(value, target):
-    return abs(float(value) - float(target)) <= FORCE_ALREADY
-
-
-def _force_sample(scales, index, target, bucket, rewritten, column, name, end):
-    before = float(scales[index])
-    scales[index] = target
-    if _near(before, target):
-        key = "endAlready" if end else "startAlready"
-        bucket[key] += 1
-        return False, abs(before - target)
-    key = "endRewritten" if end else "startRewritten"
-    bucket[key] += 1
-    rewritten.append(
-        {"column": int(column.index_column), "type": name, "before": before, "after": target}
-    )
-    return True, 0.0
-
-
-def force_resampled_endpoints(columns):
-    """Force resampled endpoints. SHORT_INNER is not modified.
-
-    FULL and SHORT_BEGIN: sample 0 becomes 0.
-    FULL and SHORT_END: the last sample becomes 1.
-    """
-    counts = {
-        name: {
-            "columns": 0,
-            "changedColumns": 0,
-            "startRewritten": 0,
-            "startAlready": 0,
-            "endRewritten": 0,
-            "endAlready": 0,
-        }
-        for name in ("FULL", "SHORT_BEGIN", "SHORT_END", "SHORT_INNER")
-    }
-    rewritten_starts = []
-    rewritten_ends = []
-    non_monotone = []
-    already_slack = 0.0
-    for column in columns:
-        name = column.column_type.name
-        bucket = counts[name]
-        bucket["columns"] += 1
-        scales = column.scale_values_ori
-        if name == "SHORT_INNER":
-            continue
-        if not scales:
-            raise SystemExit(f"column {column.index_column} has no resampled scale")
-        changed = False
-        if name in ("FULL", "SHORT_BEGIN"):
-            wrote, slack = _force_sample(
-                scales, 0, 0.0, bucket, rewritten_starts, column, name, False
-            )
-            changed = changed or wrote
-            already_slack = max(already_slack, slack)
-        if name in ("FULL", "SHORT_END"):
-            if name == "FULL" and len(scales) < 2:
-                raise SystemExit(f"FULL column {column.index_column} has one resampled sample")
-            wrote, slack = _force_sample(
-                scales, -1, 1.0, bucket, rewritten_ends, column, name, True
-            )
-            changed = changed or wrote
-            already_slack = max(already_slack, slack)
-        if changed:
-            bucket["changedColumns"] += 1
-        values = [float(value) for value in scales]
-        if any(values[index] > values[index + 1] + 1e-8 for index in range(len(values) - 1)):
-            non_monotone.append(int(column.index_column))
-    return {
-        "startTarget": 0.0,
-        "endTarget": 1.0,
-        "alreadyTolerance": FORCE_ALREADY,
-        "maxAlreadyAbsDelta": already_slack,
-        "endTargetSource": (
-            "1, the Dirichlet height of the closed-mesh upper rim. "
-            "FULL and SHORT_END last resampled samples are set to this 1 "
-            "even when that sample was not already 1."
-        ),
-        "counts": counts,
-        "rewrittenStarts": rewritten_starts,
-        "rewrittenEnds": rewritten_ends,
-        "nonMonotoneAfter": non_monotone,
-    }
-
-
-def endpoint_scales(column, attr):
-    scales = [float(value) for value in getattr(column, attr)]
-    return {"count": len(scales), "start": scales[0], "end": scales[-1]}
-
-
-def arc_length(points):
-    total = 0.0
-    previous = None
-    for point in points:
-        current = np.asarray(point, dtype=float)
-        if previous is not None:
-            total += float(np.linalg.norm(current - previous))
-        previous = current
-    return total
-
-
-def point_xyz(point):
-    values = np.asarray(point, dtype=float).reshape(-1)
-    return [float(values[0]), float(values[1]), float(values[2])]
-
-
-def recorded_points(resampled, rows, row_index):
-    found = []
-    for col_index, mark in enumerate(rows[row_index]):
-        sample = int(mark)
-        if sample < 0:
-            continue
-        found.append(
-            {
-                "column": col_index,
-                "sample": sample,
-                "scale": float(resampled[col_index].scale_values_ori[sample]),
-            }
-        )
-    return found
-
-
-def scale_span(points):
-    if not points:
-        return None
-    ordered = sorted(points, key=lambda item: (item["scale"], item["column"], item["sample"]))
-    low = ordered[0]
-    high_scale = ordered[-1]["scale"]
-    highs = [item for item in points if item["scale"] == high_scale]
-    highs.sort(key=lambda item: (item["column"], item["sample"]))
-    return {
-        "count": len(points),
-        "min": low["scale"],
-        "minColumn": low["column"],
-        "minSample": low["sample"],
-        "max": high_scale,
-        "maxColumn": highs[0]["column"],
-        "maxSample": highs[0]["sample"],
-        "maxTies": len(highs),
-    }
-
-
-def recorded_mark(resampled, rows, row_index, col_index):
-    sample = int(rows[row_index][col_index])
-    if sample < 0:
-        return {"recorded": False, "sample": sample}
-    return {
-        "recorded": True,
-        "sample": sample,
-        "scale": float(resampled[col_index].scale_values_ori[sample]),
-    }
-
-
-def _recorded_scales(resampled, row):
-    return [
-        float(resampled[col_index].scale_values_ori[mark])
-        for col_index, mark in enumerate(row)
-        if mark >= 0
-    ]
-
-
-def dash_boundaries(resampled, rows):
-    """Scale cuts for dashed SHORT_END / SHORT_INNER prefixes.
-
-    Band k ends at the maximum scale recorded on first_row k. The old
-    open-boundary prefixes use that same slot max: the band is
-    count(threshold < scale). ``_band_index`` does not read the slot-max
-    list in place. ``boundaries[0]`` is only the start of band 0, and
-    ``boundaries[k + 1]`` is band k's upper bound. Putting row k's max
-    at ``boundaries[k]`` would paint band 0 up to row 1.
-    """
-    slot_maxes = []
-    for row_index, row in enumerate(rows):
-        recorded = _recorded_scales(resampled, row)
-        if not recorded:
-            raise SystemExit(f"first_row {row_index} has no recorded sample")
-        slot_maxes.append(max(recorded))
-    for previous, nxt in zip(slot_maxes, slot_maxes[1:]):
-        if nxt + 1e-12 < previous:
-            raise SystemExit(f"first_row slot max decreased from {previous} to {nxt}")
-    start = min(float(value) for column in resampled for value in column.scale_values_ori)
-    return [start, *slot_maxes]
-
-
-def _prefix_segment(scale0, scale1, band):
-    rgb = band_color(band)
-    return {
-        "band": band,
-        "scale0": round(scale0, 9),
-        "scale1": round(scale1, 9),
-        "rgb": [round(channel, 4) for channel in rgb],
-        "red": all(abs(channel - target) < 5e-5 for channel, target in zip(rgb, band_color(0))),
-    }
-
-
 def first_row_edges(resampled, rows):
-    """Solid band edges, and dashed prefixes for SHORT_END / SHORT_INNER.
-
-    Solid edges keep the row index of the sample recorded on that column.
-    Dashed prefixes are cut on the shared first_row slot-max boundaries.
-    """
+    """Solid band edges, and dashed prefixes for SHORT_END / SHORT_INNER."""
     if rows[0][0] < 0:
         raise SystemExit("column 0 is missing from the first first_row")
-    boundaries = dash_boundaries(resampled, rows)
+    boundaries = [float(resampled[0].scale_values_ori[row[0]]) for row in rows]
     solid = []
     dashed = []
-    prefixes = []
     for col_index, column in enumerate(resampled):
         points = [tuple(map(float, point)) for point in column.points]
         scales = [float(value) for value in column.scale_values_ori]
@@ -448,26 +219,11 @@ def first_row_edges(resampled, rows):
             continue
         first_sample = recorded[0][1]
         kind = column.column_type.name
-        segments = []
         if kind in ("SHORT_END", "SHORT_INNER") and first_sample > 0:
             for index in range(first_sample):
-                pieces = _split_by_scale(
-                    points[index], scales[index], points[index + 1], scales[index + 1], boundaries
+                dashed.extend(
+                    _split_by_scale(points[index], scales[index], points[index + 1], scales[index + 1], boundaries)
                 )
-                for p0, p1, band, scale0, scale1 in pieces:
-                    dashed.append((p0, p1, band))
-                    segments.append(_prefix_segment(scale0, scale1, band))
-        if segments:
-            prefixes.append(
-                {
-                    "column": col_index,
-                    "type": kind,
-                    "firstRow": recorded[0][0],
-                    "firstSample": first_sample,
-                    "startScale": round(scales[0], 9),
-                    "segments": segments,
-                }
-            )
         anchors = recorded
         for index in range(first_sample, len(points) - 1):
             band = anchors[0][0]
@@ -478,7 +234,7 @@ def first_row_edges(resampled, rows):
                     break
             solid.append((points[index], points[index + 1], band_color(band)))
     dashed = [(a, b, band_color(band)) for a, b, band in dashed]
-    return solid, dashed, boundaries, prefixes
+    return solid, dashed, boundaries
 
 
 def write_stitch_obj(path, rings, cols_resample):
@@ -517,6 +273,64 @@ def write_stitch_obj(path, rings, cols_resample):
         lines.append("f " + " ".join(str(i + 1) for i in idxs))
     Path(path).write_text("\n".join(lines) + "\n")
     return {"vertices": len(ps), "faces": len(faces), "typeHist": {str(k): hist[k] for k in sorted(hist)}}
+
+
+def _arc_length(points):
+    total = 0.0
+    for left, right in zip(points, points[1:]):
+        total += float(np.linalg.norm(np.asarray(right, dtype=float) - np.asarray(left, dtype=float)))
+    return total
+
+
+def _cumulative(points):
+    distances = [0.0]
+    for left, right in zip(points, points[1:]):
+        distances.append(distances[-1] + float(np.linalg.norm(np.asarray(right, dtype=float) - np.asarray(left, dtype=float))))
+    return distances
+
+
+def _interpolate_scale(points, scales, distances, target):
+    if not points:
+        return 0.5
+    if len(points) == 1 or distances[-1] <= 0 or target <= 0:
+        return float(scales[0])
+    if target >= distances[-1]:
+        return float(scales[-1])
+    index = int(np.searchsorted(distances, target, side="right") - 1)
+    index = max(0, min(index, len(points) - 2))
+    span = distances[index + 1] - distances[index]
+    if span <= 0:
+        return float(scales[index])
+    ratio = (target - distances[index]) / span
+    return float(scales[index] + ratio * (scales[index + 1] - scales[index]))
+
+
+def _format_scales(values):
+    return [f"{float(value):.6f}" for value in values]
+
+
+def legacy_short_scales(points, scales):
+    """Previous short-column rule: round(length / unitH), with the 0 and 1 branches.
+
+    row_num == 0 wrote one centroid sample. row_num == 1 kept both endpoints.
+    This is only the comparison baseline. The generator no longer calls it.
+    """
+    length = _arc_length(points)
+    row_num = round(length / UNIT_H)
+    distances = _cumulative(points)
+    if row_num == 0:
+        value = float(np.mean(scales)) if scales else 0.5
+        return length, row_num, 1, [value]
+    if row_num == 1:
+        return length, row_num, 2, [
+            _interpolate_scale(points, scales, distances, 0.0),
+            _interpolate_scale(points, scales, distances, length),
+        ]
+    samples = []
+    for index in range(row_num):
+        target = index * float(length / (row_num - 1))
+        samples.append(_interpolate_scale(points, scales, distances, target))
+    return length, row_num, row_num, samples
 
 
 def main():
@@ -578,107 +392,87 @@ def main():
     collapsed_count = item.collapse_very_short_columns(built)
     parity = item.parity_determine(built)
     resampled = item.resample_cols_FULL(built, parity)
-    short_counts = []
-    formula_is_one = []
+    expected_after = {
+        13: ["0.000000", "0.015018", "0.031929"],
+        25: ["0.000000", "0.016298", "0.034262"],
+    }
+    expected_before = {
+        13: ["0.000000", "0.031929"],
+        25: ["0.000000", "0.034262"],
+    }
+    resample_columns = {}
+    one_point = []
     for index, column in enumerate(resampled):
-        kind = column.column_type.name
-        if kind == "FULL":
+        if column.column_type is ColumnType.FULL:
             continue
-        length = arc_length(built[index].smooth_points)
-        formula = int(math.floor(length / UNIT_H)) + 1
-        actual = len(column.points)
-        entry = {
-            "column": index,
-            "type": kind,
-            "arcLength": length,
-            "formulaPoints": formula,
-            "actualPoints": actual,
-        }
-        if formula == 1:
-            entry["actualBecause"] = (
-                "floor(arc/unitH)+1 is 1, and the old row_num==1 branch "
-                "keeps the first and last sample, so the column has 2 points"
-            )
-            formula_is_one.append(entry)
-        elif actual != formula:
-            raise SystemExit(
-                f"column {index} short count formula {formula} but resampled {actual}"
-            )
-        short_counts.append(entry)
-    watched = (0, 5, 13, 20, 25)
-    before_resample = {
-        str(index): {
-            "type": built[index].column_type.name,
-            "sources": list(built[index].sources),
-            **endpoint_scales(built[index], "scale_values_smooth"),
-        }
-        for index in watched
-    }
-    before_force = {
-        str(index): endpoint_scales(resampled[index], "scale_values_ori") for index in watched
-    }
-    short_inner_before = {
-        index: [float(value) for value in column.scale_values_ori]
-        for index, column in enumerate(resampled)
-        if column.column_type.name == "SHORT_INNER"
-    }
-    discard_source_polyline(resampled)
-    force_report = force_resampled_endpoints(resampled)
-    after_force = {
-        str(index): endpoint_scales(resampled[index], "scale_values_ori") for index in watched
-    }
-    short_inner_changed = [
-        index
-        for index, before in short_inner_before.items()
-        if [float(value) for value in resampled[index].scale_values_ori] != before
-    ]
-    if short_inner_changed:
-        raise SystemExit(f"SHORT_INNER scales changed: {short_inner_changed}")
-    sample_points = []
-    locked_scales = []
-    for index, column in enumerate(resampled):
-        scales = [float(value) for value in column.scale_values_ori]
-        locked_scales.append(scales)
-        sample_points.append(
-            {"column": index, "points": [point_xyz(point) for point in column.points]}
+        source = built[index]
+        length, old_count, old_points, old_scales = legacy_short_scales(
+            source.smooth_points, source.scale_values_smooth
         )
-    points_before_rows = {str(index): len(resampled[index].points) for index in watched}
+        new_count = int(length / UNIT_H) + 1
+        after = _format_scales(column.scale_values_ori)
+        if len(column.points) != new_count or len(after) != new_count:
+            raise SystemExit(
+                f"column {index} resampled {len(column.points)} points, floor+1 is {new_count}"
+            )
+        if new_count == 1:
+            one_point.append(index)
+            if len(column.points) != 1:
+                raise SystemExit(f"column {index} floor+1 is 1 but wrote {len(column.points)} points")
+        if index in expected_after and (after != expected_after[index] or _format_scales(old_scales) != expected_before[index]):
+            raise SystemExit(
+                f"column {index} scales before {_format_scales(old_scales)} after {after}"
+            )
+        if index in (13, 25, 49) or new_count == 1:
+            resample_columns[str(index)] = {
+                "type": column.column_type.name,
+                "sources": list(getattr(source, "sources", []) or []),
+                "arcLength": round(length, 6),
+                "beforeCount": old_count,
+                "beforePoints": old_points,
+                "beforeScales": _format_scales(old_scales),
+                "afterCount": new_count,
+                "afterPoints": len(column.points),
+                "afterScales": after,
+            }
+    if sorted(one_point) != [49]:
+        raise SystemExit(f"floor+1 == 1 columns are {one_point}, expected only 49")
+    if resample_columns["13"]["afterPoints"] != 3 or resample_columns["25"]["afterPoints"] != 3:
+        raise SystemExit("columns 13 and 25 must resample to 3 points")
+    sample_rows = []
+    for column in resampled:
+        sample_rows.append(
+            {
+                "column": int(column.index_column),
+                "points": [
+                    [round(float(coord), 8) for coord in np.asarray(point, dtype=float).reshape(-1)[:3]]
+                    for point in column.points
+                ],
+                "scales": _format_scales(column.scale_values_ori),
+            }
+        )
+    (OUT / "resampled-points.json").write_text(
+        json.dumps(
+            {
+                "unitW": UNIT_W,
+                "unitH": UNIT_H,
+                "note": "resampled samples before first_rows. endpoint scales are not forced.",
+                "columns": sample_rows,
+            },
+            indent=2,
+        )
+        + "\n"
+    )
     rows = item.first_rows_generate(resampled)
+    for index in (13, 25, 49):
+        resample_columns[str(index)]["pointsAfterFirstRows"] = len(resampled[index].points)
+        resample_columns[str(index)]["scalesAfterFirstRows"] = _format_scales(resampled[index].scale_values_ori)
     if not rows:
         raise SystemExit("first_rows_generate returned nothing")
-    points_after_rows = {str(index): len(resampled[index].points) for index in watched}
-    after_rows = {
-        str(index): endpoint_scales(resampled[index], "scale_values_ori") for index in watched
-    }
-    solid, dashed, boundaries, prefixes = first_row_edges(resampled, rows)
+    solid, dashed, boundaries = first_row_edges(resampled, rows)
     solid_count = write_colored_edges(OUT / "first_row_solid.obj", solid)
     dash_count = write_colored_edges(OUT / "first_row_dash.obj", dashed)
     print("first_rows", len(rows), "solid", solid_count, "dash", dash_count, "parity", parity)
-    row0 = scale_span(recorded_points(resampled, rows, 0))
-    column20_row0 = recorded_mark(resampled, rows, 0, 20)
-    first_row_columns = []
-    for index, column in enumerate(resampled):
-        marks = [int(row[index]) for row in rows]
-        record_scales = []
-        for mark in marks:
-            if mark < 0:
-                record_scales.append(None)
-            else:
-                record_scales.append(float(column.scale_values_ori[mark]))
-        locked = locked_scales[index]
-        first_row_columns.append(
-            {
-                "column": index,
-                "type": column.column_type.name,
-                "sources": list(built[index].sources),
-                "resampledPoints": len(locked),
-                "pointsAfterFirstRows": len(column.points),
-                "startScale": locked[0],
-                "endScale": locked[-1],
-                "samples": marks,
-                "scales": record_scales,
-            }
-        )
     paths = None
     stop = None
     try:
@@ -710,18 +504,14 @@ def main():
         if stale.is_file():
             stale.unlink()
     collapsed = list(getattr(item, "short_column_collapse_log", []) or [])
-
     summary = {
         "generator": "SingaLab dependence/func_knitting_deps/knitting_item.py",
         "steps": [
             "StripePatternExtractor._classify_column_type_from_poly",
             "KnittingItem.collapse_very_short_columns",
             "KnittingItem.parity_determine",
-            "KnittingItem.resample_cols_FULL with short columns at floor(length/unitH)+1",
-            "discard smooth_points, scale_values_smooth, scale_field_range",
-            "force resampled FULL/SHORT_BEGIN start to 0 and FULL/SHORT_END end to 1",
+            "KnittingItem.resample_cols_FULL",
             "KnittingItem.first_rows_generate",
-            "row boundaries from max recorded resampled scale",
             "KnittingItem.path_generate",
         ],
         "unitW": UNIT_W,
@@ -730,8 +520,12 @@ def main():
             {"step": "classify", "expression": "1*unitH", "threshold": UNIT_H, "ran": True},
             {"step": "collapse", "expression": "0.5*unitH", "threshold": 0.5 * UNIT_H, "ran": True},
             {"step": "parity", "expression": "target segment unitH", "threshold": UNIT_H, "ran": True, "choice": parity},
-            {"step": "resample FULL", "expression": "int(length/unitH), then the existing parity adjustment", "threshold": UNIT_H, "ran": True},
-            {"step": "resample short", "expression": "floor(length/unitH)+1", "threshold": UNIT_H, "ran": True},
+            {
+                "step": "resample",
+                "expression": "short columns floor(length/unitH)+1; FULL stays int then parity",
+                "threshold": UNIT_H,
+                "ran": True,
+            },
             {"step": "FULL shorter than two samples", "expression": "2*unitH", "threshold": 2 * UNIT_H, "ran": True},
             {"step": "first_rows_generate", "expression": "does not read unitH", "threshold": None, "ran": True},
             {"step": "path_generate", "expression": "does not read unitH", "threshold": None, "ran": True},
@@ -744,89 +538,9 @@ def main():
         "collapsed": collapsed,
         "columnsWithoutStitches": missing,
         "rows": len(rows),
-        "dashBoundaryRule": (
-            "Dashed prefixes use the max recorded scale on each first_row. "
-            "boundaries[0] is the start of band 0. boundaries[k+1] is the upper bound of band k."
-        ),
         "rowScales": [round(value, 6) for value in boundaries],
-        "slotMax": [round(value, 12) for value in boundaries[1:]],
-        "row0ScaleRange": {
-            "min": None if row0 is None else row0["min"],
-            "max": None if row0 is None else row0["max"],
-            "minColumn": None if row0 is None else row0["minColumn"],
-            "minSample": None if row0 is None else row0["minSample"],
-            "maxColumn": None if row0 is None else row0["maxColumn"],
-            "maxSample": None if row0 is None else row0["maxSample"],
-            "count": None if row0 is None else row0["count"],
-            "maxTies": None if row0 is None else row0["maxTies"],
-            "note": "min and max scale of points recorded on first_row 0 after resampling and endpoint lock",
-        },
-        "row0Recorded": row0,
-        "column20Row0": column20_row0,
-        "shortColumnCount": {
-            "formula": "floor(arcLength/unitH)+1",
-            "replaces": "round(arcLength/unitH) in SingaLab knitting_item.py resample_cols_FULL",
-            "fullUnchanged": "int(arcLength/unitH) plus the parity adjustment",
-            "formulaIsOne": formula_is_one,
-        },
-        "firstRowsFile": "experiments/bunny-height-cylinder-split/column-order/first-rows.json",
-        "resampledPointsFile": "experiments/bunny-height-cylinder-split/column-order/resampled-points.json",
-        "endpointForce": force_report,
-        "shortInnerUnchanged": len(short_inner_before),
-        "sixDecimalRewrites": {
-            "starts": [
-                row for row in force_report["rewrittenStarts"] if round(row["before"], 6) != 0.0
-            ],
-            "ends": [
-                row for row in force_report["rewrittenEnds"] if round(row["before"], 6) != 1.0
-            ],
-        },
-        "watchedColumns": {
-            str(index): {
-                "type": built[index].column_type.name,
-                "beforeResample": before_resample[str(index)],
-                "resampledBeforeForce": before_force[str(index)],
-                "resampledAfterForce": after_force[str(index)],
-                "afterFirstRows": after_rows[str(index)],
-                "pointsBeforeFirstRows": points_before_rows[str(index)],
-                "pointsAfterFirstRows": points_after_rows[str(index)],
-            }
-            for index in watched
-        },
-        "sourcePolylineAudit": {
-            "copiedByResample": [
-                "smooth_points",
-                "scale_values_smooth",
-                "scale_field_range",
-            ],
-            "discardedBeforeFirstRows": True,
-            "readers": [
-                {
-                    "step": "KnittingItem.resample_cols_FULL",
-                    "readsOriginal": True,
-                    "detail": "reads smooth_points and scale_values_smooth to place the resampled samples, then copies both plus scale_field_range onto the resampled column",
-                },
-                {
-                    "step": "KnittingItem.first_rows_generate",
-                    "readsOriginal": False,
-                    "detail": "reads points and scale_values_ori only",
-                },
-                {
-                    "step": "dashed preview",
-                    "readsOriginal": False,
-                    "detail": "dash_boundaries: boundaries[0] is the start of band 0, boundaries[k+1] is the max scale recorded on first_row k",
-                },
-                {
-                    "step": "KnittingItem.path_generate",
-                    "readsOriginal": False,
-                    "detail": "couplers index column.points and scale_values_ori",
-                },
-            ],
-        },
         "solidEdges": solid_count,
         "dashEdges": dash_count,
-        "redDashEdges": sum(1 for row in prefixes for segment in row["segments"] if segment["red"]),
-        "dashPrefixes": prefixes,
         "terms": None if paths is None else sum(len(row) for row in paths),
         "resampledColumns": len(resampled),
         "stitch": stitch,
@@ -834,58 +548,31 @@ def main():
         "pathGenerateStop": stop,
         "column0": "left seam, closed-mesh height, classified FULL",
         "approvedGeometry": "ordered column polylines were not rewritten",
+        "shortColumnResample": {
+            "rule": "floor(arcLength / unitH) + 1",
+            "patch": "scripts/short-column-resample-floor.patch",
+            "patchedFile": "dependence/func_knitting_deps/knitting_item.py",
+            "singaLabCommit": subprocess.run(
+                ["git", "-C", str(SINGA), "rev-parse", "HEAD"],
+                check=False,
+                capture_output=True,
+                text=True,
+            ).stdout.strip(),
+            "fullUnchanged": "int(arcLength / unitH), then the existing odd/even adjustment, minimum 2",
+            "endpointScaleForced": False,
+            "onePointNotExpanded": True,
+            "onePointColumns": one_point,
+            "onePointNote": (
+                "floor+1 == 1 writes the old row_num == 0 centroid and is not expanded to two endpoints. "
+                "first_rows_generate already records a one-point SHORT_BEGIN, and path_generate treats "
+                "previous == current == 0 on row 1 as a valid one-point segment. "
+                "Columns 13 and 25 are not this case."
+            ),
+            "columns": resample_columns,
+        },
     }
-    first_rows_doc = {
-        "unitW": UNIT_W,
-        "unitH": UNIT_H,
-        "shortColumnPoints": "floor(arcLength/unitH)+1",
-        "fullColumnPoints": "int(arcLength/unitH), then the existing parity adjustment",
-        "rowCount": len(rows),
-        "row0ScaleRange": summary["row0ScaleRange"],
-        "formulaIsOne": formula_is_one,
-        "columns": first_row_columns,
-    }
-    (OUT / "first-rows.json").write_text(json.dumps(first_rows_doc, indent=2) + "\n")
-    (OUT / "resampled-points.json").write_text(
-        json.dumps(
-            {
-                "unitW": UNIT_W,
-                "unitH": UNIT_H,
-                "note": "resampled sample positions after endpoint lock, before first_rows trims a point",
-                "columns": sample_points,
-            },
-            indent=2,
-        )
-        + "\n"
-    )
     (OUT / "stitch-summary.json").write_text(json.dumps(summary, indent=2) + "\n")
-    report = {
-        "rows": summary["rows"],
-        "solidEdges": summary["solidEdges"],
-        "dashEdges": summary["dashEdges"],
-        "pathGenerate": summary["pathGenerate"],
-        "endpointCounts": force_report["counts"],
-        "endTarget": force_report["endTarget"],
-        "nonMonotoneAfter": force_report["nonMonotoneAfter"],
-        "watchedColumns": summary["watchedColumns"],
-        "boundaries0": boundaries[0],
-        "slotMax0": boundaries[1],
-        "row0ScaleRange": summary["row0ScaleRange"],
-        "formulaIsOne": [
-            {
-                "column": row["column"],
-                "type": row["type"],
-                "formulaPoints": row["formulaPoints"],
-                "actualPoints": row["actualPoints"],
-            }
-            for row in formula_is_one
-        ],
-        "row0Recorded": row0,
-        "column20Row0": column20_row0,
-        "rewrittenStartCount": len(force_report["rewrittenStarts"]),
-        "rewrittenEndCount": len(force_report["rewrittenEnds"]),
-    }
-    print(json.dumps(report, indent=2))
+    print(json.dumps({k: summary[k] for k in summary if k != "collapsed"}, indent=2))
     print("collapsed", len(collapsed))
     for row in collapsed:
         print(" ", row)
