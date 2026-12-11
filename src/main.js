@@ -2170,7 +2170,7 @@ function paintFinishedOrderLegend() {
   if (columnOrderSummaryEl) columnOrderSummaryEl.textContent = finishedOrderSummaryText();
   if (columnOrderNote) {
     columnOrderNote.textContent =
-      "第 0 条是左缝折线，scale 和其他柱一样是封闭网格高度。左缝开关只藏红色切缝，不藏第 0 条。行带是 first_row 色带，3 像素；短列开始前的一段用同色虚线。unitH = 2 的针目在第 3 行停住，没有面。柱线 3 像素。";
+      "第 0 条是左缝折线，scale 和其他柱一样是封闭网格高度。左缝开关只藏红色切缝，不藏第 0 条。行带是 first_row 色带，3 像素；短列开始前的虚线按 path_generate 接到的那一段上色，两段共用的点归后面一段。unitH = 2 的针目在第 3 行停住，没有面。柱线 3 像素。";
   }
 }
 

@@ -7704,6 +7704,14 @@ function assertFinishedColumnOrder() {
   const solidEdges = readFileSync(join(dir, "first_row_solid.obj"), "utf8").split("\n").filter((line) => line.startsWith("l ")).length;
   const dashEdges = readFileSync(join(dir, "first_row_dash.obj"), "utf8").split("\n").filter((line) => line.startsWith("l ")).length;
   assert(solidEdges === stitchSummary.solidEdges && dashEdges === stitchSummary.dashEdges, "first_row OBJ edge counts match the summary");
+  const dashByColumn = new Map((stitchSummary.dashBands || []).map((row) => [row.column, row]));
+  for (const index of [22, 34, 37, 40]) {
+    const row = dashByColumn.get(index);
+    assert(
+      row && row.samples.length > 0 && row.samples.every((sample) => sample.band === 10 && sample.rings.includes(10)),
+      `column ${index} dashed prefix follows its path_generate ring`,
+    );
+  }
   assert(app.includes("finishedOrderFirstRowUrl") && app.includes("column-order/first_row_solid.obj"), "the order sheet loads the first_row bands");
   assert(page.includes('id="fo-rows"'), "the order sheet has a first_row toggle");
   assert(viewer.includes('line.userData.role = "first-row"'), "first_row lines are not the seam toggle");
