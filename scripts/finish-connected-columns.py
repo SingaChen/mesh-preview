@@ -427,14 +427,13 @@ def column_at(mesh, col, target):
     return loc, height
 
 
-def finishing_joins(mesh, heights, columns):
-    """Mutual nearest open end/start pairs closer than 1.5*unitH on the surface.
+def open_end_nearest(mesh, columns, limit):
+    """Nearest open start for each open end, and the reverse, under `limit`.
 
     A start on the bottom rim and an end on the top rim are not candidates.
-    They already terminate on the model boundary. Side-seam endpoints stay
-    candidates, on the bank their own column occupies. The bridge is the
-    geodesic. A pair whose joined heights would not stay monotone is refused
-    and reported.
+    The pool is exactly `columns`: callers that only want some pieces pass
+    only those pieces. Distance is the geodesic, and a chord already at
+    least `limit` long is not shorter on the surface.
     """
     ends = [col for col in columns if not col["endOnTop"]]
     starts = [col for col in columns if not col["startOnBottom"]]
@@ -451,13 +450,13 @@ def finishing_joins(mesh, heights, columns):
                 continue
             target = other["locs"][0] if key_of_pool == "start" else other["locs"][-1]
             chord = dist(src_point, target.point)
-            if chord >= JOIN_TOL:
+            if chord >= limit:
                 continue
             if field is None:
                 origin = src["locs"][-1] if key_of_pool == "start" else src["locs"][0]
-                field = GeodesicField(mesh, origin, JOIN_TOL)
+                field = GeodesicField(mesh, origin, limit)
             gap = field.distance_to_location(target)
-            if gap >= JOIN_TOL:
+            if gap >= limit:
                 continue
             if best is None or gap < best[0] - 1e-8 or (abs(gap - best[0]) <= 1e-8 and other["id"] < best[1]):
                 best = (gap, other["id"], other)
@@ -471,6 +470,21 @@ def finishing_joins(mesh, heights, columns):
         hit = consider(col, ends, col["locs"][0].point, "end")
         if hit is not None:
             nearest_end[col["id"]] = hit
+    return nearest_start, nearest_end
+
+
+def finishing_joins(mesh, heights, columns, limit=None):
+    """Mutual nearest open end/start pairs closer than `limit` on the surface.
+
+    `limit` defaults to 1.5*unitH. A start on the bottom rim and an end on
+    the top rim are not candidates. They already terminate on the model
+    boundary. Side-seam endpoints stay candidates, on the bank their own
+    column occupies. The bridge is the geodesic. A pair whose joined heights
+    would not stay monotone is refused and reported.
+    """
+    if limit is None:
+        limit = JOIN_TOL
+    nearest_start, nearest_end = open_end_nearest(mesh, columns, limit)
 
     accepted = []
     refused = []
@@ -483,7 +497,7 @@ def finishing_joins(mesh, heights, columns):
             gap = min(gap, back[0])
         left = by_id[end_id]
         right = by_id[start_id]
-        field = GeodesicField(mesh, left["locs"][-1], JOIN_TOL + 1e-4)
+        field = GeodesicField(mesh, left["locs"][-1], limit + 1e-4)
         distance = field.distance_to_location(right["locs"][0])
         path = field.path_to_location(right["locs"][0])
         path_error = abs(polyline_length(path) - distance)

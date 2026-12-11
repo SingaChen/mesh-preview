@@ -28,6 +28,7 @@ from column_stage import (  # noqa: E402
     HEIGHT_FIELD,
     MESH_PATH,
     ORDER_DIR,
+    REJOIN_DIR,
     SCALE_DIR,
     SIDE_DIR,
     SMOOTH_DIR,
@@ -104,6 +105,9 @@ def markdown(summary):
         f"- 分成多段: {stages['side'].get('split')}",
         f"- 剪光: {stages['side'].get('consumed')}",
         f"- 修剪后的列: {stages['side']['after']}",
+        f"- 再连接的可接来源: {stages['rejoin'].get('eligibleSources')}",
+        f"- 再连接接上: {stages['rejoin'].get('joins')}，拒绝 {stages['rejoin'].get('joinsRefused')}",
+        f"- 再连接之后: {stages['rejoin'].get('after')}",
         f"- 加上左缝第 0 条之后: {summary['after']}",
         "",
         "## 第 0 条",
@@ -149,15 +153,16 @@ def run(source, out):
     _summary, columns = load_columns(source)
     prepared = prepare_banks()
     annotate(columns, prepared)
-    # The trim keeps every sample at clearance >= 1.6. A remeasured minimum
-    # under 1 means the cut snapped onto the wrong side of the seam.
+    # A piece the second join did not bridge still has to stay outside
+    # 0.5*unitW. The geodesic bridge is allowed to cross the band the trim
+    # removed; that is the same bridge the first finish draws.
     buried = [
         column["sources"]
         for column in columns
-        if min(column["dLeft"], column["dRight"]) < 1.0
+        if min(column["dLeft"], column["dRight"]) < 1.0 and not (column.get("meta") or {}).get("rejoined")
     ]
     if buried:
-        raise SystemExit(f"trimmed column is still within 0.5*unitW of a bank: {buried[:8]}")
+        raise SystemExit(f"unjoined column is still within 0.5*unitW of a bank: {buried[:8]}")
     ordered, rounds = order_kept(columns, prepared)
     if len(ordered) != len(columns):
         raise SystemExit(f"ordered {len(ordered)} of {len(columns)}")
@@ -222,6 +227,7 @@ def run(source, out):
     smooth = read_summary(SMOOTH_DIR)
     scale = read_summary(SCALE_DIR)
     side = read_summary(SIDE_DIR)
+    rejoin = read_summary(REJOIN_DIR)
     stages = {
         "finish": {
             "before": finish.get("before"),
@@ -266,6 +272,32 @@ def run(source, out):
             "limit": side.get("limit"),
             "trimmedColumns": side.get("trimmedColumns") or [],
             "consumedColumns": side.get("consumedColumns") or [],
+        },
+        "rejoin": {
+            "before": rejoin.get("before"),
+            "after": rejoin.get("after"),
+            "joins": rejoin.get("joins"),
+            "joinsRefused": rejoin.get("joinsRefused"),
+            "joinTolerance": rejoin.get("joinTolerance"),
+            "eligibleSources": rejoin.get("eligibleSources") or [],
+            "eligiblePieces": rejoin.get("eligiblePieces"),
+            "untouched": rejoin.get("untouched"),
+            "untouchedUnchanged": rejoin.get("untouchedUnchanged"),
+            "bridgesWithinTrim": rejoin.get("bridgesWithinTrim"),
+            "joinRows": [
+                {
+                    "from": row.get("from"),
+                    "to": row.get("to"),
+                    "fromPiece": row.get("fromPiece"),
+                    "toPiece": row.get("toPiece"),
+                    "distance": row.get("distance"),
+                    "sameColumn": row.get("sameColumn"),
+                    "adjacentFragments": row.get("adjacentFragments"),
+                    "passesWithinTrim": row.get("passesWithinTrim"),
+                    "minClearance": row.get("minClearance"),
+                }
+                for row in rejoin.get("joinRows") or []
+            ],
         },
     }
     early = [
@@ -321,13 +353,58 @@ def run(source, out):
             }
         )
     (out / "columns.json").write_text(json.dumps({"columns": brief}, indent=2) + "\n")
+    focus = trimmed_focus(116) or source_focus(stored, 116)
     (out / "preview.json").write_text(
-        json.dumps({"sheet": payload["sheet"], "count": len(preview), "column0": payload["column0"], "columns": preview}, indent=2)
+        json.dumps(
+            {
+                "sheet": payload["sheet"],
+                "count": len(preview),
+                "column0": payload["column0"],
+                "source116": focus,
+                "columns": preview,
+            },
+            indent=2,
+        )
         + "\n"
     )
     (out / "summary.json").write_text(json.dumps({k: v for k, v in payload.items() if k != "markdown"}, indent=2) + "\n")
     (out / "summary.md").write_text(payload["markdown"])
     return payload
+
+
+def source_focus(columns, source, margin=1.4):
+    points = [point for column in columns if source in (column.get("sources") or []) for point in column["pts"]]
+    if not points:
+        return None
+    center = tuple(sum(point[axis] for point in points) / len(points) for axis in range(3))
+    span = max(max(point[axis] for point in points) - min(point[axis] for point in points) for axis in range(3))
+    return {"source": source, "point": list(center), "distance": max(14.0, span * margin)}
+
+
+def trimmed_focus(source):
+    """Frame the removed gaps of one source, so a close-up shows the rejoined pieces."""
+    path = SIDE_DIR / "trimmed.obj"
+    if not path.is_file():
+        return None
+    text = path.read_text()
+    labels = []
+    for line in text.splitlines():
+        if not line.startswith("# sources "):
+            continue
+        body = line[len("# sources ") :].split(":", 1)[0].strip()
+        labels.append([int(part) for part in body.split() if part])
+    polys, _runs = finish_module().parse_polylines(text)
+    if len(polys) != len(labels):
+        return None
+    points = []
+    for label, poly in zip(labels, polys):
+        if source in label:
+            points.extend(tuple(point) for point in poly)
+    if not points:
+        return None
+    center = [sum(point[axis] for point in points) / len(points) for axis in range(3)]
+    span = max(max(point[axis] for point in points) - min(point[axis] for point in points) for axis in range(3))
+    return {"source": source, "point": center, "distance": max(16.0, min(22.0, span * 0.75))}
 
 
 def run_self_test():
@@ -348,12 +425,15 @@ def run_self_test():
     }
     again = seam_column(flipped, fin)
     assert again["scale"][0] == 0.0 and again["pts"][0] == (0.0, 0.0, 0.0)
+    focus = trimmed_focus(116)
+    assert focus and focus["source"] == 116 and 16.0 <= focus["distance"] <= 22.0, focus
+    assert len(focus["point"]) == 3
     print("order self-test ok")
 
 
 def main(argv):
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n", 1)[0])
-    parser.add_argument("--source", type=Path, default=SIDE_DIR)
+    parser.add_argument("--source", type=Path, default=REJOIN_DIR)
     parser.add_argument("--out", type=Path, default=ORDER_DIR)
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args(argv)
@@ -374,6 +454,8 @@ def main(argv):
             FINISH_DIR / "summary.json",
             SMOOTH_DIR / "summary.json",
             SCALE_DIR / "summary.json",
+            SIDE_DIR / "summary.json",
+            REJOIN_DIR / "summary.json",
         ]
     )
     payload = run(args.source, args.out)

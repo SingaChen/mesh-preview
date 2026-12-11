@@ -7668,7 +7668,16 @@ function assertFinishedColumnOrder() {
   assert(scale.notMonotone === 0 && smooth.monotoneAfter === smooth.after, "smoothing left the height field monotone");
   assert(side.untouched + side.trimmed + side.consumed === side.before, "every column is untouched, trimmed, or consumed");
   assert(side.limit === 1.6 && side.trimFactor === 0.8, "bank trim is 0.8*unitW");
-  assert(summary.after === side.after + 1, "ordering adds the left seam and nothing else");
+  const rejoin = summary.stages.rejoin;
+  const rejoinFile = JSON.parse(readFileSync(join(root, "experiments/bunny-height-cylinder-split/column-rejoin/summary.json"), "utf8"));
+  assert(rejoinFile.inputsRewritten === false, "the second join did not rewrite its inputs");
+  assert(rejoinFile.joinTolerance === 4 && rejoinFile.joinFactor === 2, "the second join limit is 2*unitH");
+  assert(rejoinFile.before === side.after && rejoinFile.untouchedUnchanged === true, "untouched columns stay unchanged");
+  assert(rejoinFile.after + rejoinFile.joins === rejoinFile.before, "each second-pass join reduces the piece count by one");
+  assert(rejoinFile.fragmentPairs.every((pair) => pair.joined), "every adjacent fragment pair of a trimmed column was joined");
+  assert(rejoinFile.joinRows.every((row) => row.sameColumn && row.adjacentFragments && row.passesWithinTrim), "second-pass joins are adjacent fragments and the bridge enters the trimmed band");
+  assert(rejoin.before === rejoinFile.before && rejoin.joins === rejoinFile.joins && rejoin.untouchedUnchanged === true, "order records the second join");
+  assert(summary.after === rejoin.after + 1, "ordering adds the left seam to the rejoined columns");
   const parsed = parseObjPolylines(readFileSync(join(dir, "columns.obj"), "utf8"));
   const seams = JSON.parse(readFileSync(join(root, "experiments/bunny-exp-open-boundary-stripes/cut_iteration_0_seams.json"), "utf8"));
   assert(parsed.polylines.length === preview.count && parsed.extraComponents === 0, "one polyline per ordered column");
@@ -7683,7 +7692,7 @@ function assertFinishedColumnOrder() {
   const page = readFileSync(join(root, "index.html"), "utf8");
   const app = readFileSync(join(root, "src", "main.js"), "utf8");
   const viewer = readFileSync(join(root, "src", "viewer.js"), "utf8");
-  const summaryText = `${summary.after} 条柱 · 第 0 条是左缝 · 剪光 ${summary.stages.side.consumed}`;
+  const summaryText = `${summary.after} 条柱 · 第 0 条是左缝 · 再接 ${summary.stages.rejoin.joins} · 剪光 ${summary.stages.side.consumed}`;
   assert(page.includes('id="load-bunny-column-order"'), "open menu lists the ordered-column sheet");
   assert(page.includes(`id="column-order-summary">${summaryText}`), "legend states the order counts");
   assert(page.includes('id="fo-left"') && page.includes('id="fo-mesh"') && page.includes('id="fo-trimmed"') && page.includes('id="fo-stitch"'), "seam, mesh, trimmed parts, and stitches each have a toggle");
