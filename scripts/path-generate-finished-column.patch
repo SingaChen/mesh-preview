@@ -1,0 +1,76 @@
+--- a/dependence/func_knitting_deps/knitting_item.py
++++ b/dependence/func_knitting_deps/knitting_item.py
+@@ -6095,6 +6095,30 @@
+             self.parent, "path_generate_checkpoint_r", None
+         )
+ 
++        # 短列第一次走到最后一个采样点之后，first_rows 仍把该下标抄到后面每一行。
++        # 那些行没有新采样，path 却把它当成 1 个点的整段做完全替换。
++        # 和旁边偶数个点的列配在一起时，点数差是奇数，Apex 用 int(|L-R|/2)
++        # 会丢掉一个点，接边就停住。这里只保留第一次到达末点的那一行。
++        # 单点列再保留第 1 行，原来的 previous==current==0 仍能织到它。
++        # 后面的 -1 交给已有的尾端冗余判断：前沿真的更高时才再延长一行。
++        for index_p, col in enumerate(cols_resample):
++            n_pts = len(getattr(col, "points", []) or [])
++            if n_pts <= 0 or not first_rows or index_p >= len(first_rows[0]):
++                continue
++            last = n_pts - 1
++            seen = None
++            for index_r, row in enumerate(first_rows):
++                if row[index_p] == last:
++                    seen = index_r
++                    break
++            if seen is None:
++                continue
++            start = seen + 1
++            if last == 0:
++                start = max(start, 2)
++            for index_r in range(start, len(first_rows)):
++                first_rows[index_r][index_p] = -1
++
+         # 第一步 生成return_points,主要是判断是否有穿越起止点的情况
+         for index_r, row in enumerate(first_rows):
+             return_points.append(len(row)-1)
+@@ -6342,20 +6366,31 @@
+ 
+                 # 最终定稿后在这里进行前端冗余判断, 为了short column 的头
+                 if previous_index == -1 and current_index > 0 and left_range_min_index == 0 and index_r != 1:
+-                    first_rows[index_r - 1][index_p] = 0
+-                    cols_resample[index_p].scale_values_ori[0] = cols_resample[left_column[0][0]].scale_values_ori[left_column[0][1]]
+-                    jump_back_time = 2
+-                    self._dbg("jump_back_time:", jump_back_time, "index_r:", index_r, "index_p:", index_p)
+-                    break
++                    frontier_scale = cols_resample[left_column[0][0]].scale_values_ori[left_column[0][1]]
++                    head_scale = cols_resample[index_p].scale_values_ori[0]
++                    # 只在左前沿的底端不高于本列起点时，才把起点对齐过去。
++                    # 前沿更高时不能把起点抬上去，否则这一列的 scale 不再单调。
++                    if frontier_scale <= head_scale + 1e-8:
++                        first_rows[index_r - 1][index_p] = 0
++                        cols_resample[index_p].scale_values_ori[0] = frontier_scale
++                        jump_back_time = 2
++                        self._dbg("jump_back_time:", jump_back_time, "index_r:", index_r, "index_p:", index_p)
++                        break
+                 # 在这里进行后端冗余判断, 为了short column 的尾
+                 if current_index >= previous_index and current_index != -1 and index_r != len(first_rows) - 1 and first_rows[index_r + 1][index_p] == -1 \
+                     and left_range_max_index == len(left_column) - 1:
+-                    first_rows[index_r + 1][index_p] = current_index
+-                    # 找到first_rows[index_r + 1][index_p]对应的cols_resample的index，并且将它的scale_values_ori设置为与left_column[-1]对应点的scale_values_ori相同
+-                    cols_resample[index_p].scale_values_ori[current_index] = cols_resample[left_column[-1][0]].scale_values_ori[left_column[-1][1]]
+-                    jump_back_time = 1
+-                    self._dbg("jump_back_time:", jump_back_time, "index_r:", index_r, "index_p:", index_p,"current_index:", current_index)
+-                    break
++                    frontier_scale = cols_resample[left_column[-1][0]].scale_values_ori[left_column[-1][1]]
++                    end_scale = cols_resample[index_p].scale_values_ori[current_index]
++                    # 匹配到左列最后一个点，只说明右边没有更高的点可比。
++                    # 左前沿的顶端不低于本列末端时，才把末端抬到同一高度并延长一行。
++                    # 前沿更低时不改 scale：改低会让下一条的高端匹配排到低端匹配前面。
++                    if frontier_scale + 1e-8 >= end_scale:
++                        first_rows[index_r + 1][index_p] = current_index
++                        # 找到first_rows[index_r + 1][index_p]对应的cols_resample的index，并且将它的scale_values_ori设置为与left_column[-1]对应点的scale_values_ori相同
++                        cols_resample[index_p].scale_values_ori[current_index] = frontier_scale
++                        jump_back_time = 1
++                        self._dbg("jump_back_time:", jump_back_time, "index_r:", index_r, "index_p:", index_p,"current_index:", current_index)
++                        break
+ 
+                 # short column 头：头端段数 >= 1 且与 left 段数之差为奇数时，
+                 # 删除短列第一个点，并将该列 first_rows 所有非 -1 减一（与尾端奇偶修正对称）

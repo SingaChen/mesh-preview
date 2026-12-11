@@ -91,11 +91,25 @@
   ],
   "solidEdges": 2736,
   "dashEdges": 114,
-  "terms": null,
+  "terms": 3184,
+  "rings": 13,
+  "pathGeneratePatch": "scripts/path-generate-finished-column.patch",
   "resampledColumns": 118,
-  "stitch": null,
-  "pathGenerate": "stopped",
-  "pathGenerateStop": "path_generate made no progress at row 2: current Term type=1, direction=0, remaining Terms=294, couplers=[[8, 3], [8, 4]]; shown Sequence_row_2_all and Sequence_row_2_partial",
+  "stitch": {
+    "vertices": 12082,
+    "faces": 3184,
+    "typeHist": {
+      "0": 2356,
+      "1": 376,
+      "2": 360,
+      "3": 61,
+      "4": 15,
+      "5": 6,
+      "6": 10
+    }
+  },
+  "pathGenerate": "ok",
+  "pathGenerateStop": null,
   "column0": "left seam, closed-mesh height, classified FULL",
   "approvedGeometry": "ordered column polylines were not rewritten"
 }

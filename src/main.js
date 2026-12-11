@@ -31,6 +31,7 @@ import optimizedStatsUrl from "../experiments/bunny-exp-open-boundary-stripes/op
 import heightFieldUrl from "../experiments/bunny-exp-open-boundary-stripes/height_field_uncut.txt?url";
 import openBoundaryStitchUrl from "../experiments/bunny-exp-open-boundary-stripes/open_boundary_stripes_KnittingStitches.obj?url";
 import finishedOrderStitchSummary from "../experiments/bunny-height-cylinder-split/column-order/stitch-summary.json";
+import finishedOrderStitchUrl from "../experiments/bunny-height-cylinder-split/column-order/KnittingStitches.obj?url";
 import finishedOrderFirstRowUrl from "../experiments/bunny-height-cylinder-split/column-order/first_row_solid.obj?url";
 import finishedOrderFirstRowDashUrl from "../experiments/bunny-height-cylinder-split/column-order/first_row_dash.obj?url";
 import firstRowBandsClosedUrl from "../experiments/bunny-exp-open-boundary-stripes/resample_cols_by_first_row_uncut_height.obj?url";
@@ -81,7 +82,7 @@ import smoothC1Url from "../experiments/bunny-height-cylinder-split/cross-bucket
 import smoothC2Url from "../experiments/bunny-height-cylinder-split/cross-bucket-columns/smoothed/C2.obj?url";
 import smoothC3Url from "../experiments/bunny-height-cylinder-split/cross-bucket-columns/smoothed/C3.obj?url";
 import smoothC4Url from "../experiments/bunny-height-cylinder-split/cross-bucket-columns/smoothed/C4.obj?url";
-import { parseColoredSegmentObj, parseStripeResource, readStripeText } from "./stripe-field.js";
+import { linearizeSrgbColors, parseColoredSegmentObj, parseStripeResource, readStripeText } from "./stripe-field.js";
 import {
   HEIGHT_CYLINDER_LABEL_FRACTIONS,
   HEIGHT_CYLINDER_LABEL_LIFT,
@@ -2170,7 +2171,7 @@ function paintFinishedOrderLegend() {
   if (columnOrderSummaryEl) columnOrderSummaryEl.textContent = finishedOrderSummaryText();
   if (columnOrderNote) {
     columnOrderNote.textContent =
-      "第 0 条是左缝折线，scale 和其他柱一样是封闭网格高度。左缝开关只藏红色切缝，不藏第 0 条。行带是 first_row 色带，3 像素；短列开始前的一段用同色虚线。unitH = 2 的针目在第 3 行停住，没有面。柱线 3 像素。";
+      "第 0 条是左缝折线，scale 和其他柱一样是封闭网格高度。左缝开关只藏红色切缝，不藏第 0 条。行带是 first_row 色带，3 像素；短列开始前的一段用同色虚线。针目按同一色带着色，边是 #8c8c8c、2 像素。柱线 3 像素。";
   }
 }
 
@@ -2951,12 +2952,13 @@ async function loadBunnyFinishedColumnOrder() {
     if (finishedOrderSummary.column0?.type !== "LEFT" || finishedOrderSummary.column0?.indexColumn !== 0) {
       throw new Error("summary 里的第 0 条不是左缝");
     }
-    const [columnText, seamText, trimmedText, firstRowText, firstRowDashText] = await Promise.all([
+    const [columnText, seamText, trimmedText, firstRowText, firstRowDashText, stitchText] = await Promise.all([
       readStripeText(finishedOrderColumnsUrl),
       readStripeText(bodySeamUrl),
       readStripeText(trimmedColumnsUrl),
       readStripeText(finishedOrderFirstRowUrl),
       readStripeText(finishedOrderFirstRowDashUrl),
+      readStripeText(finishedOrderStitchUrl),
     ]);
     const parsed = parseObjPolylines(columnText);
     if (parsed.extraComponents) throw new Error("排序后的柱不是一条折线");
@@ -2985,9 +2987,14 @@ async function loadBunnyFinishedColumnOrder() {
     if (firstRowDash.segmentCount !== finishedOrderStitchSummary.dashEdges) {
       throw new Error(`行带虚线是 ${firstRowDash.segmentCount}`);
     }
-    if (finishedOrderStitchSummary.pathGenerate !== "stopped" || finishedOrderStitchSummary.stitch) {
-      throw new Error("unitH = 2 的针目没有按记录停住");
+    if (finishedOrderStitchSummary.pathGenerate !== "ok" || !finishedOrderStitchSummary.stitch) {
+      throw new Error("unitH = 2 的针目没有生成");
     }
+    const stitch = parseStitchObj(stitchText);
+    if (stitch.faceCount !== finishedOrderStitchSummary.stitch.faces) {
+      throw new Error(`针目网格面数是 ${stitch.faceCount}`);
+    }
+    stitch.colors = linearizeSrgbColors(stitch.colors);
     const pieces = [];
     for (const spec of HEIGHT_CYLINDER_PIECES) {
       const mesh = await parseStripeResource(spec.meshUrl, "triangles");
@@ -3007,7 +3014,7 @@ async function loadBunnyFinishedColumnOrder() {
       columns,
       seams: seamLayers,
       trimmed,
-      stitch: null,
+      stitch,
       firstRows,
       firstRowDash,
     });

@@ -2,9 +2,11 @@
 """Run SingaLab extractRows pieces on the approved ordered columns.
 
 unitW = 2 and unitH = 2. Classification, the short-column collapse,
-and resampling all read that unitH. first_rows and path_generate do
-not read it. Scales already on the columns are kept. Geometry is not
-rewritten. If path_generate stops, the first_row lines are still written.
+and resampling all read that unitH. first_rows does not. path_generate
+gets the small finished-column patch in
+scripts/path-generate-finished-column.patch, applied to a copy of
+SingaLab. Scales already on the columns are kept. Geometry is not
+rewritten.
 """
 
 from __future__ import annotations
@@ -12,7 +14,10 @@ from __future__ import annotations
 import colorsys
 import json
 import os
+import shutil
+import subprocess
 import sys
+import tempfile
 import types
 from pathlib import Path
 
@@ -20,12 +25,38 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 SINGA = Path(os.environ.get("SINGALAB_ROOT", "")).expanduser()
+PATCH = ROOT / "scripts" / "path-generate-finished-column.patch"
 if not (SINGA / "dependence" / "func_knitting_deps" / "knitting_item.py").is_file():
     raise SystemExit(
         "SINGALAB_ROOT must point at SingaChen/SingaLab. "
         "This script only calls extractRows there; it does not invent stitches."
     )
-sys.path.insert(0, str(SINGA))
+
+
+def patched_singalab(upstream: Path) -> Path:
+    """Copy SingaLab's dependence package and apply the path_generate patch."""
+    work = Path(tempfile.mkdtemp(prefix="singalab-stitch-"))
+    shutil.copytree(
+        upstream / "dependence",
+        work / "dependence",
+        ignore=shutil.ignore_patterns("__pycache__"),
+    )
+    result = subprocess.run(
+        ["patch", "-d", str(work), "-p1", "--forward", "--batch"],
+        input=PATCH.read_text(),
+        text=True,
+        capture_output=True,
+    )
+    if result.returncode != 0:
+        raise SystemExit(
+            "path_generate patch did not apply to this SingaLab checkout.\n"
+            + result.stdout
+            + result.stderr
+        )
+    return work
+
+
+sys.path.insert(0, str(patched_singalab(SINGA)))
 
 ui = types.ModuleType("ui")
 ui_components = types.ModuleType("ui.ui_components")
@@ -343,6 +374,8 @@ def main():
         "solidEdges": solid_count,
         "dashEdges": dash_count,
         "terms": None if paths is None else sum(len(row) for row in paths),
+        "rings": None if paths is None else len(paths),
+        "pathGeneratePatch": "scripts/path-generate-finished-column.patch",
         "resampledColumns": len(resampled),
         "stitch": stitch,
         "pathGenerate": "ok" if paths else "stopped",

@@ -1936,7 +1936,7 @@ export class MeshViewer {
     this._foLeftOn = true;
     this._foRightOn = true;
     this._foTrimOn = true;
-    this._foStitchOn = false;
+    this._foStitchOn = Boolean(stitch?.positions?.length);
     this._foLimit = null;
     this.root.add(group);
     try {
