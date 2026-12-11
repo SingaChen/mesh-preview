@@ -1,5 +1,13 @@
 # 开发日志
 
+## 2026-12-11 — 用现有 extractRows 给排序后的 118 条列生成 stitchmesh
+
+针目来自 SingaLab `dependence/func_knitting_deps/knitting_item.py` 的 `extractRows`。Bunny 在 `knittingMapGenerate_Auto` 里传的是 `unit_w=2, unit_h=1`，这次沿用这个值，没有改成列管道里的 unitH = 2。重采样间距是这条 unitH = 1。分类用 `StripePatternExtractor._classify_column_type_from_poly`：端点到下缘、上缘折线的距离 ≤ `1·unitH` = 1。scale 用列上已经赋好的值，第 0 条仍是左缝弧长 0 到 1。已认可的柱几何没有改。
+
+118 条都进了生成。类型是 FULL 18、SHORT_BEGIN 66、SHORT_END 9、SHORT_INNER 25。短于 `0.5·unitH` 被收成质心的是 0 条。`path_generate` 给出 27 行、6574 个面。没有哪一条列没有落到针目面上。
+
+预览仍是 `?sheet=bunny-column-finish-order`。针目开关默认关着，打开后边是 `#8c8c8c`、2 像素，柱线仍是 3 像素。左缝开关仍只藏红色切缝，不藏第 0 条。
+
 ## 2026-12-11 — 剪完之后，只把被剪的列再接一次
 
 贴左右岸之后再做一次首尾连接。只有 `column-side-drop` 里被剪过的列可以接：来源 13、27、48、53–100、90、102–103、111–112、116，一共 18 段。没被剪的 109 条不参与，几何也不改。一段被剪列不能接到没被剪的列上。
