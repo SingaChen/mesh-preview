@@ -27,6 +27,25 @@ const YARN = 0xe8d5c4;
 const OVERLAY = 0x5eead4;
 // Isolines are WebGL's 1px strokes. This layer stays a line, a little thicker.
 const FIRST_ROW_LINE_PX = 3;
+const RESAMPLED_DOT_PX = 7;
+
+function resampledDotTexture() {
+  const canvas = document.createElement("canvas");
+  canvas.width = 64;
+  canvas.height = 64;
+  const ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, 64, 64);
+  ctx.beginPath();
+  ctx.arc(32, 32, 22, 0, Math.PI * 2);
+  ctx.fillStyle = "#ffffff";
+  ctx.fill();
+  ctx.lineWidth = 8;
+  ctx.strokeStyle = "#161616";
+  ctx.stroke();
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.needsUpdate = true;
+  return texture;
+}
 // Former gray prefixes. computeLineDistances() is world-space arc length.
 // These edges are about 1 unit, so the dash is a fraction of an edge.
 const FIRST_ROW_DASH_SIZE = 0.35;
@@ -1914,7 +1933,7 @@ export class MeshViewer {
    * polyline and is a column, role "column". The red seam is role "seam".
    * Hiding the seam does not hide column 0.
    */
-  setFinishedColumnOrder({ pieces, seamCenter, columns, seams, trimmed, stitch, firstRows, firstRowDash }) {
+  setFinishedColumnOrder({ pieces, seamCenter, columns, seams, trimmed, stitch, firstRows, firstRowDash, samples }) {
     this.clearMeshes();
     const group = new THREE.Group();
     group.name = "finished-column-order";
@@ -1928,6 +1947,7 @@ export class MeshViewer {
     this._foLineMaterials = [];
     this._foStitchMeshes = [];
     this._foRowLines = [];
+    this._foSampleDots = [];
     this._foRowsOn = true;
     this._foSeamCenter = seamCenter || null;
     this._foMeshOn = true;
@@ -2049,6 +2069,34 @@ export class MeshViewer {
       for (const line of this._foRowLines) {
         line.userData.role = "first-row";
         if (line.material?.isLineMaterial) this._foLineMaterials.push(line.material);
+      }
+      if (!samples || samples.length !== columnCount) throw new Error("重采样点和柱数不一致");
+      const dotMaterial = new THREE.PointsMaterial({
+        map: resampledDotTexture(),
+        color: 0xffffff,
+        size: RESAMPLED_DOT_PX,
+        sizeAttenuation: false,
+        transparent: true,
+        alphaTest: 0.45,
+        depthTest: false,
+        depthWrite: false,
+      });
+      for (const column of samples) {
+        const coords = [];
+        for (const point of column.points || []) {
+          if (!point || point.length !== 3) throw new Error("重采样点不完整");
+          coords.push(point[0], point[1], point[2]);
+        }
+        if (coords.length < 3) throw new Error("重采样点不完整");
+        const geom = new THREE.BufferGeometry();
+        geom.setAttribute("position", new THREE.Float32BufferAttribute(coords, 3));
+        const dots = new THREE.Points(geom, dotMaterial);
+        dots.userData.role = "resampled-sample";
+        dots.userData.index = column.column;
+        dots.renderOrder = 16;
+        dots.name = `samples-${column.column}`;
+        group.add(dots);
+        this._foSampleDots.push(dots);
       }
       this._syncStitchEdgeResolution();
       this._applyFinishedColumnOrder();
@@ -2176,6 +2224,9 @@ export class MeshViewer {
     for (const sprite of this._foSprites || []) {
       sprite.visible = labelsOn && grown(sprite.userData.index);
     }
+    for (const dots of this._foSampleDots || []) {
+      dots.visible = columnsOn && grown(dots.userData.index);
+    }
     const stitchOn = this._foStitchOn === true;
     for (const mesh of this._foStitchMeshes || []) mesh.visible = stitchOn;
     const rowsOn = this._foRowsOn !== false;
@@ -2199,6 +2250,7 @@ export class MeshViewer {
     this._foLineMaterials = [];
     this._foStitchMeshes = [];
     this._foRowLines = [];
+    this._foSampleDots = [];
     this._foRowsOn = true;
     this._foSeamCenter = null;
     this._foMeshOn = true;
