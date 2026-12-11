@@ -44,6 +44,7 @@
             <button class="open-item" id="load-bunny-exp-open-boundary-stripes-dense" type="button" role="menuitem" title="实验四边界 2-RoSy 条纹，unitW=0.2，是 unitW=2 的十分之一，只画等值线，不是官方抽列，也不是官方 Bunny">Bunny 四边界条纹 1/10 间距（实验）</button>
             <button class="open-item" id="load-bunny-height-cylinder-split" type="button" role="menuitem" title="不单调等值线的内部极点里取高度最低的那个，沿这个高度切开。每块重跑四边界条纹，直到没有不单调等值线。不是官方 Bunny">Bunny 最低极点高度圆筒（实验）</button>
             <button class="open-item" id="load-bunny-cross-bucket-columns" type="button" role="menuitem" title="相邻高度桶沿切线把柱接起来。跨桶的链用同一种颜色穿过刀口，没接上的单桶柱是虚线。可在平滑几何和原来的分桶几何之间切换。不是官方 Bunny">Bunny 跨桶柱连接（实验）</button>
+            <button class="open-item" id="load-bunny-column-finish" type="button" role="menuitem" title="跨桶链收尾：端点沿曲面相接，挤在一起的端点沿自身退让，贴得太近的柱删掉。不是官方 Bunny">Bunny 柱收尾（实验）</button>
             <button class="open-item" id="load-bunny-exp-stripe-column-order" type="button" role="menuitem" title="把现有 unitW=2 条纹段从左缝往右排，不是官方抽列，也不是下架的吞噬实验">Bunny 条纹列序（实验）</button>
             <button class="open-item" id="load-dense-bunny-4split" type="button" role="menuitem">Dense Bunny 4split</button>
             <button class="open-item" id="load-dense-bunny-le" type="button" role="menuitem">Dense Bunny LE</button>
@@ -118,6 +119,18 @@
                     <button class="fit" id="cb-single" type="button" aria-pressed="true">未配对</button>
                     <button class="fit" id="cb-cuts" type="button" aria-pressed="true">切割曲线</button>
                     <button class="fit" id="cb-mesh" type="button" aria-pressed="true">桶网格</button>
+                  </div>
+                </div>
+                <div class="chip column-finish-legend" id="column-finish-legend" hidden>
+                  <strong id="column-finish-title">柱收尾</strong>
+                  <p id="column-finish-summary">122 条柱 · 接上 2 · 退让 15 · 退让删 1 · 贴近删 0</p>
+                  <p class="cb-key"><span><i class="linked"></i>保留的柱，各一条颜色</span><span><i class="removed"></i>删掉的柱，虚线</span></p>
+                  <p id="column-finish-note">输入是平滑后的跨桶链。底缘上的起点和顶缘上的终点不参与收尾连接，也不退让。</p>
+                  <div class="height-cylinder-actions">
+                    <button class="fit" id="cf-kept" type="button" aria-pressed="true">保留的柱</button>
+                    <button class="fit" id="cf-removed" type="button" aria-pressed="true">删掉的柱</button>
+                    <button class="fit" id="cf-cuts" type="button" aria-pressed="true">切割曲线</button>
+                    <button class="fit" id="cf-mesh" type="button" aria-pressed="true">桶网格</button>
                   </div>
                 </div>
                 <div class="chip stitch-pick" id="stitch-pick" hidden>

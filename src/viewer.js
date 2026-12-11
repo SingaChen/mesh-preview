@@ -16,6 +16,11 @@ import {
   CROSS_BUCKET_UNPAIRED_DASH,
   CROSS_BUCKET_UNPAIRED_GAP,
 } from "./cross-bucket-columns.js";
+import {
+  COLUMN_FINISH_LINE_PX,
+  COLUMN_FINISH_REMOVED_DASH,
+  COLUMN_FINISH_REMOVED_GAP,
+} from "./column-finish.js";
 
 const YARN = 0xe8d5c4;
 const OVERLAY = 0x5eead4;
@@ -223,6 +228,9 @@ export class MeshViewer {
       if (material?.resolution) material.resolution.set(size.x, size.y);
     }
     for (const material of this._cbLineMaterials || []) {
+      if (material?.resolution) material.resolution.set(size.x, size.y);
+    }
+    for (const material of this._cfLineMaterials || []) {
       if (material?.resolution) material.resolution.set(size.x, size.y);
     }
   }
@@ -1450,6 +1458,207 @@ export class MeshViewer {
     }
   }
 
+  /**
+   * Kept columns after finishing joins, endpoint retreat, and the closeness
+   * check, drawn on the same five bucket meshes. Removed columns are dashed.
+   */
+  setColumnFinish({ pieces, cuts, seamCenter, kept, removed }) {
+    this.clearMeshes();
+    const group = new THREE.Group();
+    group.name = "column-finish";
+    group.rotation.set(0, 0, 0);
+    group.position.set(0, 0, 0);
+    group.scale.set(1, 1, 1);
+    this.columnFinishGroup = group;
+    this._cfPieces = [];
+    this._cfCuts = [];
+    this._cfLines = [];
+    this._cfLineMaterials = [];
+    this._cfSeamCenter = seamCenter || null;
+    this._cfKeptOn = true;
+    this._cfRemovedOn = true;
+    this._cfCutsOn = true;
+    this._cfMeshOn = true;
+    this.root.add(group);
+    try {
+      for (const piece of pieces || []) {
+        if (!piece?.mesh?.triangleCount) throw new Error(`圆筒网格不完整 / Incomplete cylinder ${piece?.id || ""}`);
+        const color = new THREE.Color(piece.color);
+        const mesh = new THREE.Mesh(plainMeshGeometry(piece.mesh), new THREE.MeshStandardMaterial({
+          color,
+          emissive: color.clone().multiplyScalar(0.16),
+          roughness: 0.62,
+          metalness: 0,
+          side: THREE.DoubleSide,
+          polygonOffset: true,
+          polygonOffsetFactor: 1,
+          polygonOffsetUnits: 1,
+        }));
+        mesh.name = piece.id;
+        mesh.renderOrder = 1;
+        group.add(mesh);
+        this._cfPieces.push({ id: piece.id, mesh });
+      }
+      if (this._cfPieces.length !== 5) throw new Error("收尾预览应该是 5 块");
+      const addLayers = (layers, removedLayer) => {
+        for (const layer of layers || []) {
+          const positions = layer?.positions;
+          if (!positions?.length) throw new Error(`柱没有线段 / Empty finished column ${layer?.chainId}`);
+          const geom = new LineSegmentsGeometry();
+          geom.setPositions(positions);
+          const material = new LineMaterial({
+            color: layer.color,
+            linewidth: COLUMN_FINISH_LINE_PX,
+            worldUnits: false,
+            toneMapped: false,
+            depthTest: true,
+            depthWrite: false,
+            polygonOffset: true,
+            polygonOffsetFactor: -4,
+            polygonOffsetUnits: -4,
+            dashed: Boolean(layer.dashed),
+            dashSize: COLUMN_FINISH_REMOVED_DASH,
+            gapSize: COLUMN_FINISH_REMOVED_GAP,
+          });
+          this._cfLineMaterials.push(clipBiasLineMaterial(material, CROSS_BUCKET_DEPTH_BIAS));
+          const line = new LineSegments2(geom, material);
+          if (layer.dashed) line.computeLineDistances();
+          line.name = `${removedLayer ? "removed" : "kept"}-${layer.chainId}`;
+          line.renderOrder = removedLayer ? 5 : 4;
+          line.userData.removed = removedLayer;
+          group.add(line);
+          this._cfLines.push(line);
+        }
+      };
+      addLayers(kept, false);
+      addLayers(removed, true);
+      if (!this._cfLines.some((line) => !line.userData.removed)) throw new Error("收尾预览没有保留的柱");
+      for (const cut of cuts || []) {
+        const positions = cut?.segments?.positions;
+        if (!positions?.length) throw new Error(`切割曲线不完整 / Incomplete cut ${cut?.label || ""}`);
+        const haloGeom = new LineSegmentsGeometry();
+        haloGeom.setPositions(positions);
+        const coreGeom = new LineSegmentsGeometry();
+        coreGeom.setPositions(positions);
+        const haloMat = crossBucketCutMaterial(0x14080c, HEIGHT_CUT_HALO_PX);
+        const coreMat = crossBucketCutMaterial(cut.color, HEIGHT_CUT_CORE_PX);
+        this._cfLineMaterials.push(haloMat, coreMat);
+        const halo = new LineSegments2(haloGeom, haloMat);
+        halo.name = `${cut.label}-halo`;
+        halo.renderOrder = 6;
+        const core = new LineSegments2(coreGeom, coreMat);
+        core.name = `${cut.label}-core`;
+        core.renderOrder = 7;
+        const sprite = heightLabelSprite(cut.label, cut.color);
+        const at = cut.labelAt;
+        if (!at || at.length < 3) throw new Error(`切割曲线没有高度标 / Missing label ${cut?.label || ""}`);
+        sprite.position.set(at[0], at[1], at[2]);
+        sprite.name = `${cut.label}-label`;
+        group.add(halo, core, sprite);
+        this._cfCuts.push({ halo, core, sprite });
+      }
+      if (this._cfCuts.length !== 4) throw new Error("切割曲线应该是 4 条");
+      this._syncStitchEdgeResolution();
+      this._applyColumnFinish();
+    } catch (err) {
+      this._disposeColumnFinish();
+      throw err;
+    }
+  }
+
+  hasColumnFinish() {
+    return (this._cfPieces || []).length > 0;
+  }
+
+  columnFinishKeptVisible() {
+    return this._cfKeptOn !== false && this.hasColumnFinish();
+  }
+
+  setColumnFinishKeptVisible(on) {
+    if (!this.hasColumnFinish()) return;
+    this._cfKeptOn = Boolean(on);
+    this._applyColumnFinish();
+  }
+
+  columnFinishRemovedVisible() {
+    return this._cfRemovedOn !== false && this.hasColumnFinish();
+  }
+
+  setColumnFinishRemovedVisible(on) {
+    if (!this.hasColumnFinish()) return;
+    this._cfRemovedOn = Boolean(on);
+    this._applyColumnFinish();
+  }
+
+  columnFinishCutsVisible() {
+    return this._cfCutsOn !== false && (this._cfCuts || []).length > 0;
+  }
+
+  setColumnFinishCutsVisible(on) {
+    if (!(this._cfCuts || []).length) return;
+    this._cfCutsOn = Boolean(on);
+    this._applyColumnFinish();
+  }
+
+  columnFinishMeshVisible() {
+    return this._cfMeshOn !== false && this.hasColumnFinish();
+  }
+
+  setColumnFinishMeshVisible(on) {
+    if (!this.hasColumnFinish()) return;
+    this._cfMeshOn = Boolean(on);
+    this._applyColumnFinish();
+  }
+
+  _applyColumnFinish() {
+    const meshOn = this._cfMeshOn !== false;
+    for (const piece of this._cfPieces || []) piece.mesh.visible = meshOn;
+    const keptOn = this._cfKeptOn !== false;
+    const removedOn = this._cfRemovedOn !== false;
+    for (const line of this._cfLines || []) {
+      line.visible = line.userData.removed ? removedOn : keptOn;
+    }
+    const cutsOn = this._cfCutsOn !== false;
+    for (const cut of this._cfCuts || []) {
+      cut.halo.visible = cutsOn;
+      cut.core.visible = cutsOn;
+      cut.sprite.visible = cutsOn;
+    }
+  }
+
+  frameColumnFinish() {
+    const meshes = [];
+    for (const piece of this._cfPieces || []) {
+      if (piece.mesh) meshes.push(piece.mesh);
+    }
+    this._frameOpenSeam(meshes, this._cfSeamCenter);
+  }
+
+  _disposeColumnFinish() {
+    const group = this.columnFinishGroup;
+    this.columnFinishGroup = null;
+    this._cfPieces = [];
+    this._cfCuts = [];
+    this._cfLines = [];
+    this._cfLineMaterials = [];
+    this._cfSeamCenter = null;
+    this._cfKeptOn = true;
+    this._cfRemovedOn = true;
+    this._cfCutsOn = true;
+    this._cfMeshOn = true;
+    if (!group) return;
+    this.root.remove(group);
+    const materials = new Set();
+    group.traverse((child) => {
+      child.geometry?.dispose();
+      if (child.material) materials.add(child.material);
+    });
+    for (const material of materials) {
+      material.map?.dispose();
+      material.dispose();
+    }
+  }
+
   frameCutSeams() {
     const seams = (this._seamMeshes || []).filter((mesh) => !mesh.name?.includes("halo"));
     const focusList = seams.length ? seams : this._seamMeshes || [];
@@ -1697,6 +1906,7 @@ export class MeshViewer {
   }
 
   clearMeshes() {
+    this._disposeColumnFinish();
     this._disposeCrossBucketColumns();
     this._disposeHeightCylinders();
     this._disposeStripeGroup();

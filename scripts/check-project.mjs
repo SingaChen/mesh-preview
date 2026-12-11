@@ -173,6 +173,13 @@ import {
   samePolyline,
 } from "../src/cross-bucket-columns.js";
 import { markLineTurns, markTurns, turnCounts } from "../src/stripe-turns.js";
+import {
+  COLUMN_FINISH_LINE_PX,
+  COLUMN_FINISH_REMOVED_COLOR,
+  COLUMN_FINISH_SHEET,
+  finishKeptLayers,
+  finishRemovedLayers,
+} from "../src/column-finish.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const sampleDir = join(root, "public", "sample");
@@ -7580,5 +7587,51 @@ function assertCrossBucketColumns() {
 }
 
 assertCrossBucketColumns();
+
+function assertColumnFinish() {
+  const dir = join(root, "experiments/bunny-height-cylinder-split/column-finish");
+  const summary = JSON.parse(readFileSync(join(dir, "summary.json"), "utf8"));
+  const chains = JSON.parse(readFileSync(join(dir, "chains.json"), "utf8")).chains;
+  assert(summary.inputsRewritten === false, "column finish did not rewrite its inputs");
+  assert(summary.before === 125 && summary.after === chains.length, "finish counts match the chain list");
+  assert(summary.joins === 2 && summary.joinsRefused === 0, "two finishing joins, none refused");
+  assert(summary.endpointsRetreated === 15, "fifteen endpoints retreated");
+  assert(summary.deletedRetreat === 1 && summary.deletedClose === 0, "one retreat deletion and no closeness deletion");
+  assert(summary.afterJoins === 123 && summary.after === 122, "joins then one deletion");
+  assert(COLUMN_FINISH_SHEET === "bunny-column-finish", "finish sheet id is the query name");
+  assert(COLUMN_FINISH_LINE_PX === 3, "finished columns are 3px");
+  assert(COLUMN_FINISH_REMOVED_COLOR !== 0x8c8c8c, "removed columns are not the stitch-edge gray");
+  const kept = parseObjPolylines(readFileSync(join(dir, "chains.obj"), "utf8"));
+  const removed = parseObjPolylines(readFileSync(join(dir, "removed.obj"), "utf8"));
+  assert(kept.polylines.length === summary.after && kept.extraComponents === 0, "one polyline per kept column");
+  assert(removed.polylines.length === summary.deletedRetreat + summary.deletedClose, "removed polylines match the deletions");
+  const layers = finishKeptLayers(kept.polylines, chains);
+  const ghosts = finishRemovedLayers(removed.polylines);
+  assert(layers.length === summary.after && new Set(layers.map((layer) => layer.color)).size === layers.length, "kept columns do not share a color");
+  assert(ghosts.every((layer) => layer.dashed && layer.color === COLUMN_FINISH_REMOVED_COLOR), "removed columns share the dashed stroke");
+  const page = readFileSync(join(root, "index.html"), "utf8");
+  const app = readFileSync(join(root, "src", "main.js"), "utf8");
+  const viewer = readFileSync(join(root, "src", "viewer.js"), "utf8");
+  const summaryText = `${summary.after} 条柱 · 接上 ${summary.joins} · 退让 ${summary.endpointsRetreated} · 退让删 ${summary.deletedRetreat} · 贴近删 ${summary.deletedClose}`;
+  assert(page.includes('id="load-bunny-column-finish"'), "open menu lists the column-finish sheet");
+  assert(page.includes(`id="column-finish-summary">${summaryText}`), "legend states the finish counts");
+  assert(page.includes('id="cf-kept"') && page.includes('id="cf-removed"') && page.includes('id="cf-cuts"'), "kept, removed, and cuts each have a toggle");
+  assert(app.includes('const BUNNY_COLUMN_FINISH_SHEET = "bunny-column-finish"'), "column-finish sheet id is the query name");
+  assert(app.includes("isBunnyColumnFinishSheet(sheetQuery())") && app.includes("loadBunnyColumnFinish"), "the query opens the column-finish loader");
+  assert(app.includes("setColumnFinish") && app.includes("frameColumnFinish"), "the preview draws and frames the finished columns");
+  assert(datForSheet("bunny-column-finish") == null, "column-finish sheet has no dat export");
+  assert(canonicalSheetId("bunny-column-finish") === "bunny-column-finish", "column-finish sheet does not canonicalize onto official Bunny");
+  const drawStart = viewer.indexOf("setColumnFinish");
+  const drawEnd = viewer.indexOf("frameColumnFinish", drawStart);
+  const draw = viewer.slice(drawStart, drawEnd);
+  assert(draw.includes("linewidth: COLUMN_FINISH_LINE_PX"), "finished columns use the 3px width");
+  assert(draw.includes("group.rotation.set(0, 0, 0)"), "the column-finish group is not rotated");
+  assert(!draw.includes("TubeGeometry"), "finished columns are not drawn as tubes");
+  const crossDrawEnd = viewer.indexOf("frameCrossBucketColumns", viewer.indexOf("setCrossBucketColumns"));
+  const crossDraw = viewer.slice(viewer.indexOf("setCrossBucketColumns"), crossDrawEnd);
+  assert(!crossDraw.includes("column-finish"), "the cross-bucket draw path does not load the finish sheet");
+}
+
+assertColumnFinish();
 
 console.log("project checks ok");
