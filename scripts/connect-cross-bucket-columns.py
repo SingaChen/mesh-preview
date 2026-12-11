@@ -31,7 +31,10 @@ Pairing, in order:
      nearest neighbors are one-to-one. A tip whose nearest neighbor does
      not point back is not paired; that refused claim is reported.
   2. Drop mutual pairs whose along-cut distance is strictly greater than
-     --threshold (default 0.93). Those tips stay unconnected.
+     --threshold. The default is 0.5 * unitW. unitW is 2, the stripe
+     spacing used by the column optimizer, so the default distance is 1.
+     That limit is half a stripe spacing. It does not depend on
+     measurements from any one model. Those tips stay unconnected.
   3. Among the pairs that remain, a crossing is two pairs whose order along
      the cut on Ci disagrees with their order on Ci+1. Unpair every pair
      that takes part in a crossing, then run mutual nearest neighbor again
@@ -40,14 +43,6 @@ Pairing, in order:
      crossing does not keep those pairs.
   4. Tips that are still unpaired stay on their own columns. They are new
      column starts or ends at this cut.
-
-On the current bunny isolines, mutual continuations are at most 0.9287
-apart along the cut. Tips with no partner are not mutual; their one-sided
-nearest opposite tip is about 0.94 to 1.18 away. Consecutive tips along a
-cut are about 1.9 to 2.1 apart. The default threshold 0.93 sits at the top
-of the gap named in the request (together at most about 0.91, no partner
-about 0.93 to 1.18): a distance must exceed 0.93 to be discarded, so the
-measured continuations stay and the orphan band does not.
 
 Stripe-phase smoothing runs after the matching is final and does not change
 which columns are connected. The phase of a tip is its arc length on the
@@ -85,7 +80,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-DEFAULT_THRESHOLD = 0.93
+# Stripe spacing. Same unitW as scripts/build-optimized-columns.py.
+UNIT_W = 2.0
+# Half a stripe. The pairing limit does not depend on one model.
+DEFAULT_THRESHOLD = 0.5 * UNIT_W
 DEFAULT_ON_CUT = 0.01
 DEFAULT_HEIGHT_TOL = 1e-3
 DEFAULT_BLEND = 4.0
@@ -972,6 +970,22 @@ def verify_smoothed_joints(buckets, cuts):
     return {"jointGap": worst, "phaseGap": phase_worst, "endpointHeightError": height_worst}
 
 
+def _threshold_line(params):
+    rule = (
+        "Along-cut arc length; a mutual pair whose distance is greater than this is discarded. "
+        "The limit is half a stripe spacing, independent of any one model."
+    )
+    if params["threshold"] == params["thresholdDefault"]:
+        return (
+            f"- Threshold: {params['threshold']} = {params['thresholdDefaultExpression']} "
+            f"(unitW = {params['unitW']}). {rule}"
+        )
+    return (
+        f"- Threshold: {params['threshold']} (override; default is {params['thresholdDefault']} = "
+        f"{params['thresholdDefaultExpression']}, unitW = {params['unitW']}). {rule}"
+    )
+
+
 def render_summary(payload):
     lines = [
         "# Cross-bucket column connections",
@@ -981,7 +995,7 @@ def render_summary(payload):
         "## Run",
         "",
         f"- Entry: `{payload['entry']}`",
-        f"- Threshold: {payload['parameters']['threshold']} (along-cut arc length; pairs with distance greater than this are discarded)",
+        _threshold_line(payload["parameters"]),
         f"- On-cut distance: {payload['parameters']['onCut']}",
         f"- Height tolerance: {payload['parameters']['heightTol']} (uncut height versus the cut value)",
         f"- Blend length: {payload['parameters']['blendLength']}",
@@ -1230,11 +1244,15 @@ def run(split, out, threshold, on_cut, height_tol, blend):
     payload = {
         "entry": "python3 scripts/connect-cross-bucket-columns.py",
         "parameters": {
+            "unitW": UNIT_W,
             "threshold": threshold,
+            "thresholdDefault": DEFAULT_THRESHOLD,
+            "thresholdDefaultExpression": "0.5 * unitW",
             "thresholdMeaning": (
                 "Mutual pairs whose along-cut distance is strictly greater than this "
-                "are not connected. Default 0.93: bunny mutual continuations reach 0.9287, "
-                "and one-sided distances of tips with no partner start near 0.94."
+                "are not connected. The default is 0.5 * unitW, half a stripe spacing, "
+                "and does not depend on measurements from one model. "
+                f"unitW is {UNIT_W:g}, the stripe spacing used by the column optimizer."
             ),
             "onCut": on_cut,
             "heightTol": height_tol,
@@ -1299,14 +1317,15 @@ def run_self_tests():
     polys, extra = parse_polylines(scrambled)
     assert len(polys) == 1 and polys[0] == [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (2.0, 0.0, 0.0)]
 
+    assert UNIT_W == 2.0 and DEFAULT_THRESHOLD == 0.5 * UNIT_W
     # A at 0 and 0.3, B at 0.1: only the closer A is mutual. The other claim is refused.
-    accepted, discarded, removed, _log = resolve_matching([0.0, 0.3], [0.1], 0.93)
+    accepted, discarded, removed, _log = resolve_matching([0.0, 0.3], [0.1], DEFAULT_THRESHOLD)
     assert accepted == [(0, 0, 0.1)] and discarded == [] and removed == []
     refused_a, refused_b = non_reciprocated([0.0, 0.3], [0.1])
     assert refused_a == 1 and refused_b == 0
 
     # Far mutual pair is discarded; the near pair stays.
-    accepted, discarded, removed, _log = resolve_matching([0.0, 5.0], [0.2, 7.0], 0.93)
+    accepted, discarded, removed, _log = resolve_matching([0.0, 5.0], [0.2, 7.0], DEFAULT_THRESHOLD)
     assert accepted == [(0, 0, 0.2)]
     assert discarded == [(1, 1, 2.0)] and removed == []
     assert one_to_one(accepted) and not has_crossing(accepted, [0.0, 5.0], [0.2, 7.0])
@@ -1324,7 +1343,7 @@ def run_self_tests():
     arc_a = [0.0, 1.0, 2.0]
     arc_b = [0.0, 2.0, 1.0]
     assert has_crossing([(1, 1, 0.1), (2, 2, 0.1)], arc_a, arc_b)
-    accepted, discarded, removed, _log = resolve_matching(arc_a, arc_b, 0.93, fake)
+    accepted, discarded, removed, _log = resolve_matching(arc_a, arc_b, DEFAULT_THRESHOLD, fake)
     assert discarded == []
     assert (0, 0, 0.1) in accepted
     assert (1, 2, 0.2) in accepted and (2, 1, 0.2) in accepted
@@ -1339,7 +1358,11 @@ def run_self_tests():
             return [(0, 0, 0.05), (1, 1, 0.1), (2, 2, 0.1)]
         return [(1, 1, 0.1), (2, 2, 0.1)]
 
-    accepted, _discarded, removed, log = resolve_matching(arc_a, arc_b, 0.93, stuck)
+    accepted, _discarded, removed, log = resolve_matching(arc_a, arc_b, DEFAULT_THRESHOLD, stuck)
+    kept, dropped, _, _ = resolve_matching([0.0], [0.95], DEFAULT_THRESHOLD)
+    assert kept == [(0, 0, 0.95)] and dropped == []
+    kept, dropped, _, _ = resolve_matching([0.0], [1.05], DEFAULT_THRESHOLD)
+    assert kept == [] and dropped == [(0, 0, 1.05)]
     assert accepted == [(0, 0, 0.05)]
     assert {(pair[0], pair[1]) for pair in removed} == {(1, 1), (2, 2)}
     assert log[-1]["stop"] == "crossing_unchanged"
@@ -1420,8 +1443,8 @@ def main(argv):
         default=DEFAULT_THRESHOLD,
         help=(
             "discard a mutual pair when its along-cut distance is greater than this. "
-            f"Default {DEFAULT_THRESHOLD}: above the bunny continuations (max 0.9287) and "
-            "at the reference orphan band (about 0.93 to 1.18). Spacing along a cut is about 2."
+            f"Default {DEFAULT_THRESHOLD:g} = 0.5 * unitW, with unitW = {UNIT_W:g}. "
+            "The limit is half a stripe spacing, independent of any one model."
         ),
     )
     parser.add_argument(

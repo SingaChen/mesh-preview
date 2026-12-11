@@ -1,8 +1,11 @@
 {
   "entry": "python3 scripts/connect-cross-bucket-columns.py",
   "parameters": {
-    "threshold": 0.93,
-    "thresholdMeaning": "Mutual pairs whose along-cut distance is strictly greater than this are not connected. Default 0.93: bunny mutual continuations reach 0.9287, and one-sided distances of tips with no partner start near 0.94.",
+    "unitW": 2.0,
+    "threshold": 1.0,
+    "thresholdDefault": 1.0,
+    "thresholdDefaultExpression": "0.5 * unitW",
+    "thresholdMeaning": "Mutual pairs whose along-cut distance is strictly greater than this are not connected. The default is 0.5 * unitW, half a stripe spacing, and does not depend on measurements from one model. unitW is 2, the stripe spacing used by the column optimizer.",
     "onCut": 0.01,
     "heightTol": 0.001,
     "blendLength": 4.0,
