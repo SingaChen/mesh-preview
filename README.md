@@ -70,6 +70,8 @@ npm run preview
 2026-11-30 起，吞噬法抽列实验不再出现在这个菜单里：走廊 field-swallow，以及 Side-Neumann 的 FOLD-first、一次吞列、σ 加权一次吞列。Dense Bunny 4split、Dense Bunny LE 和官方 Stripe Pattern 仍在菜单上。实验文件留在 `experiments/`，隐藏地址 `?sheet=` 仍能打开。方法和参数记在 `docs/dev-log.md`。旧的 `legacy-*` 官方时序归档没有动。
 
 **Bunny 最低极点高度圆筒（实验）** 打开已经算好的五块圆筒。不单调等值线的内部极点里取高度最低的那个，沿这个高度切开，每块重跑四边界条纹，直到每块都没有不单调等值线。4 刀、5 块、每块掉头 0。地址 `?sheet=bunny-height-cylinder-split`。预览不再重算。网格不旋转。
+
+**Bunny 跨桶柱连接（实验）** 在这五块上画出已经接好的柱。跨过刀口的链用同一种颜色，没有接上的单桶柱是虚线，四条切割曲线仍标着高度。可以在平滑几何和原来的分桶几何之间切换。地址 `?sheet=bunny-cross-bucket-columns`。预览不再配对。网格不旋转。第 0 列和左缝仍是两样东西。
 | **文件 Files** | 多选 `.obj` / 清单 `.json` / `*_readable_map_step3_xfer.xls` / `readable_map.txt` / `*_cols_resample.xls`（Android 上最稳）。 |
 
 没有清单时，会收集选中的 Wavefront OBJ，按文件名自然排序。文件名含 `overlay` / `field` / `stitch` / `KnittingStitches` 的 OBJ 会当作叠加层；同目录的 `*_readable_map_step3_xfer.xls`（优先于 `*_readable_map.txt`）与 `*_cols_resample.xls` 会自动绑到针迹 / 列场。

@@ -1210,19 +1210,50 @@ body.narrow-split.show-3d .map-pane:not([hidden]) {
   background: #d946ef;
 }
 
-.chip.height-cylinder-legend {
+.chip.height-cylinder-legend,
+.chip.cross-bucket-legend {
   width: min(100%, 460px);
   max-height: min(52vh, 440px);
   overflow: auto;
 }
 
-.chip.height-cylinder-legend[hidden] {
+.chip.height-cylinder-legend[hidden],
+.chip.cross-bucket-legend[hidden] {
   display: none;
 }
 
 .height-cylinder-legend p,
-.height-cylinder-legend ul {
+.height-cylinder-legend ul,
+.cross-bucket-legend p {
   margin: 4px 0 0;
+}
+
+.cross-bucket-legend #cross-bucket-cuts,
+.cross-bucket-legend #cross-bucket-note {
+  white-space: pre-line;
+}
+
+.cb-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.cb-key i {
+  display: inline-block;
+  width: 28px;
+  height: 4px;
+  margin-right: 6px;
+  vertical-align: middle;
+  border-radius: 2px;
+}
+
+.cb-key .linked {
+  background: linear-gradient(90deg, #e23b3b, #e2b13b, #3bce6a, #3b8ce2, #a13be2);
+}
+
+.cb-key .single {
+  background: repeating-linear-gradient(90deg, #1c2430 0 6px, transparent 6px 10px);
 }
 
 .height-cylinder-legend ul {

@@ -71,6 +71,13 @@ import cut2Url from "../experiments/bunny-height-cylinder-split/cuts/round_02_h0
 import cut2Turn from "../experiments/bunny-height-cylinder-split/cuts/round_02_h0.358598/turn.json";
 import cut3Url from "../experiments/bunny-height-cylinder-split/cuts/round_03_h0.638963/level_set.obj?url";
 import cut3Turn from "../experiments/bunny-height-cylinder-split/cuts/round_03_h0.638963/turn.json";
+import crossBucketSummary from "../experiments/bunny-height-cylinder-split/cross-bucket-columns/summary.json";
+import crossBucketChains from "../experiments/bunny-height-cylinder-split/cross-bucket-columns/chains.json";
+import smoothC0Url from "../experiments/bunny-height-cylinder-split/cross-bucket-columns/smoothed/C0.obj?url";
+import smoothC1Url from "../experiments/bunny-height-cylinder-split/cross-bucket-columns/smoothed/C1.obj?url";
+import smoothC2Url from "../experiments/bunny-height-cylinder-split/cross-bucket-columns/smoothed/C2.obj?url";
+import smoothC3Url from "../experiments/bunny-height-cylinder-split/cross-bucket-columns/smoothed/C3.obj?url";
+import smoothC4Url from "../experiments/bunny-height-cylinder-split/cross-bucket-columns/smoothed/C4.obj?url";
 import { parseColoredSegmentObj, parseStripeResource, readStripeText } from "./stripe-field.js";
 import {
   HEIGHT_CYLINDER_LABEL_FRACTIONS,
@@ -81,6 +88,13 @@ import {
   formatHeight,
   meanPoint,
 } from "./height-cylinder.js";
+import {
+  CROSS_BUCKET_SHEET,
+  columnHeaderOrder,
+  columnLayers,
+  columnRole,
+  parseObjPolylines,
+} from "./cross-bucket-columns.js";
 import { NEW_SCHEDULE_ASSETS, OPTIMIZED_SCHEDULE_ASSETS } from "./row-schedule-assets.js";
 import {
   OPTIMIZED_SCHEDULES,
@@ -303,6 +317,23 @@ const HEIGHT_CYLINDER_CUTS = [
   { url: cut2Url, turn: cut2Turn, color: 0xff5a1f },
   { url: cut3Url, turn: cut3Turn, color: 0xff4ad8 },
 ];
+const BUNNY_CROSS_BUCKET_SHEET = "bunny-cross-bucket-columns";
+const BUNNY_CROSS_BUCKET_LABEL = "Bunny 跨桶柱连接（实验）";
+const BUNNY_CROSS_BUCKET_MENU_TITLE =
+  "相邻高度桶沿切线把柱接起来。跨桶的链用同一种颜色穿过刀口，没接上的单桶柱是虚线。可在平滑几何和原来的分桶几何之间切换。不是官方 Bunny";
+const BUNNY_CROSS_BUCKET_BANNER = "实验 · 跨高度桶柱连接 · 不是官方 Bunny";
+const CROSS_BUCKET_SMOOTH_URL = {
+  C0: smoothC0Url,
+  C1: smoothC1Url,
+  C2: smoothC2Url,
+  C3: smoothC3Url,
+  C4: smoothC4Url,
+};
+const bunnyCrossBucketBtn = document.querySelector("#load-bunny-cross-bucket-columns");
+if (bunnyCrossBucketBtn) {
+  bunnyCrossBucketBtn.textContent = BUNNY_CROSS_BUCKET_LABEL;
+  bunnyCrossBucketBtn.title = BUNNY_CROSS_BUCKET_MENU_TITLE;
+}
 const bunnyCorridorBtn = document.querySelector("#load-bunny-corridor-field-swallow");
 const bunnyOpenBoundaryStripeBtn = document.querySelector("#load-bunny-exp-open-boundary-stripes");
 if (bunnyOpenBoundaryStripeBtn) {
@@ -390,6 +421,16 @@ const heightCylinderNote = document.querySelector("#height-cylinder-note");
 const heightCylinderPieceBtns = [...document.querySelectorAll(".hc-piece")];
 const heightCylinderCutsBtn = document.querySelector("#hc-cuts");
 const heightCylinderIsolinesBtn = document.querySelector("#hc-isolines");
+const crossBucketLegend = document.querySelector("#cross-bucket-legend");
+const crossBucketSummaryEl = document.querySelector("#cross-bucket-summary");
+const crossBucketCuts = document.querySelector("#cross-bucket-cuts");
+const crossBucketNote = document.querySelector("#cross-bucket-note");
+const crossBucketSmoothedBtn = document.querySelector("#cb-smoothed");
+const crossBucketOriginalBtn = document.querySelector("#cb-original");
+const crossBucketLinkedBtn = document.querySelector("#cb-linked");
+const crossBucketSingleBtn = document.querySelector("#cb-single");
+const crossBucketCutsBtn = document.querySelector("#cb-cuts");
+const crossBucketMeshBtn = document.querySelector("#cb-mesh");
 let openBoundaryColumnCounts = null;
 let openBoundaryKindCounts = null;
 const slider = document.querySelector("#mesh-slider");
@@ -659,6 +700,7 @@ function updateChrome() {
   if (warpBtn) warpBtn.disabled = !scene?.columns?.length;
   syncStripeModeChrome();
   syncHeightCylinderChrome();
+  syncCrossBucketChrome();
 
   const hasCols = Boolean(scene?.columns?.length);
   const hasStitches = Boolean(scene?.stitches?.rowChunks?.length);
@@ -1884,6 +1926,10 @@ function isBunnyHeightCylinderSheet(sheet = sheetQuery()) {
   return String(sheet || "").trim().toLowerCase() === BUNNY_HEIGHT_CYLINDER_SHEET;
 }
 
+function isBunnyCrossBucketSheet(sheet = sheetQuery()) {
+  return String(sheet || "").trim().toLowerCase() === BUNNY_CROSS_BUCKET_SHEET;
+}
+
 function syncHeightCylinderChrome() {
   const on = isBunnyHeightCylinderSheet() && viewer.hasHeightCylinders();
   if (heightCylinderLegend) heightCylinderLegend.hidden = !on;
@@ -1926,6 +1972,58 @@ function paintHeightCylinderLegend(rows, cutLabels, note) {
     heightCylinderIsolinesBtn.title = "显示或隐藏每块重新生成的等值线。线条，不是粗管。";
     pressed(heightCylinderIsolinesBtn, true);
   }
+}
+
+function syncCrossBucketChrome() {
+  const on = isBunnyCrossBucketSheet() && viewer.hasCrossBucketColumns();
+  if (crossBucketLegend) crossBucketLegend.hidden = !on;
+  if (!on) return;
+  const mode = viewer.crossBucketMode();
+  if (crossBucketSmoothedBtn) pressed(crossBucketSmoothedBtn, mode === "smoothed");
+  if (crossBucketOriginalBtn) pressed(crossBucketOriginalBtn, mode === "original");
+  if (crossBucketLinkedBtn) pressed(crossBucketLinkedBtn, viewer.crossBucketLinkedVisible());
+  if (crossBucketSingleBtn) pressed(crossBucketSingleBtn, viewer.crossBucketSingleVisible());
+  if (crossBucketCutsBtn) pressed(crossBucketCutsBtn, viewer.crossBucketCutsVisible());
+  if (crossBucketMeshBtn) pressed(crossBucketMeshBtn, viewer.crossBucketMeshVisible());
+}
+
+function paintCrossBucketLegend(cutLines, note) {
+  const chains = crossBucketSummary.chains;
+  if (crossBucketSummaryEl) {
+    crossBucketSummaryEl.textContent = `${chains.count} 条链 · 跨桶 ${chains.linked} · 单桶 ${chains.singleton} · 贯通五桶 ${chains.fullSpan}`;
+  }
+  if (crossBucketCuts) crossBucketCuts.textContent = cutLines.join("\n");
+  if (crossBucketNote) crossBucketNote.textContent = note;
+  if (crossBucketSmoothedBtn) {
+    crossBucketSmoothedBtn.title = "各桶 smoothed/C*.obj。接上的端点已经收到切线上的共同相位。";
+    pressed(crossBucketSmoothedBtn, true);
+  }
+  if (crossBucketOriginalBtn) {
+    crossBucketOriginalBtn.title = "各桶原来的等值线。配对没变，端点还在切开时的位置。";
+    pressed(crossBucketOriginalBtn, false);
+  }
+  if (crossBucketLinkedBtn) {
+    crossBucketLinkedBtn.title = "显示或隐藏跨过至少一刀的链。同一条链在每个桶里用同一种颜色。";
+    pressed(crossBucketLinkedBtn, true);
+  }
+  if (crossBucketSingleBtn) {
+    crossBucketSingleBtn.title = "显示或隐藏没有跨过任何一刀的单桶柱。它们是同一条虚线。";
+    pressed(crossBucketSingleBtn, true);
+  }
+  if (crossBucketCutsBtn) {
+    crossBucketCutsBtn.title = "显示或隐藏四条切割曲线。左缝是每条曲线的起点。";
+    pressed(crossBucketCutsBtn, true);
+  }
+  if (crossBucketMeshBtn) {
+    crossBucketMeshBtn.title = "显示或隐藏五块桶网格。";
+    pressed(crossBucketMeshBtn, true);
+  }
+}
+
+function crossBucketStatus(mode) {
+  const chains = crossBucketSummary.chains;
+  const geometry = mode === "original" ? "原始分桶" : "平滑几何";
+  return `${BUNNY_CROSS_BUCKET_LABEL} · ${chains.count} 条链 · 跨桶 ${chains.linked} · 单桶 ${chains.singleton} · 贯通五桶 ${chains.fullSpan} · ${geometry}`;
 }
 
 function activeStripeStatus() {
@@ -2461,6 +2559,143 @@ async function loadBunnyHeightCylinderSplit() {
   }
 }
 
+async function loadBunnyCrossBucketColumns() {
+  if (!isBunnyCrossBucketSheet()) setSheetQuery(BUNNY_CROSS_BUCKET_SHEET);
+  setStatus(`加载 ${BUNNY_CROSS_BUCKET_LABEL}…`);
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  try {
+    if (BUNNY_CROSS_BUCKET_SHEET !== CROSS_BUCKET_SHEET) throw new Error("跨桶预览的表名不一致");
+    if (columnRole(0) !== "column") throw new Error("第 0 列必须仍是柱，不能并进左缝");
+    const summaryChains = crossBucketSummary.chains;
+    const chains = crossBucketChains.chains;
+    if (!Array.isArray(chains) || chains.length !== summaryChains.count) {
+      throw new Error("链的数量和 summary 不一致");
+    }
+    const linked = chains.filter((chain) => chain.span > 1).length;
+    const single = chains.filter((chain) => chain.span === 1).length;
+    if (linked !== summaryChains.linked || single !== summaryChains.singleton) {
+      throw new Error("跨桶链和单桶柱的数量和 summary 不一致");
+    }
+    if (crossBucketSummary.verification?.inputsRewritten) throw new Error("跨桶连接改写了输入");
+    const pieces = [];
+    const smoothedByBucket = {};
+    const originalByBucket = {};
+    for (const spec of HEIGHT_CYLINDER_PIECES) {
+      const source = crossBucketSummary.sources.find((item) => item.bucket === spec.id);
+      if (!source || source.kind !== "isolines") throw new Error(`${spec.id} 的柱来源不是等值线`);
+      const mesh = await parseStripeResource(spec.meshUrl, "triangles");
+      if (mesh.vertexCount !== spec.stats.V || mesh.triangleCount !== spec.stats.F) {
+        throw new Error(`${spec.id} 网格和 stats 不一致`);
+      }
+      const smoothUrl = CROSS_BUCKET_SMOOTH_URL[spec.id];
+      const [smoothText, isoText] = await Promise.all([
+        readStripeText(smoothUrl),
+        readStripeText(spec.isoUrl),
+      ]);
+      const headers = columnHeaderOrder(smoothText);
+      const smoothed = parseObjPolylines(smoothText);
+      const original = parseObjPolylines(isoText);
+      if (smoothed.polylines.length !== source.columns || original.polylines.length !== source.columns) {
+        throw new Error(`${spec.id} 的柱数和 summary 不一致`);
+      }
+      if (smoothed.extraComponents !== source.extraComponentsInAVertexRun) {
+        throw new Error(`${spec.id} 的平滑柱里有多出来的段`);
+      }
+      if (original.extraComponents !== source.extraComponentsInAVertexRun) {
+        throw new Error(`${spec.id} 的原始柱里有多出来的段`);
+      }
+      if (headers.length !== source.columns || headers.some((id, index) => id !== index)) {
+        throw new Error(`${spec.id} 的柱序号不是从 0 排到最后`);
+      }
+      if (spec.stats.polylines !== source.columns) throw new Error(`${spec.id} 等值线数量变了`);
+      pieces.push({ id: spec.id, color: spec.color, mesh });
+      smoothedByBucket[spec.id] = smoothed.polylines;
+      originalByBucket[spec.id] = original.polylines;
+    }
+    const parsedCuts = [];
+    for (let i = 0; i < HEIGHT_CYLINDER_CUTS.length; i += 1) {
+      const spec = HEIGHT_CYLINDER_CUTS[i];
+      const record = crossBucketSummary.cuts[i];
+      if (!record || record.index !== i) throw new Error(`第 ${i + 1} 刀的记录对不上`);
+      const segments = await parseStripeResource(spec.url, "segments");
+      if (!segments.segmentCount) throw new Error(`第 ${i + 1} 刀没有曲线`);
+      if (spec.turn.branches !== 1) throw new Error(`第 ${i + 1} 刀不是 1 条开弧`);
+      if (formatHeight(record.cutHeight) !== formatHeight(spec.turn.c)) {
+        throw new Error(`第 ${i + 1} 刀高度和切割曲线不一致`);
+      }
+      parsedCuts.push({ spec, segments, label: formatHeight(record.cutHeight), record });
+    }
+    const smoothedLayers = columnLayers(chains, smoothedByBucket);
+    const originalLayers = columnLayers(chains, originalByBucket);
+    if (smoothedLayers.linked.length !== linked || smoothedLayers.single.length !== single) {
+      throw new Error("画出来的链和 summary 对不上");
+    }
+    if (originalLayers.linked.length !== linked || originalLayers.columns !== smoothedLayers.columns) {
+      throw new Error("原始分桶几何和链对不上");
+    }
+    const center = bboxCenter(pieces.map((piece) => piece.mesh.positions));
+    const seamCenter = meanPoint(parsedCuts.map((cut) => firstPoint(cut.segments.positions)));
+    const cuts = parsedCuts.map((cut, i) => ({
+      label: cut.label,
+      color: cut.spec.color,
+      segments: cut.segments,
+      labelAt: cutLabelPoint(cut.segments.positions, center, HEIGHT_CYLINDER_LABEL_FRACTIONS[i], HEIGHT_CYLINDER_LABEL_LIFT),
+    }));
+    const cutLines = parsedCuts.map((cut) => {
+      const row = cut.record;
+      return `${cut.label} ${row.lowerBucket}–${row.upperBucket} 接上 ${row.connected} · 未配对 ${row.unpaired.lower}/${row.unpaired.upper}`;
+    });
+    const note = "同一条跨桶链在五块上用同一种颜色，颜色在刀口接上。虚线是没有跨过任何一刀的单桶柱。第 0 列仍是柱，左缝仍是切割曲线的起点，预览不把它们并成一条。";
+    paintCrossBucketLegend(cutLines, note);
+    baseLayers = defaultBaseLayers();
+    viewer.setBaseLayers(baseLayers);
+    viewer.setCrossBucketColumns({
+      pieces,
+      cuts,
+      seamCenter,
+      smoothed: smoothedLayers,
+      original: originalLayers,
+    });
+    syncViewportAfterLayout(() => viewer.frameCrossBucketColumns());
+    project = {
+      name: BUNNY_CROSS_BUCKET_LABEL,
+      banner: `${BUNNY_CROSS_BUCKET_BANNER} · ${summaryChains.count} 条链 · 跨桶 ${summaryChains.linked} · 单桶 ${summaryChains.singleton}`,
+      source: "manifest",
+      warnings: [],
+      outputs: [
+        {
+          label: BUNNY_CROSS_BUCKET_LABEL,
+          meshFile: null,
+          overlayFile: null,
+          stitchFile: null,
+          columnExtract: false,
+        },
+      ],
+    };
+    outputIndex = 0;
+    scene = {
+      models: [],
+      columns: null,
+      extract: null,
+      stitches: null,
+      readableMap: null,
+      knitCode: null,
+    };
+    paintStitchPick(null);
+    paintReadableMap();
+    paintBaseChecks();
+    updateChrome();
+    statsEl.textContent = `C0–C4 · 链 ${summaryChains.count} · 跨桶 ${summaryChains.linked} · 单桶 ${summaryChains.singleton}`;
+    if (!statusEl.classList.contains("error")) setStatus(crossBucketStatus("smoothed"));
+  } catch (err) {
+    statsEl.textContent = "";
+    scene = null;
+    paintReadableMap();
+    updateChrome();
+    setStatus(err.message || String(err), true);
+  }
+}
+
 function setOpenMenu(open) {
   if (!openMenuBtn || !openMenuList) return;
   openMenuBtn.setAttribute("aria-expanded", open ? "true" : "false");
@@ -2594,6 +2829,11 @@ bunnyHeightCylinderBtn?.addEventListener("click", () => {
   setSheetQuery(BUNNY_HEIGHT_CYLINDER_SHEET);
   loadBunnyHeightCylinderSplit();
 });
+bunnyCrossBucketBtn?.addEventListener("click", () => {
+  setOpenMenu(false);
+  setSheetQuery(BUNNY_CROSS_BUCKET_SHEET);
+  loadBunnyCrossBucketColumns();
+});
 for (const btn of heightCylinderPieceBtns) {
   btn.addEventListener("click", () => {
     if (!isBunnyHeightCylinderSheet() || !viewer.hasHeightCylinders()) return;
@@ -2611,6 +2851,38 @@ heightCylinderIsolinesBtn?.addEventListener("click", () => {
   if (!isBunnyHeightCylinderSheet() || !viewer.hasHeightCylinders()) return;
   viewer.setHeightCylinderIsolinesVisible(!viewer.heightCylinderIsolinesVisible());
   syncHeightCylinderChrome();
+});
+crossBucketSmoothedBtn?.addEventListener("click", () => {
+  if (!isBunnyCrossBucketSheet() || !viewer.hasCrossBucketColumns()) return;
+  viewer.setCrossBucketMode("smoothed");
+  syncCrossBucketChrome();
+  setStatus(crossBucketStatus("smoothed"));
+});
+crossBucketOriginalBtn?.addEventListener("click", () => {
+  if (!isBunnyCrossBucketSheet() || !viewer.hasCrossBucketColumns()) return;
+  viewer.setCrossBucketMode("original");
+  syncCrossBucketChrome();
+  setStatus(crossBucketStatus("original"));
+});
+crossBucketLinkedBtn?.addEventListener("click", () => {
+  if (!isBunnyCrossBucketSheet() || !viewer.hasCrossBucketColumns()) return;
+  viewer.setCrossBucketLinkedVisible(!viewer.crossBucketLinkedVisible());
+  syncCrossBucketChrome();
+});
+crossBucketSingleBtn?.addEventListener("click", () => {
+  if (!isBunnyCrossBucketSheet() || !viewer.hasCrossBucketColumns()) return;
+  viewer.setCrossBucketSingleVisible(!viewer.crossBucketSingleVisible());
+  syncCrossBucketChrome();
+});
+crossBucketCutsBtn?.addEventListener("click", () => {
+  if (!isBunnyCrossBucketSheet() || !viewer.hasCrossBucketColumns()) return;
+  viewer.setCrossBucketCutsVisible(!viewer.crossBucketCutsVisible());
+  syncCrossBucketChrome();
+});
+crossBucketMeshBtn?.addEventListener("click", () => {
+  if (!isBunnyCrossBucketSheet() || !viewer.hasCrossBucketColumns()) return;
+  viewer.setCrossBucketMeshVisible(!viewer.crossBucketMeshVisible());
+  syncCrossBucketChrome();
 });
 bunnyStripeOrderBtn?.addEventListener("click", () => {
   setOpenMenu(false);
@@ -4627,6 +4899,7 @@ else if (isBunnyCorridorSheet(sheetQuery())) loadBunnyCorridorFieldSwallow();
 else if (isBunnyStripeOrderSheet(sheetQuery())) loadBunnyStripeColumnOrder();
 else if (isBunnyDenseStripeSheet(sheetQuery())) loadBunnyDenseOpenBoundaryStripes();
 else if (isBunnyOpenBoundaryStripeSheet(sheetQuery())) loadBunnyOpenBoundaryStripes();
+else if (isBunnyCrossBucketSheet(sheetQuery())) loadBunnyCrossBucketColumns();
 else if (isBunnyHeightCylinderSheet(sheetQuery())) loadBunnyHeightCylinderSplit();
 else if (isDenseBunny4SplitSheet(sheetQuery())) loadDenseBunny4Split();
 else if (isDenseBunnyLeSheet(sheetQuery())) loadDenseBunnyLe();

@@ -1,5 +1,11 @@
 # 开发日志
 
+## 2026-12-11 — 跨高度桶柱连接的预览
+
+新表 `?sheet=bunny-cross-bucket-columns`。读 `experiments/bunny-height-cylinder-split/cross-bucket-columns/` 里已经接好的链，预览不再配对，也不改切开、条纹或各桶自己的优化。
+
+五块桶网格和四条切割曲线跟 `?sheet=bunny-height-cylinder-split` 用同一套文件。跨过至少一刀的 94 条链各用一种颜色，颜色在刀口两边是同一条。31 条单桶柱是同一条 3 像素虚线。四条切割曲线仍是屏幕空间粗线，并标出高度。默认画 `smoothed/C0`–`C4.obj`，可以改回各桶原来的等值线。第 0 列仍是柱，左缝仍是切割曲线的起点，预览不把它们并成一条。网格不旋转。
+
 ## 2026-12-10 — 按最低极点高度切开的圆筒预览
 
 新表 `?sheet=bunny-height-cylinder-split`。当 strip pattern 等值线在未切开网格高度场上不单调时，在所有不单调等值线的内部极点里取高度最小的那个，沿这个高度把曲面切成两个圆筒，每块重跑同一套四边界 strip pattern。还有不单调就继续切，直到每块都没有不单调等值线。

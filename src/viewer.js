@@ -11,6 +11,11 @@ import { defaultBaseLayers, isBaseHidden, normalizeBaseLayers } from "./display.
 import { KNIT_BED_RGB } from "./excel-map.js";
 import { linearizeSrgbColors } from "./stripe-field.js";
 import { stitchDrawSpan } from "./stripe-stitch.js";
+import {
+  CROSS_BUCKET_COLUMN_LINE_PX,
+  CROSS_BUCKET_UNPAIRED_DASH,
+  CROSS_BUCKET_UNPAIRED_GAP,
+} from "./cross-bucket-columns.js";
 
 const YARN = 0xe8d5c4;
 const OVERLAY = 0x5eead4;
@@ -39,6 +44,8 @@ const STITCH_EDGE_DEPTH_BIAS = 0.0012;
 // so the four level sets stay readable on the colored pieces. Not tubes.
 const HEIGHT_CUT_HALO_PX = 7;
 const HEIGHT_CUT_CORE_PX = 3.5;
+// Enough to clear the bucket shell, small enough that the far side stays hidden.
+const CROSS_BUCKET_DEPTH_BIAS = 0.0009;
 
 export class MeshViewer {
   constructor(canvas) {
@@ -139,6 +146,17 @@ export class MeshViewer {
     this._hcIsolinesOn = true;
     this._hcCutsOn = true;
     this._hcSeamCenter = null;
+    this.crossBucketGroup = null;
+    this._cbPieces = [];
+    this._cbCuts = [];
+    this._cbLines = [];
+    this._cbLineMaterials = [];
+    this._cbSeamCenter = null;
+    this._cbMode = "smoothed";
+    this._cbLinkedOn = true;
+    this._cbSingleOn = true;
+    this._cbCutsOn = true;
+    this._cbMeshOn = true;
     this._stitchState = null;
     this._selectedStitch = null;
     this._colsState = null;
@@ -202,6 +220,9 @@ export class MeshViewer {
       mesh.material.resolution.set(size.x, size.y);
     }
     for (const material of this._hcLineMaterials || []) {
+      if (material?.resolution) material.resolution.set(size.x, size.y);
+    }
+    for (const material of this._cbLineMaterials || []) {
       if (material?.resolution) material.resolution.set(size.x, size.y);
     }
   }
@@ -699,6 +720,7 @@ export class MeshViewer {
     if (this.colsGroup && this.colsGroup.visible) box.expandByObject(this.colsGroup);
     if (this.stripeGroup) box.expandByObject(this.stripeGroup);
     if (this.heightCylinderGroup) box.expandByObject(this.heightCylinderGroup);
+    if (this.crossBucketGroup) box.expandByObject(this.crossBucketGroup);
     if (box.isEmpty()) return;
 
     const sphere = new THREE.Sphere();
@@ -1162,18 +1184,29 @@ export class MeshViewer {
    * is not rotated; only the camera moves.
    */
   frameHeightCylinders() {
-    const pieces = this._hcPieces || [];
+    const meshes = [];
+    for (const piece of this._hcPieces || []) {
+      if (piece.mesh) meshes.push(piece.mesh);
+    }
+    this._frameOpenSeam(meshes, this._hcSeamCenter);
+  }
+
+  /**
+   * Y-up view from the open seam. The group itself is not rotated; only the
+   * camera moves. `seamCenter` is the mean of the level-set start points.
+   */
+  _frameOpenSeam(meshes, seamCenter) {
     const bodyBox = new THREE.Box3();
-    for (const piece of pieces) {
-      if (piece.mesh) bodyBox.expandByObject(piece.mesh);
+    for (const mesh of meshes) {
+      if (mesh) bodyBox.expandByObject(mesh);
     }
     if (bodyBox.isEmpty()) {
       this.fitToView();
       return;
     }
     const bodyCenter = bodyBox.getCenter(new THREE.Vector3());
-    const seam = Array.isArray(this._hcSeamCenter)
-      ? new THREE.Vector3(this._hcSeamCenter[0], this._hcSeamCenter[1], this._hcSeamCenter[2])
+    const seam = Array.isArray(seamCenter)
+      ? new THREE.Vector3(seamCenter[0], seamCenter[1], seamCenter[2])
       : bodyCenter.clone();
     const outward = seam.sub(bodyCenter);
     const horizontal = Math.hypot(outward.x, outward.z);
@@ -1207,6 +1240,203 @@ export class MeshViewer {
     this._hcIsolinesOn = true;
     this._hcCutsOn = true;
     this._hcSeamCenter = null;
+    if (!group) return;
+    this.root.remove(group);
+    const materials = new Set();
+    group.traverse((child) => {
+      child.geometry?.dispose();
+      if (child.material) materials.add(child.material);
+    });
+    for (const material of materials) {
+      material.map?.dispose();
+      material.dispose();
+    }
+  }
+
+  /**
+   * Five bucket meshes, the chains that cross their cuts, and the four cut
+   * curves. Column index 0 is drawn as a column. The left seam stays the
+   * first vertex of each level set, which is only the cut stroke.
+   */
+  setCrossBucketColumns({ pieces, cuts, seamCenter, smoothed, original }) {
+    this.clearMeshes();
+    const group = new THREE.Group();
+    group.name = "cross-bucket-columns";
+    group.rotation.set(0, 0, 0);
+    group.position.set(0, 0, 0);
+    group.scale.set(1, 1, 1);
+    this.crossBucketGroup = group;
+    this._cbPieces = [];
+    this._cbCuts = [];
+    this._cbLines = [];
+    this._cbLineMaterials = [];
+    this._cbSeamCenter = seamCenter || null;
+    this._cbMode = "smoothed";
+    this._cbLinkedOn = true;
+    this._cbSingleOn = true;
+    this._cbCutsOn = true;
+    this._cbMeshOn = true;
+    this.root.add(group);
+    try {
+      for (const piece of pieces || []) {
+        if (!piece?.mesh?.triangleCount) throw new Error(`圆筒网格不完整 / Incomplete cylinder ${piece?.id || ""}`);
+        const color = new THREE.Color(piece.color);
+        const mesh = new THREE.Mesh(plainMeshGeometry(piece.mesh), new THREE.MeshStandardMaterial({
+          color,
+          emissive: color.clone().multiplyScalar(0.16),
+          roughness: 0.62,
+          metalness: 0,
+          side: THREE.DoubleSide,
+          polygonOffset: true,
+          polygonOffsetFactor: 1,
+          polygonOffsetUnits: 1,
+        }));
+        mesh.name = piece.id;
+        mesh.renderOrder = 1;
+        group.add(mesh);
+        this._cbPieces.push({ id: piece.id, mesh });
+      }
+      if (this._cbPieces.length !== 5) throw new Error("跨桶预览应该是 5 块");
+      const addPack = (pack, mode) => {
+        for (const layer of pack?.linked || []) {
+          this._cbLines.push(addCrossBucketLine(group, this._cbLineMaterials, layer, mode, true));
+        }
+        for (const layer of pack?.single || []) {
+          this._cbLines.push(addCrossBucketLine(group, this._cbLineMaterials, layer, mode, false));
+        }
+      };
+      addPack(smoothed, "smoothed");
+      addPack(original, "original");
+      if (!this._cbLines.some((line) => line.userData.linked) || !this._cbLines.some((line) => !line.userData.linked)) {
+        throw new Error("跨桶链和未配对单桶柱都要画出来");
+      }
+      for (const cut of cuts || []) {
+        const positions = cut?.segments?.positions;
+        if (!positions?.length) throw new Error(`切割曲线不完整 / Incomplete cut ${cut?.label || ""}`);
+        const haloGeom = new LineSegmentsGeometry();
+        haloGeom.setPositions(positions);
+        const coreGeom = new LineSegmentsGeometry();
+        coreGeom.setPositions(positions);
+        const haloMat = crossBucketCutMaterial(0x14080c, HEIGHT_CUT_HALO_PX);
+        const coreMat = crossBucketCutMaterial(cut.color, HEIGHT_CUT_CORE_PX);
+        this._cbLineMaterials.push(haloMat, coreMat);
+        const halo = new LineSegments2(haloGeom, haloMat);
+        halo.name = `${cut.label}-halo`;
+        halo.renderOrder = 6;
+        const core = new LineSegments2(coreGeom, coreMat);
+        core.name = `${cut.label}-core`;
+        core.renderOrder = 7;
+        const sprite = heightLabelSprite(cut.label, cut.color);
+        const at = cut.labelAt;
+        if (!at || at.length < 3) throw new Error(`切割曲线没有高度标 / Missing label ${cut?.label || ""}`);
+        sprite.position.set(at[0], at[1], at[2]);
+        sprite.name = `${cut.label}-label`;
+        group.add(halo, core, sprite);
+        this._cbCuts.push({ halo, core, sprite });
+      }
+      if (this._cbCuts.length !== 4) throw new Error("切割曲线应该是 4 条");
+      this._syncStitchEdgeResolution();
+      this._applyCrossBucket();
+    } catch (err) {
+      this._disposeCrossBucketColumns();
+      throw err;
+    }
+  }
+
+  hasCrossBucketColumns() {
+    return (this._cbPieces || []).length > 0;
+  }
+
+  crossBucketMode() {
+    return this._cbMode === "original" ? "original" : "smoothed";
+  }
+
+  setCrossBucketMode(mode) {
+    if (mode !== "smoothed" && mode !== "original") return;
+    if (!this.hasCrossBucketColumns()) return;
+    this._cbMode = mode;
+    this._applyCrossBucket();
+  }
+
+  crossBucketLinkedVisible() {
+    return this._cbLinkedOn !== false && this.hasCrossBucketColumns();
+  }
+
+  setCrossBucketLinkedVisible(on) {
+    if (!this.hasCrossBucketColumns()) return;
+    this._cbLinkedOn = Boolean(on);
+    this._applyCrossBucket();
+  }
+
+  crossBucketSingleVisible() {
+    return this._cbSingleOn !== false && this.hasCrossBucketColumns();
+  }
+
+  setCrossBucketSingleVisible(on) {
+    if (!this.hasCrossBucketColumns()) return;
+    this._cbSingleOn = Boolean(on);
+    this._applyCrossBucket();
+  }
+
+  crossBucketCutsVisible() {
+    return this._cbCutsOn !== false && (this._cbCuts || []).length > 0;
+  }
+
+  setCrossBucketCutsVisible(on) {
+    if (!(this._cbCuts || []).length) return;
+    this._cbCutsOn = Boolean(on);
+    this._applyCrossBucket();
+  }
+
+  crossBucketMeshVisible() {
+    return this._cbMeshOn !== false && this.hasCrossBucketColumns();
+  }
+
+  setCrossBucketMeshVisible(on) {
+    if (!this.hasCrossBucketColumns()) return;
+    this._cbMeshOn = Boolean(on);
+    this._applyCrossBucket();
+  }
+
+  _applyCrossBucket() {
+    const meshOn = this._cbMeshOn !== false;
+    for (const piece of this._cbPieces || []) piece.mesh.visible = meshOn;
+    const mode = this.crossBucketMode();
+    const linkedOn = this._cbLinkedOn !== false;
+    const singleOn = this._cbSingleOn !== false;
+    for (const line of this._cbLines || []) {
+      const kindOn = line.userData.linked ? linkedOn : singleOn;
+      line.visible = line.userData.mode === mode && kindOn;
+    }
+    const cutsOn = this._cbCutsOn !== false;
+    for (const cut of this._cbCuts || []) {
+      cut.halo.visible = cutsOn;
+      cut.core.visible = cutsOn;
+      cut.sprite.visible = cutsOn;
+    }
+  }
+
+  frameCrossBucketColumns() {
+    const meshes = [];
+    for (const piece of this._cbPieces || []) {
+      if (piece.mesh) meshes.push(piece.mesh);
+    }
+    this._frameOpenSeam(meshes, this._cbSeamCenter);
+  }
+
+  _disposeCrossBucketColumns() {
+    const group = this.crossBucketGroup;
+    this.crossBucketGroup = null;
+    this._cbPieces = [];
+    this._cbCuts = [];
+    this._cbLines = [];
+    this._cbLineMaterials = [];
+    this._cbSeamCenter = null;
+    this._cbMode = "smoothed";
+    this._cbLinkedOn = true;
+    this._cbSingleOn = true;
+    this._cbCutsOn = true;
+    this._cbMeshOn = true;
     if (!group) return;
     this.root.remove(group);
     const materials = new Set();
@@ -1467,6 +1697,7 @@ export class MeshViewer {
   }
 
   clearMeshes() {
+    this._disposeCrossBucketColumns();
     this._disposeHeightCylinders();
     this._disposeStripeGroup();
     this._clearSelectedOverlay();
@@ -1542,6 +1773,68 @@ function orderColor(index, count) {
   const g = Math.round(0x5b + (0x9f - 0x5b) * t);
   const b = Math.round(0xff + (0x1c - 0xff) * t);
   return (r << 16) | (g << 8) | b;
+}
+
+function clipBiasLineMaterial(material, bias) {
+  const marker = "gl_Position = clip;";
+  if (!material.vertexShader.includes(marker)) {
+    throw new Error("线条无法前移：LineMaterial 没有 clip 位置");
+  }
+  material.vertexShader = material.vertexShader.replace(
+    marker,
+    `gl_Position = clip;\n\t\t\tgl_Position.z -= ${bias} * gl_Position.w;`,
+  );
+  return material;
+}
+
+function crossBucketColumnMaterial(color, dashed) {
+  const material = new LineMaterial({
+    color,
+    linewidth: CROSS_BUCKET_COLUMN_LINE_PX,
+    worldUnits: false,
+    toneMapped: false,
+    depthTest: true,
+    depthWrite: false,
+    polygonOffset: true,
+    polygonOffsetFactor: -4,
+    polygonOffsetUnits: -4,
+    dashed: Boolean(dashed),
+    dashSize: CROSS_BUCKET_UNPAIRED_DASH,
+    gapSize: CROSS_BUCKET_UNPAIRED_GAP,
+  });
+  return clipBiasLineMaterial(material, CROSS_BUCKET_DEPTH_BIAS);
+}
+
+function crossBucketCutMaterial(color, linewidth) {
+  const material = new LineMaterial({
+    color,
+    linewidth,
+    worldUnits: false,
+    toneMapped: false,
+    depthWrite: false,
+    depthTest: true,
+    polygonOffset: true,
+    polygonOffsetFactor: -6,
+    polygonOffsetUnits: -6,
+  });
+  return clipBiasLineMaterial(material, CROSS_BUCKET_DEPTH_BIAS);
+}
+
+function addCrossBucketLine(group, materials, layer, mode, linked) {
+  const positions = layer?.positions;
+  if (!positions?.length) throw new Error(`柱没有线段 / Empty column chain ${layer?.chainId}`);
+  const geom = new LineSegmentsGeometry();
+  geom.setPositions(positions);
+  const material = crossBucketColumnMaterial(layer.color, linked ? false : layer.dashed);
+  materials.push(material);
+  const line = new LineSegments2(geom, material);
+  if (!linked && layer.dashed) line.computeLineDistances();
+  line.name = `${linked ? "chain" : "single"}-${layer.chainId}-${mode}`;
+  line.renderOrder = linked ? 4 : 5;
+  line.userData.mode = mode;
+  line.userData.linked = linked;
+  group.add(line);
+  return line;
 }
 
 function heightCutMaterial(color, linewidth) {
