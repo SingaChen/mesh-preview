@@ -7708,6 +7708,48 @@ function assertFinishedColumnOrder() {
   const solidEdges = readFileSync(join(dir, "first_row_solid.obj"), "utf8").split("\n").filter((line) => line.startsWith("l ")).length;
   const dashEdges = readFileSync(join(dir, "first_row_dash.obj"), "utf8").split("\n").filter((line) => line.startsWith("l ")).length;
   assert(solidEdges === stitchSummary.solidEdges && dashEdges === stitchSummary.dashEdges, "first_row OBJ edge counts match the summary");
+  assert(
+    stitchSummary.rowScales[0] === 0 && stitchSummary.rowScales[1] === 0.037903 && stitchSummary.rowScales[2] === 0.047095,
+    "dashed band 0 is [0, 0.037903] and band 1 still ends at the first_row 1 recorded maximum",
+  );
+  assert(
+    stitchSummary.slotMax[0] === 0 && Math.abs(stitchSummary.slotMax[1] - 0.047094593237) < 1e-15,
+    "the recorded row maxima stay 0 and the first_row 1 overall maximum",
+  );
+  assert(
+    stitchSummary.band0Upper.column === 20 &&
+      stitchSummary.band0Upper.type === "SHORT_BEGIN" &&
+      stitchSummary.band0Upper.fromSample === 0 &&
+      stitchSummary.band0Upper.sample === 1 &&
+      stitchSummary.band0Upper.columns === 84 &&
+      Math.abs(stitchSummary.band0Upper.scale - 0.03790315335008975) < 1e-15,
+    "band 0 ends at column 20 sample 1, the highest upper end of the 84 solid columns",
+  );
+  const column0Sample1 = firstRowRecords.columns[0].scales[1];
+  assert(
+    Math.abs(column0Sample1 - 0.027992616787107058) < 1e-15 && Number(column0Sample1.toFixed(6)) === 0.027993,
+    "column 0 sample 1 stays 0.027993 and is not the band boundary",
+  );
+  assert(stitchSummary.redDashEdges === 5 && stitchSummary.dashEdges === 109, "five dashed pieces are band 0 red");
+  const prefixByColumn = new Map(stitchSummary.dashPrefixes.map((row) => [row.column, row]));
+  const prefixBands = (index) => prefixByColumn.get(index).segments.map((segment) => segment.band);
+  const belowBand0 = (index) =>
+    prefixByColumn.get(index).segments
+      .filter((segment) => Math.min(segment.scale0, segment.scale1) < 0.03790315335008975 - 1e-9)
+      .every((segment) => segment.band === 0 && segment.red && Math.max(segment.scale0, segment.scale1) <= 0.03790315335008975 + 1e-9);
+  assert(prefixBands(75).join(",") === "0,0,1" && belowBand0(75), "column 75 splits at 0.037903 and the part below is band 0");
+  assert(prefixBands(62).join(",") === "0,1" && belowBand0(62), "column 62 splits at 0.037903 and the part below is band 0");
+  assert(prefixBands(84).join(",") === "0" && belowBand0(84), "column 84 stays inside band 0");
+  assert(prefixBands(96).join(",") === "0,1" && belowBand0(96), "column 96 splits at 0.037903 and the part below is band 0");
+  const column72 = prefixByColumn.get(72);
+  assert(
+    column72.type === "SHORT_END" &&
+      column72.startScale === 0.039306225 &&
+      column72.segments[0].band === 1 &&
+      column72.segments[0].red === false &&
+      column72.segments.every((segment) => segment.band !== 0),
+    "column 72 starts above 0.037903 and stays out of band 0",
+  );
   assert(app.includes("finishedOrderFirstRowUrl") && app.includes("column-order/first_row_solid.obj"), "the order sheet loads the first_row bands");
   assert(app.includes("finishedOrderSamples") && app.includes("column-order/resampled-points.json"), "the order sheet loads the resampled sample points");
   assert(viewer.includes('userData.role = "resampled-sample"') && viewer.includes("resampledDotTexture"), "the order sheet draws the resampled samples as dots");
