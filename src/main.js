@@ -2129,7 +2129,8 @@ function isBunnyFinishedOrderSheet(sheet = sheetQuery()) {
 
 function finishedOrderSummaryText() {
   const consumed = finishedOrderSummary.stages?.side?.consumed ?? 0;
-  return `${finishedOrderSummary.after} 条柱 · 第 0 条是左缝 · 剪光 ${consumed}`;
+  const rejoined = finishedOrderSummary.stages?.rejoin?.joins ?? 0;
+  return `${finishedOrderSummary.after} 条柱 · 第 0 条是左缝 · 再接 ${rejoined} · 剪光 ${consumed}`;
 }
 
 function syncFinishedColumnOrderChrome() {
@@ -2164,7 +2165,7 @@ function paintFinishedOrderLegend() {
   if (columnOrderSummaryEl) columnOrderSummaryEl.textContent = finishedOrderSummaryText();
   if (columnOrderNote) {
     columnOrderNote.textContent =
-      "第 0 条是左缝折线，序号标在线上。左缝开关只藏红色切缝，不藏第 0 条。品红虚线是离左右缝不到 0.8·unitW 被剪掉的部分。柱线 3 像素。针目边是 #8c8c8c、2 像素。";
+      "第 0 条是左缝折线，序号标在线上。左缝开关只藏红色切缝，不藏第 0 条。品红虚线是离左右缝不到 0.8·unitW 被剪掉的部分。被剪开的段按 2·unitH 再接上，测地线桥可以穿过这块。柱线 3 像素。针目边是 #8c8c8c、2 像素。";
   }
 }
 
@@ -2986,9 +2987,11 @@ async function loadBunnyFinishedColumnOrder() {
     baseLayers = defaultBaseLayers();
     viewer.setBaseLayers(baseLayers);
     viewer.setFinishedColumnOrder({ pieces, seamCenter, columns, seams: seamLayers, trimmed, stitch });
-    const focusSideJoin = new URLSearchParams(window.location.search).get("view") === "side-join";
+    const focusView = new URLSearchParams(window.location.search).get("view");
     syncViewportAfterLayout(() => {
-      if (focusSideJoin) viewer.frameWorldPoint([-16.684, 18.118, -14.823], 18);
+      if (focusView === "source-116" && finishedOrderPreview.source116) {
+        viewer.frameWorldPoint(finishedOrderPreview.source116.point, finishedOrderPreview.source116.distance);
+      } else if (focusView === "side-join") viewer.frameWorldPoint([-16.684, 18.118, -14.823], 18);
       else viewer.frameFinishedColumnOrder();
     });
     const summaryText = finishedOrderSummaryText();
