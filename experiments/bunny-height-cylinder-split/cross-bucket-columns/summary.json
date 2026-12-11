@@ -1,0 +1,310 @@
+{
+  "entry": "python3 scripts/connect-cross-bucket-columns.py",
+  "parameters": {
+    "threshold": 0.93,
+    "thresholdMeaning": "Mutual pairs whose along-cut distance is strictly greater than this are not connected. Default 0.93: bunny mutual continuations reach 0.9287, and one-sided distances of tips with no partner start near 0.94.",
+    "onCut": 0.01,
+    "heightTol": 0.001,
+    "blendLength": 4.0,
+    "snapLimit": 1.0,
+    "heightField": "per-bucket height.txt, the uncut mesh height restricted to that piece"
+  },
+  "phaseSmoothing": "Stripe phase of a tip is its arc length on the cut, measured from the left-seam end. After pairing, each connected pair with phases sA and sB meets at s* = (sA + sB) / 2, the point p* at that arc length. The tip moves to p*. A sample at distance t from the tip is shifted by w(t) * (p* - tip) with w(t) = 1 - u^2 (3 - 2u), u = clamp(t / L, 0, 1), and L = min(blend length 4.0, half the column). The other end uses the same rule and does not overlap this tail. Unpaired tips stay put. Shifted samples snap to the bucket mesh when the closest face is within 1.0; the paired tip is forced back to p*. The height file is the uncut field at those points. This pass does not change the pairs.",
+  "sourceSummary": "isolines for every bucket (no per-bucket column file was present)",
+  "sources": [
+    {
+      "bucket": "C0",
+      "kind": "isolines",
+      "path": "experiments/bunny-height-cylinder-split/C0/isolines.obj",
+      "columns": 109,
+      "extraComponentsInAVertexRun": 0,
+      "vertexHeightError": {
+        "distance": 0.0,
+        "height": 0.0
+      }
+    },
+    {
+      "bucket": "C1",
+      "kind": "isolines",
+      "path": "experiments/bunny-height-cylinder-split/C1/isolines.obj",
+      "columns": 86,
+      "extraComponentsInAVertexRun": 0,
+      "vertexHeightError": {
+        "distance": 0.0,
+        "height": 0.0
+      }
+    },
+    {
+      "bucket": "C2",
+      "kind": "isolines",
+      "path": "experiments/bunny-height-cylinder-split/C2/isolines.obj",
+      "columns": 79,
+      "extraComponentsInAVertexRun": 0,
+      "vertexHeightError": {
+        "distance": 0.0,
+        "height": 0.0
+      }
+    },
+    {
+      "bucket": "C3",
+      "kind": "isolines",
+      "path": "experiments/bunny-height-cylinder-split/C3/isolines.obj",
+      "columns": 77,
+      "extraComponentsInAVertexRun": 0,
+      "vertexHeightError": {
+        "distance": 0.0,
+        "height": 0.0
+      }
+    },
+    {
+      "bucket": "C4",
+      "kind": "isolines",
+      "path": "experiments/bunny-height-cylinder-split/C4/isolines.obj",
+      "columns": 50,
+      "extraComponentsInAVertexRun": 0,
+      "vertexHeightError": {
+        "distance": 0.0,
+        "height": 0.0
+      }
+    }
+  ],
+  "cuts": [
+    {
+      "index": 0,
+      "lowerBucket": "C0",
+      "upperBucket": "C1",
+      "cutHeight": 0.25616468919242885,
+      "cutLength": 171.88624654348047,
+      "candidates": {
+        "lower": 88,
+        "upper": 84
+      },
+      "connected": 82,
+      "discardedByThreshold": 0,
+      "removedForCrossing": 0,
+      "unpaired": {
+        "lower": 6,
+        "upper": 2
+      },
+      "nonReciprocatedNearest": {
+        "lower": 6,
+        "upper": 2
+      },
+      "oneToOne": true,
+      "crossingFree": true,
+      "arcDistance": {
+        "min": 0.006016000271088728,
+        "max": 0.9114230165341635
+      },
+      "spacing": {
+        "lower": {
+          "n": 88,
+          "min": 1.5910781096204358,
+          "median": 1.9277135057715071,
+          "max": 2.3108694367216467
+        },
+        "upper": {
+          "n": 84,
+          "min": 1.8730096959829998,
+          "median": 2.0759067677772265,
+          "max": 2.2929942075914767
+        }
+      },
+      "columnsWithNoTipOnThisCut": {
+        "lower": 21,
+        "upper": 2
+      }
+    },
+    {
+      "index": 1,
+      "lowerBucket": "C1",
+      "upperBucket": "C2",
+      "cutHeight": 0.29592353815657163,
+      "cutLength": 162.48794541807632,
+      "candidates": {
+        "lower": 84,
+        "upper": 79
+      },
+      "connected": 77,
+      "discardedByThreshold": 0,
+      "removedForCrossing": 0,
+      "unpaired": {
+        "lower": 7,
+        "upper": 2
+      },
+      "nonReciprocatedNearest": {
+        "lower": 7,
+        "upper": 2
+      },
+      "oneToOne": true,
+      "crossingFree": true,
+      "arcDistance": {
+        "min": 0.005225135734320929,
+        "max": 0.9071393565225776
+      },
+      "spacing": {
+        "lower": {
+          "n": 84,
+          "min": 1.7595832839688512,
+          "median": 1.9104091044902987,
+          "max": 2.1198747671052427
+        },
+        "upper": {
+          "n": 79,
+          "min": 1.739168751126447,
+          "median": 2.090976530072936,
+          "max": 2.5766839398025354
+        }
+      },
+      "columnsWithNoTipOnThisCut": {
+        "lower": 2,
+        "upper": 0
+      }
+    },
+    {
+      "index": 2,
+      "lowerBucket": "C2",
+      "upperBucket": "C3",
+      "cutHeight": 0.3585979712731602,
+      "cutLength": 148.66822372654966,
+      "candidates": {
+        "lower": 76,
+        "upper": 72
+      },
+      "connected": 70,
+      "discardedByThreshold": 0,
+      "removedForCrossing": 0,
+      "unpaired": {
+        "lower": 6,
+        "upper": 2
+      },
+      "nonReciprocatedNearest": {
+        "lower": 6,
+        "upper": 2
+      },
+      "oneToOne": true,
+      "crossingFree": true,
+      "arcDistance": {
+        "min": 0.009082811647331823,
+        "max": 0.9055494914882871
+      },
+      "spacing": {
+        "lower": {
+          "n": 76,
+          "min": 1.7860708179268414,
+          "median": 1.9312554050708428,
+          "max": 2.2449122465944296
+        },
+        "upper": {
+          "n": 72,
+          "min": 1.9051948924703457,
+          "median": 2.113950694426393,
+          "max": 2.2864422460233413
+        }
+      },
+      "columnsWithNoTipOnThisCut": {
+        "lower": 3,
+        "upper": 5
+      }
+    },
+    {
+      "index": 3,
+      "lowerBucket": "C3",
+      "upperBucket": "C4",
+      "cutHeight": 0.638963043733413,
+      "cutLength": 101.814599485063,
+      "candidates": {
+        "lower": 51,
+        "upper": 49
+      },
+      "connected": 47,
+      "discardedByThreshold": 0,
+      "removedForCrossing": 0,
+      "unpaired": {
+        "lower": 4,
+        "upper": 2
+      },
+      "nonReciprocatedNearest": {
+        "lower": 4,
+        "upper": 2
+      },
+      "oneToOne": true,
+      "crossingFree": true,
+      "arcDistance": {
+        "min": 0.021818577793055738,
+        "max": 0.9287306291022333
+      },
+      "spacing": {
+        "lower": {
+          "n": 51,
+          "min": 1.5164641077680017,
+          "median": 1.9721751190470265,
+          "max": 2.337064270050952
+        },
+        "upper": {
+          "n": 49,
+          "min": 1.8737613801570987,
+          "median": 2.01644268115092,
+          "max": 2.253636719955338
+        }
+      },
+      "columnsWithNoTipOnThisCut": {
+        "lower": 26,
+        "upper": 1
+      }
+    }
+  ],
+  "chains": {
+    "count": 125,
+    "singleton": 31,
+    "linked": 94,
+    "fullSpan": 36
+  },
+  "smoothing": {
+    "maxPreSnapDistance": 0.1905931368323745,
+    "snapRefused": 0
+  },
+  "verification": {
+    "oneToOne": true,
+    "crossingFree": true,
+    "jointGap": 0.0,
+    "phaseGap": 0.0,
+    "endpointHeightError": 5.301334130569657e-07,
+    "inputsRewritten": false,
+    "rewrittenInputs": []
+  },
+  "inputSha256": {
+    "experiments/bunny-height-cylinder-split/index.json": "6b4083be9ea85cd0546090e203bc165401a03da8bf8901ec484a082a3c1ef2ef",
+    "experiments/bunny-height-cylinder-split/C0/mesh.obj": "611de5ec878984bb0acf37661c67785e22d695e8f2864a7046c94d40c0df0a29",
+    "experiments/bunny-height-cylinder-split/C0/height.txt": "db4c4f725dd8c652be2f4fbfb35e3a7da7212eef794549c228befefb9d487f22",
+    "experiments/bunny-height-cylinder-split/C0/isolines.obj": "5a0d6f64a9197487d0dbedd7bb458f8edfb87e2e47cd364255f51607efc93516",
+    "experiments/bunny-height-cylinder-split/C0/stats.json": "a798cd6951e93336e86bf551e3eef463e4b97b033218778302a5b9f320156beb",
+    "experiments/bunny-height-cylinder-split/C0/turns.json": "35b8752dde2d2a0efcd594a8b984901f5869264b14a5e62b3c003a9c9a1394a6",
+    "experiments/bunny-height-cylinder-split/C1/mesh.obj": "7e75deea2921a2d71260ac998e12c6425450d497c354275641d1730cd9d46466",
+    "experiments/bunny-height-cylinder-split/C1/height.txt": "a883b2b890c8742b1d5399862b13eff4027370536a40272d467f122791d68df0",
+    "experiments/bunny-height-cylinder-split/C1/isolines.obj": "2ee15eba2008458e033cff34c0d37c89704f0534611fd4eb4d28c03a72a97d24",
+    "experiments/bunny-height-cylinder-split/C1/stats.json": "5b585c3b4ace16263b828cbf9bc3a463223cf99f64a0a71cc9deeff915472098",
+    "experiments/bunny-height-cylinder-split/C1/turns.json": "b5ba1ce070274c2febabf3277bd3bcb49289aff44da305be6ca199819faa09f7",
+    "experiments/bunny-height-cylinder-split/C2/mesh.obj": "8663485e5df0a6ba57ae2ff7ceb82e792a684ba23e01f0052f869a2099cc253c",
+    "experiments/bunny-height-cylinder-split/C2/height.txt": "02a169851fd87a511320d93cac52e7286704be372b4a4c2cdfc8a11133455ae0",
+    "experiments/bunny-height-cylinder-split/C2/isolines.obj": "7ffa933a103216d77999631a2f06bba2d6125a42b32614560b49564ceb724ca7",
+    "experiments/bunny-height-cylinder-split/C2/stats.json": "e5f234e19ac23e9743320b315f10305eb5675aed6aea400b2d29c2ae6e91c432",
+    "experiments/bunny-height-cylinder-split/C2/turns.json": "b87ddd05e6b7248fc37d92c7f256284ffaf57d8a5a280e641485c984c5b82851",
+    "experiments/bunny-height-cylinder-split/C3/mesh.obj": "779ec2999c5300ca7e3e4e3fd620fb2c184ca9976d7c55243d2693d8cd34032a",
+    "experiments/bunny-height-cylinder-split/C3/height.txt": "d9efa2e736a779db366b17166c4597160de804bccbbd273400020c5087bd9e95",
+    "experiments/bunny-height-cylinder-split/C3/isolines.obj": "7afe05e064afd805e07c24c794cfcc236b27934aebcfe3f39e60e17459ee8b17",
+    "experiments/bunny-height-cylinder-split/C3/stats.json": "3b2487b6488d2625bf7f3b8ade80cf3f086069929743b7b2ae97c9895f92d941",
+    "experiments/bunny-height-cylinder-split/C3/turns.json": "40261d23a784c52397883a1f6ed4b00de27658a72a9c973e85d709667128e2f9",
+    "experiments/bunny-height-cylinder-split/C4/mesh.obj": "0e82cdf37d1cd3fa5155dbfb3ad33f025fc2273027cae1114123d1be110f38e3",
+    "experiments/bunny-height-cylinder-split/C4/height.txt": "efacc946db98724134275cd4dec377463bf1a7043758be98c5ad083caecbabe6",
+    "experiments/bunny-height-cylinder-split/C4/isolines.obj": "255591a08ca3fb076319808caf24bc67d59bb3dafe5dffcc8b84f9aec75e1578",
+    "experiments/bunny-height-cylinder-split/C4/stats.json": "d3e173923c2c608db545d5917121028a7b68fedd64d598f2e6170f139975dd01",
+    "experiments/bunny-height-cylinder-split/C4/turns.json": "d11f5fefbed83e459847ad2890a95cc4f357de63fe32e3f698ab28e9a6f926aa",
+    "experiments/bunny-height-cylinder-split/cuts/round_00_h0.256165/level_set.obj": "5c1f7920786ad237ddb4e256a1f32f99e3ae1e868ee35d0775c4ce910b0e5cdf",
+    "experiments/bunny-height-cylinder-split/cuts/round_01_h0.295924/level_set.obj": "3ac097b74f60ef0c760ccdfc34b9f392ea0ec674c9f54e8934f97f4bd31a6bb8",
+    "experiments/bunny-height-cylinder-split/cuts/round_02_h0.358598/level_set.obj": "3bed8e59030511a7b1708372ff32d9052efa2e5c25cb3159df4687964837d242",
+    "experiments/bunny-height-cylinder-split/cuts/round_03_h0.638963/level_set.obj": "185e5840475d7844ac64c0da0289a61f7caf9adef9ebe8c46e9b148e3aa85fb1"
+  },
+  "split": "experiments/bunny-height-cylinder-split",
+  "output": "experiments/bunny-height-cylinder-split/cross-bucket-columns"
+}
