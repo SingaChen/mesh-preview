@@ -7698,23 +7698,23 @@ function assertFinishedColumnOrder() {
   assert(page.includes('id="fo-left"') && page.includes('id="fo-mesh"') && page.includes('id="fo-trimmed"') && page.includes('id="fo-stitch"'), "seam, mesh, trimmed parts, and stitches each have a toggle");
   const stitchSummary = JSON.parse(readFileSync(join(dir, "stitch-summary.json"), "utf8"));
   assert(stitchSummary.unitH === 2 && stitchSummary.unitW === 2, "stitch resampling uses unitH 2 and unitW 2");
-  assert(stitchSummary.columns === 118 && stitchSummary.rows === 15, "first_rows has 15 rows for these 118 columns");
+  assert(stitchSummary.columns === 118 && stitchSummary.rows === 16, "first_rows has 16 rows for these 118 columns");
   const firstRowRecords = JSON.parse(readFileSync(join(dir, "first-rows.json"), "utf8"));
   const resampledPoints = JSON.parse(readFileSync(join(dir, "resampled-points.json"), "utf8"));
-  assert(firstRowRecords.columns.length === 118 && firstRowRecords.rowCount === 15, "first_row records cover every ordered column");
+  assert(firstRowRecords.columns.length === 118 && firstRowRecords.rowCount === 16, "first_row records cover every ordered column");
   assert(resampledPoints.columns.length === 118 && resampledPoints.columns.every((column) => column.points.length >= 2), "every column has resampled sample points");
-  assert(stitchSummary.pathGenerate === "stopped" && stitchSummary.stitch == null, "unitH 2 path_generate stopped and wrote no mesh");
+  assert(firstRowRecords.rowCount === 16 && stitchSummary.rows === 16, "neighbor-rule first_rows has 16 rows");
+  assert(["all-circles", "circles-until-stuck"].includes(stitchSummary.pathGenerate), "path_generate wrote stitch circles");
+  assert(stitchSummary.stitch && stitchSummary.stitch.faces > 0, "stitch mesh was written");
+  assert(Array.isArray(stitchSummary.circleFaceOffsets) && stitchSummary.circleFaceOffsets.length === stitchSummary.circleFaceCounts.length + 1, "circle face offsets cover every circle");
+  assert(stitchSummary.circleFaceCounts[0] === 84 && stitchSummary.circleFaceCounts[1] === 191, "circle 1 has 84 faces and circle 2 has 191");
   assert(stitchSummary.solidEdges > 0 && stitchSummary.dashEdges > 0, "first_row bands have solid and dashed edges");
   const solidEdges = readFileSync(join(dir, "first_row_solid.obj"), "utf8").split("\n").filter((line) => line.startsWith("l ")).length;
   const dashEdges = readFileSync(join(dir, "first_row_dash.obj"), "utf8").split("\n").filter((line) => line.startsWith("l ")).length;
   assert(solidEdges === stitchSummary.solidEdges && dashEdges === stitchSummary.dashEdges, "first_row OBJ edge counts match the summary");
   assert(
-    stitchSummary.rowScales[0] === 0 && stitchSummary.rowScales[1] === 0.037903 && stitchSummary.rowScales[2] === 0.047095,
-    "dashed band 0 is [0, 0.037903] and band 1 still ends at the first_row 1 recorded maximum",
-  );
-  assert(
-    stitchSummary.slotMax[0] === 0 && Math.abs(stitchSummary.slotMax[1] - 0.047094593237) < 1e-15,
-    "the recorded row maxima stay 0 and the first_row 1 overall maximum",
+    stitchSummary.rowScales[0] === 0 && stitchSummary.rowScales[1] === 0.037903,
+    "band 0 still ends at 0.037903",
   );
   assert(
     stitchSummary.band0Upper.column === 20 &&
@@ -7730,26 +7730,27 @@ function assertFinishedColumnOrder() {
     Math.abs(column0Sample1 - 0.027992616787107058) < 1e-15 && Number(column0Sample1.toFixed(6)) === 0.027993,
     "column 0 sample 1 stays 0.027993 and is not the band boundary",
   );
-  assert(stitchSummary.redDashEdges === 5 && stitchSummary.dashEdges === 109, "five dashed pieces are band 0 red");
+  assert(stitchSummary.redDashEdges === 0, "connection-colored dashed prefixes are not band 0 red");
+  assert(stitchSummary.dashEdges === 41, "dashed edge count matches the connection-colored prefixes");
   const prefixByColumn = new Map(stitchSummary.dashPrefixes.map((row) => [row.column, row]));
-  const prefixBands = (index) => prefixByColumn.get(index).segments.map((segment) => segment.band);
-  const belowBand0 = (index) =>
-    prefixByColumn.get(index).segments
-      .filter((segment) => Math.min(segment.scale0, segment.scale1) < 0.03790315335008975 - 1e-9)
-      .every((segment) => segment.band === 0 && segment.red && Math.max(segment.scale0, segment.scale1) <= 0.03790315335008975 + 1e-9);
-  assert(prefixBands(75).join(",") === "0,0,1" && belowBand0(75), "column 75 splits at 0.037903 and the part below is band 0");
-  assert(prefixBands(62).join(",") === "0,1" && belowBand0(62), "column 62 splits at 0.037903 and the part below is band 0");
-  assert(prefixBands(84).join(",") === "0" && belowBand0(84), "column 84 stays inside band 0");
-  assert(prefixBands(96).join(",") === "0,1" && belowBand0(96), "column 96 splits at 0.037903 and the part below is band 0");
+  const prefixBands = (index) => (prefixByColumn.get(index)?.segments || []).map((segment) => segment.band);
+  const circle1Samples = firstRowRecords.columns.map((column) => column.samples[1]);
+  assert(circle1Samples[62] === 0 && circle1Samples[75] === 0, "circle 1 records columns 62 and 75 at sample 0");
+  assert([58, 84, 96].every((index) => circle1Samples[index] < 0), "columns 58, 84, 96 stay out of circle 1");
+  assert(!prefixByColumn.has(62) && !prefixByColumn.has(75), "columns 62 and 75 have no dashed prefix because they join at sample 0");
+  assert(prefixBands(58).every((band) => band === 2) && prefixByColumn.get(58).firstRow === 2, "column 58 connects on circle 2 so its prefix is band 2");
+  assert(prefixBands(84).every((band) => band === 2) && prefixByColumn.get(84).firstRow === 2, "column 84 connects on circle 2 so its prefix is band 2");
+  assert(prefixBands(96).every((band) => band === 2) && prefixByColumn.get(96).firstRow === 2, "column 96 connects on circle 2 so its prefix is band 2");
   const column72 = prefixByColumn.get(72);
   assert(
     column72.type === "SHORT_END" &&
-      column72.startScale === 0.039306225 &&
-      column72.segments[0].band === 1 &&
-      column72.segments[0].red === false &&
-      column72.segments.every((segment) => segment.band !== 0),
-    "column 72 starts above 0.037903 and stays out of band 0",
+      column72.firstRow === 2 &&
+      column72.segments.every((segment) => segment.band === 2 && segment.red === false),
+    "column 72 connects on circle 2 and stays out of band 0",
   );
+  assert(page.includes('id="finished-order-stitch-range"'), "the order sheet has a stitch-circle dual slider");
+  assert(app.includes("setFinishedOrderStitchCircleRange") && app.includes("finishedOrderStitchRange"), "the order sheet wires the stitch-circle dual slider");
+  assert(!app.includes("针目只画第一圈"), "the order sheet note no longer says stitches are only the first circle");
   assert(app.includes("finishedOrderFirstRowUrl") && app.includes("column-order/first_row_solid.obj"), "the order sheet loads the first_row bands");
   assert(app.includes("finishedOrderSamples") && app.includes("column-order/resampled-points.json"), "the order sheet loads the resampled sample points");
   assert(viewer.includes('userData.role = "resampled-sample"') && viewer.includes("resampledDotTexture"), "the order sheet draws the resampled samples as dots");

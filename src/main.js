@@ -496,6 +496,8 @@ const columnOrderStitchBtn = document.querySelector("#fo-stitch");
 const finishedOrderSlider = document.querySelector("#finished-order-slider");
 const finishedOrderRange = document.querySelector("#finished-order-range");
 const finishedOrderValue = document.querySelector("#finished-order-value");
+const finishedOrderStitchSlider = document.querySelector("#finished-order-stitch-slider");
+const finishedOrderStitchValue = document.querySelector("#finished-order-stitch-value");
 let openBoundaryColumnCounts = null;
 let openBoundaryKindCounts = null;
 const slider = document.querySelector("#mesh-slider");
@@ -582,6 +584,7 @@ const facesRange = bindDualRange(document.querySelector("#faces-range"));
 const modelsRange = bindDualRange(document.querySelector("#models-range"));
 const termsRange = bindDualRange(document.querySelector("#terms-range"));
 const stripeStitchRange = bindDualRange(document.querySelector("#stripe-stitch-range"));
+const finishedOrderStitchRange = bindDualRange(document.querySelector("#finished-order-stitch-range"));
 
 let project = null;
 let outputIndex = 0;
@@ -1291,6 +1294,18 @@ document.querySelector("#stripe-stitch-range")?.addEventListener("pointerdown", 
   if (viewer.stripeStitchVisible()) return;
   viewer.setStripeStitchVisible(true);
   syncStripeModeChrome();
+});
+finishedOrderStitchRange.setOnChange(({ start, end }) => {
+  if (!isBunnyFinishedOrderSheet() || !viewer.hasFinishedColumnOrder()) return;
+  viewer.setFinishedOrderStitchCircleRange(start, end);
+  if (!viewer.finishedOrderStitchVisible()) viewer.setFinishedOrderStitchVisible(true);
+  syncFinishedColumnOrderChrome();
+});
+document.querySelector("#finished-order-stitch-range")?.addEventListener("pointerdown", () => {
+  if (!isBunnyFinishedOrderSheet() || !viewer.hasFinishedColumnOrder()) return;
+  if (viewer.finishedOrderStitchVisible()) return;
+  viewer.setFinishedOrderStitchVisible(true);
+  syncFinishedColumnOrderChrome();
 });
 
 async function showOutput(index, { fit = false } = {}) {
@@ -2143,7 +2158,10 @@ function syncFinishedColumnOrderChrome() {
   const on = isBunnyFinishedOrderSheet() && viewer.hasFinishedColumnOrder();
   if (columnOrderLegend) columnOrderLegend.hidden = !on;
   if (finishedOrderSlider) finishedOrderSlider.hidden = !on;
-  if (!on) return;
+  if (!on) {
+    if (finishedOrderStitchSlider) finishedOrderStitchSlider.hidden = true;
+    return;
+  }
   if (columnOrderColumnsBtn) pressed(columnOrderColumnsBtn, viewer.finishedOrderColumnsVisible());
   if (columnOrderLabelsBtn) pressed(columnOrderLabelsBtn, viewer.finishedOrderLabelsVisible());
   if (columnOrderLeftBtn) pressed(columnOrderLeftBtn, viewer.finishedOrderSeamVisible("left"));
@@ -2166,13 +2184,35 @@ function syncFinishedColumnOrderChrome() {
     const value = Number(finishedOrderRange.value);
     finishedOrderValue.textContent = value >= max ? "全部" : String(value);
   }
+  syncFinishedOrderStitchSlider();
+}
+
+function syncFinishedOrderStitchSlider() {
+  const show = isBunnyFinishedOrderSheet() && viewer.hasFinishedColumnOrder() && viewer.finishedOrderStitchCircleCount() > 0;
+  if (!show || !finishedOrderStitchRange) {
+    if (finishedOrderStitchSlider) finishedOrderStitchSlider.hidden = true;
+    return;
+  }
+  const n = viewer.finishedOrderStitchCircleCount();
+  const current = viewer.finishedOrderStitchCircleRange();
+  if (finishedOrderStitchRange.n !== n) {
+    const fallback = [0, Math.min(2, n)];
+    finishedOrderStitchRange.configure(n, current[1] > current[0] ? current : fallback);
+  }
+  const [start, end] = finishedOrderStitchRange.value;
+  viewer.setFinishedOrderStitchCircleRange(start, end);
+  // Closed interval label: half-open [start, end) → circles start+1 .. end
+  if (finishedOrderStitchValue) {
+    finishedOrderStitchValue.textContent = end > start ? `${start + 1}–${end} / ${n}` : `— / ${n}`;
+  }
+  if (finishedOrderStitchSlider) finishedOrderStitchSlider.hidden = false;
 }
 
 function paintFinishedOrderLegend() {
   if (columnOrderSummaryEl) columnOrderSummaryEl.textContent = finishedOrderSummaryText();
   if (columnOrderNote) {
     columnOrderNote.textContent =
-      "第 0 条是左缝折线，scale 和其他柱一样是封闭网格高度。左缝开关只藏红色切缝，不藏第 0 条。行带是 first_row 色带，3 像素；短列开始前的一段用同色虚线。针目只画第一圈。柱线 3 像素。";
+      "第 0 条是左缝折线，scale 和其他柱一样是封闭网格高度。左缝开关只藏红色切缝，不藏第 0 条。行带是 first_row 色带，3 像素；短列开始前的一段按 path_generate 接入的那一圈上色，虚线同色。针目按圈显示，双滑块选闭区间（默认第一圈到第二圈）。柱线 3 像素。";
   }
 }
 
@@ -2991,11 +3031,17 @@ async function loadBunnyFinishedColumnOrder() {
     if (!finishedOrderSamples?.columns || finishedOrderSamples.columns.length !== finishedOrderPreview.count) {
       throw new Error("重采样点和柱数不一致");
     }
-    if (finishedOrderStitchSummary.pathGenerate !== "first-circle" || !finishedOrderStitchSummary.stitch) {
-      throw new Error("第一圈针目没有生成");
+    if (!finishedOrderStitchSummary.stitch || !finishedOrderStitchSummary.circleFaceOffsets) {
+      throw new Error("针目没有按圈生成");
+    }
+    if (!["all-circles", "circles-until-stuck", "first-circle"].includes(finishedOrderStitchSummary.pathGenerate)) {
+      throw new Error("针目生成状态不对");
     }
     const stitch = parseStitchObj(stitchText);
-    if (!stitch?.positions?.length) throw new Error("第一圈针目是空的");
+    if (!stitch?.positions?.length) throw new Error("针目是空的");
+    if (stitch.faceCount !== finishedOrderStitchSummary.stitch.faces) {
+      throw new Error("针目面数和 summary 不一致");
+    }
     const pieces = [];
     for (const spec of HEIGHT_CYLINDER_PIECES) {
       const mesh = await parseStripeResource(spec.meshUrl, "triangles");
@@ -3019,6 +3065,7 @@ async function loadBunnyFinishedColumnOrder() {
       firstRows,
       firstRowDash,
       samples: finishedOrderSamples.columns,
+      circleOffsets: finishedOrderStitchSummary.circleFaceOffsets,
     });
     const focusView = new URLSearchParams(window.location.search).get("view");
     syncViewportAfterLayout(() => {
