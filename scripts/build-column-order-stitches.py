@@ -502,8 +502,12 @@ def first_row_edges(resampled, rows):
     """Solid band edges, and dashed prefixes for SHORT_END / SHORT_INNER.
 
     Solid edges keep the row index of the sample recorded on that column.
-    Dashed prefixes are cut on dash_boundaries. Band 0 ends at the solid
-    cell's upper scale. Later bands still end at each row's slot max.
+    Dashed prefixes follow path_generate's join: when a short column first
+    appears (previous first_row is -1, current >= 0), path_generate takes
+    samples from 0 through the recorded mark on that firstRow. The whole
+    prefix therefore belongs to that firstRow's band, not to earlier bands
+    whose scale range the prefix happens to cross. dash_boundaries are still
+    computed for reporting; they no longer recolor the prefix.
     """
     if rows[0][0] < 0:
         raise SystemExit("column 0 is missing from the first first_row")
@@ -518,25 +522,27 @@ def first_row_edges(resampled, rows):
         recorded = [(row_index, mark) for row_index, mark in enumerate(marks) if mark >= 0]
         if len(points) < 2 or not recorded:
             continue
-        first_sample = recorded[0][1]
+        first_row, first_sample = recorded[0]
         kind = column.column_type.name
         segments = []
         if kind in ("SHORT_END", "SHORT_INNER") and first_sample > 0:
+            # Connection band = firstRow where path_generate joins this column.
+            band = first_row
             for index in range(first_sample):
-                pieces = _split_by_scale(
-                    points[index], scales[index], points[index + 1], scales[index + 1], boundaries
+                dashed.append((points[index], points[index + 1], band))
+                segments.append(
+                    _prefix_segment(scales[index], scales[index + 1], band)
                 )
-                for p0, p1, band, scale0, scale1 in pieces:
-                    dashed.append((p0, p1, band))
-                    segments.append(_prefix_segment(scale0, scale1, band))
         if segments:
             prefixes.append(
                 {
                     "column": col_index,
                     "type": kind,
-                    "firstRow": recorded[0][0],
+                    "firstRow": first_row,
                     "firstSample": first_sample,
                     "startScale": round(scales[0], 9),
+                    "connectBand": first_row,
+                    "connectRule": "path_generate joins samples 0..firstSample on firstRow",
                     "segments": segments,
                 }
             )
@@ -554,12 +560,23 @@ def first_row_edges(resampled, rows):
 
 
 def write_stitch_obj(path, rings, cols_resample):
+    """Write KnittingStitches.obj. Face fill keeps the circle band color;
+    the preview draws triangle edges in gray #8c8c8c at 2px separately.
+
+    Each path_generate ring is one circle (first_rows row 1, 2, ...).
+    circleFaceOffsets[i] is the first face index of circle i (0-based);
+    circleFaceOffsets[-1] == face count. faceCircles[f] is the 1-based
+    circle number of face f.
+    """
     ps = []
     faces = []
     rgbs = []
+    face_circles = []
+    circle_offsets = [0]
     hist = {}
     for ring_index, ring in enumerate(rings):
         rgb = band_color(ring_index)
+        circle_number = ring_index + 1  # path_generate skips first_rows[0]
         for term in ring:
             pts = getattr(term, "points", None) or []
             if len(pts) < 3:
@@ -573,6 +590,8 @@ def write_stitch_obj(path, rings, cols_resample):
                 ps.append(np.asarray(point, dtype=float).reshape(3))
             faces.append(idxs)
             rgbs.append(rgb)
+            face_circles.append(circle_number)
+        circle_offsets.append(len(faces))
     vert_rgb = [(0.55, 0.55, 0.55)] * len(ps)
     for idxs, rgb in zip(faces, rgbs):
         for vi in idxs:
@@ -580,6 +599,8 @@ def write_stitch_obj(path, rings, cols_resample):
     lines = [
         "# KnittingStitches from SingaLab extractRows on the ordered columns",
         f"# unitW={UNIT_W} unitH={UNIT_H}",
+        f"# circles={len(rings)} faces={len(faces)}",
+        "# circleFaceOffsets=" + ",".join(str(v) for v in circle_offsets),
     ]
     for point, rgb in zip(ps, vert_rgb):
         lines.append(
@@ -588,7 +609,17 @@ def write_stitch_obj(path, rings, cols_resample):
     for idxs in faces:
         lines.append("f " + " ".join(str(i + 1) for i in idxs))
     Path(path).write_text("\n".join(lines) + "\n")
-    return {"vertices": len(ps), "faces": len(faces), "typeHist": {str(k): hist[k] for k in sorted(hist)}}
+    return {
+        "vertices": len(ps),
+        "faces": len(faces),
+        "circles": len(rings),
+        "circleFaceOffsets": circle_offsets,
+        "circleFaceCounts": [
+            circle_offsets[i + 1] - circle_offsets[i] for i in range(len(rings))
+        ],
+        "faceCircles": face_circles,
+        "typeHist": {str(k): hist[k] for k in sorted(hist)},
+    }
 
 
 def main():

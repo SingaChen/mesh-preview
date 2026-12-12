@@ -138,7 +138,7 @@
                   <strong id="column-order-title">柱排序</strong>
                   <p id="column-order-summary">118 条柱 · 第 0 条是左缝 · 再接 10 · 剪光 4</p>
                   <p class="cb-key"><span><i class="order"></i>序号从蓝到琥珀</span><span><i class="seam"></i>左缝，不藏第 0 条</span><span><i class="trimmed"></i>剪掉的部分，虚线</span></p>
-                  <p id="column-order-note">第 0 条是左缝折线，scale 和其他柱一样是封闭网格高度。左缝开关只藏红色切缝，不藏第 0 条。行带是 first_row 色带，3 像素；短列开始前的一段用同色虚线。柱线 3 像素。重采样后的采样点是白色小圆点。</p>
+                  <p id="column-order-note">第 0 条是左缝折线，scale 和其他柱一样是封闭网格高度。左缝开关只藏红色切缝，不藏第 0 条。行带是 first_row 色带，3 像素；短列开始前的一段按 path_generate 接入的那一圈上色，虚线同色。针目按圈显示，可用双滑块选闭区间。柱线 3 像素。重采样后的采样点是白色小圆点。</p>
                   <div class="height-cylinder-actions">
                     <button class="fit" id="fo-columns" type="button" aria-pressed="true">柱</button>
                     <button class="fit" id="fo-labels" type="button" aria-pressed="true">序号</button>
@@ -196,6 +196,15 @@
                 <input id="finished-order-range" type="range" min="0" max="117" value="117" aria-label="列顺序" />
                 <button class="fit" id="finished-order-next" type="button" aria-label="下一列">+1</button>
                 <b id="finished-order-value">全部</b>
+              </div>
+              <div class="stripe-order-slider" id="finished-order-stitch-slider" hidden title="按针目圈选择闭区间。1 是第一圈，2 是第二圈。拖动时如果针目关着，会把它打开。">
+                <span class="stripe-order-label">针目圈 <span class="en">Stitch circles</span></span>
+                <div class="dual-range" id="finished-order-stitch-range" role="group" aria-label="stitch circles">
+                  <div class="dual-track"><div class="dual-fill"></div></div>
+                  <input class="dual-start" type="range" min="0" max="1" value="0" step="1" aria-label="stitch circle start" />
+                  <input class="dual-end" type="range" min="0" max="1" value="1" step="1" aria-label="stitch circle end" />
+                </div>
+                <b id="finished-order-stitch-value">1–2 / 0</b>
               </div>
             </div>
           </section>

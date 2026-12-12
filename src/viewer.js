@@ -1933,7 +1933,7 @@ export class MeshViewer {
    * polyline and is a column, role "column". The red seam is role "seam".
    * Hiding the seam does not hide column 0.
    */
-  setFinishedColumnOrder({ pieces, seamCenter, columns, seams, trimmed, stitch, firstRows, firstRowDash, samples }) {
+  setFinishedColumnOrder({ pieces, seamCenter, columns, seams, trimmed, stitch, firstRows, firstRowDash, samples, circleOffsets }) {
     this.clearMeshes();
     const group = new THREE.Group();
     group.name = "finished-column-order";
@@ -1946,6 +1946,10 @@ export class MeshViewer {
     this._foSprites = [];
     this._foLineMaterials = [];
     this._foStitchMeshes = [];
+    this._foCircleOffsets = Array.isArray(circleOffsets) && circleOffsets.length >= 2
+      ? circleOffsets.map((value) => Number(value) || 0)
+      : null;
+    this._foCircleRange = null;
     this._foRowLines = [];
     this._foSampleDots = [];
     this._foRowsOn = true;
@@ -2057,6 +2061,12 @@ export class MeshViewer {
         if (!faces) throw new Error("排序预览没有针目面");
         for (const mesh of this._foStitchMeshes) {
           if (mesh.material?.isLineMaterial) this._foLineMaterials.push(mesh.material);
+        }
+        const offsets = this._foCircleOffsets;
+        if (offsets && offsets.length >= 2) {
+          const circles = offsets.length - 1;
+          const end = Math.min(2, circles);
+          this.setFinishedOrderStitchCircleRange(0, Math.max(1, end));
         }
       }
       if (firstRows?.positions?.length) {
@@ -2193,6 +2203,44 @@ export class MeshViewer {
     if (!(this._foRowLines || []).length) return;
     this._foRowsOn = Boolean(on);
     this._applyFinishedColumnOrder();
+  }
+
+  finishedOrderStitchCircleCount() {
+    const offsets = this._foCircleOffsets;
+    return offsets && offsets.length >= 2 ? offsets.length - 1 : 0;
+  }
+
+  finishedOrderStitchCircleRange() {
+    const n = this.finishedOrderStitchCircleCount();
+    if (!n) return [0, 0];
+    if (Array.isArray(this._foCircleRange) && this._foCircleRange.length === 2) {
+      return [this._foCircleRange[0], this._foCircleRange[1]];
+    }
+    return [0, Math.min(2, n)];
+  }
+
+  setFinishedOrderStitchCircleRange(start, end) {
+    const offsets = this._foCircleOffsets;
+    if (!offsets || offsets.length < 2) return;
+    const n = offsets.length - 1;
+    const s = Math.max(0, Math.min(n, Number(start) || 0));
+    let e = Math.max(0, Math.min(n, Number(end) || 0));
+    if (e < s) e = s;
+    if (e === s && s < n) e = s + 1;
+    this._foCircleRange = [s, e];
+    const faceStart = offsets[s] || 0;
+    const faceEnd = offsets[e] || faceStart;
+    for (const mesh of this._foStitchMeshes || []) {
+      const triOffsets = mesh.userData.triOffsets;
+      const edgeOffsets = mesh.userData.edgeOffsets;
+      if (!triOffsets || !edgeOffsets) continue;
+      const span = stitchDrawSpan(triOffsets, edgeOffsets, faceStart, faceEnd);
+      if (mesh.userData.stripeStitch === "faces") {
+        mesh.geometry.setDrawRange(span.vertexStart, span.vertexCount);
+      } else if (mesh.userData.stripeStitch === "edges") {
+        applyStitchEdgeSpan(mesh, span);
+      }
+    }
   }
 
   finishedOrderStitchVisible() {

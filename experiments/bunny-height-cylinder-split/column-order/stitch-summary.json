@@ -11,44 +11,44 @@
     "dashed band 0 ends at the next-sample max of the solid columns; later rows keep the recorded slot max",
     "KnittingItem.path_generate"
   ],
-  "unitW": 2.0,
-  "unitH": 2.0,
+  "unitW": 2,
+  "unitH": 2,
   "unitHUses": [
     {
       "step": "classify",
       "expression": "1*unitH",
-      "threshold": 2.0,
+      "threshold": 2,
       "ran": true
     },
     {
       "step": "collapse",
       "expression": "0.5*unitH",
-      "threshold": 1.0,
+      "threshold": 1,
       "ran": true
     },
     {
       "step": "parity",
       "expression": "target segment unitH",
-      "threshold": 2.0,
+      "threshold": 2,
       "ran": true,
       "choice": 1
     },
     {
       "step": "resample FULL",
       "expression": "int(length/unitH), then the existing parity adjustment",
-      "threshold": 2.0,
+      "threshold": 2,
       "ran": true
     },
     {
       "step": "resample short",
       "expression": "floor(length/unitH)+1",
-      "threshold": 2.0,
+      "threshold": 2,
       "ran": true
     },
     {
       "step": "FULL shorter than two samples",
       "expression": "2*unitH",
-      "threshold": 4.0,
+      "threshold": 4,
       "ran": true
     },
     {
@@ -66,7 +66,7 @@
     {
       "step": "short merge",
       "expression": "2*unitH, skipped after numbering",
-      "threshold": 4.0,
+      "threshold": 4,
       "ran": false
     }
   ],
@@ -81,55 +81,57 @@
   "collapsedCount": 0,
   "collapsed": [],
   "columnsWithoutStitches": [],
-  "rows": 15,
-  "dashBoundaryRule": "Band 0 runs from the minimum resampled scale to the highest scale at the next resampled sample of columns recorded on first_row 0. boundaries[0] is that start. boundaries[1] is that cell's upper end. For k >= 1, boundaries[k+1] is the max recorded scale on first_row k.",
+  "rows": 16,
+  "dashBoundaryRule": "Solid bands use the first_row index of each recorded sample. Dashed prefixes use the connection band from path_generate: when a short column first appears, samples 0..firstSample are taken on that firstRow, so the whole prefix is that firstRow's color. Scale boundaries remain for reporting.",
   "rowScales": [
-    0.0,
+    0,
     0.037903,
     0.037903,
-    0.096044,
-    0.157988,
-    0.219175,
-    0.283465,
-    0.343163,
-    0.401483,
-    0.448023,
-    0.503251,
-    0.570698,
-    0.665426,
-    0.764589,
-    0.905635,
-    1.0
+    0.080782,
+    0.137095,
+    0.194336,
+    0.247966,
+    0.298658,
+    0.349445,
+    0.404467,
+    0.462188,
+    0.528254,
+    0.5985,
+    0.689027,
+    0.798612,
+    0.912947,
+    1
   ],
   "slotMax": [
-    0.0,
-    0.047094593237,
-    0.117154081484,
-    0.189010151795,
-    0.245021969225,
-    0.308489791048,
-    0.362554176216,
-    0.416688525887,
-    0.466401943812,
-    0.533174496229,
-    0.605715212041,
-    0.690176614689,
-    0.819269353102,
-    0.93462651718,
-    1.0
+    0,
+    0.03790315335008975,
+    0.0807815256963115,
+    0.1370949706594472,
+    0.1943358075866583,
+    0.24796608421620048,
+    0.2986577858109686,
+    0.3494446229774739,
+    0.4044674811558094,
+    0.4621879615664432,
+    0.5282536745717872,
+    0.5984997408796161,
+    0.6890269339059848,
+    0.7986115497118108,
+    0.9129470147191739,
+    1
   ],
   "band0Upper": {
-    "scale": 0.03790315335008975,
     "column": 20,
     "type": "SHORT_BEGIN",
     "fromSample": 0,
     "sample": 1,
+    "scale": 0.03790315335008975,
     "columns": 84,
-    "note": "Highest scale at resampled sample 1 among the columns recorded on first_row 0. Those columns form the red solid band 0. Not column 0's own sample 1, and not the max recorded scale on first_row 1."
+    "note": "Highest scale at resampled sample 1 among the columns recorded on first_row 0. Those columns form the red solid band 0."
   },
   "row0ScaleRange": {
-    "min": 0.0,
-    "max": 0.0,
+    "min": 0,
+    "max": 0,
     "minColumn": 0,
     "minSample": 0,
     "maxColumn": 0,
@@ -140,10 +142,10 @@
   },
   "row0Recorded": {
     "count": 84,
-    "min": 0.0,
+    "min": 0,
     "minColumn": 0,
     "minSample": 0,
-    "max": 0.0,
+    "max": 0,
     "maxColumn": 0,
     "maxSample": 0,
     "maxTies": 84
@@ -151,7 +153,7 @@
   "column20Row0": {
     "recorded": true,
     "sample": 0,
-    "scale": 0.0
+    "scale": 0
   },
   "shortColumnCount": {
     "formula": "floor(arcLength/unitH)+1",
@@ -171,8 +173,8 @@
   "firstRowsFile": "experiments/bunny-height-cylinder-split/column-order/first-rows.json",
   "resampledPointsFile": "experiments/bunny-height-cylinder-split/column-order/resampled-points.json",
   "endpointForce": {
-    "startTarget": 0.0,
-    "endTarget": 1.0,
+    "startTarget": 0,
+    "endTarget": 1,
     "alreadyTolerance": 1e-12,
     "maxAlreadyAbsDelta": 6.21852144e-13,
     "endTargetSource": "1, the Dirichlet height of the closed-mesh upper rim. FULL and SHORT_END last resampled samples are set to this 1 even when that sample was not already 1.",
@@ -214,356 +216,356 @@
       {
         "column": 6,
         "type": "SHORT_BEGIN",
-        "before": 1.744960455e-09,
-        "after": 0.0
+        "before": 1.744960455e-9,
+        "after": 0
       },
       {
         "column": 8,
         "type": "FULL",
         "before": 5.77384923e-12,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 9,
         "type": "SHORT_BEGIN",
-        "before": 1.106376285e-09,
-        "after": 0.0
+        "before": 1.106376285e-9,
+        "after": 0
       },
       {
         "column": 11,
         "type": "SHORT_BEGIN",
         "before": 1.021572311e-11,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 13,
         "type": "SHORT_BEGIN",
         "before": 9.609529744e-10,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 15,
         "type": "FULL",
         "before": 2.54921742e-10,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 17,
         "type": "SHORT_BEGIN",
         "before": 2.028242289e-12,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 19,
         "type": "SHORT_BEGIN",
         "before": 1.94229857e-10,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 20,
         "type": "SHORT_BEGIN",
         "before": 0.008624539017,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 21,
         "type": "FULL",
-        "before": 2.531620409e-09,
-        "after": 0.0
+        "before": 2.531620409e-9,
+        "after": 0
       },
       {
         "column": 23,
         "type": "SHORT_BEGIN",
         "before": 2.212273965e-11,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 24,
         "type": "FULL",
         "before": 5.470495839e-10,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 25,
         "type": "SHORT_BEGIN",
         "before": 4.766983415e-10,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 27,
         "type": "SHORT_BEGIN",
         "before": 5.027800039e-10,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 30,
         "type": "SHORT_BEGIN",
         "before": 1.313649496e-10,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 31,
         "type": "SHORT_BEGIN",
         "before": 1.391369767e-10,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 32,
         "type": "SHORT_BEGIN",
         "before": 1.415278418e-10,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 41,
         "type": "SHORT_BEGIN",
         "before": 5.441127038e-10,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 46,
         "type": "FULL",
         "before": 4.510566957e-12,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 47,
         "type": "SHORT_BEGIN",
         "before": 4.102159796e-10,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 49,
         "type": "SHORT_BEGIN",
         "before": 4.549231623e-12,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 50,
         "type": "FULL",
         "before": 6.353334998e-10,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 52,
         "type": "SHORT_BEGIN",
         "before": 7.99489226e-11,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 60,
         "type": "SHORT_BEGIN",
         "before": 3.943672243e-12,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 61,
         "type": "FULL",
         "before": 2.639140652e-11,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 63,
         "type": "SHORT_BEGIN",
-        "before": 2.487067293e-09,
-        "after": 0.0
+        "before": 2.487067293e-9,
+        "after": 0
       },
       {
         "column": 64,
         "type": "FULL",
-        "before": 2.590644503e-09,
-        "after": 0.0
+        "before": 2.590644503e-9,
+        "after": 0
       },
       {
         "column": 66,
         "type": "SHORT_BEGIN",
         "before": 4.434714087e-10,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 68,
         "type": "SHORT_BEGIN",
-        "before": 1.226297428e-09,
-        "after": 0.0
+        "before": 1.226297428e-9,
+        "after": 0
       },
       {
         "column": 69,
         "type": "SHORT_BEGIN",
-        "before": 1.134548469e-09,
-        "after": 0.0
+        "before": 1.134548469e-9,
+        "after": 0
       },
       {
         "column": 70,
         "type": "SHORT_BEGIN",
-        "before": 1.967283661e-09,
-        "after": 0.0
+        "before": 1.967283661e-9,
+        "after": 0
       },
       {
         "column": 73,
         "type": "SHORT_BEGIN",
         "before": 2.327749957e-11,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 79,
         "type": "SHORT_BEGIN",
         "before": 7.296789908e-10,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 83,
         "type": "SHORT_BEGIN",
         "before": 8.198554492e-10,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 86,
         "type": "SHORT_BEGIN",
         "before": 7.457391128e-10,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 87,
         "type": "SHORT_BEGIN",
         "before": 3.77908356e-11,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 88,
         "type": "SHORT_BEGIN",
-        "before": 1.211269572e-09,
-        "after": 0.0
+        "before": 1.211269572e-9,
+        "after": 0
       },
       {
         "column": 89,
         "type": "SHORT_BEGIN",
-        "before": 1.012520271e-09,
-        "after": 0.0
+        "before": 1.012520271e-9,
+        "after": 0
       },
       {
         "column": 90,
         "type": "SHORT_BEGIN",
         "before": 9.963354452e-10,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 92,
         "type": "FULL",
         "before": 6.724289528e-10,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 93,
         "type": "SHORT_BEGIN",
         "before": 6.495617184e-10,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 94,
         "type": "SHORT_BEGIN",
-        "before": 1.291383319e-09,
-        "after": 0.0
+        "before": 1.291383319e-9,
+        "after": 0
       },
       {
         "column": 95,
         "type": "SHORT_BEGIN",
-        "before": 1.023870387e-09,
-        "after": 0.0
+        "before": 1.023870387e-9,
+        "after": 0
       },
       {
         "column": 97,
         "type": "SHORT_BEGIN",
         "before": 5.708807134e-10,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 98,
         "type": "SHORT_BEGIN",
         "before": 1.111317813e-11,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 99,
         "type": "SHORT_BEGIN",
         "before": 3.835894906e-12,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 100,
         "type": "SHORT_BEGIN",
         "before": 8.445263028e-10,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 101,
         "type": "SHORT_BEGIN",
         "before": 5.701536673e-10,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 103,
         "type": "SHORT_BEGIN",
         "before": 5.096846187e-10,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 104,
         "type": "SHORT_BEGIN",
         "before": 2.624462356e-12,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 105,
         "type": "FULL",
         "before": 2.201279631e-10,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 107,
         "type": "SHORT_BEGIN",
         "before": 5.786192954e-10,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 109,
         "type": "SHORT_BEGIN",
         "before": 3.190099708e-10,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 112,
         "type": "SHORT_BEGIN",
         "before": 2.632614591e-10,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 113,
         "type": "SHORT_BEGIN",
-        "before": 1.035048937e-09,
-        "after": 0.0
+        "before": 1.035048937e-9,
+        "after": 0
       },
       {
         "column": 114,
         "type": "SHORT_BEGIN",
         "before": 6.415059072e-10,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 115,
         "type": "SHORT_BEGIN",
         "before": 5.615694048e-10,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 116,
         "type": "SHORT_BEGIN",
         "before": 4.013931801e-10,
-        "after": 0.0
+        "after": 0
       },
       {
         "column": 117,
         "type": "SHORT_BEGIN",
         "before": 9.638002562e-10,
-        "after": 0.0
+        "after": 0
       }
     ],
     "rewrittenEnds": [
@@ -571,115 +573,115 @@
         "column": 1,
         "type": "SHORT_END",
         "before": 0.9610354156999998,
-        "after": 1.0
+        "after": 1
       },
       {
         "column": 2,
         "type": "SHORT_END",
         "before": 0.9999999865,
-        "after": 1.0
+        "after": 1
       },
       {
         "column": 4,
         "type": "SHORT_END",
         "before": 0.9999999998,
-        "after": 1.0
+        "after": 1
       },
       {
         "column": 8,
         "type": "FULL",
         "before": 0.9999999999,
-        "after": 1.0
+        "after": 1
       },
       {
         "column": 16,
         "type": "SHORT_END",
         "before": 0.9999999888,
-        "after": 1.0
+        "after": 1
       },
       {
         "column": 18,
         "type": "SHORT_END",
         "before": 0.9999999993999998,
-        "after": 1.0
+        "after": 1
       },
       {
         "column": 21,
         "type": "FULL",
         "before": 0.9999999999,
-        "after": 1.0
+        "after": 1
       },
       {
         "column": 24,
         "type": "FULL",
         "before": 0.9918845952,
-        "after": 1.0
+        "after": 1
       },
       {
         "column": 34,
         "type": "SHORT_END",
         "before": 0.9999999954999998,
-        "after": 1.0
+        "after": 1
       },
       {
         "column": 36,
         "type": "SHORT_END",
         "before": 0.9999999999,
-        "after": 1.0
+        "after": 1
       },
       {
         "column": 46,
         "type": "FULL",
         "before": 0.9999999999,
-        "after": 1.0
+        "after": 1
       },
       {
         "column": 50,
         "type": "FULL",
         "before": 0.9999999955,
-        "after": 1.0
+        "after": 1
       },
       {
         "column": 54,
         "type": "FULL",
         "before": 0.9999999918,
-        "after": 1.0
+        "after": 1
       },
       {
         "column": 55,
         "type": "FULL",
         "before": 0.9999999983,
-        "after": 1.0
+        "after": 1
       },
       {
         "column": 61,
         "type": "FULL",
         "before": 0.9999999934,
-        "after": 1.0
+        "after": 1
       },
       {
         "column": 64,
         "type": "FULL",
         "before": 0.9999999996,
-        "after": 1.0
+        "after": 1
       },
       {
         "column": 72,
         "type": "SHORT_END",
         "before": 0.9999999995999993,
-        "after": 1.0
+        "after": 1
       },
       {
         "column": 92,
         "type": "FULL",
         "before": 0.9999999802,
-        "after": 1.0
+        "after": 1
       },
       {
         "column": 105,
         "type": "FULL",
         "before": 0.9999999841,
-        "after": 1.0
+        "after": 1
       }
     ],
     "nonMonotoneAfter": []
@@ -691,7 +693,7 @@
         "column": 20,
         "type": "SHORT_BEGIN",
         "before": 0.008624539017,
-        "after": 0.0
+        "after": 0
       }
     ],
     "ends": [
@@ -699,13 +701,13 @@
         "column": 1,
         "type": "SHORT_END",
         "before": 0.9610354156999998,
-        "after": 1.0
+        "after": 1
       },
       {
         "column": 24,
         "type": "FULL",
         "before": 0.9918845952,
-        "after": 1.0
+        "after": 1
       }
     ]
   },
@@ -716,23 +718,23 @@
         "type": "FULL",
         "sources": [],
         "count": 49,
-        "start": 0.0,
-        "end": 1.0
+        "start": 0,
+        "end": 1
       },
       "resampledBeforeForce": {
         "count": 29,
-        "start": 0.0,
+        "start": 0,
         "end": 0.9999999999999997
       },
       "resampledAfterForce": {
         "count": 29,
-        "start": 0.0,
-        "end": 1.0
+        "start": 0,
+        "end": 1
       },
       "afterFirstRows": {
         "count": 29,
-        "start": 0.0,
-        "end": 1.0
+        "start": 0,
+        "end": 1
       },
       "pointsBeforeFirstRows": 29,
       "pointsAfterFirstRows": 29
@@ -745,23 +747,23 @@
           48
         ],
         "count": 106,
-        "start": 0.0,
-        "end": 1.0
+        "start": 0,
+        "end": 1
       },
       "resampledBeforeForce": {
         "count": 31,
-        "start": 0.0,
-        "end": 1.0
+        "start": 0,
+        "end": 1
       },
       "resampledAfterForce": {
         "count": 31,
-        "start": 0.0,
-        "end": 1.0
+        "start": 0,
+        "end": 1
       },
       "afterFirstRows": {
         "count": 31,
-        "start": 0.0,
-        "end": 1.0
+        "start": 0,
+        "end": 1
       },
       "pointsBeforeFirstRows": 31,
       "pointsAfterFirstRows": 31
@@ -784,12 +786,12 @@
       },
       "resampledAfterForce": {
         "count": 3,
-        "start": 0.0,
+        "start": 0,
         "end": 0.03192923918
       },
       "afterFirstRows": {
         "count": 3,
-        "start": 0.0,
+        "start": 0,
         "end": 0.03192923918
       },
       "pointsBeforeFirstRows": 3,
@@ -813,12 +815,12 @@
       },
       "resampledAfterForce": {
         "count": 39,
-        "start": 0.0,
+        "start": 0,
         "end": 0.9315268142
       },
       "afterFirstRows": {
         "count": 39,
-        "start": 0.0,
+        "start": 0,
         "end": 0.9315268142
       },
       "pointsBeforeFirstRows": 39,
@@ -842,12 +844,12 @@
       },
       "resampledAfterForce": {
         "count": 3,
-        "start": 0.0,
+        "start": 0,
         "end": 0.03426150187
       },
       "afterFirstRows": {
         "count": 3,
-        "start": 0.0,
+        "start": 0,
         "end": 0.03426150187
       },
       "pointsBeforeFirstRows": 3,
@@ -884,25 +886,27 @@
       }
     ]
   },
-  "solidEdges": 2815,
-  "dashEdges": 97,
-  "redDashEdges": 4,
+  "solidEdges": 2865,
+  "dashEdges": 41,
+  "redDashEdges": 0,
   "dashPrefixes": [
     {
       "column": 1,
       "type": "SHORT_END",
-      "firstRow": 7,
+      "firstRow": 8,
       "firstSample": 1,
       "startScale": 0.365922244,
+      "connectBand": 8,
+      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
       "segments": [
         {
-          "band": 7,
+          "band": 8,
           "scale0": 0.365922244,
           "scale1": 0.391173477,
           "rgb": [
-            0.3588,
             0.95,
-            0.3325
+            0.1425,
+            0.4125
           ],
           "red": false
         }
@@ -911,82 +915,31 @@
     {
       "column": 2,
       "type": "SHORT_END",
-      "firstRow": 7,
+      "firstRow": 8,
       "firstSample": 2,
       "startScale": 0.33719721,
+      "connectBand": 8,
+      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
       "segments": [
         {
-          "band": 6,
+          "band": 8,
           "scale0": 0.33719721,
-          "scale1": 0.343162539,
-          "rgb": [
-            0.2714,
-            0.1125,
-            0.75
-          ],
-          "red": false
-        },
-        {
-          "band": 7,
-          "scale0": 0.343162539,
           "scale1": 0.362554176,
           "rgb": [
-            0.3588,
             0.95,
-            0.3325
+            0.1425,
+            0.4125
           ],
           "red": false
         },
         {
-          "band": 7,
+          "band": 8,
           "scale0": 0.362554176,
           "scale1": 0.38821673,
           "rgb": [
-            0.3588,
             0.95,
-            0.3325
-          ],
-          "red": false
-        }
-      ]
-    },
-    {
-      "column": 3,
-      "type": "SHORT_INNER",
-      "firstRow": 6,
-      "firstSample": 2,
-      "startScale": 0.280804096,
-      "segments": [
-        {
-          "band": 5,
-          "scale0": 0.280804096,
-          "scale1": 0.283465107,
-          "rgb": [
-            0.95,
-            0.6666,
-            0.3325
-          ],
-          "red": false
-        },
-        {
-          "band": 6,
-          "scale0": 0.283465107,
-          "scale1": 0.306799693,
-          "rgb": [
-            0.2714,
-            0.1125,
-            0.75
-          ],
-          "red": false
-        },
-        {
-          "band": 6,
-          "scale0": 0.306799693,
-          "scale1": 0.331763404,
-          "rgb": [
-            0.2714,
-            0.1125,
-            0.75
+            0.1425,
+            0.4125
           ],
           "red": false
         }
@@ -995,18 +948,20 @@
     {
       "column": 4,
       "type": "SHORT_END",
-      "firstRow": 5,
+      "firstRow": 6,
       "firstSample": 1,
       "startScale": 0.240892594,
+      "connectBand": 6,
+      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
       "segments": [
         {
-          "band": 5,
+          "band": 6,
           "scale0": 0.240892594,
           "scale1": 0.269318466,
           "rgb": [
-            0.95,
-            0.6666,
-            0.3325
+            0.2714,
+            0.1125,
+            0.75
           ],
           "red": false
         }
@@ -1015,34 +970,16 @@
     {
       "column": 7,
       "type": "SHORT_INNER",
-      "firstRow": 5,
-      "firstSample": 1,
-      "startScale": 0.247857201,
-      "segments": [
-        {
-          "band": 5,
-          "scale0": 0.247857201,
-          "scale1": 0.276256107,
-          "rgb": [
-            0.95,
-            0.6666,
-            0.3325
-          ],
-          "red": false
-        }
-      ]
-    },
-    {
-      "column": 10,
-      "type": "SHORT_INNER",
       "firstRow": 6,
       "firstSample": 1,
-      "startScale": 0.295923541,
+      "startScale": 0.247857201,
+      "connectBand": 6,
+      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
       "segments": [
         {
           "band": 6,
-          "scale0": 0.295923541,
-          "scale1": 0.321527562,
+          "scale0": 0.247857201,
+          "scale1": 0.276256107,
           "rgb": [
             0.2714,
             0.1125,
@@ -1055,69 +992,20 @@
     {
       "column": 16,
       "type": "SHORT_END",
-      "firstRow": 7,
-      "firstSample": 2,
+      "firstRow": 8,
+      "firstSample": 1,
       "startScale": 0.358597862,
+      "connectBand": 8,
+      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
       "segments": [
         {
-          "band": 7,
+          "band": 8,
           "scale0": 0.358597862,
           "scale1": 0.380321572,
           "rgb": [
-            0.3588,
             0.95,
-            0.3325
-          ],
-          "red": false
-        },
-        {
-          "band": 7,
-          "scale0": 0.380321572,
-          "scale1": 0.401483404,
-          "rgb": [
-            0.3588,
-            0.95,
-            0.3325
-          ],
-          "red": false
-        }
-      ]
-    },
-    {
-      "column": 18,
-      "type": "SHORT_END",
-      "firstRow": 5,
-      "firstSample": 1,
-      "startScale": 0.256164686,
-      "segments": [
-        {
-          "band": 5,
-          "scale0": 0.256164686,
-          "scale1": 0.281428812,
-          "rgb": [
-            0.95,
-            0.6666,
-            0.3325
-          ],
-          "red": false
-        }
-      ]
-    },
-    {
-      "column": 22,
-      "type": "SHORT_END",
-      "firstRow": 11,
-      "firstSample": 1,
-      "startScale": 0.638962517,
-      "segments": [
-        {
-          "band": 11,
-          "scale0": 0.638962517,
-          "scale1": 0.660730309,
-          "rgb": [
-            0.8205,
-            0.3325,
-            0.95
+            0.1425,
+            0.4125
           ],
           "red": false
         }
@@ -1126,29 +1014,20 @@
     {
       "column": 28,
       "type": "SHORT_INNER",
-      "firstRow": 6,
-      "firstSample": 2,
+      "firstRow": 7,
+      "firstSample": 1,
       "startScale": 0.295923541,
+      "connectBand": 7,
+      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
       "segments": [
         {
-          "band": 6,
+          "band": 7,
           "scale0": 0.295923541,
           "scale1": 0.320085721,
           "rgb": [
-            0.2714,
-            0.1125,
-            0.75
-          ],
-          "red": false
-        },
-        {
-          "band": 6,
-          "scale0": 0.320085721,
-          "scale1": 0.343162539,
-          "rgb": [
-            0.2714,
-            0.1125,
-            0.75
+            0.3588,
+            0.95,
+            0.3325
           ],
           "red": false
         }
@@ -1157,18 +1036,20 @@
     {
       "column": 29,
       "type": "SHORT_INNER",
-      "firstRow": 5,
+      "firstRow": 6,
       "firstSample": 1,
       "startScale": 0.256164697,
+      "connectBand": 6,
+      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
       "segments": [
         {
-          "band": 5,
+          "band": 6,
           "scale0": 0.256164697,
           "scale1": 0.283465107,
           "rgb": [
-            0.95,
-            0.6666,
-            0.3325
+            0.2714,
+            0.1125,
+            0.75
           ],
           "red": false
         }
@@ -1177,40 +1058,75 @@
     {
       "column": 34,
       "type": "SHORT_END",
-      "firstRow": 11,
-      "firstSample": 3,
+      "firstRow": 13,
+      "firstSample": 6,
       "startScale": 0.623820524,
+      "connectBand": 13,
+      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
       "segments": [
         {
-          "band": 11,
+          "band": 13,
           "scale0": 0.623820524,
           "scale1": 0.638041314,
           "rgb": [
-            0.8205,
-            0.3325,
-            0.95
+            0.95,
+            0.4601,
+            0.3325
           ],
           "red": false
         },
         {
-          "band": 11,
+          "band": 13,
           "scale0": 0.638041314,
           "scale1": 0.650695708,
           "rgb": [
-            0.8205,
-            0.3325,
-            0.95
+            0.95,
+            0.4601,
+            0.3325
           ],
           "red": false
         },
         {
-          "band": 11,
+          "band": 13,
           "scale0": 0.650695708,
           "scale1": 0.663038718,
           "rgb": [
-            0.8205,
-            0.3325,
-            0.95
+            0.95,
+            0.4601,
+            0.3325
+          ],
+          "red": false
+        },
+        {
+          "band": 13,
+          "scale0": 0.663038718,
+          "scale1": 0.67564276,
+          "rgb": [
+            0.95,
+            0.4601,
+            0.3325
+          ],
+          "red": false
+        },
+        {
+          "band": 13,
+          "scale0": 0.67564276,
+          "scale1": 0.688666284,
+          "rgb": [
+            0.95,
+            0.4601,
+            0.3325
+          ],
+          "red": false
+        },
+        {
+          "band": 13,
+          "scale0": 0.688666284,
+          "scale1": 0.702274565,
+          "rgb": [
+            0.95,
+            0.4601,
+            0.3325
           ],
           "red": false
         }
@@ -1219,51 +1135,20 @@
     {
       "column": 36,
       "type": "SHORT_END",
-      "firstRow": 11,
-      "firstSample": 4,
+      "firstRow": 12,
+      "firstSample": 1,
       "startScale": 0.598936901,
+      "connectBand": 12,
+      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
       "segments": [
         {
-          "band": 11,
+          "band": 12,
           "scale0": 0.598936901,
           "scale1": 0.616668376,
           "rgb": [
-            0.8205,
-            0.3325,
-            0.95
-          ],
-          "red": false
-        },
-        {
-          "band": 11,
-          "scale0": 0.616668376,
-          "scale1": 0.631990425,
-          "rgb": [
-            0.8205,
-            0.3325,
-            0.95
-          ],
-          "red": false
-        },
-        {
-          "band": 11,
-          "scale0": 0.631990425,
-          "scale1": 0.646082981,
-          "rgb": [
-            0.8205,
-            0.3325,
-            0.95
-          ],
-          "red": false
-        },
-        {
-          "band": 11,
-          "scale0": 0.646082981,
-          "scale1": 0.658985033,
-          "rgb": [
-            0.8205,
-            0.3325,
-            0.95
+            0.1125,
+            0.75,
+            0.4303
           ],
           "red": false
         }
@@ -1272,29 +1157,75 @@
     {
       "column": 37,
       "type": "SHORT_INNER",
-      "firstRow": 11,
-      "firstSample": 2,
+      "firstRow": 13,
+      "firstSample": 6,
       "startScale": 0.63567829,
+      "connectBand": 13,
+      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
       "segments": [
         {
-          "band": 11,
+          "band": 13,
           "scale0": 0.63567829,
           "scale1": 0.648900995,
           "rgb": [
-            0.8205,
-            0.3325,
-            0.95
+            0.95,
+            0.4601,
+            0.3325
           ],
           "red": false
         },
         {
-          "band": 11,
+          "band": 13,
           "scale0": 0.648900995,
           "scale1": 0.661867008,
           "rgb": [
-            0.8205,
-            0.3325,
-            0.95
+            0.95,
+            0.4601,
+            0.3325
+          ],
+          "red": false
+        },
+        {
+          "band": 13,
+          "scale0": 0.661867008,
+          "scale1": 0.674818077,
+          "rgb": [
+            0.95,
+            0.4601,
+            0.3325
+          ],
+          "red": false
+        },
+        {
+          "band": 13,
+          "scale0": 0.674818077,
+          "scale1": 0.687741543,
+          "rgb": [
+            0.95,
+            0.4601,
+            0.3325
+          ],
+          "red": false
+        },
+        {
+          "band": 13,
+          "scale0": 0.687741543,
+          "scale1": 0.700920594,
+          "rgb": [
+            0.95,
+            0.4601,
+            0.3325
+          ],
+          "red": false
+        },
+        {
+          "band": 13,
+          "scale0": 0.700920594,
+          "scale1": 0.714674373,
+          "rgb": [
+            0.95,
+            0.4601,
+            0.3325
           ],
           "red": false
         }
@@ -1303,113 +1234,42 @@
     {
       "column": 38,
       "type": "SHORT_INNER",
-      "firstRow": 11,
-      "firstSample": 4,
+      "firstRow": 12,
+      "firstSample": 1,
       "startScale": 0.602290861,
+      "connectBand": 12,
+      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
       "segments": [
         {
-          "band": 11,
+          "band": 12,
           "scale0": 0.602290861,
           "scale1": 0.618847415,
           "rgb": [
-            0.8205,
-            0.3325,
-            0.95
-          ],
-          "red": false
-        },
-        {
-          "band": 11,
-          "scale0": 0.618847415,
-          "scale1": 0.632781,
-          "rgb": [
-            0.8205,
-            0.3325,
-            0.95
-          ],
-          "red": false
-        },
-        {
-          "band": 11,
-          "scale0": 0.632781,
-          "scale1": 0.645478427,
-          "rgb": [
-            0.8205,
-            0.3325,
-            0.95
-          ],
-          "red": false
-        },
-        {
-          "band": 11,
-          "scale0": 0.645478427,
-          "scale1": 0.657817727,
-          "rgb": [
-            0.8205,
-            0.3325,
-            0.95
+            0.1125,
+            0.75,
+            0.4303
           ],
           "red": false
         }
       ]
     },
     {
-      "column": 40,
+      "column": 51,
       "type": "SHORT_INNER",
-      "firstRow": 11,
-      "firstSample": 3,
-      "startScale": 0.614839196,
-      "segments": [
-        {
-          "band": 11,
-          "scale0": 0.614839196,
-          "scale1": 0.630540857,
-          "rgb": [
-            0.8205,
-            0.3325,
-            0.95
-          ],
-          "red": false
-        },
-        {
-          "band": 11,
-          "scale0": 0.630540857,
-          "scale1": 0.644589545,
-          "rgb": [
-            0.8205,
-            0.3325,
-            0.95
-          ],
-          "red": false
-        },
-        {
-          "band": 11,
-          "scale0": 0.644589545,
-          "scale1": 0.65845215,
-          "rgb": [
-            0.8205,
-            0.3325,
-            0.95
-          ],
-          "red": false
-        }
-      ]
-    },
-    {
-      "column": 44,
-      "type": "SHORT_INNER",
-      "firstRow": 11,
+      "firstRow": 3,
       "firstSample": 1,
-      "startScale": 0.638962517,
+      "startScale": 0.071881981,
+      "connectBand": 3,
+      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
       "segments": [
         {
-          "band": 11,
-          "scale0": 0.638962517,
-          "scale1": 0.665426084,
+          "band": 3,
+          "scale0": 0.071881981,
+          "scale1": 0.093328815,
           "rgb": [
-            0.8205,
-            0.3325,
-            0.95
+            0.75,
+            0.2625,
+            0.6893
           ],
           "red": false
         }
@@ -1419,23 +1279,14 @@
       "column": 58,
       "type": "SHORT_INNER",
       "firstRow": 2,
-      "firstSample": 3,
+      "firstSample": 2,
       "startScale": 0.036054394,
+      "connectBand": 2,
+      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
       "segments": [
         {
-          "band": 0,
-          "scale0": 0.036054394,
-          "scale1": 0.037903153,
-          "rgb": [
-            0.75,
-            0.1125,
-            0.1125
-          ],
-          "red": true
-        },
-        {
           "band": 2,
-          "scale0": 0.037903153,
+          "scale0": 0.036054394,
           "scale1": 0.053389271,
           "rgb": [
             0.6138,
@@ -1454,48 +1305,6 @@
             0.1425
           ],
           "red": false
-        },
-        {
-          "band": 2,
-          "scale0": 0.069854336,
-          "scale1": 0.085428448,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
-          "red": false
-        }
-      ]
-    },
-    {
-      "column": 67,
-      "type": "SHORT_INNER",
-      "firstRow": 2,
-      "firstSample": 2,
-      "startScale": 0.055114449,
-      "segments": [
-        {
-          "band": 2,
-          "scale0": 0.055114449,
-          "scale1": 0.06839194,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
-          "red": false
-        },
-        {
-          "band": 2,
-          "scale0": 0.06839194,
-          "scale1": 0.081266107,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
-          "red": false
         }
       ]
     },
@@ -1503,57 +1312,15 @@
       "column": 72,
       "type": "SHORT_END",
       "firstRow": 2,
-      "firstSample": 5,
+      "firstSample": 1,
       "startScale": 0.039306225,
+      "connectBand": 2,
+      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
       "segments": [
         {
           "band": 2,
           "scale0": 0.039306225,
           "scale1": 0.049458312,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
-          "red": false
-        },
-        {
-          "band": 2,
-          "scale0": 0.049458312,
-          "scale1": 0.058952509,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
-          "red": false
-        },
-        {
-          "band": 2,
-          "scale0": 0.058952509,
-          "scale1": 0.067882,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
-          "red": false
-        },
-        {
-          "band": 2,
-          "scale0": 0.067882,
-          "scale1": 0.076022574,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
-          "red": false
-        },
-        {
-          "band": 2,
-          "scale0": 0.076022574,
-          "scale1": 0.083765233,
           "rgb": [
             0.6138,
             0.95,
@@ -1567,57 +1334,15 @@
       "column": 74,
       "type": "SHORT_INNER",
       "firstRow": 2,
-      "firstSample": 5,
+      "firstSample": 1,
       "startScale": 0.042026993,
+      "connectBand": 2,
+      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
       "segments": [
         {
           "band": 2,
           "scale0": 0.042026993,
           "scale1": 0.052617986,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
-          "red": false
-        },
-        {
-          "band": 2,
-          "scale0": 0.052617986,
-          "scale1": 0.061903187,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
-          "red": false
-        },
-        {
-          "band": 2,
-          "scale0": 0.061903187,
-          "scale1": 0.070213577,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
-          "red": false
-        },
-        {
-          "band": 2,
-          "scale0": 0.070213577,
-          "scale1": 0.077602617,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
-          "red": false
-        },
-        {
-          "band": 2,
-          "scale0": 0.077602617,
-          "scale1": 0.084629049,
           "rgb": [
             0.6138,
             0.95,
@@ -1630,79 +1355,39 @@
     {
       "column": 76,
       "type": "SHORT_INNER",
-      "firstRow": 2,
-      "firstSample": 3,
+      "firstRow": 3,
+      "firstSample": 4,
       "startScale": 0.060858264,
+      "connectBand": 3,
+      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
       "segments": [
         {
-          "band": 2,
+          "band": 3,
           "scale0": 0.060858264,
           "scale1": 0.068931185,
           "rgb": [
-            0.6138,
-            0.95,
-            0.1425
+            0.75,
+            0.2625,
+            0.6893
           ],
           "red": false
         },
         {
-          "band": 2,
+          "band": 3,
           "scale0": 0.068931185,
           "scale1": 0.075994456,
           "rgb": [
-            0.6138,
-            0.95,
-            0.1425
+            0.75,
+            0.2625,
+            0.6893
           ],
           "red": false
         },
         {
-          "band": 2,
+          "band": 3,
           "scale0": 0.075994456,
           "scale1": 0.082618165,
           "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
-          "red": false
-        }
-      ]
-    },
-    {
-      "column": 77,
-      "type": "SHORT_INNER",
-      "firstRow": 3,
-      "firstSample": 9,
-      "startScale": 0.085789922,
-      "segments": [
-        {
-          "band": 2,
-          "scale0": 0.085789922,
-          "scale1": 0.09161218,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
-          "red": false
-        },
-        {
-          "band": 2,
-          "scale0": 0.09161218,
-          "scale1": 0.096043879,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
-          "red": false
-        },
-        {
-          "band": 3,
-          "scale0": 0.096043879,
-          "scale1": 0.097265383,
-          "rgb": [
             0.75,
             0.2625,
             0.6893
@@ -1711,158 +1396,8 @@
         },
         {
           "band": 3,
-          "scale0": 0.097265383,
-          "scale1": 0.102869297,
-          "rgb": [
-            0.75,
-            0.2625,
-            0.6893
-          ],
-          "red": false
-        },
-        {
-          "band": 3,
-          "scale0": 0.102869297,
-          "scale1": 0.109068573,
-          "rgb": [
-            0.75,
-            0.2625,
-            0.6893
-          ],
-          "red": false
-        },
-        {
-          "band": 3,
-          "scale0": 0.109068573,
-          "scale1": 0.116555305,
-          "rgb": [
-            0.75,
-            0.2625,
-            0.6893
-          ],
-          "red": false
-        },
-        {
-          "band": 3,
-          "scale0": 0.116555305,
-          "scale1": 0.125548965,
-          "rgb": [
-            0.75,
-            0.2625,
-            0.6893
-          ],
-          "red": false
-        },
-        {
-          "band": 3,
-          "scale0": 0.125548965,
-          "scale1": 0.136579052,
-          "rgb": [
-            0.75,
-            0.2625,
-            0.6893
-          ],
-          "red": false
-        },
-        {
-          "band": 3,
-          "scale0": 0.136579052,
-          "scale1": 0.147433147,
-          "rgb": [
-            0.75,
-            0.2625,
-            0.6893
-          ],
-          "red": false
-        },
-        {
-          "band": 3,
-          "scale0": 0.147433147,
-          "scale1": 0.157987893,
-          "rgb": [
-            0.75,
-            0.2625,
-            0.6893
-          ],
-          "red": false
-        }
-      ]
-    },
-    {
-      "column": 78,
-      "type": "SHORT_INNER",
-      "firstRow": 2,
-      "firstSample": 5,
-      "startScale": 0.053090048,
-      "segments": [
-        {
-          "band": 2,
-          "scale0": 0.053090048,
-          "scale1": 0.061390194,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
-          "red": false
-        },
-        {
-          "band": 2,
-          "scale0": 0.061390194,
-          "scale1": 0.068926862,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
-          "red": false
-        },
-        {
-          "band": 2,
-          "scale0": 0.068926862,
-          "scale1": 0.075744381,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
-          "red": false
-        },
-        {
-          "band": 2,
-          "scale0": 0.075744381,
-          "scale1": 0.082035493,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
-          "red": false
-        },
-        {
-          "band": 2,
-          "scale0": 0.082035493,
-          "scale1": 0.088016999,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
-          "red": false
-        }
-      ]
-    },
-    {
-      "column": 80,
-      "type": "SHORT_INNER",
-      "firstRow": 3,
-      "firstSample": 1,
-      "startScale": 0.145499031,
-      "segments": [
-        {
-          "band": 3,
-          "scale0": 0.145499031,
-          "scale1": 0.155942902,
+          "scale0": 0.082618165,
+          "scale1": 0.088944736,
           "rgb": [
             0.75,
             0.2625,
@@ -1876,57 +1411,15 @@
       "column": 81,
       "type": "SHORT_INNER",
       "firstRow": 2,
-      "firstSample": 5,
+      "firstSample": 1,
       "startScale": 0.046947274,
+      "connectBand": 2,
+      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
       "segments": [
         {
           "band": 2,
           "scale0": 0.046947274,
           "scale1": 0.056763551,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
-          "red": false
-        },
-        {
-          "band": 2,
-          "scale0": 0.056763551,
-          "scale1": 0.065062759,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
-          "red": false
-        },
-        {
-          "band": 2,
-          "scale0": 0.065062759,
-          "scale1": 0.072603176,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
-          "red": false
-        },
-        {
-          "band": 2,
-          "scale0": 0.072603176,
-          "scale1": 0.079609727,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
-          "red": false
-        },
-        {
-          "band": 2,
-          "scale0": 0.079609727,
-          "scale1": 0.086198919,
           "rgb": [
             0.6138,
             0.95,
@@ -1940,57 +1433,15 @@
       "column": 82,
       "type": "SHORT_INNER",
       "firstRow": 2,
-      "firstSample": 5,
+      "firstSample": 1,
       "startScale": 0.047465204,
+      "connectBand": 2,
+      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
       "segments": [
         {
           "band": 2,
           "scale0": 0.047465204,
           "scale1": 0.056870059,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
-          "red": false
-        },
-        {
-          "band": 2,
-          "scale0": 0.056870059,
-          "scale1": 0.065140199,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
-          "red": false
-        },
-        {
-          "band": 2,
-          "scale0": 0.065140199,
-          "scale1": 0.072793663,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
-          "red": false
-        },
-        {
-          "band": 2,
-          "scale0": 0.072793663,
-          "scale1": 0.079809534,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
-          "red": false
-        },
-        {
-          "band": 2,
-          "scale0": 0.079809534,
-          "scale1": 0.086457624,
           "rgb": [
             0.6138,
             0.95,
@@ -2004,90 +1455,26 @@
       "column": 84,
       "type": "SHORT_INNER",
       "firstRow": 2,
-      "firstSample": 7,
+      "firstSample": 2,
       "startScale": 0.024952961,
+      "connectBand": 2,
+      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
       "segments": [
         {
-          "band": 0,
+          "band": 2,
           "scale0": 0.024952961,
           "scale1": 0.037675141,
           "rgb": [
-            0.75,
-            0.1125,
-            0.1125
+            0.6138,
+            0.95,
+            0.1425
           ],
-          "red": true
+          "red": false
         },
         {
-          "band": 0,
+          "band": 2,
           "scale0": 0.037675141,
-          "scale1": 0.037903153,
-          "rgb": [
-            0.75,
-            0.1125,
-            0.1125
-          ],
-          "red": true
-        },
-        {
-          "band": 2,
-          "scale0": 0.037903153,
           "scale1": 0.04854427,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
-          "red": false
-        },
-        {
-          "band": 2,
-          "scale0": 0.04854427,
-          "scale1": 0.058655763,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
-          "red": false
-        },
-        {
-          "band": 2,
-          "scale0": 0.058655763,
-          "scale1": 0.067477093,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
-          "red": false
-        },
-        {
-          "band": 2,
-          "scale0": 0.067477093,
-          "scale1": 0.07580799,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
-          "red": false
-        },
-        {
-          "band": 2,
-          "scale0": 0.07580799,
-          "scale1": 0.083624262,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
-          "red": false
-        },
-        {
-          "band": 2,
-          "scale0": 0.083624262,
-          "scale1": 0.091579516,
           "rgb": [
             0.6138,
             0.95,
@@ -2100,51 +1487,42 @@
     {
       "column": 85,
       "type": "SHORT_INNER",
-      "firstRow": 2,
-      "firstSample": 4,
+      "firstRow": 3,
+      "firstSample": 3,
       "startScale": 0.059007505,
+      "connectBand": 3,
+      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
       "segments": [
         {
-          "band": 2,
+          "band": 3,
           "scale0": 0.059007505,
           "scale1": 0.068406071,
           "rgb": [
-            0.6138,
-            0.95,
-            0.1425
+            0.75,
+            0.2625,
+            0.6893
           ],
           "red": false
         },
         {
-          "band": 2,
+          "band": 3,
           "scale0": 0.068406071,
           "scale1": 0.077464888,
           "rgb": [
-            0.6138,
-            0.95,
-            0.1425
+            0.75,
+            0.2625,
+            0.6893
           ],
           "red": false
         },
         {
-          "band": 2,
+          "band": 3,
           "scale0": 0.077464888,
           "scale1": 0.086512394,
           "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
-          "red": false
-        },
-        {
-          "band": 2,
-          "scale0": 0.086512394,
-          "scale1": 0.096043879,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
+            0.75,
+            0.2625,
+            0.6893
           ],
           "red": false
         }
@@ -2154,23 +1532,14 @@
       "column": 96,
       "type": "SHORT_END",
       "firstRow": 2,
-      "firstSample": 4,
+      "firstSample": 2,
       "startScale": 0.030612274,
+      "connectBand": 2,
+      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
       "segments": [
         {
-          "band": 0,
-          "scale0": 0.030612274,
-          "scale1": 0.037903153,
-          "rgb": [
-            0.75,
-            0.1125,
-            0.1125
-          ],
-          "red": true
-        },
-        {
           "band": 2,
-          "scale0": 0.037903153,
+          "scale0": 0.030612274,
           "scale1": 0.047094593,
           "rgb": [
             0.6138,
@@ -2189,46 +1558,26 @@
             0.1425
           ],
           "red": false
-        },
-        {
-          "band": 2,
-          "scale0": 0.06264021,
-          "scale1": 0.077445531,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
-          "red": false
-        },
-        {
-          "band": 2,
-          "scale0": 0.077445531,
-          "scale1": 0.092024198,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
-          "red": false
         }
       ]
     },
     {
       "column": 106,
       "type": "SHORT_INNER",
-      "firstRow": 3,
+      "firstRow": 4,
       "firstSample": 1,
       "startScale": 0.134079632,
+      "connectBand": 4,
+      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
       "segments": [
         {
-          "band": 3,
+          "band": 4,
           "scale0": 0.134079632,
           "scale1": 0.15314607,
           "rgb": [
-            0.75,
-            0.2625,
-            0.6893
+            0.1425,
+            0.95,
+            0.815
           ],
           "red": false
         }
@@ -2238,28 +1587,296 @@
   "terms": 84,
   "resampledColumns": 118,
   "stitch": {
-    "vertices": 338,
-    "faces": 84,
+    "vertices": 11745,
+    "faces": 3048,
+    "circles": 14,
+    "circleFaceOffsets": [
+      0,
+      84,
+      275,
+      536,
+      873,
+      1224,
+      1547,
+      1819,
+      2052,
+      2253,
+      2422,
+      2569,
+      2687,
+      2873,
+      3048
+    ],
+    "circleFaceCounts": [
+      84,
+      191,
+      261,
+      337,
+      351,
+      323,
+      272,
+      233,
+      201,
+      169,
+      147,
+      118,
+      186,
+      175
+    ],
     "typeHist": {
-      "0": 82,
-      "4": 2
+      "0": 2412,
+      "1": 274,
+      "2": 263,
+      "3": 63,
+      "4": 25,
+      "5": 7,
+      "6": 4
     }
   },
-  "pathGenerate": "first-circle",
-  "pathGenerateStop": null,
+  "pathGenerate": "circles-until-stuck",
+  "pathGenerateStop": 15,
   "column0": "left seam, closed-mesh height, classified FULL",
   "approvedGeometry": "ordered column polylines were not rewritten",
   "firstCircleRule": {
-    "admission": "pending SHORT_END/SHORT_INNER join circle 1 when start scale <= average of the two surface-nearest already-admitted columns' recorded scales on this circle, plus half of this column's sample0-to-sample1 scale difference",
+    "admission": "pending SHORT_END/SHORT_INNER join a circle when start scale <= average of the two surface-nearest already-recorded columns' scales on this circle, plus half of this column's sample0-to-sample1 scale difference. Newly admitted shorts in the same circle are not neighbors.",
     "record": "closest sample to that neighbor average",
-    "joined": [
+    "appliesTo": "every first_row after row 0",
+    "circle1Joined": [
       62,
       75
     ],
-    "recordedSample": {
+    "circle1RecordedSample": {
       "62": 0,
       "75": 0
     },
-    "laterCircles": "continued with the original global currentValue rule"
+    "circle1Excluded": [
+      58,
+      84,
+      96
+    ]
+  },
+  "circleFaceOffsets": [
+    0,
+    84,
+    275,
+    536,
+    873,
+    1224,
+    1547,
+    1819,
+    2052,
+    2253,
+    2422,
+    2569,
+    2687,
+    2873,
+    3048
+  ],
+  "circleFaceCounts": [
+    84,
+    191,
+    261,
+    337,
+    351,
+    323,
+    272,
+    233,
+    201,
+    169,
+    147,
+    118,
+    186,
+    175
+  ],
+  "pathGenerateCircles": 14,
+  "admissionsByRow": {
+    "1": [
+      {
+        "column": 62,
+        "sample": 0,
+        "scale": 0.02368299402
+      },
+      {
+        "column": 75,
+        "sample": 0,
+        "scale": 0.01669233587
+      }
+    ],
+    "2": [
+      {
+        "column": 58,
+        "sample": 2,
+        "scale": 0.06985433608568185
+      },
+      {
+        "column": 67,
+        "sample": 0,
+        "scale": 0.05511444854
+      },
+      {
+        "column": 72,
+        "sample": 1,
+        "scale": 0.0494583117759584
+      },
+      {
+        "column": 74,
+        "sample": 1,
+        "scale": 0.05261798631454839
+      },
+      {
+        "column": 78,
+        "sample": 0,
+        "scale": 0.05309004785
+      },
+      {
+        "column": 81,
+        "sample": 1,
+        "scale": 0.05676355147060188
+      },
+      {
+        "column": 82,
+        "sample": 1,
+        "scale": 0.056870058911705844
+      },
+      {
+        "column": 84,
+        "sample": 2,
+        "scale": 0.04854426977423626
+      },
+      {
+        "column": 96,
+        "sample": 2,
+        "scale": 0.06264020956510806
+      }
+    ],
+    "3": [
+      {
+        "column": 51,
+        "sample": 1,
+        "scale": 0.09332881525687206
+      },
+      {
+        "column": 76,
+        "sample": 4,
+        "scale": 0.08894473553395425
+      },
+      {
+        "column": 77,
+        "sample": 0,
+        "scale": 0.0857899224
+      },
+      {
+        "column": 85,
+        "sample": 3,
+        "scale": 0.0865123939103164
+      }
+    ],
+    "4": [
+      {
+        "column": 80,
+        "sample": 0,
+        "scale": 0.1454990306
+      },
+      {
+        "column": 106,
+        "sample": 1,
+        "scale": 0.15314607009810738
+      }
+    ],
+    "6": [
+      {
+        "column": 3,
+        "sample": 0,
+        "scale": 0.2808040962
+      },
+      {
+        "column": 4,
+        "sample": 1,
+        "scale": 0.26931846567451684
+      },
+      {
+        "column": 7,
+        "sample": 1,
+        "scale": 0.2762561070796612
+      },
+      {
+        "column": 10,
+        "sample": 0,
+        "scale": 0.2959235414
+      },
+      {
+        "column": 18,
+        "sample": 0,
+        "scale": 0.2561646861
+      },
+      {
+        "column": 29,
+        "sample": 1,
+        "scale": 0.28346510655884544
+      }
+    ],
+    "7": [
+      {
+        "column": 28,
+        "sample": 1,
+        "scale": 0.32008572077490366
+      }
+    ],
+    "8": [
+      {
+        "column": 1,
+        "sample": 1,
+        "scale": 0.3911734770670796
+      },
+      {
+        "column": 2,
+        "sample": 2,
+        "scale": 0.38821672983072947
+      },
+      {
+        "column": 16,
+        "sample": 1,
+        "scale": 0.380321571865364
+      }
+    ],
+    "12": [
+      {
+        "column": 22,
+        "sample": 0,
+        "scale": 0.6389625166
+      },
+      {
+        "column": 36,
+        "sample": 1,
+        "scale": 0.6166683759740147
+      },
+      {
+        "column": 38,
+        "sample": 1,
+        "scale": 0.6188474151279042
+      },
+      {
+        "column": 40,
+        "sample": 0,
+        "scale": 0.6148391965
+      },
+      {
+        "column": 44,
+        "sample": 0,
+        "scale": 0.6389625171
+      }
+    ],
+    "13": [
+      {
+        "column": 34,
+        "sample": 6,
+        "scale": 0.7022745650881588
+      },
+      {
+        "column": 37,
+        "sample": 6,
+        "scale": 0.7146743731141249
+      }
+    ]
   }
 }
