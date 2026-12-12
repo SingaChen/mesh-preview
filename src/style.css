@@ -1042,9 +1042,11 @@ body.narrow-split.show-3d .map-pane:not([hidden]) {
   cursor: ew-resize;
 }
 
-#stripe-stitch-slider .dual-range {
+#stripe-stitch-slider .dual-range,
+#finished-order-stitch-slider .dual-range {
   flex: 1 1 auto;
   min-width: 0;
+  width: 100%;
 }
 
 #stripe-stitch-value {

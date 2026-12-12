@@ -82,7 +82,7 @@
   "collapsed": [],
   "columnsWithoutStitches": [],
   "rows": 16,
-  "dashBoundaryRule": "Solid bands use the first_row index of each recorded sample. Dashed prefixes use the connection band from path_generate: when a short column first appears, samples 0..firstSample are taken on that firstRow, so the whole prefix is that firstRow's color. Scale boundaries remain for reporting.",
+  "dashBoundaryRule": "Solid bands use the first_row index of each recorded sample. Dashed prefixes use the stitch circle that joins the short column: when a short column first appears on firstRow k, samples 0..firstSample lie on stitch circle k, which is colored as band k-1. The whole prefix is that stitch circle's color. Scale boundaries remain for reporting.",
   "rowScales": [
     0,
     0.037903,
@@ -896,18 +896,14 @@
       "firstRow": 8,
       "firstSample": 1,
       "startScale": 0.365922244,
-      "connectBand": 8,
-      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
+      "connectBand": 7,
+      "connectRule": "prefix lies on stitch circle firstRow, whose band color is firstRow-1",
       "segments": [
         {
-          "band": 8,
+          "band": 7,
           "scale0": 0.365922244,
           "scale1": 0.391173477,
-          "rgb": [
-            0.95,
-            0.1425,
-            0.4125
-          ],
+          "rgb": [0.3588, 0.95, 0.3325],
           "red": false
         }
       ]
@@ -918,29 +914,21 @@
       "firstRow": 8,
       "firstSample": 2,
       "startScale": 0.33719721,
-      "connectBand": 8,
-      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
+      "connectBand": 7,
+      "connectRule": "prefix lies on stitch circle firstRow, whose band color is firstRow-1",
       "segments": [
         {
-          "band": 8,
+          "band": 7,
           "scale0": 0.33719721,
           "scale1": 0.362554176,
-          "rgb": [
-            0.95,
-            0.1425,
-            0.4125
-          ],
+          "rgb": [0.3588, 0.95, 0.3325],
           "red": false
         },
         {
-          "band": 8,
+          "band": 7,
           "scale0": 0.362554176,
           "scale1": 0.38821673,
-          "rgb": [
-            0.95,
-            0.1425,
-            0.4125
-          ],
+          "rgb": [0.3588, 0.95, 0.3325],
           "red": false
         }
       ]
@@ -951,18 +939,14 @@
       "firstRow": 6,
       "firstSample": 1,
       "startScale": 0.240892594,
-      "connectBand": 6,
-      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
+      "connectBand": 5,
+      "connectRule": "prefix lies on stitch circle firstRow, whose band color is firstRow-1",
       "segments": [
         {
-          "band": 6,
+          "band": 5,
           "scale0": 0.240892594,
           "scale1": 0.269318466,
-          "rgb": [
-            0.2714,
-            0.1125,
-            0.75
-          ],
+          "rgb": [0.95, 0.6666, 0.3325],
           "red": false
         }
       ]
@@ -973,18 +957,14 @@
       "firstRow": 6,
       "firstSample": 1,
       "startScale": 0.247857201,
-      "connectBand": 6,
-      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
+      "connectBand": 5,
+      "connectRule": "prefix lies on stitch circle firstRow, whose band color is firstRow-1",
       "segments": [
         {
-          "band": 6,
+          "band": 5,
           "scale0": 0.247857201,
           "scale1": 0.276256107,
-          "rgb": [
-            0.2714,
-            0.1125,
-            0.75
-          ],
+          "rgb": [0.95, 0.6666, 0.3325],
           "red": false
         }
       ]
@@ -995,18 +975,14 @@
       "firstRow": 8,
       "firstSample": 1,
       "startScale": 0.358597862,
-      "connectBand": 8,
-      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
+      "connectBand": 7,
+      "connectRule": "prefix lies on stitch circle firstRow, whose band color is firstRow-1",
       "segments": [
         {
-          "band": 8,
+          "band": 7,
           "scale0": 0.358597862,
           "scale1": 0.380321572,
-          "rgb": [
-            0.95,
-            0.1425,
-            0.4125
-          ],
+          "rgb": [0.3588, 0.95, 0.3325],
           "red": false
         }
       ]
@@ -1017,18 +993,14 @@
       "firstRow": 7,
       "firstSample": 1,
       "startScale": 0.295923541,
-      "connectBand": 7,
-      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
+      "connectBand": 6,
+      "connectRule": "prefix lies on stitch circle firstRow, whose band color is firstRow-1",
       "segments": [
         {
-          "band": 7,
+          "band": 6,
           "scale0": 0.295923541,
           "scale1": 0.320085721,
-          "rgb": [
-            0.3588,
-            0.95,
-            0.3325
-          ],
+          "rgb": [0.2714, 0.1125, 0.75],
           "red": false
         }
       ]
@@ -1039,18 +1011,14 @@
       "firstRow": 6,
       "firstSample": 1,
       "startScale": 0.256164697,
-      "connectBand": 6,
-      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
+      "connectBand": 5,
+      "connectRule": "prefix lies on stitch circle firstRow, whose band color is firstRow-1",
       "segments": [
         {
-          "band": 6,
+          "band": 5,
           "scale0": 0.256164697,
           "scale1": 0.283465107,
-          "rgb": [
-            0.2714,
-            0.1125,
-            0.75
-          ],
+          "rgb": [0.95, 0.6666, 0.3325],
           "red": false
         }
       ]
@@ -1061,73 +1029,49 @@
       "firstRow": 13,
       "firstSample": 6,
       "startScale": 0.623820524,
-      "connectBand": 13,
-      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
+      "connectBand": 12,
+      "connectRule": "prefix lies on stitch circle firstRow, whose band color is firstRow-1",
       "segments": [
         {
-          "band": 13,
+          "band": 12,
           "scale0": 0.623820524,
           "scale1": 0.638041314,
-          "rgb": [
-            0.95,
-            0.4601,
-            0.3325
-          ],
+          "rgb": [0.1125, 0.75, 0.4303],
           "red": false
         },
         {
-          "band": 13,
+          "band": 12,
           "scale0": 0.638041314,
           "scale1": 0.650695708,
-          "rgb": [
-            0.95,
-            0.4601,
-            0.3325
-          ],
+          "rgb": [0.1125, 0.75, 0.4303],
           "red": false
         },
         {
-          "band": 13,
+          "band": 12,
           "scale0": 0.650695708,
           "scale1": 0.663038718,
-          "rgb": [
-            0.95,
-            0.4601,
-            0.3325
-          ],
+          "rgb": [0.1125, 0.75, 0.4303],
           "red": false
         },
         {
-          "band": 13,
+          "band": 12,
           "scale0": 0.663038718,
           "scale1": 0.67564276,
-          "rgb": [
-            0.95,
-            0.4601,
-            0.3325
-          ],
+          "rgb": [0.1125, 0.75, 0.4303],
           "red": false
         },
         {
-          "band": 13,
+          "band": 12,
           "scale0": 0.67564276,
           "scale1": 0.688666284,
-          "rgb": [
-            0.95,
-            0.4601,
-            0.3325
-          ],
+          "rgb": [0.1125, 0.75, 0.4303],
           "red": false
         },
         {
-          "band": 13,
+          "band": 12,
           "scale0": 0.688666284,
           "scale1": 0.702274565,
-          "rgb": [
-            0.95,
-            0.4601,
-            0.3325
-          ],
+          "rgb": [0.1125, 0.75, 0.4303],
           "red": false
         }
       ]
@@ -1138,18 +1082,14 @@
       "firstRow": 12,
       "firstSample": 1,
       "startScale": 0.598936901,
-      "connectBand": 12,
-      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
+      "connectBand": 11,
+      "connectRule": "prefix lies on stitch circle firstRow, whose band color is firstRow-1",
       "segments": [
         {
-          "band": 12,
+          "band": 11,
           "scale0": 0.598936901,
           "scale1": 0.616668376,
-          "rgb": [
-            0.1125,
-            0.75,
-            0.4303
-          ],
+          "rgb": [0.8205, 0.3325, 0.95],
           "red": false
         }
       ]
@@ -1160,73 +1100,49 @@
       "firstRow": 13,
       "firstSample": 6,
       "startScale": 0.63567829,
-      "connectBand": 13,
-      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
+      "connectBand": 12,
+      "connectRule": "prefix lies on stitch circle firstRow, whose band color is firstRow-1",
       "segments": [
         {
-          "band": 13,
+          "band": 12,
           "scale0": 0.63567829,
           "scale1": 0.648900995,
-          "rgb": [
-            0.95,
-            0.4601,
-            0.3325
-          ],
+          "rgb": [0.1125, 0.75, 0.4303],
           "red": false
         },
         {
-          "band": 13,
+          "band": 12,
           "scale0": 0.648900995,
           "scale1": 0.661867008,
-          "rgb": [
-            0.95,
-            0.4601,
-            0.3325
-          ],
+          "rgb": [0.1125, 0.75, 0.4303],
           "red": false
         },
         {
-          "band": 13,
+          "band": 12,
           "scale0": 0.661867008,
           "scale1": 0.674818077,
-          "rgb": [
-            0.95,
-            0.4601,
-            0.3325
-          ],
+          "rgb": [0.1125, 0.75, 0.4303],
           "red": false
         },
         {
-          "band": 13,
+          "band": 12,
           "scale0": 0.674818077,
           "scale1": 0.687741543,
-          "rgb": [
-            0.95,
-            0.4601,
-            0.3325
-          ],
+          "rgb": [0.1125, 0.75, 0.4303],
           "red": false
         },
         {
-          "band": 13,
+          "band": 12,
           "scale0": 0.687741543,
           "scale1": 0.700920594,
-          "rgb": [
-            0.95,
-            0.4601,
-            0.3325
-          ],
+          "rgb": [0.1125, 0.75, 0.4303],
           "red": false
         },
         {
-          "band": 13,
+          "band": 12,
           "scale0": 0.700920594,
           "scale1": 0.714674373,
-          "rgb": [
-            0.95,
-            0.4601,
-            0.3325
-          ],
+          "rgb": [0.1125, 0.75, 0.4303],
           "red": false
         }
       ]
@@ -1237,18 +1153,14 @@
       "firstRow": 12,
       "firstSample": 1,
       "startScale": 0.602290861,
-      "connectBand": 12,
-      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
+      "connectBand": 11,
+      "connectRule": "prefix lies on stitch circle firstRow, whose band color is firstRow-1",
       "segments": [
         {
-          "band": 12,
+          "band": 11,
           "scale0": 0.602290861,
           "scale1": 0.618847415,
-          "rgb": [
-            0.1125,
-            0.75,
-            0.4303
-          ],
+          "rgb": [0.8205, 0.3325, 0.95],
           "red": false
         }
       ]
@@ -1259,18 +1171,14 @@
       "firstRow": 3,
       "firstSample": 1,
       "startScale": 0.071881981,
-      "connectBand": 3,
-      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
+      "connectBand": 2,
+      "connectRule": "prefix lies on stitch circle firstRow, whose band color is firstRow-1",
       "segments": [
         {
-          "band": 3,
+          "band": 2,
           "scale0": 0.071881981,
           "scale1": 0.093328815,
-          "rgb": [
-            0.75,
-            0.2625,
-            0.6893
-          ],
+          "rgb": [0.6138, 0.95, 0.1425],
           "red": false
         }
       ]
@@ -1281,29 +1189,21 @@
       "firstRow": 2,
       "firstSample": 2,
       "startScale": 0.036054394,
-      "connectBand": 2,
-      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
+      "connectBand": 1,
+      "connectRule": "prefix lies on stitch circle firstRow, whose band color is firstRow-1",
       "segments": [
         {
-          "band": 2,
+          "band": 1,
           "scale0": 0.036054394,
           "scale1": 0.053389271,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
+          "rgb": [0.3325, 0.5127, 0.95],
           "red": false
         },
         {
-          "band": 2,
+          "band": 1,
           "scale0": 0.053389271,
           "scale1": 0.069854336,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
+          "rgb": [0.3325, 0.5127, 0.95],
           "red": false
         }
       ]
@@ -1314,18 +1214,14 @@
       "firstRow": 2,
       "firstSample": 1,
       "startScale": 0.039306225,
-      "connectBand": 2,
-      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
+      "connectBand": 1,
+      "connectRule": "prefix lies on stitch circle firstRow, whose band color is firstRow-1",
       "segments": [
         {
-          "band": 2,
+          "band": 1,
           "scale0": 0.039306225,
           "scale1": 0.049458312,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
+          "rgb": [0.3325, 0.5127, 0.95],
           "red": false
         }
       ]
@@ -1336,18 +1232,14 @@
       "firstRow": 2,
       "firstSample": 1,
       "startScale": 0.042026993,
-      "connectBand": 2,
-      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
+      "connectBand": 1,
+      "connectRule": "prefix lies on stitch circle firstRow, whose band color is firstRow-1",
       "segments": [
         {
-          "band": 2,
+          "band": 1,
           "scale0": 0.042026993,
           "scale1": 0.052617986,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
+          "rgb": [0.3325, 0.5127, 0.95],
           "red": false
         }
       ]
@@ -1358,51 +1250,35 @@
       "firstRow": 3,
       "firstSample": 4,
       "startScale": 0.060858264,
-      "connectBand": 3,
-      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
+      "connectBand": 2,
+      "connectRule": "prefix lies on stitch circle firstRow, whose band color is firstRow-1",
       "segments": [
         {
-          "band": 3,
+          "band": 2,
           "scale0": 0.060858264,
           "scale1": 0.068931185,
-          "rgb": [
-            0.75,
-            0.2625,
-            0.6893
-          ],
+          "rgb": [0.6138, 0.95, 0.1425],
           "red": false
         },
         {
-          "band": 3,
+          "band": 2,
           "scale0": 0.068931185,
           "scale1": 0.075994456,
-          "rgb": [
-            0.75,
-            0.2625,
-            0.6893
-          ],
+          "rgb": [0.6138, 0.95, 0.1425],
           "red": false
         },
         {
-          "band": 3,
+          "band": 2,
           "scale0": 0.075994456,
           "scale1": 0.082618165,
-          "rgb": [
-            0.75,
-            0.2625,
-            0.6893
-          ],
+          "rgb": [0.6138, 0.95, 0.1425],
           "red": false
         },
         {
-          "band": 3,
+          "band": 2,
           "scale0": 0.082618165,
           "scale1": 0.088944736,
-          "rgb": [
-            0.75,
-            0.2625,
-            0.6893
-          ],
+          "rgb": [0.6138, 0.95, 0.1425],
           "red": false
         }
       ]
@@ -1413,18 +1289,14 @@
       "firstRow": 2,
       "firstSample": 1,
       "startScale": 0.046947274,
-      "connectBand": 2,
-      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
+      "connectBand": 1,
+      "connectRule": "prefix lies on stitch circle firstRow, whose band color is firstRow-1",
       "segments": [
         {
-          "band": 2,
+          "band": 1,
           "scale0": 0.046947274,
           "scale1": 0.056763551,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
+          "rgb": [0.3325, 0.5127, 0.95],
           "red": false
         }
       ]
@@ -1435,18 +1307,14 @@
       "firstRow": 2,
       "firstSample": 1,
       "startScale": 0.047465204,
-      "connectBand": 2,
-      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
+      "connectBand": 1,
+      "connectRule": "prefix lies on stitch circle firstRow, whose band color is firstRow-1",
       "segments": [
         {
-          "band": 2,
+          "band": 1,
           "scale0": 0.047465204,
           "scale1": 0.056870059,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
+          "rgb": [0.3325, 0.5127, 0.95],
           "red": false
         }
       ]
@@ -1457,29 +1325,21 @@
       "firstRow": 2,
       "firstSample": 2,
       "startScale": 0.024952961,
-      "connectBand": 2,
-      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
+      "connectBand": 1,
+      "connectRule": "prefix lies on stitch circle firstRow, whose band color is firstRow-1",
       "segments": [
         {
-          "band": 2,
+          "band": 1,
           "scale0": 0.024952961,
           "scale1": 0.037675141,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
+          "rgb": [0.3325, 0.5127, 0.95],
           "red": false
         },
         {
-          "band": 2,
+          "band": 1,
           "scale0": 0.037675141,
           "scale1": 0.04854427,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
+          "rgb": [0.3325, 0.5127, 0.95],
           "red": false
         }
       ]
@@ -1490,40 +1350,28 @@
       "firstRow": 3,
       "firstSample": 3,
       "startScale": 0.059007505,
-      "connectBand": 3,
-      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
+      "connectBand": 2,
+      "connectRule": "prefix lies on stitch circle firstRow, whose band color is firstRow-1",
       "segments": [
         {
-          "band": 3,
+          "band": 2,
           "scale0": 0.059007505,
           "scale1": 0.068406071,
-          "rgb": [
-            0.75,
-            0.2625,
-            0.6893
-          ],
+          "rgb": [0.6138, 0.95, 0.1425],
           "red": false
         },
         {
-          "band": 3,
+          "band": 2,
           "scale0": 0.068406071,
           "scale1": 0.077464888,
-          "rgb": [
-            0.75,
-            0.2625,
-            0.6893
-          ],
+          "rgb": [0.6138, 0.95, 0.1425],
           "red": false
         },
         {
-          "band": 3,
+          "band": 2,
           "scale0": 0.077464888,
           "scale1": 0.086512394,
-          "rgb": [
-            0.75,
-            0.2625,
-            0.6893
-          ],
+          "rgb": [0.6138, 0.95, 0.1425],
           "red": false
         }
       ]
@@ -1534,29 +1382,21 @@
       "firstRow": 2,
       "firstSample": 2,
       "startScale": 0.030612274,
-      "connectBand": 2,
-      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
+      "connectBand": 1,
+      "connectRule": "prefix lies on stitch circle firstRow, whose band color is firstRow-1",
       "segments": [
         {
-          "band": 2,
+          "band": 1,
           "scale0": 0.030612274,
           "scale1": 0.047094593,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
+          "rgb": [0.3325, 0.5127, 0.95],
           "red": false
         },
         {
-          "band": 2,
+          "band": 1,
           "scale0": 0.047094593,
           "scale1": 0.06264021,
-          "rgb": [
-            0.6138,
-            0.95,
-            0.1425
-          ],
+          "rgb": [0.3325, 0.5127, 0.95],
           "red": false
         }
       ]
@@ -1567,18 +1407,14 @@
       "firstRow": 4,
       "firstSample": 1,
       "startScale": 0.134079632,
-      "connectBand": 4,
-      "connectRule": "path_generate joins samples 0..firstSample on firstRow",
+      "connectBand": 3,
+      "connectRule": "prefix lies on stitch circle firstRow, whose band color is firstRow-1",
       "segments": [
         {
-          "band": 4,
+          "band": 3,
           "scale0": 0.134079632,
           "scale1": 0.15314607,
-          "rgb": [
-            0.1425,
-            0.95,
-            0.815
-          ],
+          "rgb": [0.75, 0.2625, 0.6893],
           "red": false
         }
       ]
