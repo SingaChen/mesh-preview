@@ -33,6 +33,7 @@ import openBoundaryStitchUrl from "../experiments/bunny-exp-open-boundary-stripe
 import finishedOrderStitchSummary from "../experiments/bunny-height-cylinder-split/column-order/stitch-summary.json";
 import finishedOrderFirstRowUrl from "../experiments/bunny-height-cylinder-split/column-order/first_row_solid.obj?url";
 import finishedOrderFirstRowDashUrl from "../experiments/bunny-height-cylinder-split/column-order/first_row_dash.obj?url";
+import finishedOrderStitchUrl from "../experiments/bunny-height-cylinder-split/column-order/KnittingStitches.obj?url";
 import finishedOrderSamples from "../experiments/bunny-height-cylinder-split/column-order/resampled-points.json";
 import firstRowBandsClosedUrl from "../experiments/bunny-exp-open-boundary-stripes/resample_cols_by_first_row_uncut_height.obj?url";
 import firstRowBandsCol0Url from "../experiments/bunny-exp-open-boundary-stripes/resample_cols_by_first_row_col0_solid.obj?url";
@@ -2171,7 +2172,7 @@ function paintFinishedOrderLegend() {
   if (columnOrderSummaryEl) columnOrderSummaryEl.textContent = finishedOrderSummaryText();
   if (columnOrderNote) {
     columnOrderNote.textContent =
-      "第 0 条是左缝折线，scale 和其他柱一样是封闭网格高度。左缝开关只藏红色切缝，不藏第 0 条。行带是 first_row 色带，3 像素；短列开始前的一段用同色虚线。unitH = 2 的针目在第 3 行停住，没有面。柱线 3 像素。";
+      "第 0 条是左缝折线，scale 和其他柱一样是封闭网格高度。左缝开关只藏红色切缝，不藏第 0 条。行带是 first_row 色带，3 像素；短列开始前的一段用同色虚线。针目只画第一圈。柱线 3 像素。";
   }
 }
 
@@ -2952,12 +2953,13 @@ async function loadBunnyFinishedColumnOrder() {
     if (finishedOrderSummary.column0?.type !== "LEFT" || finishedOrderSummary.column0?.indexColumn !== 0) {
       throw new Error("summary 里的第 0 条不是左缝");
     }
-    const [columnText, seamText, trimmedText, firstRowText, firstRowDashText] = await Promise.all([
+    const [columnText, seamText, trimmedText, firstRowText, firstRowDashText, stitchText] = await Promise.all([
       readStripeText(finishedOrderColumnsUrl),
       readStripeText(bodySeamUrl),
       readStripeText(trimmedColumnsUrl),
       readStripeText(finishedOrderFirstRowUrl),
       readStripeText(finishedOrderFirstRowDashUrl),
+      readStripeText(finishedOrderStitchUrl),
     ]);
     const parsed = parseObjPolylines(columnText);
     if (parsed.extraComponents) throw new Error("排序后的柱不是一条折线");
@@ -2989,9 +2991,11 @@ async function loadBunnyFinishedColumnOrder() {
     if (!finishedOrderSamples?.columns || finishedOrderSamples.columns.length !== finishedOrderPreview.count) {
       throw new Error("重采样点和柱数不一致");
     }
-    if (finishedOrderStitchSummary.pathGenerate !== "stopped" || finishedOrderStitchSummary.stitch) {
-      throw new Error("unitH = 2 的针目没有按记录停住");
+    if (finishedOrderStitchSummary.pathGenerate !== "first-circle" || !finishedOrderStitchSummary.stitch) {
+      throw new Error("第一圈针目没有生成");
     }
+    const stitch = parseStitchObj(stitchText);
+    if (!stitch?.positions?.length) throw new Error("第一圈针目是空的");
     const pieces = [];
     for (const spec of HEIGHT_CYLINDER_PIECES) {
       const mesh = await parseStripeResource(spec.meshUrl, "triangles");
@@ -3011,7 +3015,7 @@ async function loadBunnyFinishedColumnOrder() {
       columns,
       seams: seamLayers,
       trimmed,
-      stitch: null,
+      stitch,
       firstRows,
       firstRowDash,
       samples: finishedOrderSamples.columns,
