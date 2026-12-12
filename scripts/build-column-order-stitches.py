@@ -502,11 +502,11 @@ def first_row_edges(resampled, rows):
     """Solid band edges, and dashed prefixes for SHORT_END / SHORT_INNER.
 
     Solid edges keep the row index of the sample recorded on that column.
-    Dashed prefixes follow path_generate's join: when a short column first
-    appears (previous first_row is -1, current >= 0), path_generate takes
-    samples from 0 through the recorded mark on that firstRow. The whole
-    prefix therefore belongs to that firstRow's band, not to earlier bands
-    whose scale range the prefix happens to cross. dash_boundaries are still
+    Dashed prefixes follow the stitch circle that joins the short column.
+    When a short column first appears on firstRow k, path_generate takes
+    samples from 0 through the recorded mark, and those samples lie on
+    stitch circle k. Stitch circle k is colored as band k-1, so the whole
+    prefix uses band firstRow-1, not firstRow. dash_boundaries are still
     computed for reporting; they no longer recolor the prefix.
     """
     if rows[0][0] < 0:
@@ -526,8 +526,11 @@ def first_row_edges(resampled, rows):
         kind = column.column_type.name
         segments = []
         if kind in ("SHORT_END", "SHORT_INNER") and first_sample > 0:
-            # Connection band = firstRow where path_generate joins this column.
-            band = first_row
+            # The prefix is the stitch circle that joins this column.
+            # Stitch circle k is the course whose upper record is firstRow k,
+            # and that circle uses band color k-1 (circle 1 red, circle 2 blue).
+            # Coloring by firstRow itself paints the next circle's color.
+            band = max(first_row - 1, 0)
             for index in range(first_sample):
                 dashed.append((points[index], points[index + 1], band))
                 segments.append(
@@ -541,8 +544,8 @@ def first_row_edges(resampled, rows):
                     "firstRow": first_row,
                     "firstSample": first_sample,
                     "startScale": round(scales[0], 9),
-                    "connectBand": first_row,
-                    "connectRule": "path_generate joins samples 0..firstSample on firstRow",
+                    "connectBand": max(first_row - 1, 0),
+                    "connectRule": "prefix lies on stitch circle firstRow, whose band color is firstRow-1",
                     "segments": segments,
                 }
             )

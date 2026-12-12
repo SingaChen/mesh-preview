@@ -7738,15 +7738,15 @@ function assertFinishedColumnOrder() {
   assert(circle1Samples[62] === 0 && circle1Samples[75] === 0, "circle 1 records columns 62 and 75 at sample 0");
   assert([58, 84, 96].every((index) => circle1Samples[index] < 0), "columns 58, 84, 96 stay out of circle 1");
   assert(!prefixByColumn.has(62) && !prefixByColumn.has(75), "columns 62 and 75 have no dashed prefix because they join at sample 0");
-  assert(prefixBands(58).every((band) => band === 2) && prefixByColumn.get(58).firstRow === 2, "column 58 connects on circle 2 so its prefix is band 2");
-  assert(prefixBands(84).every((band) => band === 2) && prefixByColumn.get(84).firstRow === 2, "column 84 connects on circle 2 so its prefix is band 2");
-  assert(prefixBands(96).every((band) => band === 2) && prefixByColumn.get(96).firstRow === 2, "column 96 connects on circle 2 so its prefix is band 2");
+  assert(prefixBands(58).every((band) => band === 1) && prefixByColumn.get(58).firstRow === 2, "column 58 connects on stitch circle 2 so its prefix is blue band 1");
+  assert(prefixBands(84).every((band) => band === 1) && prefixByColumn.get(84).firstRow === 2, "column 84 connects on stitch circle 2 so its prefix is blue band 1");
+  assert(prefixBands(96).every((band) => band === 1) && prefixByColumn.get(96).firstRow === 2, "column 96 connects on stitch circle 2 so its prefix is blue band 1");
   const column72 = prefixByColumn.get(72);
   assert(
     column72.type === "SHORT_END" &&
       column72.firstRow === 2 &&
-      column72.segments.every((segment) => segment.band === 2 && segment.red === false),
-    "column 72 connects on circle 2 and stays out of band 0",
+      column72.segments.every((segment) => segment.band === 1 && segment.red === false),
+    "column 72 connects on stitch circle 2 so its prefix is blue band 1",
   );
   assert(page.includes('id="finished-order-stitch-range"'), "the order sheet has a stitch-circle dual slider");
   assert(app.includes("setFinishedOrderStitchCircleRange") && app.includes("finishedOrderStitchRange"), "the order sheet wires the stitch-circle dual slider");
