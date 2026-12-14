@@ -886,8 +886,8 @@
       }
     ]
   },
-  "solidEdges": 2854,
-  "dashEdges": 52,
+  "solidEdges": 2853,
+  "dashEdges": 53,
   "redDashEdges": 0,
   "dashPrefixes": [
     {
@@ -1423,28 +1423,25 @@
   "terms": 84,
   "resampledColumns": 118,
   "stitch": {
-    "vertices": 2021,
-    "faces": 511,
+    "vertices": 2083,
+    "faces": 533,
     "circles": 3,
     "circleFaceOffsets": [
       0,
       84,
-      260,
-      511
+      269,
+      533
     ],
     "circleFaceCounts": [
       84,
-      176,
-      251
+      185,
+      264
     ],
     "typeHist": {
-      "0": 2412,
-      "1": 274,
-      "2": 263,
-      "3": 63,
-      "4": 25,
-      "5": 7,
-      "6": 4
+      "3": 70,
+      "4": 443,
+      "5": 19,
+      "6": 1
     }
   },
   "pathGenerate": "circles-until-stuck",
@@ -1472,13 +1469,13 @@
   "circleFaceOffsets": [
     0,
     84,
-    260,
-    511
+    269,
+    533
   ],
   "circleFaceCounts": [
     84,
-    176,
-    251
+    185,
+    264
   ],
   "pathGenerateCircles": 3,
   "admissionsByRow": {

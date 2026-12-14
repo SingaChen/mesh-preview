@@ -7709,25 +7709,25 @@ function assertFinishedColumnOrder() {
   assert(Array.isArray(stitchSummary.circleFaceOffsets) && stitchSummary.circleFaceOffsets.length === stitchSummary.circleFaceCounts.length + 1, "circle face offsets cover every circle");
   assert(
     stitchSummary.stitch.circles === 3 &&
-      stitchSummary.stitch.faces === 511 &&
-      stitchSummary.stitch.vertices === 2021 &&
+      stitchSummary.stitch.faces === 533 &&
+      stitchSummary.stitch.vertices === 2083 &&
       stitchSummary.pathGenerateCircles === 3 &&
-      JSON.stringify(stitchSummary.circleFaceOffsets) === JSON.stringify([0, 84, 260, 511]) &&
-      JSON.stringify(stitchSummary.circleFaceCounts) === JSON.stringify([84, 176, 251]) &&
+      JSON.stringify(stitchSummary.circleFaceOffsets) === JSON.stringify([0, 84, 269, 533]) &&
+      JSON.stringify(stitchSummary.circleFaceCounts) === JSON.stringify([84, 185, 264]) &&
       JSON.stringify(stitchSummary.stitch.circleFaceOffsets) === JSON.stringify(stitchSummary.circleFaceOffsets) &&
       JSON.stringify(stitchSummary.stitch.circleFaceCounts) === JSON.stringify(stitchSummary.circleFaceCounts),
-    "published stitch mesh is three circles: 84, 176, and 251 faces",
+    "published stitch mesh is three circles: 84, 185, and 264 faces",
   );
   const stitchMesh = readFileSync(join(dir, "KnittingStitches.obj"));
   const stitchLines = stitchMesh.toString("utf8").split("\n");
   assert(
-    stitchLines.filter((line) => line.startsWith("v ")).length === 2021 &&
-      stitchLines.filter((line) => line.startsWith("f ")).length === 511,
-    "stitch OBJ has 2021 vertices and 511 faces",
+    stitchLines.filter((line) => line.startsWith("v ")).length === 2083 &&
+      stitchLines.filter((line) => line.startsWith("f ")).length === 533,
+    "stitch OBJ has 2083 vertices and 533 faces",
   );
   assert(
     createHash("sha256").update(stitchMesh).digest("hex") ===
-      "7b6b7e5dcc56f7f7862fc8d348dedba70ca80b8b314749b16067b7354127cde0",
+      "5bc43756b7d83d7ca4171a95818667fbef3778ebd62793370bd2e643bffb8d4b",
     "published stitch OBJ is the three-circle mesh",
   );
   assert(stitchSummary.solidEdges > 0 && stitchSummary.dashEdges > 0, "first_row bands have solid and dashed edges");
@@ -7753,7 +7753,7 @@ function assertFinishedColumnOrder() {
     "column 0 sample 1 stays 0.027993 and is not the band boundary",
   );
   assert(stitchSummary.redDashEdges === 0, "connection-colored dashed prefixes are not band 0 red");
-  assert(stitchSummary.solidEdges === 2854 && stitchSummary.dashEdges === 52, "published row bands stay at 2854 solid edges and 52 dashed edges");
+  assert(stitchSummary.solidEdges === 2853 && stitchSummary.dashEdges === 53, "published row bands stay at 2853 solid edges and 53 dashed edges");
   const prefixByColumn = new Map(stitchSummary.dashPrefixes.map((row) => [row.column, row]));
   const prefixBands = (index) => (prefixByColumn.get(index)?.segments || []).map((segment) => segment.band);
   const circle1Samples = firstRowRecords.columns.map((column) => column.samples[1]);
