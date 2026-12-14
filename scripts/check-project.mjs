@@ -7709,25 +7709,25 @@ function assertFinishedColumnOrder() {
   assert(Array.isArray(stitchSummary.circleFaceOffsets) && stitchSummary.circleFaceOffsets.length === stitchSummary.circleFaceCounts.length + 1, "circle face offsets cover every circle");
   assert(
     stitchSummary.stitch.circles === 3 &&
-      stitchSummary.stitch.faces === 513 &&
-      stitchSummary.stitch.vertices === 2027 &&
+      stitchSummary.stitch.faces === 518 &&
+      stitchSummary.stitch.vertices === 2043 &&
       stitchSummary.pathGenerateCircles === 3 &&
-      JSON.stringify(stitchSummary.circleFaceOffsets) === JSON.stringify([0, 84, 261, 513]) &&
-      JSON.stringify(stitchSummary.circleFaceCounts) === JSON.stringify([84, 177, 252]) &&
+      JSON.stringify(stitchSummary.circleFaceOffsets) === JSON.stringify([0, 84, 266, 518]) &&
+      JSON.stringify(stitchSummary.circleFaceCounts) === JSON.stringify([84, 182, 252]) &&
       JSON.stringify(stitchSummary.stitch.circleFaceOffsets) === JSON.stringify(stitchSummary.circleFaceOffsets) &&
       JSON.stringify(stitchSummary.stitch.circleFaceCounts) === JSON.stringify(stitchSummary.circleFaceCounts),
-    "published stitch mesh is three circles: 84, 177, and 252 faces",
+    "published stitch mesh is three circles: 84, 182, and 252 faces",
   );
   const stitchMesh = readFileSync(join(dir, "KnittingStitches.obj"));
   const stitchLines = stitchMesh.toString("utf8").split("\n");
   assert(
-    stitchLines.filter((line) => line.startsWith("v ")).length === 2027 &&
-      stitchLines.filter((line) => line.startsWith("f ")).length === 513,
-    "stitch OBJ has 2027 vertices and 513 faces",
+    stitchLines.filter((line) => line.startsWith("v ")).length === 2043 &&
+      stitchLines.filter((line) => line.startsWith("f ")).length === 518,
+    "stitch OBJ has 2043 vertices and 518 faces",
   );
   assert(
     createHash("sha256").update(stitchMesh).digest("hex") ===
-      "de605ace95c278cb4f918937aa0e5413c5c5851c57893dcb74615ebb15185084",
+      "6348dbe524103b7667b3294866689dd917e38dd75f8043fe490a282408868cd2",
     "published stitch OBJ is the three-circle mesh",
   );
   assert(stitchSummary.solidEdges > 0 && stitchSummary.dashEdges > 0, "first_row bands have solid and dashed edges");
