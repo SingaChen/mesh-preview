@@ -7707,7 +7707,29 @@ function assertFinishedColumnOrder() {
   assert(["all-circles", "circles-until-stuck"].includes(stitchSummary.pathGenerate), "path_generate wrote stitch circles");
   assert(stitchSummary.stitch && stitchSummary.stitch.faces > 0, "stitch mesh was written");
   assert(Array.isArray(stitchSummary.circleFaceOffsets) && stitchSummary.circleFaceOffsets.length === stitchSummary.circleFaceCounts.length + 1, "circle face offsets cover every circle");
-  assert(stitchSummary.circleFaceCounts[0] === 84 && stitchSummary.circleFaceCounts[1] === 191, "circle 1 has 84 faces and circle 2 has 191");
+  assert(
+    stitchSummary.stitch.circles === 3 &&
+      stitchSummary.stitch.faces === 511 &&
+      stitchSummary.stitch.vertices === 2021 &&
+      stitchSummary.pathGenerateCircles === 3 &&
+      JSON.stringify(stitchSummary.circleFaceOffsets) === JSON.stringify([0, 84, 260, 511]) &&
+      JSON.stringify(stitchSummary.circleFaceCounts) === JSON.stringify([84, 176, 251]) &&
+      JSON.stringify(stitchSummary.stitch.circleFaceOffsets) === JSON.stringify(stitchSummary.circleFaceOffsets) &&
+      JSON.stringify(stitchSummary.stitch.circleFaceCounts) === JSON.stringify(stitchSummary.circleFaceCounts),
+    "published stitch mesh is three circles: 84, 176, and 251 faces",
+  );
+  const stitchMesh = readFileSync(join(dir, "KnittingStitches.obj"));
+  const stitchLines = stitchMesh.toString("utf8").split("\n");
+  assert(
+    stitchLines.filter((line) => line.startsWith("v ")).length === 2021 &&
+      stitchLines.filter((line) => line.startsWith("f ")).length === 511,
+    "stitch OBJ has 2021 vertices and 511 faces",
+  );
+  assert(
+    createHash("sha256").update(stitchMesh).digest("hex") ===
+      "7b6b7e5dcc56f7f7862fc8d348dedba70ca80b8b314749b16067b7354127cde0",
+    "published stitch OBJ is the three-circle mesh",
+  );
   assert(stitchSummary.solidEdges > 0 && stitchSummary.dashEdges > 0, "first_row bands have solid and dashed edges");
   const solidEdges = readFileSync(join(dir, "first_row_solid.obj"), "utf8").split("\n").filter((line) => line.startsWith("l ")).length;
   const dashEdges = readFileSync(join(dir, "first_row_dash.obj"), "utf8").split("\n").filter((line) => line.startsWith("l ")).length;
@@ -7731,7 +7753,7 @@ function assertFinishedColumnOrder() {
     "column 0 sample 1 stays 0.027993 and is not the band boundary",
   );
   assert(stitchSummary.redDashEdges === 0, "connection-colored dashed prefixes are not band 0 red");
-  assert(stitchSummary.dashEdges === 41, "dashed edge count matches the connection-colored prefixes");
+  assert(stitchSummary.solidEdges === 2854 && stitchSummary.dashEdges === 52, "published row bands stay at 2854 solid edges and 52 dashed edges");
   const prefixByColumn = new Map(stitchSummary.dashPrefixes.map((row) => [row.column, row]));
   const prefixBands = (index) => (prefixByColumn.get(index)?.segments || []).map((segment) => segment.band);
   const circle1Samples = firstRowRecords.columns.map((column) => column.samples[1]);
