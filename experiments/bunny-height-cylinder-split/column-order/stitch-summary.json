@@ -1423,19 +1423,19 @@
   "terms": 84,
   "resampledColumns": 118,
   "stitch": {
-    "vertices": 2021,
-    "faces": 511,
+    "vertices": 2027,
+    "faces": 513,
     "circles": 3,
     "circleFaceOffsets": [
       0,
       84,
-      260,
-      511
+      261,
+      513
     ],
     "circleFaceCounts": [
       84,
-      176,
-      251
+      177,
+      252
     ],
     "typeHist": {
       "0": 2412,
@@ -1472,13 +1472,13 @@
   "circleFaceOffsets": [
     0,
     84,
-    260,
-    511
+    261,
+    513
   ],
   "circleFaceCounts": [
     84,
-    176,
-    251
+    177,
+    252
   ],
   "pathGenerateCircles": 3,
   "admissionsByRow": {
