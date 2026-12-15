@@ -36,6 +36,7 @@ import finishedOrderFirstRowDashUrl from "../experiments/bunny-height-cylinder-s
 import finishedOrderStitchUrl from "../experiments/bunny-height-cylinder-split/column-order/KnittingStitches.obj?url";
 import finishedOrderSamples from "../experiments/bunny-height-cylinder-split/column-order/resampled-points.json";
 import finishedOrderFirstRows from "../experiments/bunny-height-cylinder-split/column-order/first-rows.json";
+import finishedOrderPath from "../experiments/bunny-height-cylinder-split/column-order/path-sequence.json";
 import firstRowBandsClosedUrl from "../experiments/bunny-exp-open-boundary-stripes/resample_cols_by_first_row_uncut_height.obj?url";
 import firstRowBandsCol0Url from "../experiments/bunny-exp-open-boundary-stripes/resample_cols_by_first_row_col0_solid.obj?url";
 import firstRowBandsCol0DashUrl from "../experiments/bunny-exp-open-boundary-stripes/resample_cols_by_first_row_col0_gray_dashed.obj?url";
@@ -188,6 +189,7 @@ import {
 } from "./excel-map.js";
 import { bindDualRange } from "./dual-range.js";
 import { parseStitchObj } from "./stripe-stitch.js";
+import { assertPathFollowsCircles, indexPathSequence, reorderStitchMesh } from "./path-stitch.js";
 import {
   activeRingIndex,
   applyDisplayModelsRange,
@@ -499,6 +501,9 @@ const finishedOrderRange = document.querySelector("#finished-order-range");
 const finishedOrderValue = document.querySelector("#finished-order-value");
 const finishedOrderStitchSlider = document.querySelector("#finished-order-stitch-slider");
 const finishedOrderStitchValue = document.querySelector("#finished-order-stitch-value");
+const finishedOrderPathSlider = document.querySelector("#finished-order-path-slider");
+const finishedOrderPathValue = document.querySelector("#finished-order-path-value");
+const finishedOrderPathDetail = document.querySelector("#finished-order-path-detail");
 let openBoundaryColumnCounts = null;
 let openBoundaryKindCounts = null;
 const slider = document.querySelector("#mesh-slider");
@@ -586,6 +591,7 @@ const modelsRange = bindDualRange(document.querySelector("#models-range"));
 const termsRange = bindDualRange(document.querySelector("#terms-range"));
 const stripeStitchRange = bindDualRange(document.querySelector("#stripe-stitch-range"));
 const finishedOrderStitchRange = bindDualRange(document.querySelector("#finished-order-stitch-range"));
+const finishedOrderPathRange = bindDualRange(document.querySelector("#finished-order-path-range"));
 
 let project = null;
 let outputIndex = 0;
@@ -1303,6 +1309,18 @@ finishedOrderStitchRange.setOnChange(({ start, end }) => {
   syncFinishedColumnOrderChrome();
 });
 document.querySelector("#finished-order-stitch-range")?.addEventListener("pointerdown", () => {
+  if (!isBunnyFinishedOrderSheet() || !viewer.hasFinishedColumnOrder()) return;
+  if (viewer.finishedOrderStitchVisible()) return;
+  viewer.setFinishedOrderStitchVisible(true);
+  syncFinishedColumnOrderChrome();
+});
+finishedOrderPathRange.setOnChange(({ start, end }) => {
+  if (!isBunnyFinishedOrderSheet() || !viewer.hasFinishedColumnOrder()) return;
+  viewer.setFinishedOrderStitchPathRange(start, end, finishedOrderPathRange.handle);
+  if (!viewer.finishedOrderStitchVisible()) viewer.setFinishedOrderStitchVisible(true);
+  syncFinishedColumnOrderChrome();
+});
+document.querySelector("#finished-order-path-range")?.addEventListener("pointerdown", () => {
   if (!isBunnyFinishedOrderSheet() || !viewer.hasFinishedColumnOrder()) return;
   if (viewer.finishedOrderStitchVisible()) return;
   viewer.setFinishedOrderStitchVisible(true);
@@ -2161,6 +2179,7 @@ function syncFinishedColumnOrderChrome() {
   if (finishedOrderSlider) finishedOrderSlider.hidden = !on;
   if (!on) {
     if (finishedOrderStitchSlider) finishedOrderStitchSlider.hidden = true;
+    if (finishedOrderPathSlider) finishedOrderPathSlider.hidden = true;
     return;
   }
   if (columnOrderColumnsBtn) pressed(columnOrderColumnsBtn, viewer.finishedOrderColumnsVisible());
@@ -2186,6 +2205,7 @@ function syncFinishedColumnOrderChrome() {
     finishedOrderValue.textContent = value >= max ? "全部" : String(value);
   }
   syncFinishedOrderStitchSlider();
+  syncFinishedOrderPathSlider();
 }
 
 function syncFinishedOrderStitchSlider() {
@@ -2209,11 +2229,31 @@ function syncFinishedOrderStitchSlider() {
   if (finishedOrderStitchSlider) finishedOrderStitchSlider.hidden = false;
 }
 
+function syncFinishedOrderPathSlider() {
+  const show = isBunnyFinishedOrderSheet() && viewer.hasFinishedColumnOrder() && viewer.finishedOrderStitchPathCount() > 0;
+  if (!show || !finishedOrderPathRange) {
+    if (finishedOrderPathSlider) finishedOrderPathSlider.hidden = true;
+    if (finishedOrderPathDetail) finishedOrderPathDetail.hidden = true;
+    return;
+  }
+  const n = viewer.finishedOrderStitchPathCount();
+  if (n >= 1 && finishedOrderPathRange.n !== n) finishedOrderPathRange.configure(n, [0, n]);
+  const [start, end] = finishedOrderPathRange.value;
+  viewer.setFinishedOrderStitchPathRange(start, end, finishedOrderPathRange.handle);
+  if (finishedOrderPathValue) finishedOrderPathValue.textContent = `${start}–${end} / ${n}`;
+  const detail = viewer.finishedOrderPathStitchText();
+  if (finishedOrderPathDetail) {
+    finishedOrderPathDetail.hidden = !detail;
+    finishedOrderPathDetail.textContent = detail;
+  }
+  if (finishedOrderPathSlider) finishedOrderPathSlider.hidden = false;
+}
+
 function paintFinishedOrderLegend() {
   if (columnOrderSummaryEl) columnOrderSummaryEl.textContent = finishedOrderSummaryText();
   if (columnOrderNote) {
     columnOrderNote.textContent =
-      "第 0 条是左缝折线，scale 和其他柱一样是封闭网格高度。左缝开关只藏红色切缝，不藏第 0 条。行带是 first_row 色带，3 像素；短列开始前的一段按 path_generate 接入的那一圈上色，虚线同色。针目按圈显示，双滑块选闭区间（默认第一圈到第二圈）。柱线 3 像素。白色小圆点是 first_row 记在行带上的采样点，重复的终点只画一次。序号在柱线中点。白点和序号跟着行带开关，关掉柱不会把它们藏起来。";
+      "第 0 条是左缝折线，scale 和其他柱一样是封闭网格高度。左缝开关只藏红色切缝，不藏第 0 条。行带是 first_row 色带，3 像素；短列开始前的一段按 path_generate 接入的那一圈上色，虚线同色。针目按圈显示，双滑块选闭区间（默认第一圈到第二圈）。柱线 3 像素。白色小圆点是 first_row 记在行带上的采样点，重复的终点只画一次。序号在柱线中点。白点和序号跟着行带开关，关掉柱不会把它们藏起来。路径双滑块按 path 顺序选半开区间 [start, end)，默认整段；这时仍由针目圈决定画哪些圈。拖窄后显示这些 path 下标对应的 OBJ 面。区间不超过 16 针时，当前针写出 path、圈、圈内序号、Type、柱、方向和左右采样点，并用亮黄色填色和其余可见针分开。针目三角边仍是 #8c8c8c、2 像素。";
   }
 }
 
@@ -3051,6 +3091,9 @@ async function loadBunnyFinishedColumnOrder() {
     if (stitch.faceCount !== finishedOrderStitchSummary.stitch.faces) {
       throw new Error("针目面数和 summary 不一致");
     }
+    const pathIndex = indexPathSequence(finishedOrderPath, stitch.faceCount);
+    assertPathFollowsCircles(pathIndex.stitches, finishedOrderStitchSummary.circleFaceOffsets);
+    const orderedStitch = reorderStitchMesh(stitch, pathIndex.faces);
     const pieces = [];
     for (const spec of HEIGHT_CYLINDER_PIECES) {
       const mesh = await parseStripeResource(spec.meshUrl, "triangles");
@@ -3070,7 +3113,8 @@ async function loadBunnyFinishedColumnOrder() {
       columns,
       seams: seamLayers,
       trimmed,
-      stitch,
+      stitch: orderedStitch,
+      pathStitches: pathIndex.stitches,
       firstRows,
       firstRowDash,
       samples: finishedOrderSamples.columns,

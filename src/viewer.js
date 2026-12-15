@@ -5,7 +5,15 @@ import { LineMaterial } from "three/addons/lines/LineMaterial.js";
 import { LineSegments2 } from "three/addons/lines/LineSegments2.js";
 import { LineSegmentsGeometry } from "three/addons/lines/LineSegmentsGeometry.js";
 import { columnHue, triangulate } from "./stitches.js";
-import { stitchesVisibleForSliders } from "./range.js";
+import { normalizeHalfOpenSlider, stitchesVisibleForSliders } from "./range.js";
+import {
+  PATH_STITCH_HIGHLIGHT_RGB,
+  currentPathIndex,
+  formatPathStitch,
+  pathVisibleSpan,
+  samplePairs,
+  stitchCentroid,
+} from "./path-stitch.js";
 import { aspectFromSize, displayedSize, needsViewportSync } from "./viewport.js";
 import { defaultBaseLayers, isBaseHidden, normalizeBaseLayers } from "./display.js";
 import { KNIT_BED_RGB } from "./excel-map.js";
@@ -1939,7 +1947,7 @@ export class MeshViewer {
    * polyline and is a column, role "column". The red seam is role "seam".
    * Hiding the seam does not hide column 0.
    */
-  setFinishedColumnOrder({ pieces, seamCenter, columns, seams, trimmed, stitch, firstRows, firstRowDash, samples, firstRowRecords, circleOffsets }) {
+  setFinishedColumnOrder({ pieces, seamCenter, columns, seams, trimmed, stitch, firstRows, firstRowDash, samples, firstRowRecords, circleOffsets, pathStitches }) {
     this.clearMeshes();
     const group = new THREE.Group();
     group.name = "finished-column-order";
@@ -1956,6 +1964,16 @@ export class MeshViewer {
       ? circleOffsets.map((value) => Number(value) || 0)
       : null;
     this._foCircleRange = null;
+    this._foPathStitches = Array.isArray(pathStitches) ? pathStitches : null;
+    this._foPathRange = null;
+    this._foPathHandle = "end";
+    this._foPathCurrent = null;
+    this._foPathCueKey = "";
+    this._foPathSprites = [];
+    this._foPathLeftDots = null;
+    this._foPathRightDots = null;
+    this._foTintBackup = null;
+    this._foSampleByColumn = null;
     this._foRowLines = [];
     this._foSampleDots = [];
     this._foRowsOn = true;
@@ -2063,6 +2081,9 @@ export class MeshViewer {
         addStroke(layer);
       }
       if (stitch?.positions?.length) {
+        if (!Array.isArray(pathStitches) || pathStitches.length !== stitch.faceCount) {
+          throw new Error("path 和针目面数不一致");
+        }
         const faces = addStripeStitch(group, this._foStitchMeshes, { name: "finished-order", stitch });
         if (!faces) throw new Error("排序预览没有针目面");
         for (const mesh of this._foStitchMeshes) {
@@ -2087,6 +2108,7 @@ export class MeshViewer {
         if (line.material?.isLineMaterial) this._foLineMaterials.push(line.material);
       }
       const sampleColumns = recordsByColumn(samples, columnCount, "重采样点");
+      this._foSampleByColumn = sampleColumns;
       const rowRecords = recordsByColumn(firstRowRecords, columnCount, "first_row");
       const dotMaterial = new THREE.PointsMaterial({
         map: resampledDotTexture(),
@@ -2233,19 +2255,210 @@ export class MeshViewer {
     if (e < s) e = s;
     if (e === s && s < n) e = s + 1;
     this._foCircleRange = [s, e];
-    const faceStart = offsets[s] || 0;
-    const faceEnd = offsets[e] || faceStart;
-    for (const mesh of this._foStitchMeshes || []) {
-      const triOffsets = mesh.userData.triOffsets;
-      const edgeOffsets = mesh.userData.edgeOffsets;
-      if (!triOffsets || !edgeOffsets) continue;
-      const span = stitchDrawSpan(triOffsets, edgeOffsets, faceStart, faceEnd);
-      if (mesh.userData.stripeStitch === "faces") {
-        mesh.geometry.setDrawRange(span.vertexStart, span.vertexCount);
-      } else if (mesh.userData.stripeStitch === "edges") {
-        applyStitchEdgeSpan(mesh, span);
+    this._applyFinishedOrderStitchSpan();
+  }
+
+  finishedOrderStitchPathCount() {
+    return this._finishedOrderStitchCount();
+  }
+
+  /**
+   * Half-open path indices. The full interval leaves the circle slider in
+   * charge. Any narrower interval draws those path stitches' OBJ faces.
+   */
+  setFinishedOrderStitchPathRange(start, end, handle) {
+    const n = this._finishedOrderStitchCount();
+    if (!n) return;
+    const [s, e] = normalizeHalfOpenSlider([start, end], n);
+    this._foPathRange = [s, e];
+    if (handle === "start" || handle === "end") this._foPathHandle = handle;
+    this._applyFinishedOrderStitchSpan();
+  }
+
+  finishedOrderPathStitchText() {
+    const index = this._foPathCurrent;
+    if (index == null) return "";
+    return formatPathStitch(this._foPathStitches?.[index], index);
+  }
+
+  _finishedOrderStitchCount() {
+    const offsets = this._pathFaceMesh()?.userData.triOffsets;
+    return offsets ? Math.max(0, offsets.length - 1) : 0;
+  }
+
+  _pathFaceMesh() {
+    return (this._foStitchMeshes || []).find((mesh) => mesh.userData.stripeStitch === "faces") || null;
+  }
+
+  _applyFinishedOrderStitchSpan() {
+    const n = this._finishedOrderStitchCount();
+    const mesh = this._pathFaceMesh();
+    const triOffsets = mesh?.userData.triOffsets;
+    const edgeOffsets = mesh?.userData.edgeOffsets;
+    if (!n || !triOffsets || !edgeOffsets) return;
+    const circles = this.finishedOrderStitchCircleRange();
+    const offsets = this._foCircleOffsets || [];
+    const circleStart = offsets[circles[0]] || 0;
+    const circleEnd = offsets[circles[1]] ?? circleStart;
+    const path = this._foPathRange || [0, n];
+    const visible = pathVisibleSpan(path[0], path[1], circleStart, circleEnd, n);
+    const span = stitchDrawSpan(triOffsets, edgeOffsets, visible.start, visible.end);
+    for (const item of this._foStitchMeshes || []) {
+      if (item.userData.stripeStitch === "faces") {
+        item.geometry.setDrawRange(span.vertexStart, span.vertexCount);
+      } else if (item.userData.stripeStitch === "edges") {
+        applyStitchEdgeSpan(item, span);
       }
     }
+    this._applyPathStitchCue(visible);
+  }
+
+  _applyPathStitchCue(visible) {
+    const current = visible.source === "path" ? currentPathIndex(visible.start, visible.end, this._foPathHandle) : null;
+    this._foPathCurrent = current;
+    if (current == null) {
+      this._restorePathTint();
+      this._clearPathSprites();
+      this._setPathSampleDots(null);
+      this._foPathCueKey = "";
+      this._applyPathCueVisibility();
+      return;
+    }
+    const key = `${visible.start}:${visible.end}:${current}`;
+    if (this._foPathCueKey !== key) {
+      this._foPathCueKey = key;
+      this._tintPathStitch(current);
+      this._rebuildPathSprites(visible.start, visible.end, current);
+      this._setPathSampleDots(this._foPathStitches?.[current] || null);
+    }
+    this._applyPathCueVisibility();
+  }
+
+  _restorePathTint() {
+    const backup = this._foTintBackup;
+    this._foTintBackup = null;
+    const color = this._pathFaceMesh()?.geometry.getAttribute("color");
+    if (!backup || !color) return;
+    color.array.set(backup.colors, backup.start);
+    color.needsUpdate = true;
+  }
+
+  _tintPathStitch(index) {
+    if (this._foTintBackup?.index === index) return;
+    this._restorePathTint();
+    const mesh = this._pathFaceMesh();
+    const triOffsets = mesh?.userData.triOffsets;
+    const color = mesh?.geometry.getAttribute("color");
+    if (!triOffsets || !color || index == null) return;
+    const start = triOffsets[index] * 3;
+    const end = triOffsets[index + 1] * 3;
+    this._foTintBackup = { index, start, colors: color.array.slice(start, end) };
+    const [r, g, b] = PATH_STITCH_HIGHLIGHT_RGB;
+    for (let cursor = start; cursor < end; cursor += 3) {
+      color.array[cursor] = r;
+      color.array[cursor + 1] = g;
+      color.array[cursor + 2] = b;
+    }
+    color.needsUpdate = true;
+  }
+
+  _clearPathSprites() {
+    for (const sprite of this._foPathSprites || []) {
+      this.finishedOrderGroup?.remove(sprite);
+      sprite.material.map?.dispose();
+      sprite.material.dispose();
+    }
+    this._foPathSprites = [];
+  }
+
+  _rebuildPathSprites(start, end, current) {
+    this._clearPathSprites();
+    const group = this.finishedOrderGroup;
+    const mesh = this._pathFaceMesh();
+    const positions = mesh?.geometry.getAttribute("position")?.array;
+    const triOffsets = mesh?.userData.triOffsets;
+    if (!group || !positions || !triOffsets) return;
+    for (let index = start; index < end; index += 1) {
+      const center = stitchCentroid(positions, triOffsets, index);
+      if (!center) continue;
+      const sprite = pathIndexSprite(index, index === current);
+      sprite.position.set(center[0], center[1], center[2]);
+      sprite.userData.role = "path-stitch";
+      sprite.userData.index = index;
+      sprite.name = `path-${index}`;
+      group.add(sprite);
+      this._foPathSprites.push(sprite);
+    }
+  }
+
+  _ensurePathSampleDots() {
+    if (this._foPathLeftDots || !this.finishedOrderGroup) return;
+    const make = (name, color) => {
+      const geom = new THREE.BufferGeometry();
+      geom.setAttribute("position", new THREE.Float32BufferAttribute([0, 0, 0], 3));
+      const dots = new THREE.Points(geom, new THREE.PointsMaterial({
+        map: resampledDotTexture(),
+        color,
+        size: 12,
+        sizeAttenuation: false,
+        transparent: true,
+        alphaTest: 0.45,
+        depthTest: false,
+        depthWrite: false,
+      }));
+      dots.name = name;
+      dots.renderOrder = 18;
+      dots.visible = false;
+      dots.userData.role = "path-sample";
+      dots.userData.count = 0;
+      this.finishedOrderGroup.add(dots);
+      return dots;
+    };
+    this._foPathLeftDots = make("path-left", 0xffb020);
+    this._foPathRightDots = make("path-right", 0x5eead4);
+  }
+
+  _samplePoint(column, sample) {
+    const point = this._foSampleByColumn?.get(column)?.points?.[sample];
+    if (!Array.isArray(point) || point.length < 3 || !point.every((value) => Number.isFinite(value))) return null;
+    return point;
+  }
+
+  _fillPathSampleDots(dots, pairs) {
+    if (!dots) return;
+    const coords = [];
+    for (const pair of samplePairs(pairs)) {
+      const point = this._samplePoint(pair[0], pair[1]);
+      if (!point) continue;
+      coords.push(point[0], point[1], point[2]);
+    }
+    const geom = dots.geometry;
+    if (!coords.length) {
+      geom.setAttribute("position", new THREE.Float32BufferAttribute([0, 0, 0], 3));
+      dots.userData.count = 0;
+      return;
+    }
+    geom.setAttribute("position", new THREE.Float32BufferAttribute(coords, 3));
+    geom.computeBoundingSphere();
+    dots.userData.count = coords.length / 3;
+  }
+
+  _setPathSampleDots(stitch) {
+    if (!stitch) {
+      if (this._foPathLeftDots) this._foPathLeftDots.userData.count = 0;
+      if (this._foPathRightDots) this._foPathRightDots.userData.count = 0;
+      return;
+    }
+    this._ensurePathSampleDots();
+    this._fillPathSampleDots(this._foPathLeftDots, stitch.left);
+    this._fillPathSampleDots(this._foPathRightDots, stitch.right);
+  }
+
+  _applyPathCueVisibility() {
+    const on = this._foStitchOn === true && this._foPathCurrent != null;
+    for (const sprite of this._foPathSprites || []) sprite.visible = on;
+    if (this._foPathLeftDots) this._foPathLeftDots.visible = on && this._foPathLeftDots.userData.count > 0;
+    if (this._foPathRightDots) this._foPathRightDots.visible = on && this._foPathRightDots.userData.count > 0;
   }
 
   finishedOrderStitchVisible() {
@@ -2284,6 +2497,7 @@ export class MeshViewer {
     const stitchOn = this._foStitchOn === true;
     for (const mesh of this._foStitchMeshes || []) mesh.visible = stitchOn;
     for (const line of this._foRowLines || []) line.visible = rowsOn;
+    this._applyPathCueVisibility();
   }
 
   frameFinishedColumnOrder() {
@@ -2295,8 +2509,17 @@ export class MeshViewer {
   }
 
   _disposeFinishedColumnOrder() {
+    this._clearPathSprites();
     const group = this.finishedOrderGroup;
     this.finishedOrderGroup = null;
+    this._foPathStitches = null;
+    this._foPathRange = null;
+    this._foPathCurrent = null;
+    this._foPathCueKey = "";
+    this._foPathLeftDots = null;
+    this._foPathRightDots = null;
+    this._foTintBackup = null;
+    this._foSampleByColumn = null;
     this._foPieces = [];
     this._foLines = [];
     this._foSprites = [];
@@ -2531,6 +2754,32 @@ function indexSprite(label) {
   const sprite = new THREE.Sprite(material);
   sprite.scale.set(3.4, 1.7, 1);
   sprite.renderOrder = 8;
+  return sprite;
+}
+
+function pathIndexSprite(label, current) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 192;
+  canvas.height = 72;
+  const ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = current ? "rgba(255, 225, 74, 0.96)" : "rgba(8, 12, 18, 0.84)";
+  ctx.fillRect(4, 8, 184, 56);
+  ctx.fillStyle = current ? "#1a1400" : "#f4f7fb";
+  ctx.font = "bold 36px sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(String(label), 96, 38);
+  const tex = new THREE.CanvasTexture(canvas);
+  const material = new THREE.SpriteMaterial({
+    map: tex,
+    transparent: true,
+    depthTest: false,
+    depthWrite: false,
+  });
+  const sprite = new THREE.Sprite(material);
+  sprite.scale.set(current ? 5.2 : 4.2, current ? 1.95 : 1.58, 1);
+  sprite.renderOrder = current ? 20 : 19;
   return sprite;
 }
 

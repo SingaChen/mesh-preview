@@ -11,6 +11,7 @@ export function bindDualRange(root, { onChange } = {}) {
   let n = 1;
   let start = 0;
   let end = 1;
+  let handle = "end";
   let enabled = true;
   let emit = onChange || (() => {});
 
@@ -57,11 +58,18 @@ export function bindDualRange(root, { onChange } = {}) {
   }
 
   root.addEventListener("pointerdown", (ev) => {
-    raise(nearestThumb(ev.clientX));
+    handle = nearestThumb(ev.clientX);
+    raise(handle);
   });
 
-  startEl.addEventListener("input", () => apply(Number(startEl.value), end, true));
-  endEl.addEventListener("input", () => apply(start, Number(endEl.value), true));
+  startEl.addEventListener("input", () => {
+    handle = "start";
+    apply(Number(startEl.value), end, true);
+  });
+  endEl.addEventListener("input", () => {
+    handle = "end";
+    apply(start, Number(endEl.value), true);
+  });
 
   paint();
 
@@ -71,6 +79,9 @@ export function bindDualRange(root, { onChange } = {}) {
     },
     get n() {
       return n;
+    },
+    get handle() {
+      return handle;
     },
     setEnabled(on) {
       enabled = Boolean(on);

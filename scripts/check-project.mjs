@@ -193,6 +193,16 @@ import {
   seamOverlay,
   trimmedLayers,
 } from "../src/column-order.js";
+import { parseStitchObj } from "../src/stripe-stitch.js";
+import {
+  PATH_STITCH_READOUT_MAX,
+  assertPathFollowsCircles,
+  currentPathIndex,
+  formatPathStitch,
+  indexPathSequence,
+  pathVisibleSpan,
+  reorderStitchMesh,
+} from "../src/path-stitch.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const sampleDir = join(root, "public", "sample");
@@ -7729,8 +7739,52 @@ function assertFinishedColumnOrder() {
   );
   assert(
     createHash("sha256").update(stitchMesh).digest("hex") ===
-      "a4b564aa67173ab0a49420e02e64b4762705f9c056e83eba1dc50092880288b1",
-    "published stitch OBJ is the fifteen-circle mesh",
+      "739d95d7bbfd630319ada50f695173b07e8ccb3cef23f17bcf4115a16d21e25a",
+    "order sheet stitch OBJ is the right-parity fifteen-circle mesh",
+  );
+  assert(stitchLines[0].includes("right-parity"), "order sheet stitch OBJ is the right-column parity mesh");
+  const pathData = JSON.parse(readFileSync(join(dir, "path-sequence.json"), "utf8"));
+  const pathIndex = indexPathSequence(pathData, 3183);
+  assertPathFollowsCircles(pathIndex.stitches, stitchSummary.circleFaceOffsets);
+  assert(pathIndex.faces[89] === 91, "path order inside a circle is not OBJ face order");
+  assert(pathIndex.stitches.filter((stitch) => stitch.matched_by).length === 18, "eighteen path stitches record an inserted-vertex match");
+  const parsedStitch = parseStitchObj(stitchMesh.toString("utf8"));
+  const orderedStitch = reorderStitchMesh(parsedStitch, pathIndex.faces);
+  const objVertex = parsedStitch.triOffsets[91] * 3;
+  const pathVertex = orderedStitch.triOffsets[89] * 3;
+  assert(orderedStitch.positions[pathVertex] === parsedStitch.positions[objVertex], "reordered triangles follow the path face");
+  assert(orderedStitch.faceCount === 3183 && orderedStitch.triOffsets[3183] === parsedStitch.triOffsets[3183], "reordering keeps every triangle");
+  const toyPositions = new Float32Array(12 * 3);
+  for (let i = 0; i < 12; i += 1) toyPositions[i * 3] = i;
+  const toyEdges = new Float32Array(10 * 6);
+  for (let i = 0; i < 10; i += 1) toyEdges[i * 6] = i;
+  const toyOrdered = reorderStitchMesh({
+    faceCount: 3,
+    triOffsets: Int32Array.from([0, 3, 6, 12]),
+    edgeOffsets: Int32Array.from([0, 3, 6, 10]),
+    positions: toyPositions,
+    colors: toyPositions.slice(),
+    edges: toyEdges,
+  }, [2, 0, 1]);
+  assert(toyOrdered.positions[0] === 6 && toyOrdered.triOffsets[1] === 6 && toyOrdered.edges[0] === 6, "path index 0 draws the requested OBJ face");
+  const fullWindow = pathVisibleSpan(0, 3183, 0, 260, 3183);
+  assert(fullWindow.source === "circles" && fullWindow.start === 0 && fullWindow.end === 260, "the full path leaves the circle window in charge");
+  const oneWindow = pathVisibleSpan(100, 101, 0, 260, 3183);
+  assert(oneWindow.source === "path" && oneWindow.start === 100 && oneWindow.end === 101, "a narrow path window is not clipped to the circle slider");
+  assert(currentPathIndex(100, 101, "end") === 100, "a single stitch window selects that path index");
+  assert(currentPathIndex(100, 110, "start") === 100 && currentPathIndex(100, 110, "end") === 109, "the active handle picks the current stitch");
+  assert(currentPathIndex(0, PATH_STITCH_READOUT_MAX + 1, "end") == null && PATH_STITCH_READOUT_MAX === 16, "readout stays on a small path window");
+  const readout = formatPathStitch(pathIndex.stitches[0], 0);
+  assert(
+    readout.includes("path 0") &&
+      readout.includes("圈 1") &&
+      readout.includes("圈内 0") &&
+      readout.includes("Type 0") &&
+      readout.includes("柱 5") &&
+      readout.includes("方向 0") &&
+      readout.includes("左 (0,0) (0,1)") &&
+      readout.includes("右 (5,0) (5,1)"),
+    "the current stitch readout lists path, circle, type, column, direction, and sample points",
   );
   assert(stitchSummary.solidEdges > 0 && stitchSummary.dashEdges > 0, "first_row bands have solid and dashed edges");
   const solidEdges = readFileSync(join(dir, "first_row_solid.obj"), "utf8").split("\n").filter((line) => line.startsWith("l ")).length;
@@ -7774,6 +7828,16 @@ function assertFinishedColumnOrder() {
   );
   assert(page.includes('id="finished-order-stitch-range"'), "the order sheet has a stitch-circle dual slider");
   assert(app.includes("setFinishedOrderStitchCircleRange") && app.includes("finishedOrderStitchRange"), "the order sheet wires the stitch-circle dual slider");
+  assert(page.includes('id="finished-order-path-range"') && page.includes("stitchmesh path"), "the order sheet has a path stitchmesh dual slider");
+  assert(
+    app.includes("setFinishedOrderStitchPathRange") &&
+      app.includes("finishedOrderPathRange") &&
+      app.includes("reorderStitchMesh") &&
+      app.includes("column-order/path-sequence.json"),
+    "the order sheet indexes the stitchmesh slider by the path sequence",
+  );
+  assert(viewer.includes("pathVisibleSpan") && viewer.includes('visible.source === "path"'), "a narrow path window draws path order, not OBJ order");
+  assert(app.includes("拖窄后显示这些 path 下标对应的 OBJ 面") && page.includes("拖窄后显示这些 path 下标对应的 OBJ 面"), "the order note describes the path slider");
   assert(!app.includes("针目只画第一圈"), "the order sheet note no longer says stitches are only the first circle");
   assert(app.includes("finishedOrderFirstRowUrl") && app.includes("column-order/first_row_solid.obj"), "the order sheet loads the first_row bands");
   assert(app.includes("finishedOrderSamples") && app.includes("column-order/resampled-points.json"), "the order sheet loads the resampled sample points");
