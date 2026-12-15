@@ -1423,21 +1423,27 @@
   "terms": 84,
   "resampledColumns": 118,
   "stitch": {
-    "vertices": 3216,
-    "faces": 821,
-    "circles": 4,
+    "vertices": 7021,
+    "faces": 1810,
+    "circles": 7,
     "circleFaceOffsets": [
       0,
       84,
       260,
       511,
-      821
+      821,
+      1184,
+      1536,
+      1810
     ],
     "circleFaceCounts": [
       84,
       176,
       251,
-      310
+      310,
+      363,
+      352,
+      274
     ],
     "typeHist": {
       "0": 2412,
@@ -1476,15 +1482,21 @@
     84,
     260,
     511,
-    821
+    821,
+    1184,
+    1536,
+    1810
   ],
   "circleFaceCounts": [
     84,
     176,
     251,
-    310
+    310,
+    363,
+    352,
+    274
   ],
-  "pathGenerateCircles": 4,
+  "pathGenerateCircles": 7,
   "admissionsByRow": {
     "1": [
       {
