@@ -138,7 +138,7 @@
                   <strong id="column-order-title">柱排序</strong>
                   <p id="column-order-summary">118 条柱 · 第 0 条是左缝 · 再接 10 · 剪光 4</p>
                   <p class="cb-key"><span><i class="order"></i>序号从蓝到琥珀</span><span><i class="seam"></i>左缝，不藏第 0 条</span><span><i class="trimmed"></i>剪掉的部分，虚线</span></p>
-                  <p id="column-order-note">第 0 条是左缝折线，scale 和其他柱一样是封闭网格高度。左缝开关只藏红色切缝，不藏第 0 条。行带是 first_row 色带，3 像素；短列开始前的一段按 path_generate 接入的那一圈上色，虚线同色。针目按圈显示，双滑块选闭区间（默认第一圈到第二圈）。柱线 3 像素。白色小圆点是 first_row 记在行带上的采样点，重复的终点只画一次。序号在柱线中点。白点和序号跟着行带开关，关掉柱不会把它们藏起来。</p>
+                  <p id="column-order-note">第 0 条是左缝折线，scale 和其他柱一样是封闭网格高度。左缝开关只藏红色切缝，不藏第 0 条。行带是 first_row 色带，3 像素；短列开始前的一段按 path_generate 接入的那一圈上色，虚线同色。针目按圈显示，双滑块选闭区间（默认第一圈到第二圈）。柱线 3 像素。白色小圆点是 first_row 记在行带上的采样点，重复的终点只画一次。序号在柱线中点。白点和序号跟着行带开关，关掉柱不会把它们藏起来。路径双滑块按 path 顺序选半开区间 [start, end)，默认整段；这时仍由针目圈决定画哪些圈。拖窄后显示这些 path 下标对应的 OBJ 面。区间不超过 16 针时，当前针写出 path、圈、圈内序号、Type、柱、方向和左右采样点，并用亮黄色填色和其余可见针分开。针目三角边仍是 #8c8c8c、2 像素。</p>
                   <div class="height-cylinder-actions">
                     <button class="fit" id="fo-columns" type="button" aria-pressed="true">柱</button>
                     <button class="fit" id="fo-labels" type="button" aria-pressed="true">序号</button>
@@ -205,6 +205,18 @@
                   <input class="dual-end" type="range" min="0" max="1" value="1" step="1" aria-label="stitch circle end" />
                 </div>
                 <b id="finished-order-stitch-value">1–2 / 0</b>
+              </div>
+              <div class="stripe-order-slider path-stitch-slider" id="finished-order-path-slider" hidden title="按 path 顺序显示半开区间 [start, end)，不是 OBJ 面顺序。默认整段时仍由针目圈决定画哪些圈。拖窄之后画出这些 path 下标对应的 OBJ 面。拖动时如果针目关着，会把它打开。">
+                <div class="path-stitch-row">
+                  <span class="stripe-order-label">针目 <span class="en">Stitchmesh</span></span>
+                  <div class="dual-range" id="finished-order-path-range" role="group" aria-label="stitchmesh path">
+                    <div class="dual-track"><div class="dual-fill"></div></div>
+                    <input class="dual-start" type="range" min="0" max="1" value="0" step="1" aria-label="stitchmesh path start" />
+                    <input class="dual-end" type="range" min="0" max="1" value="1" step="1" aria-label="stitchmesh path end" />
+                  </div>
+                  <b id="finished-order-path-value">0–0 / 0</b>
+                </div>
+                <p class="path-stitch-detail" id="finished-order-path-detail" hidden></p>
               </div>
             </div>
           </section>

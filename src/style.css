@@ -1043,10 +1043,39 @@ body.narrow-split.show-3d .map-pane:not([hidden]) {
 }
 
 #stripe-stitch-slider .dual-range,
-#finished-order-stitch-slider .dual-range {
+#finished-order-stitch-slider .dual-range,
+#finished-order-path-slider .dual-range {
   flex: 1 1 auto;
   min-width: 0;
   width: 100%;
+}
+
+.path-stitch-slider {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.path-stitch-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.path-stitch-detail {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.path-stitch-detail[hidden] {
+  display: none;
+}
+
+#finished-order-path-value {
+  min-width: 9.5em;
 }
 
 #stripe-stitch-value {
