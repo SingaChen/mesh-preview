@@ -78,4 +78,55 @@ export function samePointList(left, right, eps = 1e-4) {
   return true;
 }
 
+/**
+ * Column-index sprite anchor, in sprite-local units.
+ * x = 0.5 keeps the number on the same column as the recorded point.
+ * y near 0 lifts the glyph just above that point, so it stays on the row
+ * band and the white dot remains visible.
+ */
+export const ROW_BAND_LABEL_ANCHOR = Object.freeze([0.5, 0.02]);
+
+export function recordsByColumn(entries, count, label) {
+  const map = new Map();
+  for (const entry of entries || []) {
+    const index = entry?.column;
+    if (!Number.isInteger(index) || index < 0 || index >= count || map.has(index)) {
+      throw new Error(`${label}的柱序号不对`);
+    }
+    map.set(index, entry);
+  }
+  if (map.size !== count) throw new Error(`${label}没有覆盖每一条柱`);
+  return map;
+}
+
+/**
+ * White dots and the column index for one ordered column.
+ * `samples[row] === -1` means the column has not started on that row.
+ * A later row that repeats a sample already recorded — a short column's
+ * endpoint — is the same sample and is drawn once.
+ * The label sits on the lowest row whose sample is not -1.
+ */
+export function rowBandMarks(samples, points) {
+  if (!Array.isArray(samples) || !samples.length) throw new Error("first_row 没有记录");
+  if (!Array.isArray(points) || points.length < 2) throw new Error("重采样点不完整");
+  const seen = new Set();
+  const dots = [];
+  for (let row = 0; row < samples.length; row += 1) {
+    const sample = samples[row];
+    if (sample === -1) continue;
+    if (!Number.isInteger(sample) || sample < 0 || sample >= points.length) {
+      throw new Error("first_row 记录不是这一列的采样点");
+    }
+    if (seen.has(sample)) continue;
+    seen.add(sample);
+    const point = points[sample];
+    if (!Array.isArray(point) || point.length !== 3 || !point.every((value) => Number.isFinite(value))) {
+      throw new Error("重采样点不完整");
+    }
+    dots.push({ row, sample, point: [point[0], point[1], point[2]] });
+  }
+  if (!dots.length) throw new Error("这一列在 first_row 里没有点");
+  return { dots, label: dots[0] };
+}
+
 export { parseObjPolylines };

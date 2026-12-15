@@ -184,9 +184,12 @@ import {
   COLUMN_ORDER_LINE_PX,
   COLUMN_ORDER_SHEET,
   LEFT_SEAM_COLOR,
+  ROW_BAND_LABEL_ANCHOR,
   TRIMMED_COLOR,
   orderColumnLayers,
   orderRamp,
+  recordsByColumn,
+  rowBandMarks,
   samePointList,
   seamOverlay,
   trimmedLayers,
@@ -7775,7 +7778,43 @@ function assertFinishedColumnOrder() {
   assert(!app.includes("针目只画第一圈"), "the order sheet note no longer says stitches are only the first circle");
   assert(app.includes("finishedOrderFirstRowUrl") && app.includes("column-order/first_row_solid.obj"), "the order sheet loads the first_row bands");
   assert(app.includes("finishedOrderSamples") && app.includes("column-order/resampled-points.json"), "the order sheet loads the resampled sample points");
+  assert(app.includes("finishedOrderFirstRows") && app.includes("column-order/first-rows.json"), "the order sheet loads the first_row sample records");
   assert(viewer.includes('userData.role = "resampled-sample"') && viewer.includes("resampledDotTexture"), "the order sheet draws the resampled samples as dots");
+  const pointsByColumn = new Map(resampledPoints.columns.map((column) => [column.column, column.points]));
+  const repeated = rowBandMarks([-1, -1, 1, 3, 3, 3], [[0, 0, 0], [1, 2, 3], [9, 9, 9], [4, 5, 6]]);
+  assert(repeated.dots.length === 2 && repeated.dots[0].row === 2 && repeated.dots[0].sample === 1, "absent rows and a repeated endpoint are not extra dots");
+  assert(repeated.dots[1].row === 3 && repeated.dots[1].sample === 3, "a later distinct sample is drawn once");
+  assert(repeated.label.row === 2 && repeated.label.sample === 1 && repeated.label.point[1] === 2, "the label uses the lowest recorded row");
+  let rejected = false;
+  try {
+    rowBandMarks([-2, 0], [[0, 0, 0], [1, 1, 1]]);
+  } catch {
+    rejected = true;
+  }
+  assert(rejected, "only -1 means a row has no point");
+  let drawn = 0;
+  let resampledTotal = 0;
+  for (const column of firstRowRecords.columns) {
+    const points = pointsByColumn.get(column.column);
+    const marks = rowBandMarks(column.samples, points);
+    drawn += marks.dots.length;
+    resampledTotal += points.length;
+    const lowest = column.samples.findIndex((value) => value !== -1);
+    assert(marks.label.row === lowest && marks.label.sample === column.samples[lowest], `column ${column.column} label is not on its lowest recorded row`);
+    assert(
+      marks.label.point.every((value, axis) => value === points[marks.label.sample][axis]),
+      `column ${column.column} label is not on the recorded sample`,
+    );
+    const seen = new Set(column.samples.filter((sample) => sample !== -1));
+    assert(marks.dots.length === seen.size, `column ${column.column} does not draw each distinct recorded sample once`);
+    assert(new Set(marks.dots.map((dot) => dot.sample)).size === marks.dots.length, `column ${column.column} draws a sample twice`);
+    for (const dot of marks.dots) {
+      assert(dot.point.every((value, axis) => value === points[dot.sample][axis]), `column ${column.column} dot ${dot.sample} moved`);
+    }
+  }
+  assert(drawn === 1172 && resampledTotal === 3024 && drawn < resampledTotal, "dots are the distinct first_row samples, not every resampled point");
+  assert(recordsByColumn(firstRowRecords.columns, 118, "first_row").size === 118, "first_row records keep their column ids");
+  assert(ROW_BAND_LABEL_ANCHOR[0] === 0.5 && ROW_BAND_LABEL_ANCHOR[1] < 0.2, "labels stay on their column and lift off the dot");
   assert(page.includes('id="fo-rows"'), "the order sheet has a first_row toggle");
   assert(viewer.includes('line.userData.role = "first-row"'), "first_row lines are not the seam toggle");
   const trimmed = trimmedLayers(parseObjPolylines(readFileSync(join(root, "experiments/bunny-height-cylinder-split/column-side-drop/trimmed.obj"), "utf8")).polylines);
@@ -7793,6 +7832,12 @@ function assertFinishedColumnOrder() {
   assert(draw.includes('line.userData.role === "column"') && draw.includes('line.userData.role === "seam"') && draw.includes('line.userData.role === "trimmed"'), "seam visibility is separate from column 0 and from the trimmed parts");
   assert(draw.includes("addStripeStitch"), "the order sheet can draw the stitch mesh");
   assert(!draw.includes("TubeGeometry"), "ordered columns are not drawn as tubes");
+  assert(draw.includes("rowBandMarks") && draw.includes("ROW_BAND_LABEL_ANCHOR") && draw.includes("recordsByColumn"), "dots and labels are placed from first_row records");
+  assert(!draw.includes("Math.floor((segments - 1) / 2)"), "column index labels are not placed on the column midpoint");
+  assert(draw.includes('dots.visible = columnsOn && grown(dots.userData.index)'), "sample dots still follow the column toggle and the column slider");
+  assert(draw.includes('sprite.visible = labelsOn && grown(sprite.userData.index)'), "column index labels still follow the 序号 toggle");
+  assert(page.includes('id="fo-labels"') && app.includes("setFinishedOrderLabelsVisible"), "the 序号 button still toggles labels");
+  assert(app.includes("白色小圆点是 first_row 记在行带上的采样点") && page.includes("白色小圆点是 first_row 记在行带上的采样点"), "the order note describes row-band dots and labels");
   const finishDrawEnd = viewer.indexOf("frameColumnFinish", viewer.indexOf("setColumnFinish"));
   const finishDraw = viewer.slice(viewer.indexOf("setColumnFinish"), finishDrawEnd);
   assert(!finishDraw.includes("finished-column-order"), "the finish draw path does not load the order sheet");

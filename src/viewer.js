@@ -21,7 +21,14 @@ import {
   COLUMN_FINISH_REMOVED_DASH,
   COLUMN_FINISH_REMOVED_GAP,
 } from "./column-finish.js";
-import { COLUMN_ORDER_LINE_PX, TRIMMED_DASH, TRIMMED_GAP } from "./column-order.js";
+import {
+  COLUMN_ORDER_LINE_PX,
+  ROW_BAND_LABEL_ANCHOR,
+  TRIMMED_DASH,
+  TRIMMED_GAP,
+  recordsByColumn,
+  rowBandMarks,
+} from "./column-order.js";
 
 const YARN = 0xe8d5c4;
 const OVERLAY = 0x5eead4;
@@ -1933,7 +1940,7 @@ export class MeshViewer {
    * polyline and is a column, role "column". The red seam is role "seam".
    * Hiding the seam does not hide column 0.
    */
-  setFinishedColumnOrder({ pieces, seamCenter, columns, seams, trimmed, stitch, firstRows, firstRowDash, samples, circleOffsets }) {
+  setFinishedColumnOrder({ pieces, seamCenter, columns, seams, trimmed, stitch, firstRows, firstRowDash, samples, firstRowRecords, circleOffsets }) {
     this.clearMeshes();
     const group = new THREE.Group();
     group.name = "finished-column-order";
@@ -2032,17 +2039,6 @@ export class MeshViewer {
         if (layer.role !== "column") throw new Error("排序柱的角色不对");
         addStroke(layer);
         columnCount += 1;
-        const positions = layer.positions;
-        const segments = positions.length / 6;
-        const mid = Math.floor((segments - 1) / 2) * 6;
-        const sprite = indexSprite(layer.index);
-        sprite.userData.index = layer.index;
-        sprite.userData.role = "column";
-        sprite.renderOrder = 12;
-        sprite.position.set(positions[mid], positions[mid + 1], positions[mid + 2]);
-        sprite.name = `index-${layer.index}`;
-        group.add(sprite);
-        this._foSprites.push(sprite);
       }
       if (!columnCount || this._foLines[0]?.userData.index !== 0) throw new Error("排序预览没有第 0 条");
       for (const layer of seams || []) {
@@ -2080,7 +2076,8 @@ export class MeshViewer {
         line.userData.role = "first-row";
         if (line.material?.isLineMaterial) this._foLineMaterials.push(line.material);
       }
-      if (!samples || samples.length !== columnCount) throw new Error("重采样点和柱数不一致");
+      const sampleColumns = recordsByColumn(samples, columnCount, "重采样点");
+      const rowRecords = recordsByColumn(firstRowRecords, columnCount, "first_row");
       const dotMaterial = new THREE.PointsMaterial({
         map: resampledDotTexture(),
         color: 0xffffff,
@@ -2091,20 +2088,30 @@ export class MeshViewer {
         depthTest: false,
         depthWrite: false,
       });
-      for (const column of samples) {
+      for (let index = 0; index < columnCount; index += 1) {
+        const marks = rowBandMarks(rowRecords.get(index).samples, sampleColumns.get(index).points);
+        const labelPoint = marks.label.point;
+        const sprite = indexSprite(index);
+        sprite.userData.index = index;
+        sprite.userData.role = "column";
+        sprite.userData.row = marks.label.row;
+        sprite.userData.sample = marks.label.sample;
+        sprite.center.set(ROW_BAND_LABEL_ANCHOR[0], ROW_BAND_LABEL_ANCHOR[1]);
+        sprite.renderOrder = 12;
+        sprite.position.set(labelPoint[0], labelPoint[1], labelPoint[2]);
+        sprite.name = `index-${index}`;
+        group.add(sprite);
+        this._foSprites.push(sprite);
         const coords = [];
-        for (const point of column.points || []) {
-          if (!point || point.length !== 3) throw new Error("重采样点不完整");
-          coords.push(point[0], point[1], point[2]);
-        }
+        for (const dot of marks.dots) coords.push(dot.point[0], dot.point[1], dot.point[2]);
         if (coords.length < 3) throw new Error("重采样点不完整");
         const geom = new THREE.BufferGeometry();
         geom.setAttribute("position", new THREE.Float32BufferAttribute(coords, 3));
         const dots = new THREE.Points(geom, dotMaterial);
         dots.userData.role = "resampled-sample";
-        dots.userData.index = column.column;
+        dots.userData.index = index;
         dots.renderOrder = 16;
-        dots.name = `samples-${column.column}`;
+        dots.name = `samples-${index}`;
         group.add(dots);
         this._foSampleDots.push(dots);
       }
