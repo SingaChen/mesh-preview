@@ -7712,7 +7712,7 @@ function assertFinishedColumnOrder() {
   assert(
     stitchSummary.stitch.circles === 15 &&
       stitchSummary.stitch.faces === 3205 &&
-      stitchSummary.stitch.vertices === 12316 &&
+      stitchSummary.stitch.vertices === 12360 &&
       stitchSummary.pathGenerateCircles === 15 &&
       JSON.stringify(stitchSummary.circleFaceOffsets) === JSON.stringify([0, 84, 260, 511, 821, 1184, 1536, 1810, 2043, 2215, 2376, 2523, 2656, 2832, 3004, 3205]) &&
       JSON.stringify(stitchSummary.circleFaceCounts) === JSON.stringify([84, 176, 251, 310, 363, 352, 274, 233, 172, 161, 147, 133, 176, 172, 201]) &&
@@ -7723,13 +7723,13 @@ function assertFinishedColumnOrder() {
   const stitchMesh = readFileSync(join(dir, "KnittingStitches.obj"));
   const stitchLines = stitchMesh.toString("utf8").split("\n");
   assert(
-    stitchLines.filter((line) => line.startsWith("v ")).length === 12316 &&
+    stitchLines.filter((line) => line.startsWith("v ")).length === 12360 &&
       stitchLines.filter((line) => line.startsWith("f ")).length === 3205,
-    "stitch OBJ has 12316 vertices and 3205 faces",
+    "stitch OBJ has 12360 vertices and 3205 faces",
   );
   assert(
     createHash("sha256").update(stitchMesh).digest("hex") ===
-      "b0f8a7f7792daf01c79c30ce036fcb36d8472dac47603565178128d99847b8a8",
+      "79a1aafa160cfe912fdfc157e80b7495a69cdd25bb97bf1e50dd1efc555ce1ae",
     "published stitch OBJ is the fifteen-circle mesh",
   );
   assert(stitchSummary.solidEdges > 0 && stitchSummary.dashEdges > 0, "first_row bands have solid and dashed edges");

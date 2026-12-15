@@ -1423,7 +1423,7 @@
   "terms": 84,
   "resampledColumns": 118,
   "stitch": {
-    "vertices": 12316,
+    "vertices": 12360,
     "faces": 3205,
     "circles": 15,
     "circleFaceOffsets": [
