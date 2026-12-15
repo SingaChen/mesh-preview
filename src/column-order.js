@@ -78,14 +78,6 @@ export function samePointList(left, right, eps = 1e-4) {
   return true;
 }
 
-/**
- * Column-index sprite anchor, in sprite-local units.
- * x = 0.5 keeps the number on the same column as the recorded point.
- * y near 0 lifts the glyph just above that point, so it stays on the row
- * band and the white dot remains visible.
- */
-export const ROW_BAND_LABEL_ANCHOR = Object.freeze([0.5, 0.02]);
-
 export function recordsByColumn(entries, count, label) {
   const map = new Map();
   for (const entry of entries || []) {
@@ -100,11 +92,13 @@ export function recordsByColumn(entries, count, label) {
 }
 
 /**
- * White dots and the column index for one ordered column.
+ * White dots for one ordered column. These are the samples first_row
+ * records on the row bands, not every resampled point along the column.
  * `samples[row] === -1` means the column has not started on that row.
  * A later row that repeats a sample already recorded — a short column's
  * endpoint — is the same sample and is drawn once.
- * The label sits on the lowest row whose sample is not -1.
+ * `label` is that column's first recorded sample. The index sprite is not
+ * placed there; it stays at the column midpoint.
  */
 export function rowBandMarks(samples, points) {
   if (!Array.isArray(samples) || !samples.length) throw new Error("first_row 没有记录");

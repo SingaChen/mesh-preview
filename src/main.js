@@ -2213,7 +2213,7 @@ function paintFinishedOrderLegend() {
   if (columnOrderSummaryEl) columnOrderSummaryEl.textContent = finishedOrderSummaryText();
   if (columnOrderNote) {
     columnOrderNote.textContent =
-      "第 0 条是左缝折线，scale 和其他柱一样是封闭网格高度。左缝开关只藏红色切缝，不藏第 0 条。行带是 first_row 色带，3 像素；短列开始前的一段按 path_generate 接入的那一圈上色，虚线同色。针目按圈显示，双滑块选闭区间（默认第一圈到第二圈）。柱线 3 像素。白色小圆点是 first_row 记在行带上的采样点，重复的终点只画一次。序号在该列有记录的最低一行，稍微挪开，不挡住圆点。";
+      "第 0 条是左缝折线，scale 和其他柱一样是封闭网格高度。左缝开关只藏红色切缝，不藏第 0 条。行带是 first_row 色带，3 像素；短列开始前的一段按 path_generate 接入的那一圈上色，虚线同色。针目按圈显示，双滑块选闭区间（默认第一圈到第二圈）。柱线 3 像素。白色小圆点是 first_row 记在行带上的采样点，重复的终点只画一次。序号在柱线中点。白点和序号跟着行带开关，关掉柱不会把它们藏起来。";
   }
 }
 
