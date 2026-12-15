@@ -7729,7 +7729,7 @@ function assertFinishedColumnOrder() {
   );
   assert(
     createHash("sha256").update(stitchMesh).digest("hex") ===
-      "79a1aafa160cfe912fdfc157e80b7495a69cdd25bb97bf1e50dd1efc555ce1ae",
+      "a6e1af91e1a549c09a7df7220abaf4bc27937ebb8f34db2dc67e9e0b72c59750",
     "published stitch OBJ is the fifteen-circle mesh",
   );
   assert(stitchSummary.solidEdges > 0 && stitchSummary.dashEdges > 0, "first_row bands have solid and dashed edges");
