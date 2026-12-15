@@ -35,6 +35,7 @@ import finishedOrderFirstRowUrl from "../experiments/bunny-height-cylinder-split
 import finishedOrderFirstRowDashUrl from "../experiments/bunny-height-cylinder-split/column-order/first_row_dash.obj?url";
 import finishedOrderStitchUrl from "../experiments/bunny-height-cylinder-split/column-order/KnittingStitches.obj?url";
 import finishedOrderSamples from "../experiments/bunny-height-cylinder-split/column-order/resampled-points.json";
+import finishedOrderFirstRows from "../experiments/bunny-height-cylinder-split/column-order/first-rows.json";
 import firstRowBandsClosedUrl from "../experiments/bunny-exp-open-boundary-stripes/resample_cols_by_first_row_uncut_height.obj?url";
 import firstRowBandsCol0Url from "../experiments/bunny-exp-open-boundary-stripes/resample_cols_by_first_row_col0_solid.obj?url";
 import firstRowBandsCol0DashUrl from "../experiments/bunny-exp-open-boundary-stripes/resample_cols_by_first_row_col0_gray_dashed.obj?url";
@@ -2212,7 +2213,7 @@ function paintFinishedOrderLegend() {
   if (columnOrderSummaryEl) columnOrderSummaryEl.textContent = finishedOrderSummaryText();
   if (columnOrderNote) {
     columnOrderNote.textContent =
-      "第 0 条是左缝折线，scale 和其他柱一样是封闭网格高度。左缝开关只藏红色切缝，不藏第 0 条。行带是 first_row 色带，3 像素；短列开始前的一段按 path_generate 接入的那一圈上色，虚线同色。针目按圈显示，双滑块选闭区间（默认第一圈到第二圈）。柱线 3 像素。";
+      "第 0 条是左缝折线，scale 和其他柱一样是封闭网格高度。左缝开关只藏红色切缝，不藏第 0 条。行带是 first_row 色带，3 像素；短列开始前的一段按 path_generate 接入的那一圈上色，虚线同色。针目按圈显示，双滑块选闭区间（默认第一圈到第二圈）。柱线 3 像素。白色小圆点是 first_row 记在行带上的采样点，重复的终点只画一次。序号在该列有记录的最低一行，稍微挪开，不挡住圆点。";
   }
 }
 
@@ -3031,6 +3032,14 @@ async function loadBunnyFinishedColumnOrder() {
     if (!finishedOrderSamples?.columns || finishedOrderSamples.columns.length !== finishedOrderPreview.count) {
       throw new Error("重采样点和柱数不一致");
     }
+    if (
+      !finishedOrderFirstRows?.columns ||
+      finishedOrderFirstRows.columns.length !== finishedOrderPreview.count ||
+      finishedOrderFirstRows.rowCount !== finishedOrderStitchSummary.rows ||
+      finishedOrderFirstRows.columns.some((column) => column.samples?.length !== finishedOrderFirstRows.rowCount)
+    ) {
+      throw new Error("first_row 记录和柱数不一致");
+    }
     if (!finishedOrderStitchSummary.stitch || !finishedOrderStitchSummary.circleFaceOffsets) {
       throw new Error("针目没有按圈生成");
     }
@@ -3065,6 +3074,7 @@ async function loadBunnyFinishedColumnOrder() {
       firstRows,
       firstRowDash,
       samples: finishedOrderSamples.columns,
+      firstRowRecords: finishedOrderFirstRows.columns,
       circleOffsets: finishedOrderStitchSummary.circleFaceOffsets,
     });
     const focusView = new URLSearchParams(window.location.search).get("view");
