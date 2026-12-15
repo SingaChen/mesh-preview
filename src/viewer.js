@@ -23,7 +23,6 @@ import {
 } from "./column-finish.js";
 import {
   COLUMN_ORDER_LINE_PX,
-  ROW_BAND_LABEL_ANCHOR,
   TRIMMED_DASH,
   TRIMMED_GAP,
   recordsByColumn,
@@ -2039,6 +2038,17 @@ export class MeshViewer {
         if (layer.role !== "column") throw new Error("排序柱的角色不对");
         addStroke(layer);
         columnCount += 1;
+        const positions = layer.positions;
+        const segments = positions.length / 6;
+        const mid = Math.floor((segments - 1) / 2) * 6;
+        const sprite = indexSprite(layer.index);
+        sprite.userData.index = layer.index;
+        sprite.userData.role = "column";
+        sprite.renderOrder = 12;
+        sprite.position.set(positions[mid], positions[mid + 1], positions[mid + 2]);
+        sprite.name = `index-${layer.index}`;
+        group.add(sprite);
+        this._foSprites.push(sprite);
       }
       if (!columnCount || this._foLines[0]?.userData.index !== 0) throw new Error("排序预览没有第 0 条");
       for (const layer of seams || []) {
@@ -2090,18 +2100,6 @@ export class MeshViewer {
       });
       for (let index = 0; index < columnCount; index += 1) {
         const marks = rowBandMarks(rowRecords.get(index).samples, sampleColumns.get(index).points);
-        const labelPoint = marks.label.point;
-        const sprite = indexSprite(index);
-        sprite.userData.index = index;
-        sprite.userData.role = "column";
-        sprite.userData.row = marks.label.row;
-        sprite.userData.sample = marks.label.sample;
-        sprite.center.set(ROW_BAND_LABEL_ANCHOR[0], ROW_BAND_LABEL_ANCHOR[1]);
-        sprite.renderOrder = 12;
-        sprite.position.set(labelPoint[0], labelPoint[1], labelPoint[2]);
-        sprite.name = `index-${index}`;
-        group.add(sprite);
-        this._foSprites.push(sprite);
         const coords = [];
         for (const dot of marks.dots) coords.push(dot.point[0], dot.point[1], dot.point[2]);
         if (coords.length < 3) throw new Error("重采样点不完整");
@@ -2264,7 +2262,8 @@ export class MeshViewer {
     const meshOn = this._foMeshOn !== false;
     for (const piece of this._foPieces || []) piece.mesh.visible = meshOn;
     const columnsOn = this._foColumnsOn !== false;
-    const labelsOn = this._foLabelsOn !== false && columnsOn;
+    const rowsOn = this._foRowsOn !== false;
+    const labelsOn = this._foLabelsOn !== false && rowsOn;
     const grown = (index) => this._foLimit == null || (Number.isInteger(index) && index <= this._foLimit);
     for (const line of this._foLines || []) {
       if (line.userData.role === "column") {
@@ -2280,11 +2279,10 @@ export class MeshViewer {
       sprite.visible = labelsOn && grown(sprite.userData.index);
     }
     for (const dots of this._foSampleDots || []) {
-      dots.visible = columnsOn && grown(dots.userData.index);
+      dots.visible = rowsOn && grown(dots.userData.index);
     }
     const stitchOn = this._foStitchOn === true;
     for (const mesh of this._foStitchMeshes || []) mesh.visible = stitchOn;
-    const rowsOn = this._foRowsOn !== false;
     for (const line of this._foRowLines || []) line.visible = rowsOn;
   }
 
