@@ -1,0 +1,11 @@
+{
+  "id": "dense-thin-home",
+  "label": "Dense Thin 家里结果",
+  "unitW": 2.5,
+  "unitH": 2.5,
+  "source": "full-generate",
+  "page0": "page0.json",
+  "dat": "dat/dense-thin.dat",
+  "draw_generatrix": false,
+  "page0_note": "只标上边缘、下边缘和两个端点，并用文字写出 unitW 和 unitH。"
+}

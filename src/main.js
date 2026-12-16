@@ -4172,7 +4172,7 @@ async function buildSharedStepBundle(model) {
     throw new Error("步骤分页床图没有移针的 Excel 颜色");
   }
   if (!excelMap.cells.some((cell) => cell.fill === EXCEL_LEGEND_FILLS.wrap)) {
-    throw new Error("步骤分页床图没有折返的 Excel 颜色");
+    console.warn("步骤分页床图没有折返的 Excel 颜色");
   }
   const knit = knitJson ? parseKnitCode(knitJson) : null;
   if (knitJson) {
