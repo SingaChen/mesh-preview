@@ -68,7 +68,8 @@ import {
   stitchForMapCell,
   tokenKind,
 } from "../src/readable-map.js";
-import { buildCircleStitchMesh, circleOffsetsFromHeader, loadStepReadableMap, pathSequenceFromRings, polylineFromVertexIds, weldCutMeshText } from "../src/bunny-step-pages.js";
+import { STEP_PAGES, buildCircleStitchMesh, circleOffsetsFromHeader, loadStepReadableMap, pathSequenceFromRings, polylineFromVertexIds, weldCutMeshText } from "../src/bunny-step-pages.js";
+import { DENSE_THIN_STEP_PAGES } from "../src/dense-thin-step-pages.js";
 import { SHARED_STEP_PAGES_SHEET, defaultModelId, modelFromCatalog, page0Marks, pagesForSharedModel } from "../src/shared-step-pages.js";
 import {
   PARTIAL_PAIR_LABEL,
@@ -79,6 +80,8 @@ import {
   describePartialPrefix,
   describeScheduleTable,
   isFormalKnit30,
+  isReconstructedPairingPage,
+  page5ProgressNote,
   page7ProgressNote,
   partialMeshNote,
 } from "../src/failed-step-progress.js";
@@ -8135,14 +8138,36 @@ function assertFailedStepProgress() {
   const app = readFileSync(join(root, "src/main.js"), "utf8");
   const page = readFileSync(join(root, "index.html"), "utf8");
   assert(page.includes('id="step-progress"'), "failed-step progress has a panel");
-  assert(/page === 4 \? \(shared \? sharedPage4SceneKey\(bundle\) : "prelim"\) : "final"/.test(app), "the partial mesh is chosen only on page 4");
-  assert(app.includes('return "prelim"') && app.includes("stitch: preliminary.mesh"), "page 4 still defaults to the preliminary stitchmesh");
-  assert(app.includes('throw new Error("初步针目不该和第 5 页是同一份面数")'), "page 5 still requires a different face count");
+  assert(app.includes('else if (page === 4) sceneKey = "prelim"'), "page 4 is only the preliminary stitch");
+  assert(app.includes('sceneKey = bundle.scenes.partialPair ? "partialPair" : "prelim"'), "reconstructed pairing stays off the finished page 5 mesh");
+  assert(app.includes("stitch: preliminary.mesh"), "page 4 still draws the preliminary stitchmesh");
+  assert(!app.includes("初步针目不该和第 5 页是同一份面数"), "equal preliminary and page 5 face counts still load");
+  assert(app.includes('page === 4 ? "stitch" : "path"'), "page 5 stays on path order after threading");
+  const pathSlider = app.slice(app.indexOf("function stepPageShowsPath"), app.indexOf("function finishedOrderSummaryText"));
+  assert(pathSlider.includes("bunnyStepPage === 5") && !pathSlider.includes("bunnyStepPage === 4"), "the path slider stays on page 5");
+  assert(app.includes("isReconstructedPairingPage"), "page 5 stays reachable when available pages stop at page 4");
+  assert(app.includes("bunnyStepPage === 7") && app.includes("page7ProgressNote"), "page 7 optimization progress stays");
   assert(app.includes('throw new Error("编织码不是 3.0")') && app.includes("isFormalKnit30"), "formal knit code still has to be 3.0");
   assert(app.includes("formal30 === false") && app.includes("model?.dat == null"), "partial tables do not offer a DAT");
   const progressSrc = readFileSync(join(root, "src/failed-step-progress.js"), "utf8");
   assert(progressSrc.includes(SCHEDULE_TABLE_LABEL) && progressSrc.includes(PREFIX_TABLE_LABEL) && progressSrc.includes(PARTIAL_PAIR_LABEL), "the two failed steps use their own labels");
-  assert(app.includes("SCHEDULE_TABLE_LABEL") && app.includes("PREFIX_TABLE_LABEL") && app.includes("PARTIAL_PAIR_LABEL"), "page 4 and page 7 show those labels");
+  assert(app.includes("SCHEDULE_TABLE_LABEL") && app.includes("PREFIX_TABLE_LABEL") && app.includes("PARTIAL_PAIR_LABEL"), "page 5 and page 7 show those labels");
+  assert(isReconstructedPairingPage(5, { pairingProgress: { failures: 1 }, hasFinal: false }), "reconstructed pairing progress is shown on page 5");
+  assert(!isReconstructedPairingPage(4, { pairingProgress: { failures: 1 }, hasFinal: false }), "page 4 does not take the pairing progress");
+  assert(!isReconstructedPairingPage(5, { pairingProgress: { failures: 1 }, hasFinal: true }), "a finished page 5 is not replaced by reconstructed progress");
+  assert(!isReconstructedPairingPage(5, { hasFinal: false }), "page 5 without pairing progress stays closed");
+  for (const pages of [STEP_PAGES, DENSE_THIN_STEP_PAGES]) {
+    const page4 = pages.find((item) => item.id === 4);
+    const page5 = pages.find((item) => item.id === 5);
+    assert(page4.note.includes("右侧插入") && page4.note.includes("右侧奇偶") && page4.note.includes("最后一圈"), "page 4 is preliminary generation, including right insert, parity, and the last circle");
+    assert(page4.note.includes("stitchmesh_circles.json") && page4.note.includes("points_final.json") && page4.note.includes("按圈"), "page 4 keeps its files and the circle slider");
+    assert(page4.note.includes("#8c8c8c"), "page 4 keeps the gray stitch edges");
+    assert(page5.note.includes("端点配对") && page5.note.includes("减针顺序") && page5.note.includes("端点类型"), "page 5 is pairing, decrease order, and endpoint types");
+    assert(page5.note.includes("穿起来之后的 path 顺序") && page5.note.includes("KnittingStitches-paired.obj") && page5.note.includes("path_rings_endpoint_adjusted.json"), "page 5 keeps the threaded path slider and its files");
+    assert(!page5.note.includes("右列奇偶") && !page5.note.includes("右侧奇偶") && !page5.note.includes("按圈"), "page 5 does not also do right-column parity or circle index");
+  }
+  assert(DENSE_THIN_STEP_PAGES.find((item) => item.id === 4).note.includes("30 圈"), "dense thin page 4 still names its 30 circles");
+  assert(page5ProgressNote().includes("事后还原") && page5ProgressNote().includes("配对没有完成") && page5ProgressNote().includes("初步针目"), "page 5 progress says the pairing was reconstructed and did not finish");
   assert(!app.includes("对比图"), "this change does not add a comparison image");
   const bunnyKnit = JSON.parse(readFileSync(join(root, "experiments/shared-step-pages/bunny/stage7/exp-knitcode-v3.json"), "utf8"));
   assert(isFormalKnit30(bunnyKnit) && bunnyKnit.optimization.label === "3.0", "accepted bunny 3.0 stays formal 3.0");
@@ -8164,7 +8189,7 @@ function assertFailedStepProgress() {
   const points = JSON.parse(readFileSync(join(noDensify, "run/points_final.json"), "utf8"));
   const partialMesh = buildCircleStitchMesh(circles, points.columns, 15);
   const prelimMesh = buildCircleStitchMesh(prelim, points.columns, 15);
-  assert(partialMesh.mesh.faceCount === 3144 && prelimMesh.mesh.faceCount === 3144 && partialMesh.offsets.join(",") === prelimMesh.offsets.join(","), "partial pairing keeps the preliminary face count, so it stays off page 5");
+  assert(partialMesh.mesh.faceCount === 3144 && prelimMesh.mesh.faceCount === 3144 && partialMesh.offsets.join(",") === prelimMesh.offsets.join(","), "partial pairing keeps 3144 faces because insertion does not split faces");
   assert(partialMeshNote().includes("52/53") && partialMeshNote().includes("(118, 20)") && partialMeshNote().includes("不是原运行写出的文件"), "the partial mesh note says it was reconstructed");
   const home = join(root, "experiments/shared-step-pages/bunny-home-failed");
   assert(!existsSync(join(root, "public/knitcode-dat/shared-step-pages-bunny-home-failed.dat")), "bunny-home-failed has no DAT");
