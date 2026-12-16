@@ -7973,5 +7973,28 @@ function assertBunnyStepPages() {
 }
 
 assertBunnyStepPages();
+assertDenseThinStepPages();
+
+function assertDenseThinStepPages() {
+  const page = readFileSync(join(root, "index.html"), "utf8");
+  const app = readFileSync(join(root, "src/main.js"), "utf8");
+  assert(page.includes('id="load-dense-thin-step-pages"'), "dense thin step pages are a separate menu item");
+  assert(app.includes("DENSE_THIN_STEP_PAGES_SHEET") && app.includes("loadDenseThinStepPages"), "dense thin step pages have a loader");
+  assert(!app.includes("experiments/dense-thin-step-pages") || !app.includes("public/sample/dense-thin/dense_thin_cylinder_bed"), "the new sheet does not load by rewriting the official bed");
+  const meta = JSON.parse(readFileSync(join(root, "experiments/dense-thin-step-pages/meta.json"), "utf8"));
+  assert(meta.sheet === "dense-thin-step-pages" && meta.unitW === 2.5 && meta.unitH === 2.5, "dense thin step pages use unitW 2.5 and unitH 2.5");
+  assert(meta.generatrix === "angle0" && meta.generatrixN === 65, "the generatrix is the angle-0 chain of 65 points");
+  assert(meta.stoppedBeforePage === 5 && meta.completedPages.join(",") === "0,1,2,3,4", "pages stop before the pairing page");
+  assert(String(meta.stop).includes("No valid parity adjustment for left range"), "the stop quotes the path_generate error");
+  const center = JSON.parse(readFileSync(join(root, "experiments/dense-thin-step-pages/run/centerline.json"), "utf8"));
+  assert(center.n_points === 65 && center.points_xyz[0][0] === 20 && center.points_xyz[64][1] === 80, "generatrix runs from (20,0,0) to (20,80,0)");
+  const rings = JSON.parse(readFileSync(join(root, "experiments/dense-thin-step-pages/run/rings.json"), "utf8"));
+  assert(rings.termCounts.length === 23 && rings.termTotal === 1153, "only the 23 finished circles are stored");
+  const faces = readFileSync(join(root, "experiments/dense-thin-step-pages/run/stitch.obj"), "utf8").split("\n").filter((line) => line.startsWith("f ")).length;
+  assert(faces === 1153, "the preliminary stitch has the 1153 faces from the stalled run");
+  const official = JSON.parse(readFileSync(join(root, "public/sample/dense-thin/dense_thin_cylinder_faces_ring_layout.json"), "utf8"));
+  assert(official.unit_w === 2.5 && official.unit_h === 2.5 && official.n_faces_ring === 24, "the official dense thin sheet stays the completed 24-ring sample");
+  assert(readFileSync(join(root, "src/viewer.js"), "utf8").includes('pieceCount === 5 ? "排序预览应该是 5 块"'), "bunny column preview still requires 5 pieces");
+}
 
 console.log("project checks ok");
