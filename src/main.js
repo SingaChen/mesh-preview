@@ -292,6 +292,20 @@ import {
   pagesForSharedModel,
   unitText,
 } from "./shared-step-pages.js";
+import {
+  PARTIAL_PAIR_LABEL,
+  PRELIM_MESH_LABEL,
+  PREFIX_TABLE_LABEL,
+  SCHEDULE_TABLE_LABEL,
+  decorateProgressKnit,
+  describeEndpointPairing,
+  describeOptimizerProgress,
+  describePartialPrefix,
+  describeScheduleTable,
+  isFormalKnit30,
+  page7ProgressNote,
+  partialMeshNote,
+} from "./failed-step-progress.js";
 import { assertPathFollowsCircles, indexPathSequence, reorderStitchMesh } from "./path-stitch.js";
 import {
   activeRingIndex,
@@ -622,6 +636,7 @@ const finishedOrderPathDetail = document.querySelector("#finished-order-path-det
 const stepPagesEl = document.querySelector("#step-pages");
 const stepPageBar = document.querySelector("#step-page-bar");
 const stepPageNote = document.querySelector("#step-page-note");
+const stepProgressEl = document.querySelector("#step-progress");
 const stepPageActions = document.querySelector("#step-page-actions");
 const stepModelEl = document.querySelector("#step-model");
 const stepModelSelect = document.querySelector("#step-model-select");
@@ -1081,8 +1096,12 @@ function bindForKnit(knit) {
 
 function shownKnitDatSpec() {
   const knit = knitOnScreen();
-  if (!knit?.rows?.length) return null;
-  if (isSharedStepPagesSheet()) return datForKnitView(sheetQuery(), preparedKnitVariant(), sharedStepModelId);
+  if (!knit?.rows?.length || knit.formal30 === false) return null;
+  if (isSharedStepPagesSheet()) {
+    const model = modelFromCatalog(sharedCatalog, sharedStepModelId);
+    if (model?.dat == null) return null;
+    return datForKnitView(sheetQuery(), preparedKnitVariant(), sharedStepModelId);
+  }
   return datForKnitView(sheetQuery(), preparedKnitVariant());
 }
 
@@ -3698,6 +3717,8 @@ function applyBunnyStepPage(page) {
   if (stepPagesShownSheet !== shown) {
     bunnyStepScene = "";
     bunnyStepView = "";
+    sharedPage4Mesh = "prelim";
+    sharedKnitTable = "schedule";
     if (finishedOrderRange) finishedOrderRange.dataset.sharedReset = "1";
     stepPagesShownSheet = shown;
   }
@@ -3746,7 +3767,7 @@ function applyBunnyStepPage(page) {
     scene = emptyStepScene();
     mapMode = "readable";
   } else if (page <= 5) {
-    const sceneKey = page === 2 ? "weld" : page === 3 ? "rows" : page === 4 ? "prelim" : "final";
+    const sceneKey = page === 2 ? "weld" : page === 3 ? "rows" : page === 4 ? (shared ? sharedPage4SceneKey(bundle) : "prelim") : "final";
     if (shared && sceneKey === "final" && !bundle.scenes.final) {
       setStatus(`${bundle.model.label} 没有第 5 页配对针目`, true);
       return;
@@ -3768,12 +3789,16 @@ function applyBunnyStepPage(page) {
       setStatus(`${bundle.model.label} 没有第 6 页床图`, true);
       return;
     }
-    if (shared && !bundle.knit && page === 7) {
-      setStatus(`${bundle.model.label} 没有第 7 页编织码`, true);
-      return;
+    let knitForPage = bundle.knit;
+    if (shared && page === 7 && !bundle.knit) {
+      knitForPage = sharedKnitProgressTable(bundle);
+      if (!knitForPage) {
+        setStatus(`${bundle.model.label} 没有第 7 页编织码`, true);
+        return;
+      }
     }
     const readable = page === 6 ? bundle.excelMap : bundle.maps?.[bunnyStepMap - 1] || bundle.excelMap;
-    scene = emptyStepScene(readable, bundle.knit);
+    scene = emptyStepScene(readable, knitForPage);
     mapMode = page === 7 ? "knit" : "readable";
     mobilePane = "map";
   }
@@ -3782,7 +3807,7 @@ function applyBunnyStepPage(page) {
   project = {
     name: label,
     banner: shared
-      ? `实验 · ${bundle.model.label} · ${spec.label} · ${units}`
+      ? `实验 · ${bundle.model.label} · ${spec.label}${sharedProgressViewLabel(bundle, page) ? ` · ${sharedProgressViewLabel(bundle, page)}` : ""} · ${units}`
       : dense
         ? `实验 · ${spec.label} · unitW=${DENSE_THIN_STEP_UNIT} · unitH=${DENSE_THIN_STEP_UNIT} · 不是官方 Dense Thin Cylinder`
         : `实验 · ${spec.label} · unitW=2 · unitH=2 · 不是官方 Bunny`,
@@ -3795,12 +3820,34 @@ function applyBunnyStepPage(page) {
   paintReadableMap();
   paintBaseChecks();
   updateChrome();
-  statsEl.textContent = shared ? `${spec.label} · ${units}` : spec.label;
-  if (!statusEl.classList.contains("error")) setStatus(`${label} · ${spec.label}`);
+  const viewLabel = shared ? sharedProgressViewLabel(bundle, page) : "";
+  statsEl.textContent = shared ? `${spec.label}${viewLabel ? ` · ${viewLabel}` : ""} · ${units}` : spec.label;
+  if (!statusEl.classList.contains("error")) setStatus(`${label} · ${spec.label}${viewLabel ? ` · ${viewLabel}` : ""}`);
 }
 
 let bunnyStepView = "";
 let bunnyStepScene = "";
+let sharedPage4Mesh = "prelim";
+let sharedKnitTable = "schedule";
+
+function sharedPage4SceneKey(bundle) {
+  if (sharedPage4Mesh === "partial" && bundle?.scenes?.partialPair) return "partialPair";
+  return "prelim";
+}
+
+function sharedKnitProgressTable(bundle) {
+  if (!bundle?.knitProgress) return null;
+  return sharedKnitTable === "prefix" ? bundle.knitProgress.prefix : bundle.knitProgress.schedule;
+}
+
+function sharedProgressViewLabel(bundle, page) {
+  if (!bundle) return "";
+  if (page === 4 && bundle.pairingProgress && sharedPage4SceneKey(bundle) === "partialPair") return PARTIAL_PAIR_LABEL;
+  if (page === 7 && bundle.knitProgress && !bundle.knit) {
+    return sharedKnitTable === "prefix" ? PREFIX_TABLE_LABEL : SCHEDULE_TABLE_LABEL;
+  }
+  return "";
+}
 
 function stepPressed(button, on) {
   pressed(button, on);
@@ -3819,6 +3866,18 @@ function rebuildStepActions() {
     button.addEventListener("click", () => {
       toggle();
       stepPressed(button, isOn());
+    });
+    stepPageActions.append(button);
+  };
+  const choose = (id, label, isOn, select) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "fit";
+    button.dataset.stepAction = id;
+    button.textContent = label;
+    stepPressed(button, isOn());
+    button.addEventListener("click", () => {
+      if (!isOn()) select();
     });
     stepPageActions.append(button);
   };
@@ -3847,6 +3906,25 @@ function rebuildStepActions() {
   } else if ((bunnyStepPage === 4 || bunnyStepPage === 5) && viewer.hasFinishedColumnOrder()) {
     add("mesh", "网格", () => viewer.finishedOrderMeshVisible(), () => viewer.setFinishedOrderMeshVisible(!viewer.finishedOrderMeshVisible()));
     add("stitch", "针目", () => viewer.finishedOrderStitchVisible(), () => viewer.setFinishedOrderStitchVisible(!viewer.finishedOrderStitchVisible()));
+    if (bunnyStepPage === 4 && isSharedStepPagesSheet() && sharedStepBundle?.pairingProgress && sharedStepBundle.scenes?.partialPair) {
+      choose("prelim-mesh", PRELIM_MESH_LABEL, () => sharedPage4Mesh !== "partial", () => {
+        sharedPage4Mesh = "prelim";
+        applyBunnyStepPage(4);
+      });
+      choose("partial-mesh", PARTIAL_PAIR_LABEL, () => sharedPage4Mesh === "partial", () => {
+        sharedPage4Mesh = "partial";
+        applyBunnyStepPage(4);
+      });
+    }
+  } else if (bunnyStepPage === 7 && isSharedStepPagesSheet() && sharedStepBundle?.knitProgress && !sharedStepBundle.knit) {
+    choose("schedule-table", SCHEDULE_TABLE_LABEL, () => sharedKnitTable !== "prefix", () => {
+      sharedKnitTable = "schedule";
+      applyBunnyStepPage(7);
+    });
+    choose("prefix-table", PREFIX_TABLE_LABEL, () => sharedKnitTable === "prefix", () => {
+      sharedKnitTable = "prefix";
+      applyBunnyStepPage(7);
+    });
   }
   bunnyStepActionsPage = bunnyStepPage;
 }
@@ -3869,8 +3947,121 @@ function refreshStepActions() {
     else if (id === "columns") stepPressed(button, viewer.finishedOrderColumnsVisible());
     else if (id === "rows") stepPressed(button, viewer.finishedOrderRowsVisible());
     else if (id === "stitch") stepPressed(button, viewer.finishedOrderStitchVisible());
+    else if (id === "prelim-mesh") stepPressed(button, sharedPage4Mesh !== "partial");
+    else if (id === "partial-mesh") stepPressed(button, sharedPage4Mesh === "partial");
+    else if (id === "schedule-table") stepPressed(button, sharedKnitTable !== "prefix");
+    else if (id === "prefix-table") stepPressed(button, sharedKnitTable === "prefix");
     else if (id.startsWith("map-")) stepPressed(button, bunnyStepMap === Number(id.slice(4)));
   }
+}
+
+function appendProgressDownloads(parent, downloads) {
+  const row = document.createElement("div");
+  row.className = "step-progress-downloads";
+  for (const item of downloads || []) {
+    const link = document.createElement("a");
+    link.className = "step-download";
+    link.href = item.href;
+    link.download = item.filename;
+    link.textContent = item.label;
+    row.append(link);
+  }
+  parent.append(row);
+}
+
+function fillPairingProgress(parent, progress) {
+  const title = document.createElement("h3");
+  title.textContent = "端点配对进度";
+  const counts = document.createElement("p");
+  counts.textContent = `特殊端点 ${progress.specials}，已配对 ${progress.resolved}，失败 ${progress.failures}。`;
+  const failed = progress.failure;
+  const failure = document.createElement("p");
+  failure.textContent = `失败端点：第 ${failed.circle} 圈${failed.roleLabel}，第 ${failed.column} 列，采样 ${failed.sampleText}，matches=${failed.matches}，左边界列 ${failed.left}，右边界列 ${failed.right}，A ${failed.pointA}，B ${failed.pointB}。目标圈第 ${failed.target} 圈，边界行第 ${failed.row} 行。L 到 R 绕过第 0 列的列是 ${failed.between}。`;
+  const mesh = document.createElement("p");
+  mesh.textContent = sharedPage4Mesh === "partial"
+    ? partialMeshNote()
+    : "当前针目是原运行写出的初步针目（右侧插入）。下面的部分配对可以切过去看，它不是原运行写出的文件。";
+  const source = document.createElement("p");
+  source.textContent = `${progress.provenance} ${progress.partialProvenance}`;
+  parent.append(title, counts, failure, mesh, source);
+  const table = document.createElement("table");
+  const head = document.createElement("tr");
+  for (const label of ["圈", "特殊端点", "start", "end", "已配对", "失败"]) {
+    const cell = document.createElement("th");
+    cell.textContent = label;
+    head.append(cell);
+  }
+  const thead = document.createElement("thead");
+  thead.append(head);
+  const tbody = document.createElement("tbody");
+  for (const row of progress.rows) {
+    const tr = document.createElement("tr");
+    if (row.failed) tr.className = "is-failed";
+    for (const value of [row.circle, row.specials, row.start, row.end, row.resolved, row.failed]) {
+      const cell = document.createElement("td");
+      cell.textContent = String(value);
+      tr.append(cell);
+    }
+    tbody.append(tr);
+  }
+  const total = document.createElement("tr");
+  for (const value of ["合计", progress.specials, "", "", progress.resolved, progress.failures]) {
+    const cell = document.createElement("td");
+    cell.textContent = String(value);
+    total.append(cell);
+  }
+  tbody.append(total);
+  table.append(thead, tbody);
+  const missing = document.createElement("p");
+  missing.textContent = `第 ${progress.missing.join("、第 ")} 圈没有要配的特殊端点。`;
+  parent.append(table, missing);
+  appendProgressDownloads(parent, progress.downloads);
+}
+
+function fillKnitProgress(parent, progress) {
+  const optimizer = progress.optimizer;
+  const title = document.createElement("h3");
+  title.textContent = "编织码优化进度";
+  const counts = document.createElement("p");
+  counts.textContent = `操作段 ${optimizer.completed}/${optimizer.segments}。已完成 course：${optimizer.courses.join("、")}。最后完成的是 course ${optimizer.lastCourse}。`;
+  const failure = document.createElement("p");
+  failure.textContent = `第 ${optimizer.failedSegment} 段 course ${optimizer.failedCourse} 失败，可读图第 ${optimizer.readableRow} 行（${optimizer.readableRows.join("–")}）。错误：${optimizer.error}。后面 ${optimizer.notReached} 段没有做到。`;
+  const detail = document.createElement("p");
+  detail.textContent = [optimizer.note, optimizer.location].filter(Boolean).join(" ");
+  const showing = document.createElement("p");
+  showing.textContent = sharedKnitTable === "prefix"
+    ? `当前表是「${PREFIX_TABLE_LABEL}」，212 × 54，到 course 41。事后还原，不是正式 3.0，也不是原运行写出的文件。`
+    : `当前表是「${SCHEDULE_TABLE_LABEL}」，1314 × 54。原运行在优化前写出。不是 3.0，也不是 DAT。`;
+  const source = document.createElement("p");
+  source.textContent = optimizer.provenance;
+  parent.append(title, counts, failure, detail, showing, source);
+  appendProgressDownloads(parent, progress.downloads);
+}
+
+function renderSharedStepProgress() {
+  if (!stepProgressEl) return;
+  const bundle = isSharedStepPagesSheet() ? sharedStepBundle : null;
+  const pairing = bundle?.pairingProgress && bunnyStepPage === 4;
+  const knit = bundle?.knitProgress && !bundle.knit && bunnyStepPage === 7;
+  const key = pairing
+    ? `pair:${bundle.model.id}:${sharedPage4Mesh}`
+    : knit
+      ? `knit:${bundle.model.id}:${sharedKnitTable}`
+      : "";
+  if (stepProgressEl.dataset.key === key) return;
+  stepProgressEl.dataset.key = key;
+  stepProgressEl.replaceChildren();
+  if (pairing) {
+    stepProgressEl.hidden = false;
+    fillPairingProgress(stepProgressEl, bundle.pairingProgress);
+    return;
+  }
+  if (knit) {
+    stepProgressEl.hidden = false;
+    fillKnitProgress(stepProgressEl, bundle.knitProgress);
+    return;
+  }
+  stepProgressEl.hidden = true;
 }
 
 function syncBunnyStepChrome() {
@@ -3911,7 +4102,13 @@ function syncBunnyStepChrome() {
     button.setAttribute("aria-selected", Number(button.dataset.step) === bunnyStepPage ? "true" : "false");
   }
   const page0Note = isSharedStepPagesSheet() && bunnyStepPage === 0 ? sharedStepBundle?.marks?.note : "";
-  if (stepPageNote) stepPageNote.textContent = page0Note || pages[bunnyStepPage]?.note || "";
+  const progressNote = isSharedStepPagesSheet() && sharedStepBundle?.knitProgress && !sharedStepBundle.knit && bunnyStepPage === 7
+    ? page7ProgressNote()
+    : isSharedStepPagesSheet() && sharedStepBundle?.pairingProgress && bunnyStepPage === 4 && sharedPage4Mesh === "partial"
+      ? partialMeshNote()
+      : "";
+  if (stepPageNote) stepPageNote.textContent = progressNote || page0Note || pages[bunnyStepPage]?.note || "";
+  renderSharedStepProgress();
   if (stepModelEl) stepModelEl.hidden = !on || !isSharedStepPagesSheet();
   if (on && isSharedStepPagesSheet()) syncSharedModelSelect();
   if (bunnyStepActionsPage !== bunnyStepPage) rebuildStepActions();
@@ -3972,6 +4169,14 @@ const sharedUrlLoaders = import.meta.glob("../experiments/shared-step-pages/**/*
   query: "?url",
   import: "default",
 });
+const sharedDownloadLoaders = import.meta.glob(
+  [
+    "../experiments/shared-step-pages/bunny-no-densify/progress/*",
+    "../experiments/shared-step-pages/bunny-home-failed/progress/*",
+    "../experiments/shared-step-pages/bunny-home-failed/stage7/schedule-knitcode.json",
+  ],
+  { query: "?url", import: "default" },
+);
 const SHARED_PIECE_COLORS = {
   C0: 0x7eb6ff,
   C1: 0x3dce7a,
@@ -4043,6 +4248,20 @@ async function sharedJsonOptional(modelId, rel) {
   if (!key) return null;
   const mod = await sharedJsonLoaders[key]();
   return mod.default ?? mod;
+}
+
+async function sharedDownloadUrl(modelId, rel) {
+  const key = sharedAssetKey(sharedDownloadLoaders, modelId, rel);
+  if (!key) throw new Error(`缺少 ${modelId}/${rel}`);
+  return sharedDownloadLoaders[key]();
+}
+
+async function sharedDownloads(modelId, specs) {
+  return Promise.all(specs.map(async ([rel, filename, label]) => ({
+    href: await sharedDownloadUrl(modelId, rel),
+    filename,
+    label,
+  })));
 }
 
 function sharedPieceIds(modelId) {
@@ -4230,7 +4449,7 @@ async function buildSharedStepBundle(model) {
   const knit = knitJson ? parseKnitCode(knitJson) : null;
   if (knitJson) {
     const opening = (knit?.rows || []).filter((row) => String(row.label || "").startsWith("开头")).length;
-    if (knitJson.optimization?.label !== "3.0") throw new Error("编织码不是 3.0");
+    if (!isFormalKnit30(knitJson)) throw new Error("编织码不是 3.0");
     if (
       !knit?.rows?.length ||
       (Number.isInteger(knitJson.n_rows) && knit.rows.length !== knitJson.n_rows) ||
@@ -4241,6 +4460,52 @@ async function buildSharedStepBundle(model) {
     }
   } else if (!partial) {
     throw new Error(`缺少 ${id}/${SHARED_STAGE_KNIT[0]}`);
+  }
+  let pairingProgress = null;
+  let partialPair = null;
+  if (model.failed_step === "stage4-endpoint-pair") {
+    const pairingRaw = await sharedJson(id, "progress/endpoint-pairing-progress.json");
+    pairingProgress = describeEndpointPairing(pairingRaw);
+    pairingProgress.downloads = await sharedDownloads(id, [
+      ["progress/endpoint-pairing-progress.json", "endpoint-pairing-progress.json", "进度 JSON"],
+      ["progress/endpoint-pairing-progress.xlsx", "endpoint-pairing-progress.xlsx", "进度表"],
+      ["progress/stitchmesh_circles_partial-paired-52of53.json", "stitchmesh_circles_partial-paired-52of53.json", "部分配对针目 JSON"],
+      ["progress/KnittingStitches-partial-paired-52of53.obj", "KnittingStitches-partial-paired-52of53.obj", "部分配对 OBJ"],
+    ]);
+    const partialCircles = await sharedJson(id, "progress/stitchmesh_circles_partial-paired-52of53.json");
+    const partialBuilt = buildCircleStitchMesh(partialCircles, pointsFinal.columns, circleCount);
+    const partialPath = indexPathSequence(partialBuilt.path, partialBuilt.mesh.faceCount);
+    assertPathFollowsCircles(partialPath.stitches, partialBuilt.offsets);
+    if (partialBuilt.mesh.faceCount !== preliminary.mesh.faceCount || partialBuilt.offsets.join(",") !== preliminary.offsets.join(",")) {
+      throw new Error("部分配对面数和初步针目不一致");
+    }
+    partialPair = {
+      stitch: partialBuilt.mesh,
+      pathStitches: partialPath.stitches,
+      circleOffsets: partialBuilt.offsets,
+    };
+  }
+  let knitProgress = null;
+  if (model.failed_step === "stage7-knitcode") {
+    const [scheduleRaw, prefixRaw, optimizerRaw] = await Promise.all([
+      sharedJson(id, "stage7/schedule-knitcode.json"),
+      sharedJson(id, "progress/prefix-optimized-through-course41.partial.json"),
+      sharedJson(id, "progress/optimizer-progress.json"),
+    ]);
+    const schedule = describeScheduleTable(scheduleRaw);
+    const prefix = describePartialPrefix(prefixRaw);
+    knitProgress = {
+      optimizer: describeOptimizerProgress(optimizerRaw),
+      schedule: decorateProgressKnit(schedule),
+      prefix: decorateProgressKnit(prefix),
+      downloads: await sharedDownloads(id, [
+        ["stage7/schedule-knitcode.json", "schedule-knitcode.json", "优化前计划表 JSON"],
+        ["progress/optimizer-progress.json", "optimizer-progress.json", "进度 JSON"],
+        ["progress/optimizer-progress.xlsx", "optimizer-progress.xlsx", "进度表"],
+        ["progress/prefix-optimized-through-course41.partial.json", "prefix-optimized-through-course41.partial.json", "部分前缀 JSON"],
+        ["progress/prefix-optimized-through-course41.partial.xlsx", "prefix-optimized-through-course41.partial.xlsx", "部分前缀表"],
+      ]),
+    };
   }
   const geometry = {
     pieces,
@@ -4269,10 +4534,15 @@ async function buildSharedStepBundle(model) {
       weld: { ...geometry, columns: welded.columns, stitch: preliminary.mesh, pathStitches: prelimPath.stitches, circleOffsets: preliminary.offsets },
       rows: { ...geometry, columns: band.columns, stitch: preliminary.mesh, pathStitches: prelimPath.stitches, circleOffsets: preliminary.offsets, extraIsolines: null, turns: null },
       prelim: { ...geometry, columns: band.columns, stitch: preliminary.mesh, pathStitches: prelimPath.stitches, circleOffsets: preliminary.offsets, extraIsolines: null, turns: null },
+      partialPair: partialPair
+        ? { ...geometry, columns: band.columns, stitch: partialPair.stitch, pathStitches: partialPair.pathStitches, circleOffsets: partialPair.circleOffsets, extraIsolines: null, turns: null }
+        : null,
       final: orderedFinal
         ? { ...geometry, columns: band.columns, stitch: orderedFinal, pathStitches: finalIndex.stitches, circleOffsets: pairedOffsets, extraIsolines: null, turns: null }
         : null,
     },
+    pairingProgress,
+    knitProgress,
     hasFinal,
     availablePages: Array.isArray(model.available_pages)
       ? model.available_pages.map((name) => Number(String(name).replace(/^page/i, ""))).filter((n) => Number.isInteger(n))
@@ -5491,11 +5761,14 @@ function renderKnitCode(knit, options) {
   knitScale = 1;
   knitScroll.style.setProperty("--knit-scale", "1");
   if (knitTitle) {
-    const legacy = promotedByLegacy(sheetQuery());
-    const model = displayKnitModel(knit.model);
-    knitTitle.textContent = `${legacy ? `${model}（旧官方时序）` : model} knitting code`;
+    if (knit.displayTitle) knitTitle.textContent = knit.displayTitle;
+    else {
+      const legacy = promotedByLegacy(sheetQuery());
+      const model = displayKnitModel(knit.model);
+      knitTitle.textContent = `${legacy ? `${model}（旧官方时序）` : model} knitting code`;
+    }
   }
-  if (knitNote) knitNote.textContent = knitCodeCaption(knit);
+  if (knitNote) knitNote.textContent = knit.displayNote ? `${knit.displayNote} ${knitCodeCaption(knit)}` : knitCodeCaption(knit);
   if (knitRailNote) {
     const opening = knit.rows?.some((row) => row.functionRails);
     knitRailNote.textContent = opening
@@ -6156,6 +6429,8 @@ function paintMapChrome() {
       en.className = "en";
       en.textContent = copy.en;
       mapHeading.append(en);
+    } else if (showingKnit && knit?.displayTitle) {
+      mapHeading.append(document.createTextNode(knit.displayTitle));
     } else {
       mapHeading.append(document.createTextNode(showingKnit ? "编织码 " : "生长图 "));
       const en = document.createElement("span");
