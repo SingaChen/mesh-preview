@@ -71,6 +71,18 @@ import {
 import { buildCircleStitchMesh, circleOffsetsFromHeader, loadStepReadableMap, pathSequenceFromRings, polylineFromVertexIds, weldCutMeshText } from "../src/bunny-step-pages.js";
 import { SHARED_STEP_PAGES_SHEET, defaultModelId, modelFromCatalog, page0Marks, pagesForSharedModel } from "../src/shared-step-pages.js";
 import {
+  PARTIAL_PAIR_LABEL,
+  PREFIX_TABLE_LABEL,
+  SCHEDULE_TABLE_LABEL,
+  describeEndpointPairing,
+  describeOptimizerProgress,
+  describePartialPrefix,
+  describeScheduleTable,
+  isFormalKnit30,
+  page7ProgressNote,
+  partialMeshNote,
+} from "../src/failed-step-progress.js";
+import {
   BUNNY_FLIP_NOTE,
   KNIT_CODE_CAPTION,
   KNIT_CODE_LEGEND,
@@ -8118,5 +8130,59 @@ function assertSharedStepPages() {
 }
 
 assertSharedStepPages();
+
+function assertFailedStepProgress() {
+  const app = readFileSync(join(root, "src/main.js"), "utf8");
+  const page = readFileSync(join(root, "index.html"), "utf8");
+  assert(page.includes('id="step-progress"'), "failed-step progress has a panel");
+  assert(/page === 4 \? \(shared \? sharedPage4SceneKey\(bundle\) : "prelim"\) : "final"/.test(app), "the partial mesh is chosen only on page 4");
+  assert(app.includes('return "prelim"') && app.includes("stitch: preliminary.mesh"), "page 4 still defaults to the preliminary stitchmesh");
+  assert(app.includes('throw new Error("初步针目不该和第 5 页是同一份面数")'), "page 5 still requires a different face count");
+  assert(app.includes('throw new Error("编织码不是 3.0")') && app.includes("isFormalKnit30"), "formal knit code still has to be 3.0");
+  assert(app.includes("formal30 === false") && app.includes("model?.dat == null"), "partial tables do not offer a DAT");
+  const progressSrc = readFileSync(join(root, "src/failed-step-progress.js"), "utf8");
+  assert(progressSrc.includes(SCHEDULE_TABLE_LABEL) && progressSrc.includes(PREFIX_TABLE_LABEL) && progressSrc.includes(PARTIAL_PAIR_LABEL), "the two failed steps use their own labels");
+  assert(app.includes("SCHEDULE_TABLE_LABEL") && app.includes("PREFIX_TABLE_LABEL") && app.includes("PARTIAL_PAIR_LABEL"), "page 4 and page 7 show those labels");
+  assert(!app.includes("对比图"), "this change does not add a comparison image");
+  const bunnyKnit = JSON.parse(readFileSync(join(root, "experiments/shared-step-pages/bunny/stage7/exp-knitcode-v3.json"), "utf8"));
+  assert(isFormalKnit30(bunnyKnit) && bunnyKnit.optimization.label === "3.0", "accepted bunny 3.0 stays formal 3.0");
+  const noDensify = join(root, "experiments/shared-step-pages/bunny-no-densify");
+  assert(!existsSync(join(noDensify, "run/KnittingStitches-paired.obj")), "the failed pairing run did not write a paired mesh");
+  assert(!existsSync(join(root, "public/knitcode-dat/shared-step-pages-bunny-no-densify.dat")), "bunny-no-densify has no DAT");
+  const pairing = describeEndpointPairing(JSON.parse(readFileSync(join(noDensify, "progress/endpoint-pairing-progress.json"), "utf8")));
+  assert(pairing.specials === 53 && pairing.resolved === 52 && pairing.failures === 1, "pairing progress is 53, 52, 1");
+  assert(
+    pairing.failure.circle === 10 && pairing.failure.column === 118 && pairing.failure.sampleText === "(118, 20)" && pairing.failure.matches === 0 && pairing.failure.left === 117 && pairing.failure.right === 0 && pairing.failure.pointA === "(117, 20)" && pairing.failure.pointB === "(0, 16)",
+    "the failed endpoint is circle 10 end, column 118, sample (118, 20)",
+  );
+  assert(pairing.rows.length === 13 && pairing.missing.join(",") === "4,15", "the per-circle table skips circles 4 and 15");
+  assert(pairing.rows.find((row) => row.circle === 10).failed === 1, "circle 10 is the failed row");
+  const partialText = readFileSync(join(noDensify, "progress/KnittingStitches-partial-paired-52of53.obj"), "utf8");
+  assert(partialText.startsWith("# PARTIAL endpoint pairing") && partialText.includes("52 of 53"), "the partial OBJ says it is reconstructed");
+  const circles = JSON.parse(readFileSync(join(noDensify, "progress/stitchmesh_circles_partial-paired-52of53.json"), "utf8"));
+  const prelim = JSON.parse(readFileSync(join(noDensify, "run/stitchmesh_circles.json"), "utf8"));
+  const points = JSON.parse(readFileSync(join(noDensify, "run/points_final.json"), "utf8"));
+  const partialMesh = buildCircleStitchMesh(circles, points.columns, 15);
+  const prelimMesh = buildCircleStitchMesh(prelim, points.columns, 15);
+  assert(partialMesh.mesh.faceCount === 3144 && prelimMesh.mesh.faceCount === 3144 && partialMesh.offsets.join(",") === prelimMesh.offsets.join(","), "partial pairing keeps the preliminary face count, so it stays off page 5");
+  assert(partialMeshNote().includes("52/53") && partialMeshNote().includes("(118, 20)") && partialMeshNote().includes("不是原运行写出的文件"), "the partial mesh note says it was reconstructed");
+  const home = join(root, "experiments/shared-step-pages/bunny-home-failed");
+  assert(!existsSync(join(root, "public/knitcode-dat/shared-step-pages-bunny-home-failed.dat")), "bunny-home-failed has no DAT");
+  assert(!existsSync(join(home, "stage7/exp-knitcode-v3.json")), "the failed knit run did not write a 3.0 table");
+  const scheduleRaw = JSON.parse(readFileSync(join(home, "stage7/schedule-knitcode.json"), "utf8"));
+  const schedule = describeScheduleTable(scheduleRaw);
+  assert(!isFormalKnit30(scheduleRaw) && schedule.title === SCHEDULE_TABLE_LABEL && schedule.formal30 === false && schedule.knit.rows.length === 1314 && schedule.knit.rows[0].cells.length === 54, "the schedule is the 1314×54 pre-optimization table");
+  const prefixRaw = JSON.parse(readFileSync(join(home, "progress/prefix-optimized-through-course41.partial.json"), "utf8"));
+  const prefix = describePartialPrefix(prefixRaw);
+  assert(!isFormalKnit30(prefixRaw) && prefix.title === PREFIX_TABLE_LABEL && prefix.formal30 === false && prefix.knit.rows.length === 212 && prefix.knit.rows[0].cells.length === 54, "the prefix is the informal 212×54 table");
+  const optimizer = describeOptimizerProgress(JSON.parse(readFileSync(join(home, "progress/optimizer-progress.json"), "utf8")));
+  assert(optimizer.completed === 17 && optimizer.segments === 87 && optimizer.lastCourse === 41 && optimizer.failedCourse === 42 && optimizer.readableRow === 115 && optimizer.error === "B38→B37 is blocked by 92" && optimizer.notReached === 69, "optimizer progress stops at course 42, readable row 115");
+  assert(page7ProgressNote().includes(SCHEDULE_TABLE_LABEL) && page7ProgressNote().includes(PREFIX_TABLE_LABEL) && page7ProgressNote().includes("没有正式 3.0"), "page 7 names both tables and does not call them formal 3.0");
+  const bunnyCircles = createHash("sha256").update(readFileSync(join(root, "experiments/shared-step-pages/bunny/run/stitchmesh_circles.json"))).digest("hex");
+  const denseCircles = createHash("sha256").update(readFileSync(join(root, "experiments/shared-step-pages/dense-thin/run/stitchmesh_circles.json"))).digest("hex");
+  assert(bunnyCircles.length === 64 && denseCircles.length === 64 && bunnyCircles !== denseCircles, "successful models keep their own page-4 stitch files");
+}
+
+assertFailedStepProgress();
 
 console.log("project checks ok");

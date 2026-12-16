@@ -1,0 +1,1019 @@
+{
+  "model": "bunny-home-failed",
+  "label": "Bunny 家里失败结果",
+  "failed_step": "stage7-knitcode",
+  "failed_step_label": "第7页 编织码 / DAT",
+  "provenance": "计划表 schedule-knitcode.json 是原运行在优化前写出的。17 段已完成的优化结果当时只在内存里，这里是事后在优化器副本上重跑、在失败处停下并保存下来的；重跑日志与原运行 knitcode.log 的 17 行 course 记录一致，报错一致。",
+  "schedule": {
+    "file": "original/schedule-knitcode.json",
+    "n_rows": 1314,
+    "n_cols": 54,
+    "note": "优化前计划表（2.0 之前的排程），原运行写出"
+  },
+  "n_operation_segments": 87,
+  "n_completed_segments": 17,
+  "last_completed_course": 41,
+  "completed_segments": [
+    {
+      "segment": 1,
+      "opCourse": 1,
+      "knitCourse": 1,
+      "readable_rows": [
+        2,
+        3
+      ],
+      "schedule_rows_0based": [
+        37,
+        44
+      ],
+      "schedule_rows_1based": [
+        38,
+        45
+      ],
+      "officialRows": 8,
+      "v1Rows": 2,
+      "v2Rows": 2,
+      "v2ExpandedRows": 8,
+      "v3Rows": 8,
+      "v3Origin": "shortest",
+      "reason": "2.0 展开后已经是最短纱嘴表"
+    },
+    {
+      "segment": 2,
+      "opCourse": 2,
+      "knitCourse": 2,
+      "readable_rows": [
+        5,
+        8
+      ],
+      "schedule_rows_0based": [
+        46,
+        58
+      ],
+      "schedule_rows_1based": [
+        47,
+        59
+      ],
+      "officialRows": 13,
+      "v1Rows": 4,
+      "v2Rows": 3,
+      "v2ExpandedRows": 6,
+      "v3Rows": 6,
+      "v3Origin": "shortest",
+      "reason": "2.0 展开后已经是最短纱嘴表"
+    },
+    {
+      "segment": 3,
+      "opCourse": 3,
+      "knitCourse": 3,
+      "readable_rows": [
+        10,
+        11
+      ],
+      "schedule_rows_0based": [
+        60,
+        67
+      ],
+      "schedule_rows_1based": [
+        61,
+        68
+      ],
+      "officialRows": 8,
+      "v1Rows": 2,
+      "v2Rows": 2,
+      "v2ExpandedRows": 8,
+      "v3Rows": 8,
+      "v3Origin": "shortest",
+      "reason": "2.0 展开后已经是最短纱嘴表"
+    },
+    {
+      "segment": 4,
+      "opCourse": 4,
+      "knitCourse": 4,
+      "readable_rows": [
+        13,
+        16
+      ],
+      "schedule_rows_0based": [
+        69,
+        81
+      ],
+      "schedule_rows_1based": [
+        70,
+        82
+      ],
+      "officialRows": 13,
+      "v1Rows": 4,
+      "v2Rows": 3,
+      "v2ExpandedRows": 6,
+      "v3Rows": 6,
+      "v3Origin": "shortest",
+      "reason": "2.0 展开后已经是最短纱嘴表"
+    },
+    {
+      "segment": 5,
+      "opCourse": 5,
+      "knitCourse": 5,
+      "readable_rows": [
+        18,
+        24
+      ],
+      "schedule_rows_0based": [
+        83,
+        107
+      ],
+      "schedule_rows_1based": [
+        84,
+        108
+      ],
+      "officialRows": 25,
+      "v1Rows": 7,
+      "v2Rows": 5,
+      "v2ExpandedRows": 17,
+      "v3Rows": 17,
+      "v3Origin": "shortest",
+      "reason": "2.0 展开后已经是最短纱嘴表"
+    },
+    {
+      "segment": 6,
+      "opCourse": 7,
+      "knitCourse": 6,
+      "readable_rows": [
+        26,
+        32
+      ],
+      "schedule_rows_0based": [
+        109,
+        127
+      ],
+      "schedule_rows_1based": [
+        110,
+        128
+      ],
+      "officialRows": 19,
+      "v1Rows": 7,
+      "v2Rows": 2,
+      "v2ExpandedRows": 2,
+      "v3Rows": 2,
+      "v3Origin": "shortest",
+      "reason": "2.0 展开后已经是最短纱嘴表"
+    },
+    {
+      "segment": 7,
+      "opCourse": 8,
+      "knitCourse": 7,
+      "readable_rows": [
+        34,
+        42
+      ],
+      "schedule_rows_0based": [
+        130,
+        144
+      ],
+      "schedule_rows_1based": [
+        131,
+        145
+      ],
+      "officialRows": 15,
+      "v1Rows": 9,
+      "v2Rows": 6,
+      "v2ExpandedRows": 6,
+      "v3Rows": 6,
+      "v3Origin": "shortest",
+      "reason": "2.0 展开后已经是最短纱嘴表"
+    },
+    {
+      "segment": 8,
+      "opCourse": 9,
+      "knitCourse": 8,
+      "readable_rows": [
+        44,
+        50
+      ],
+      "schedule_rows_0based": [
+        147,
+        165
+      ],
+      "schedule_rows_1based": [
+        148,
+        166
+      ],
+      "officialRows": 19,
+      "v1Rows": 7,
+      "v2Rows": 2,
+      "v2ExpandedRows": 2,
+      "v3Rows": 2,
+      "v3Origin": "shortest",
+      "reason": "2.0 展开后已经是最短纱嘴表"
+    },
+    {
+      "segment": 9,
+      "opCourse": 10,
+      "knitCourse": 10,
+      "readable_rows": [
+        53,
+        55
+      ],
+      "schedule_rows_0based": [
+        169,
+        177
+      ],
+      "schedule_rows_1based": [
+        170,
+        178
+      ],
+      "officialRows": 9,
+      "v1Rows": 3,
+      "v2Rows": 3,
+      "v2ExpandedRows": 9,
+      "v3Rows": 9,
+      "v3Origin": "shortest",
+      "reason": "2.0 展开后已经是最短纱嘴表"
+    },
+    {
+      "segment": 10,
+      "opCourse": 12,
+      "knitCourse": 12,
+      "readable_rows": [
+        58,
+        59
+      ],
+      "schedule_rows_0based": [
+        180,
+        187
+      ],
+      "schedule_rows_1based": [
+        181,
+        188
+      ],
+      "officialRows": 8,
+      "v1Rows": 2,
+      "v2Rows": 2,
+      "v2ExpandedRows": 8,
+      "v3Rows": 8,
+      "v3Origin": "shortest",
+      "reason": "2.0 展开后已经是最短纱嘴表"
+    },
+    {
+      "segment": 11,
+      "opCourse": 14,
+      "knitCourse": 14,
+      "readable_rows": [
+        62,
+        64
+      ],
+      "schedule_rows_0based": [
+        190,
+        198
+      ],
+      "schedule_rows_1based": [
+        191,
+        199
+      ],
+      "officialRows": 9,
+      "v1Rows": 3,
+      "v2Rows": 3,
+      "v2ExpandedRows": 9,
+      "v3Rows": 9,
+      "v3Origin": "shortest",
+      "reason": "2.0 展开后已经是最短纱嘴表"
+    },
+    {
+      "segment": 12,
+      "opCourse": 19,
+      "knitCourse": 18,
+      "readable_rows": [
+        69,
+        72
+      ],
+      "schedule_rows_0based": [
+        203,
+        212
+      ],
+      "schedule_rows_1based": [
+        204,
+        213
+      ],
+      "officialRows": 10,
+      "v1Rows": 4,
+      "v2Rows": 3,
+      "v2ExpandedRows": 9,
+      "v3Rows": 9,
+      "v3Origin": "shortest",
+      "reason": "2.0 展开后已经是最短纱嘴表"
+    },
+    {
+      "segment": 13,
+      "opCourse": 20,
+      "knitCourse": 19,
+      "readable_rows": [
+        74,
+        77
+      ],
+      "schedule_rows_0based": [
+        214,
+        226
+      ],
+      "schedule_rows_1based": [
+        215,
+        227
+      ],
+      "officialRows": 13,
+      "v1Rows": 4,
+      "v2Rows": 3,
+      "v2ExpandedRows": 6,
+      "v3Rows": 6,
+      "v3Origin": "shortest",
+      "reason": "2.0 展开后已经是最短纱嘴表"
+    },
+    {
+      "segment": 14,
+      "opCourse": 21,
+      "knitCourse": 20,
+      "readable_rows": [
+        79,
+        80
+      ],
+      "schedule_rows_0based": [
+        229,
+        233
+      ],
+      "schedule_rows_1based": [
+        230,
+        234
+      ],
+      "officialRows": 5,
+      "v1Rows": 2,
+      "v2Rows": 1,
+      "v2ExpandedRows": 4,
+      "v3Rows": 4,
+      "v3Origin": "shortest",
+      "reason": "2.0 展开后已经是最短纱嘴表"
+    },
+    {
+      "segment": 15,
+      "opCourse": 24,
+      "knitCourse": 23,
+      "readable_rows": [
+        84,
+        87
+      ],
+      "schedule_rows_0based": [
+        240,
+        251
+      ],
+      "schedule_rows_1based": [
+        241,
+        252
+      ],
+      "officialRows": 12,
+      "v1Rows": 4,
+      "v2Rows": 3,
+      "v2ExpandedRows": 9,
+      "v3Rows": 9,
+      "v3Origin": "shortest",
+      "reason": "2.0 展开后已经是最短纱嘴表"
+    },
+    {
+      "segment": 16,
+      "opCourse": 38,
+      "knitCourse": 37,
+      "readable_rows": [
+        102,
+        103
+      ],
+      "schedule_rows_0based": [
+        270,
+        274
+      ],
+      "schedule_rows_1based": [
+        271,
+        275
+      ],
+      "officialRows": 5,
+      "v1Rows": 2,
+      "v2Rows": 1,
+      "v2ExpandedRows": 4,
+      "v3Rows": 4,
+      "v3Origin": "shortest",
+      "reason": "2.0 展开后已经是最短纱嘴表"
+    },
+    {
+      "segment": 17,
+      "opCourse": 41,
+      "knitCourse": 41,
+      "readable_rows": [
+        108,
+        113
+      ],
+      "schedule_rows_0based": [
+        281,
+        301
+      ],
+      "schedule_rows_1based": [
+        282,
+        302
+      ],
+      "officialRows": 21,
+      "v1Rows": 6,
+      "v2Rows": 4,
+      "v2ExpandedRows": 7,
+      "v3Rows": 7,
+      "v3Origin": "shortest",
+      "reason": "2.0 展开后已经是最短纱嘴表"
+    }
+  ],
+  "failed_segment": {
+    "segment": 18,
+    "opCourse": 42,
+    "knitCourse": 42,
+    "readable_rows": [
+      115,
+      117
+    ],
+    "readable_row_of_error": 115,
+    "readable_row_115_note": "course 42: 实验：整课织完后，第 1 次从 B38 套到 B37（hole:c8:t99:g2）。",
+    "schedule_rows_0based": [
+      304,
+      309
+    ],
+    "schedule_rows_1based": [
+      305,
+      310
+    ],
+    "error": "B38→B37 is blocked by 92",
+    "error_location": "optimize-dense-thin.mjs applyRack <- replay <- check <- choosePlans：在检查 2.0 计划时回放摇床移动",
+    "stack_excerpt": [
+      "at applyRack (file:///workspace/failed-step-progress/bunny-home-failed/optimizer-copy/stage7-knitcode-dat/scripts/optimize-dense-thin.progress.mjs:263:15)",
+      "at replay (file:///workspace/failed-step-progress/bunny-home-failed/optimizer-copy/stage7-knitcode-dat/scripts/optimize-dense-thin.progress.mjs:655:5)",
+      "at check (file:///workspace/failed-step-progress/bunny-home-failed/optimizer-copy/stage7-knitcode-dat/scripts/optimize-dense-thin.progress.mjs:992:5)",
+      "at choosePlans (file:///workspace/failed-step-progress/bunny-home-failed/optimizer-copy/stage7-knitcode-dat/scripts/optimize-dense-thin.progress.mjs:1007:3)",
+      "at file:///workspace/failed-step-progress/bunny-home-failed/optimizer-copy/stage7-knitcode-dat/scripts/optimize-dense-thin.progress.mjs:1238:20"
+    ]
+  },
+  "n_not_reached_segments": 69,
+  "not_reached_segments": [
+    {
+      "segment": 19,
+      "opCourse": 45,
+      "readable_rows": [
+        120,
+        123
+      ]
+    },
+    {
+      "segment": 20,
+      "opCourse": 50,
+      "readable_rows": [
+        129,
+        131
+      ]
+    },
+    {
+      "segment": 21,
+      "opCourse": 63,
+      "readable_rows": [
+        146,
+        147
+      ]
+    },
+    {
+      "segment": 22,
+      "opCourse": 75,
+      "readable_rows": [
+        159,
+        161
+      ]
+    },
+    {
+      "segment": 23,
+      "opCourse": 76,
+      "readable_rows": [
+        164,
+        170
+      ]
+    },
+    {
+      "segment": 24,
+      "opCourse": 79,
+      "readable_rows": [
+        173,
+        174
+      ]
+    },
+    {
+      "segment": 25,
+      "opCourse": 81,
+      "readable_rows": [
+        177,
+        179
+      ]
+    },
+    {
+      "segment": 26,
+      "opCourse": 82,
+      "readable_rows": [
+        181,
+        183
+      ]
+    },
+    {
+      "segment": 27,
+      "opCourse": 83,
+      "readable_rows": [
+        185,
+        187
+      ]
+    },
+    {
+      "segment": 28,
+      "opCourse": 87,
+      "readable_rows": [
+        193,
+        195
+      ]
+    },
+    {
+      "segment": 29,
+      "opCourse": 93,
+      "readable_rows": [
+        202,
+        204
+      ]
+    },
+    {
+      "segment": 30,
+      "opCourse": 105,
+      "readable_rows": [
+        217,
+        220
+      ]
+    },
+    {
+      "segment": 31,
+      "opCourse": 118,
+      "readable_rows": [
+        234,
+        236
+      ]
+    },
+    {
+      "segment": 32,
+      "opCourse": 122,
+      "readable_rows": [
+        241,
+        245
+      ]
+    },
+    {
+      "segment": 33,
+      "opCourse": 124,
+      "readable_rows": [
+        248,
+        252
+      ]
+    },
+    {
+      "segment": 34,
+      "opCourse": 126,
+      "readable_rows": [
+        255,
+        259
+      ]
+    },
+    {
+      "segment": 35,
+      "opCourse": 127,
+      "readable_rows": [
+        261,
+        263
+      ]
+    },
+    {
+      "segment": 36,
+      "opCourse": 129,
+      "readable_rows": [
+        266,
+        267
+      ]
+    },
+    {
+      "segment": 37,
+      "opCourse": 133,
+      "readable_rows": [
+        272,
+        274
+      ]
+    },
+    {
+      "segment": 38,
+      "opCourse": 134,
+      "readable_rows": [
+        276,
+        279
+      ]
+    },
+    {
+      "segment": 39,
+      "opCourse": 136,
+      "readable_rows": [
+        281,
+        282
+      ]
+    },
+    {
+      "segment": 40,
+      "opCourse": 136,
+      "readable_rows": [
+        284,
+        286
+      ]
+    },
+    {
+      "segment": 41,
+      "opCourse": 140,
+      "readable_rows": [
+        290,
+        292
+      ]
+    },
+    {
+      "segment": 42,
+      "opCourse": 159,
+      "readable_rows": [
+        313,
+        316
+      ]
+    },
+    {
+      "segment": 43,
+      "opCourse": 161,
+      "readable_rows": [
+        319,
+        319
+      ]
+    },
+    {
+      "segment": 44,
+      "opCourse": 162,
+      "readable_rows": [
+        321,
+        323
+      ]
+    },
+    {
+      "segment": 45,
+      "opCourse": 164,
+      "readable_rows": [
+        326,
+        327
+      ]
+    },
+    {
+      "segment": 46,
+      "opCourse": 167,
+      "readable_rows": [
+        331,
+        335
+      ]
+    },
+    {
+      "segment": 47,
+      "opCourse": 180,
+      "readable_rows": [
+        349,
+        351
+      ]
+    },
+    {
+      "segment": 48,
+      "opCourse": 184,
+      "readable_rows": [
+        356,
+        356
+      ]
+    },
+    {
+      "segment": 49,
+      "opCourse": 186,
+      "readable_rows": [
+        359,
+        362
+      ]
+    },
+    {
+      "segment": 50,
+      "opCourse": 190,
+      "readable_rows": [
+        367,
+        367
+      ]
+    },
+    {
+      "segment": 51,
+      "opCourse": 203,
+      "readable_rows": [
+        381,
+        384
+      ]
+    },
+    {
+      "segment": 52,
+      "opCourse": 204,
+      "readable_rows": [
+        386,
+        390
+      ]
+    },
+    {
+      "segment": 53,
+      "opCourse": 205,
+      "readable_rows": [
+        392,
+        397
+      ]
+    },
+    {
+      "segment": 54,
+      "opCourse": 209,
+      "readable_rows": [
+        402,
+        405
+      ]
+    },
+    {
+      "segment": 55,
+      "opCourse": 211,
+      "readable_rows": [
+        408,
+        408
+      ]
+    },
+    {
+      "segment": 56,
+      "opCourse": 228,
+      "readable_rows": [
+        426,
+        430
+      ]
+    },
+    {
+      "segment": 57,
+      "opCourse": 229,
+      "readable_rows": [
+        432,
+        434
+      ]
+    },
+    {
+      "segment": 58,
+      "opCourse": 230,
+      "readable_rows": [
+        436,
+        440
+      ]
+    },
+    {
+      "segment": 59,
+      "opCourse": 232,
+      "readable_rows": [
+        443,
+        443
+      ]
+    },
+    {
+      "segment": 60,
+      "opCourse": 234,
+      "readable_rows": [
+        446,
+        450
+      ]
+    },
+    {
+      "segment": 61,
+      "opCourse": 237,
+      "readable_rows": [
+        454,
+        455
+      ]
+    },
+    {
+      "segment": 62,
+      "opCourse": 238,
+      "readable_rows": [
+        457,
+        460
+      ]
+    },
+    {
+      "segment": 63,
+      "opCourse": 239,
+      "readable_rows": [
+        462,
+        464
+      ]
+    },
+    {
+      "segment": 64,
+      "opCourse": 241,
+      "readable_rows": [
+        467,
+        470
+      ]
+    },
+    {
+      "segment": 65,
+      "opCourse": 242,
+      "readable_rows": [
+        472,
+        473
+      ]
+    },
+    {
+      "segment": 66,
+      "opCourse": 243,
+      "readable_rows": [
+        475,
+        478
+      ]
+    },
+    {
+      "segment": 67,
+      "opCourse": 252,
+      "readable_rows": [
+        487,
+        492
+      ]
+    },
+    {
+      "segment": 68,
+      "opCourse": 252,
+      "readable_rows": [
+        494,
+        498
+      ]
+    },
+    {
+      "segment": 69,
+      "opCourse": 255,
+      "readable_rows": [
+        501,
+        507
+      ]
+    },
+    {
+      "segment": 70,
+      "opCourse": 256,
+      "readable_rows": [
+        509,
+        509
+      ]
+    },
+    {
+      "segment": 71,
+      "opCourse": 256,
+      "readable_rows": [
+        511,
+        511
+      ]
+    },
+    {
+      "segment": 72,
+      "opCourse": 264,
+      "readable_rows": [
+        520,
+        523
+      ]
+    },
+    {
+      "segment": 73,
+      "opCourse": 265,
+      "readable_rows": [
+        525,
+        527
+      ]
+    },
+    {
+      "segment": 74,
+      "opCourse": 270,
+      "readable_rows": [
+        533,
+        535
+      ]
+    },
+    {
+      "segment": 75,
+      "opCourse": 271,
+      "readable_rows": [
+        537,
+        539
+      ]
+    },
+    {
+      "segment": 76,
+      "opCourse": 273,
+      "readable_rows": [
+        542,
+        546
+      ]
+    },
+    {
+      "segment": 77,
+      "opCourse": 277,
+      "readable_rows": [
+        551,
+        554
+      ]
+    },
+    {
+      "segment": 78,
+      "opCourse": 278,
+      "readable_rows": [
+        556,
+        557
+      ]
+    },
+    {
+      "segment": 79,
+      "opCourse": 279,
+      "readable_rows": [
+        559,
+        562
+      ]
+    },
+    {
+      "segment": 80,
+      "opCourse": 286,
+      "readable_rows": [
+        570,
+        571
+      ]
+    },
+    {
+      "segment": 81,
+      "opCourse": 291,
+      "readable_rows": [
+        577,
+        578
+      ]
+    },
+    {
+      "segment": 82,
+      "opCourse": 295,
+      "readable_rows": [
+        583,
+        587
+      ]
+    },
+    {
+      "segment": 83,
+      "opCourse": 297,
+      "readable_rows": [
+        590,
+        593
+      ]
+    },
+    {
+      "segment": 84,
+      "opCourse": 298,
+      "readable_rows": [
+        595,
+        597
+      ]
+    },
+    {
+      "segment": 85,
+      "opCourse": 299,
+      "readable_rows": [
+        599,
+        605
+      ]
+    },
+    {
+      "segment": 86,
+      "opCourse": 300,
+      "readable_rows": [
+        607,
+        615
+      ]
+    },
+    {
+      "segment": 87,
+      "opCourse": 304,
+      "readable_rows": [
+        620,
+        628
+      ]
+    }
+  ],
+  "v3_written": false,
+  "dat_written_by_run": false,
+  "partial_prefix_table": {
+    "file": "prefix-optimized-through-course41.partial.json",
+    "rows": 212,
+    "cols": 54,
+    "content": "开头 34 行 + 主体到可读图第 114 行（course 42 编织行）为止；其中 17 个已完成操作段用优化器自己的 buildDoc 换成 3.0 行，编织行照抄计划表",
+    "ends_before": "计划表第 304 行（0 起）/ 第 305 行（1 起）：移针 后床左移 8 · B38…B43（床图 row 115 / course 42 X）",
+    "is_formal_3_0": false
+  }
+}

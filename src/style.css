@@ -284,6 +284,66 @@ input {
   line-height: 1.45;
 }
 
+.step-progress {
+  max-height: 240px;
+  overflow: auto;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel-2);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.step-progress[hidden] {
+  display: none;
+}
+
+.step-progress h3 {
+  margin: 0 0 4px;
+  font-size: 13px;
+}
+
+.step-progress p {
+  margin: 0 0 6px;
+}
+
+.step-progress table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 4px 0 8px;
+}
+
+.step-progress th,
+.step-progress td {
+  padding: 2px 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.step-progress th:first-child,
+.step-progress td:first-child {
+  text-align: left;
+}
+
+.step-progress tr.is-failed td {
+  background: rgba(240, 163, 163, 0.18);
+  color: var(--danger);
+}
+
+.step-progress-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.step-download {
+  color: var(--accent);
+  font-size: 12px;
+}
+
 .step-page-actions {
   display: flex;
   flex-wrap: wrap;
