@@ -3851,7 +3851,10 @@ function sharedKnitProgressTable(bundle) {
 
 function sharedProgressViewLabel(bundle, page) {
   if (!bundle) return "";
-  if (isReconstructedPairingPage(page, bundle) && bundle.scenes?.partialPair) return partialPairLabel(bundle.pairingProgress);
+  if (isReconstructedPairingPage(page, bundle) && bundle.scenes?.partialPair) {
+    if (bundle.decreaseStopped) return "配对完成，减针顺序失败";
+    return partialPairLabel(bundle.pairingProgress);
+  }
   if (page === 7 && bundle.knitProgress && !bundle.knit) {
     return sharedKnitTable === "prefix" ? PREFIX_TABLE_LABEL : SCHEDULE_TABLE_LABEL;
   }
@@ -4035,6 +4038,19 @@ function fillKnitProgress(parent, progress) {
   appendProgressDownloads(parent, progress.downloads);
 }
 
+function fillDecreaseStopped(parent, progress) {
+  const title = document.createElement("h3");
+  title.textContent = "第 5 页停在减针顺序";
+  const pairing = document.createElement("p");
+  pairing.textContent = "端点配对已经完成：52 个特殊端点都插入了。下面显示的是这次运行写出的配对后针目。";
+  const failure = document.createElement("p");
+  failure.textContent = "减针顺序失败：第 10 圈第 0 列的一个面同时插入了起点 (119, 0) 和终点 (123, 17)。这一步要求一个面上的插入要么全是起点，要么全是终点，所以在写出结果之前停住了。";
+  const note = document.createElement("p");
+  note.textContent = "减针顺序没有留下输出。这一页的顺序是配对后各圈自己的针目顺序，不是减针之后、也不是穿起来之后的 stitch path 顺序。";
+  parent.append(title, pairing, failure, note);
+  appendProgressDownloads(parent, progress.downloads);
+}
+
 function renderSharedStepProgress() {
   if (!stepProgressEl) return;
   const bundle = isSharedStepPagesSheet() ? sharedStepBundle : null;
@@ -4050,7 +4066,8 @@ function renderSharedStepProgress() {
   stepProgressEl.replaceChildren();
   if (pairing) {
     stepProgressEl.hidden = false;
-    fillPairingProgress(stepProgressEl, bundle.pairingProgress, Boolean(bundle.scenes?.partialPair));
+    if (bundle.decreaseStopped) fillDecreaseStopped(stepProgressEl, bundle.decreaseStopped);
+    else fillPairingProgress(stepProgressEl, bundle.pairingProgress, Boolean(bundle.scenes?.partialPair));
     return;
   }
   if (knit) {
@@ -4102,7 +4119,7 @@ function syncBunnyStepChrome() {
   const progressNote = isSharedStepPagesSheet() && sharedStepBundle?.knitProgress && !sharedStepBundle.knit && bunnyStepPage === 7
     ? page7ProgressNote()
     : isSharedStepPagesSheet() && isReconstructedPairingPage(bunnyStepPage, sharedStepBundle)
-      ? page5ProgressNote()
+      ? (sharedStepBundle?.decreaseStopped ? "第 5 页显示端点配对完成后的针目。减针顺序失败，没有写出结果。" : page5ProgressNote())
       : "";
   if (stepPageNote) stepPageNote.textContent = progressNote || page0Note || pages[bunnyStepPage]?.note || "";
   renderSharedStepProgress();
@@ -4170,6 +4187,7 @@ const sharedDownloadLoaders = import.meta.glob(
   [
     "../experiments/shared-step-pages/bunny-no-densify/progress/*",
     "../experiments/shared-step-pages/bunny-no-densify-one-point/progress/*",
+    "../experiments/shared-step-pages/bunny-no-densify-one-point-paired/progress/*",
     "../experiments/shared-step-pages/bunny-home-failed/progress/*",
     "../experiments/shared-step-pages/bunny-home-failed/stage7/schedule-knitcode.json",
     "../experiments/shared-step-pages/bunny-page45-rerun/progress/*",
@@ -4496,6 +4514,29 @@ async function buildSharedStepBundle(model) {
       circleOffsets: partialBuilt.offsets,
     };
   }
+  let decreaseStopped = null;
+  if (model.failed_step === "stage4-decrease-order") {
+    const pairedCircles = await sharedJson(id, "progress/stitchmesh_circles_paired.json");
+    const pairedBuilt = buildCircleStitchMesh(pairedCircles, pointsFinal.columns, circleCount);
+    const pairedPath = indexPathSequence(pairedBuilt.path, pairedBuilt.mesh.faceCount);
+    assertPathFollowsCircles(pairedPath.stitches, pairedBuilt.offsets);
+    if (pairedBuilt.mesh.faceCount !== preliminary.mesh.faceCount || pairedBuilt.offsets.join(",") !== preliminary.offsets.join(",")) {
+      throw new Error("配对后的面数和初步针目不一致");
+    }
+    partialPair = {
+      stitch: pairedBuilt.mesh,
+      pathStitches: pairedPath.stitches,
+      circleOffsets: pairedBuilt.offsets,
+    };
+    decreaseStopped = {
+      downloads: await sharedDownloads(id, [
+        ["progress/stitchmesh_circles_paired.json", "stitchmesh_circles_paired.json", "配对后针目 JSON"],
+        ["progress/KnittingStitches-paired.obj", "KnittingStitches-paired.obj", "配对后针目 OBJ"],
+        ["progress/endpoint_pairings.json", "endpoint_pairings.json", "端点配对记录"],
+        ["progress/decrease_order.log", "decrease_order.log", "减针顺序失败日志"],
+      ]),
+    };
+  }
   let knitProgress = null;
   if (model.failed_step === "stage7-knitcode") {
     const [scheduleRaw, prefixRaw, optimizerRaw] = await Promise.all([
@@ -4554,6 +4595,7 @@ async function buildSharedStepBundle(model) {
         : null,
     },
     pairingProgress,
+    decreaseStopped,
     knitProgress,
     hasFinal,
     availablePages: Array.isArray(model.available_pages)

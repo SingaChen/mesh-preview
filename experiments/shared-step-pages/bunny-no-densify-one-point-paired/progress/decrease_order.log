@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "F:\complete-cylinder-knit-local\rerun-one-point-paired\bunny-no-densify-one-point\intermediates\chain\path-generate-stitchmesh-decrease-order\apply_decrease_order.py", line 81, in <module>
+    assert roles == {'end'}, (k, roles)
+AssertionError: ((10, 60, 0), {'start', 'end'})

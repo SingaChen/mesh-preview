@@ -52,7 +52,7 @@ function assertMatrix(data, rows, cols, name) {
  * Equal face counts are expected: insertion does not split faces.
  */
 export function isReconstructedPairingPage(page, bundle) {
-  return page === 5 && Boolean(bundle?.pairingProgress) && bundle?.hasFinal !== true;
+  return page === 5 && (Boolean(bundle?.pairingProgress) || Boolean(bundle?.decreaseStopped)) && bundle?.hasFinal !== true;
 }
 
 export function describeEndpointPairing(data) {

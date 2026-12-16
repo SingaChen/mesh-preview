@@ -169,6 +169,26 @@
         "page3",
         "page4"
       ]
+    },
+    {
+      "id": "bunny-no-densify-one-point-paired",
+      "label": "Bunny 不加密 极短列保留单点 配对后重跑（第5页减针顺序失败）",
+      "unitW": 2.0,
+      "unitH": 2.0,
+      "dir": "bunny-no-densify-one-point-paired",
+      "page0": "bunny-no-densify-one-point-paired/page0.json",
+      "dat": null,
+      "source": "partial-failed-run",
+      "partial": true,
+      "failed_step": "stage4-decrease-order",
+      "available_pages": [
+        "page0",
+        "page1",
+        "page2",
+        "page3",
+        "page4",
+        "page5"
+      ]
     }
   ]
 }

@@ -1,0 +1,4372 @@
+{
+  "rule": "special-endpoint pairing v1",
+  "color_policy": "inserted vertex uses target face circle color (same as existing type3/4 hanging points in OBJ export)",
+  "n_specials": 52,
+  "n_insertions": 52,
+  "n_groups": 52,
+  "failures": [],
+  "circleFaceOffsets": [
+    0,
+    83,
+    284,
+    528,
+    859,
+    1256,
+    1577,
+    1850,
+    2053,
+    2206,
+    2347,
+    2498,
+    2606,
+    2771,
+    2949,
+    3135
+  ],
+  "circleFaceOffsets_unchanged": true,
+  "vertex_count": 12193,
+  "face_count": 3135,
+  "sha256": "546d5d250a8a73f856029665b19422fb6db1bc9e2a81b63bb1a95313e7c8ad19",
+  "face_count_unchanged": true,
+  "non_target_faces_unchanged": true,
+  "c15_own_endpoints_untouched": true,
+  "ready_to_publish": true,
+  "insertions": [
+    {
+      "endpoint": [
+        14,
+        1
+      ],
+      "endpoint_circle": 1,
+      "role": "end",
+      "column": 14,
+      "target_circle": 2,
+      "boundary_row": 1,
+      "edge_kind": "lower",
+      "L": 13,
+      "R": 15,
+      "A": [
+        13,
+        1
+      ],
+      "B": [
+        15,
+        1
+      ],
+      "face_key": {
+        "circle": 2,
+        "rec_i": 5,
+        "term_i": 0
+      },
+      "face_column": 15,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          13,
+          1
+        ],
+        [
+          13,
+          2
+        ],
+        [
+          15,
+          2
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "points_after": [
+        [
+          13,
+          1
+        ],
+        [
+          13,
+          2
+        ],
+        [
+          15,
+          2
+        ],
+        [
+          15,
+          1
+        ],
+        [
+          14,
+          1
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          13,
+          1
+        ],
+        [
+          14,
+          1
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        35,
+        1
+      ],
+      "endpoint_circle": 1,
+      "role": "end",
+      "column": 35,
+      "target_circle": 2,
+      "boundary_row": 1,
+      "edge_kind": "lower",
+      "L": 33,
+      "R": 36,
+      "A": [
+        33,
+        1
+      ],
+      "B": [
+        36,
+        1
+      ],
+      "face_key": {
+        "circle": 2,
+        "rec_i": 17,
+        "term_i": 0
+      },
+      "face_column": 36,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          33,
+          1
+        ],
+        [
+          33,
+          2
+        ],
+        [
+          36,
+          2
+        ],
+        [
+          36,
+          1
+        ]
+      ],
+      "points_after": [
+        [
+          33,
+          1
+        ],
+        [
+          33,
+          2
+        ],
+        [
+          36,
+          2
+        ],
+        [
+          36,
+          1
+        ],
+        [
+          35,
+          1
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          33,
+          1
+        ],
+        [
+          35,
+          1
+        ],
+        [
+          36,
+          1
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        113,
+        1
+      ],
+      "endpoint_circle": 1,
+      "role": "end",
+      "column": 113,
+      "target_circle": 2,
+      "boundary_row": 1,
+      "edge_kind": "lower",
+      "L": 112,
+      "R": 114,
+      "A": [
+        112,
+        1
+      ],
+      "B": [
+        114,
+        1
+      ],
+      "face_key": {
+        "circle": 2,
+        "rec_i": 81,
+        "term_i": 0
+      },
+      "face_column": 114,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          112,
+          1
+        ],
+        [
+          112,
+          2
+        ],
+        [
+          114,
+          2
+        ],
+        [
+          114,
+          1
+        ]
+      ],
+      "points_after": [
+        [
+          112,
+          1
+        ],
+        [
+          112,
+          2
+        ],
+        [
+          114,
+          2
+        ],
+        [
+          114,
+          1
+        ],
+        [
+          113,
+          1
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          112,
+          1
+        ],
+        [
+          113,
+          1
+        ],
+        [
+          114,
+          1
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        4,
+        2
+      ],
+      "endpoint_circle": 2,
+      "role": "end",
+      "column": 4,
+      "target_circle": 3,
+      "boundary_row": 2,
+      "edge_kind": "lower",
+      "L": 0,
+      "R": 9,
+      "A": [
+        0,
+        2
+      ],
+      "B": [
+        9,
+        2
+      ],
+      "face_key": {
+        "circle": 3,
+        "rec_i": 0,
+        "term_i": 0
+      },
+      "face_column": 9,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "points_after": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          0,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        13,
+        4
+      ],
+      "endpoint_circle": 2,
+      "role": "end",
+      "column": 13,
+      "target_circle": 3,
+      "boundary_row": 2,
+      "edge_kind": "lower",
+      "L": 12,
+      "R": 16,
+      "A": [
+        12,
+        2
+      ],
+      "B": [
+        16,
+        4
+      ],
+      "face_key": {
+        "circle": 3,
+        "rec_i": 3,
+        "term_i": 0
+      },
+      "face_column": 16,
+      "face_Type_before": 2,
+      "points_before": [
+        [
+          12,
+          2
+        ],
+        [
+          12,
+          3
+        ],
+        [
+          16,
+          4
+        ]
+      ],
+      "points_after": [
+        [
+          12,
+          2
+        ],
+        [
+          12,
+          3
+        ],
+        [
+          16,
+          4
+        ],
+        [
+          13,
+          4
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          12,
+          2
+        ],
+        [
+          13,
+          4
+        ],
+        [
+          16,
+          4
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        33,
+        4
+      ],
+      "endpoint_circle": 2,
+      "role": "end",
+      "column": 33,
+      "target_circle": 3,
+      "boundary_row": 2,
+      "edge_kind": "lower",
+      "L": 30,
+      "R": 38,
+      "A": [
+        30,
+        4
+      ],
+      "B": [
+        38,
+        4
+      ],
+      "face_key": {
+        "circle": 3,
+        "rec_i": 12,
+        "term_i": 0
+      },
+      "face_column": 38,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          30,
+          4
+        ],
+        [
+          30,
+          5
+        ],
+        [
+          38,
+          5
+        ],
+        [
+          38,
+          4
+        ]
+      ],
+      "points_after": [
+        [
+          30,
+          4
+        ],
+        [
+          30,
+          5
+        ],
+        [
+          38,
+          5
+        ],
+        [
+          38,
+          4
+        ],
+        [
+          33,
+          4
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          30,
+          4
+        ],
+        [
+          33,
+          4
+        ],
+        [
+          38,
+          4
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        80,
+        0
+      ],
+      "endpoint_circle": 2,
+      "role": "start",
+      "column": 80,
+      "target_circle": 1,
+      "boundary_row": 1,
+      "edge_kind": "upper",
+      "L": 78,
+      "R": 81,
+      "A": [
+        78,
+        1
+      ],
+      "B": [
+        81,
+        1
+      ],
+      "face_key": {
+        "circle": 1,
+        "rec_i": 51,
+        "term_i": 0
+      },
+      "face_column": 81,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          78,
+          0
+        ],
+        [
+          78,
+          1
+        ],
+        [
+          81,
+          1
+        ],
+        [
+          81,
+          0
+        ]
+      ],
+      "points_after": [
+        [
+          78,
+          0
+        ],
+        [
+          78,
+          1
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          81,
+          1
+        ],
+        [
+          81,
+          0
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          78,
+          1
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          81,
+          1
+        ]
+      ],
+      "face_edge_direction": "A_to_B",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        85,
+        0
+      ],
+      "endpoint_circle": 2,
+      "role": "start",
+      "column": 85,
+      "target_circle": 1,
+      "boundary_row": 1,
+      "edge_kind": "upper",
+      "L": 81,
+      "R": 88,
+      "A": [
+        81,
+        1
+      ],
+      "B": [
+        88,
+        1
+      ],
+      "face_key": {
+        "circle": 1,
+        "rec_i": 52,
+        "term_i": 0
+      },
+      "face_column": 88,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          81,
+          0
+        ],
+        [
+          81,
+          1
+        ],
+        [
+          88,
+          1
+        ],
+        [
+          88,
+          0
+        ]
+      ],
+      "points_after": [
+        [
+          81,
+          0
+        ],
+        [
+          81,
+          1
+        ],
+        [
+          85,
+          0
+        ],
+        [
+          88,
+          1
+        ],
+        [
+          88,
+          0
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          81,
+          1
+        ],
+        [
+          85,
+          0
+        ],
+        [
+          88,
+          1
+        ]
+      ],
+      "face_edge_direction": "A_to_B",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        18,
+        5
+      ],
+      "endpoint_circle": 3,
+      "role": "end",
+      "column": 18,
+      "target_circle": 4,
+      "boundary_row": 3,
+      "edge_kind": "lower",
+      "L": 16,
+      "R": 20,
+      "A": [
+        16,
+        5
+      ],
+      "B": [
+        20,
+        5
+      ],
+      "face_key": {
+        "circle": 4,
+        "rec_i": 4,
+        "term_i": 0
+      },
+      "face_column": 20,
+      "face_Type_before": 2,
+      "points_before": [
+        [
+          16,
+          5
+        ],
+        [
+          16,
+          6
+        ],
+        [
+          20,
+          5
+        ]
+      ],
+      "points_after": [
+        [
+          16,
+          5
+        ],
+        [
+          16,
+          6
+        ],
+        [
+          20,
+          5
+        ],
+        [
+          18,
+          5
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          16,
+          5
+        ],
+        [
+          18,
+          5
+        ],
+        [
+          20,
+          5
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        59,
+        0
+      ],
+      "endpoint_circle": 3,
+      "role": "start",
+      "column": 59,
+      "target_circle": 2,
+      "boundary_row": 2,
+      "edge_kind": "upper",
+      "L": 58,
+      "R": 60,
+      "A": [
+        58,
+        4
+      ],
+      "B": [
+        60,
+        4
+      ],
+      "face_key": {
+        "circle": 2,
+        "rec_i": 35,
+        "term_i": 2
+      },
+      "face_column": 60,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          58,
+          3
+        ],
+        [
+          58,
+          4
+        ],
+        [
+          60,
+          4
+        ],
+        [
+          60,
+          3
+        ]
+      ],
+      "points_after": [
+        [
+          58,
+          3
+        ],
+        [
+          58,
+          4
+        ],
+        [
+          59,
+          0
+        ],
+        [
+          60,
+          4
+        ],
+        [
+          60,
+          3
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          58,
+          4
+        ],
+        [
+          59,
+          0
+        ],
+        [
+          60,
+          4
+        ]
+      ],
+      "face_edge_direction": "A_to_B",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        115,
+        11
+      ],
+      "endpoint_circle": 5,
+      "role": "end",
+      "column": 115,
+      "target_circle": 6,
+      "boundary_row": 5,
+      "edge_kind": "lower",
+      "L": 114,
+      "R": 116,
+      "A": [
+        114,
+        11
+      ],
+      "B": [
+        116,
+        5
+      ],
+      "face_key": {
+        "circle": 6,
+        "rec_i": 84,
+        "term_i": 0
+      },
+      "face_column": 116,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          114,
+          11
+        ],
+        [
+          114,
+          12
+        ],
+        [
+          116,
+          6
+        ],
+        [
+          116,
+          5
+        ]
+      ],
+      "points_after": [
+        [
+          114,
+          11
+        ],
+        [
+          114,
+          12
+        ],
+        [
+          116,
+          6
+        ],
+        [
+          116,
+          5
+        ],
+        [
+          115,
+          11
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          114,
+          11
+        ],
+        [
+          115,
+          11
+        ],
+        [
+          116,
+          5
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        126,
+        7
+      ],
+      "endpoint_circle": 5,
+      "role": "end",
+      "column": 126,
+      "target_circle": 6,
+      "boundary_row": 5,
+      "edge_kind": "lower",
+      "L": 124,
+      "R": 0,
+      "A": [
+        124,
+        9
+      ],
+      "B": [
+        0,
+        7
+      ],
+      "face_key": {
+        "circle": 6,
+        "rec_i": 91,
+        "term_i": 0
+      },
+      "face_column": 0,
+      "face_Type_before": 1,
+      "points_before": [
+        [
+          124,
+          9
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          7
+        ]
+      ],
+      "points_after": [
+        [
+          124,
+          9
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          126,
+          7
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          124,
+          9
+        ],
+        [
+          126,
+          7
+        ],
+        [
+          0,
+          7
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        54,
+        14
+      ],
+      "endpoint_circle": 6,
+      "role": "end",
+      "column": 54,
+      "target_circle": 7,
+      "boundary_row": 6,
+      "edge_kind": "lower",
+      "L": 51,
+      "R": 55,
+      "A": [
+        51,
+        14
+      ],
+      "B": [
+        55,
+        16
+      ],
+      "face_key": {
+        "circle": 7,
+        "rec_i": 31,
+        "term_i": 0
+      },
+      "face_column": 55,
+      "face_Type_before": 2,
+      "points_before": [
+        [
+          51,
+          14
+        ],
+        [
+          51,
+          15
+        ],
+        [
+          55,
+          16
+        ]
+      ],
+      "points_after": [
+        [
+          51,
+          14
+        ],
+        [
+          51,
+          15
+        ],
+        [
+          55,
+          16
+        ],
+        [
+          54,
+          14
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          51,
+          14
+        ],
+        [
+          54,
+          14
+        ],
+        [
+          55,
+          16
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        120,
+        14
+      ],
+      "endpoint_circle": 6,
+      "role": "end",
+      "column": 120,
+      "target_circle": 7,
+      "boundary_row": 6,
+      "edge_kind": "lower",
+      "L": 118,
+      "R": 123,
+      "A": [
+        118,
+        12
+      ],
+      "B": [
+        123,
+        12
+      ],
+      "face_key": {
+        "circle": 7,
+        "rec_i": 86,
+        "term_i": 0
+      },
+      "face_column": 123,
+      "face_Type_before": 2,
+      "points_before": [
+        [
+          118,
+          12
+        ],
+        [
+          118,
+          13
+        ],
+        [
+          123,
+          12
+        ]
+      ],
+      "points_after": [
+        [
+          118,
+          12
+        ],
+        [
+          118,
+          13
+        ],
+        [
+          123,
+          12
+        ],
+        [
+          120,
+          14
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          118,
+          12
+        ],
+        [
+          120,
+          14
+        ],
+        [
+          123,
+          12
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        125,
+        0
+      ],
+      "endpoint_circle": 6,
+      "role": "end",
+      "column": 125,
+      "target_circle": 7,
+      "boundary_row": 6,
+      "edge_kind": "lower",
+      "L": 124,
+      "R": 0,
+      "A": [
+        124,
+        10
+      ],
+      "B": [
+        0,
+        10
+      ],
+      "face_key": {
+        "circle": 7,
+        "rec_i": 88,
+        "term_i": 0
+      },
+      "face_column": 0,
+      "face_Type_before": 2,
+      "points_before": [
+        [
+          124,
+          10
+        ],
+        [
+          124,
+          11
+        ],
+        [
+          0,
+          10
+        ]
+      ],
+      "points_after": [
+        [
+          124,
+          10
+        ],
+        [
+          124,
+          11
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          125,
+          0
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          124,
+          10
+        ],
+        [
+          125,
+          0
+        ],
+        [
+          0,
+          10
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        72,
+        29
+      ],
+      "endpoint_circle": 7,
+      "role": "end",
+      "column": 72,
+      "target_circle": 8,
+      "boundary_row": 7,
+      "edge_kind": "lower",
+      "L": 71,
+      "R": 73,
+      "A": [
+        71,
+        29
+      ],
+      "B": [
+        73,
+        19
+      ],
+      "face_key": {
+        "circle": 8,
+        "rec_i": 44,
+        "term_i": 0
+      },
+      "face_column": 73,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          71,
+          29
+        ],
+        [
+          71,
+          30
+        ],
+        [
+          73,
+          20
+        ],
+        [
+          73,
+          19
+        ]
+      ],
+      "points_after": [
+        [
+          71,
+          29
+        ],
+        [
+          71,
+          30
+        ],
+        [
+          73,
+          20
+        ],
+        [
+          73,
+          19
+        ],
+        [
+          72,
+          29
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          71,
+          29
+        ],
+        [
+          72,
+          29
+        ],
+        [
+          73,
+          19
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        97,
+        25
+      ],
+      "endpoint_circle": 7,
+      "role": "end",
+      "column": 97,
+      "target_circle": 8,
+      "boundary_row": 7,
+      "edge_kind": "lower",
+      "L": 95,
+      "R": 98,
+      "A": [
+        95,
+        27
+      ],
+      "B": [
+        98,
+        23
+      ],
+      "face_key": {
+        "circle": 8,
+        "rec_i": 61,
+        "term_i": 0
+      },
+      "face_column": 98,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          95,
+          27
+        ],
+        [
+          95,
+          28
+        ],
+        [
+          98,
+          24
+        ],
+        [
+          98,
+          23
+        ]
+      ],
+      "points_after": [
+        [
+          95,
+          27
+        ],
+        [
+          95,
+          28
+        ],
+        [
+          98,
+          24
+        ],
+        [
+          98,
+          23
+        ],
+        [
+          97,
+          25
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          95,
+          27
+        ],
+        [
+          97,
+          25
+        ],
+        [
+          98,
+          23
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        101,
+        21
+      ],
+      "endpoint_circle": 7,
+      "role": "end",
+      "column": 101,
+      "target_circle": 8,
+      "boundary_row": 7,
+      "edge_kind": "lower",
+      "L": 100,
+      "R": 102,
+      "A": [
+        100,
+        21
+      ],
+      "B": [
+        102,
+        21
+      ],
+      "face_key": {
+        "circle": 8,
+        "rec_i": 63,
+        "term_i": 0
+      },
+      "face_column": 102,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          100,
+          21
+        ],
+        [
+          100,
+          22
+        ],
+        [
+          102,
+          22
+        ],
+        [
+          102,
+          21
+        ]
+      ],
+      "points_after": [
+        [
+          100,
+          21
+        ],
+        [
+          100,
+          22
+        ],
+        [
+          102,
+          22
+        ],
+        [
+          102,
+          21
+        ],
+        [
+          101,
+          21
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          100,
+          21
+        ],
+        [
+          101,
+          21
+        ],
+        [
+          102,
+          21
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        108,
+        19
+      ],
+      "endpoint_circle": 7,
+      "role": "end",
+      "column": 108,
+      "target_circle": 8,
+      "boundary_row": 7,
+      "edge_kind": "lower",
+      "L": 106,
+      "R": 110,
+      "A": [
+        106,
+        19
+      ],
+      "B": [
+        110,
+        17
+      ],
+      "face_key": {
+        "circle": 8,
+        "rec_i": 68,
+        "term_i": 0
+      },
+      "face_column": 110,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          106,
+          19
+        ],
+        [
+          106,
+          20
+        ],
+        [
+          110,
+          18
+        ],
+        [
+          110,
+          17
+        ]
+      ],
+      "points_after": [
+        [
+          106,
+          19
+        ],
+        [
+          106,
+          20
+        ],
+        [
+          110,
+          18
+        ],
+        [
+          110,
+          17
+        ],
+        [
+          108,
+          19
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          106,
+          19
+        ],
+        [
+          108,
+          19
+        ],
+        [
+          110,
+          17
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        124,
+        13
+      ],
+      "endpoint_circle": 7,
+      "role": "end",
+      "column": 124,
+      "target_circle": 8,
+      "boundary_row": 7,
+      "edge_kind": "lower",
+      "L": 123,
+      "R": 0,
+      "A": [
+        123,
+        13
+      ],
+      "B": [
+        0,
+        11
+      ],
+      "face_key": {
+        "circle": 8,
+        "rec_i": 76,
+        "term_i": 0
+      },
+      "face_column": 0,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          123,
+          13
+        ],
+        [
+          123,
+          14
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          11
+        ]
+      ],
+      "points_after": [
+        [
+          123,
+          13
+        ],
+        [
+          123,
+          14
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          124,
+          13
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          123,
+          13
+        ],
+        [
+          124,
+          13
+        ],
+        [
+          0,
+          11
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        66,
+        26
+      ],
+      "endpoint_circle": 8,
+      "role": "end",
+      "column": 66,
+      "target_circle": 9,
+      "boundary_row": 8,
+      "edge_kind": "lower",
+      "L": 65,
+      "R": 67,
+      "A": [
+        65,
+        26
+      ],
+      "B": [
+        67,
+        28
+      ],
+      "face_key": {
+        "circle": 9,
+        "rec_i": 40,
+        "term_i": 0
+      },
+      "face_column": 67,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          65,
+          26
+        ],
+        [
+          65,
+          27
+        ],
+        [
+          67,
+          29
+        ],
+        [
+          67,
+          28
+        ]
+      ],
+      "points_after": [
+        [
+          65,
+          26
+        ],
+        [
+          65,
+          27
+        ],
+        [
+          67,
+          29
+        ],
+        [
+          67,
+          28
+        ],
+        [
+          66,
+          26
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          65,
+          26
+        ],
+        [
+          66,
+          26
+        ],
+        [
+          67,
+          28
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        112,
+        18
+      ],
+      "endpoint_circle": 8,
+      "role": "end",
+      "column": 112,
+      "target_circle": 9,
+      "boundary_row": 8,
+      "edge_kind": "lower",
+      "L": 111,
+      "R": 114,
+      "A": [
+        111,
+        18
+      ],
+      "B": [
+        114,
+        16
+      ],
+      "face_key": {
+        "circle": 9,
+        "rec_i": 64,
+        "term_i": 0
+      },
+      "face_column": 114,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          111,
+          18
+        ],
+        [
+          111,
+          19
+        ],
+        [
+          114,
+          17
+        ],
+        [
+          114,
+          16
+        ]
+      ],
+      "points_after": [
+        [
+          111,
+          18
+        ],
+        [
+          111,
+          19
+        ],
+        [
+          114,
+          17
+        ],
+        [
+          114,
+          16
+        ],
+        [
+          112,
+          18
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          111,
+          18
+        ],
+        [
+          112,
+          18
+        ],
+        [
+          114,
+          16
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        58,
+        23
+      ],
+      "endpoint_circle": 9,
+      "role": "end",
+      "column": 58,
+      "target_circle": 10,
+      "boundary_row": 9,
+      "edge_kind": "lower",
+      "L": 57,
+      "R": 59,
+      "A": [
+        57,
+        23
+      ],
+      "B": [
+        59,
+        21
+      ],
+      "face_key": {
+        "circle": 10,
+        "rec_i": 34,
+        "term_i": 0
+      },
+      "face_column": 59,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          57,
+          23
+        ],
+        [
+          57,
+          24
+        ],
+        [
+          59,
+          22
+        ],
+        [
+          59,
+          21
+        ]
+      ],
+      "points_after": [
+        [
+          57,
+          23
+        ],
+        [
+          57,
+          24
+        ],
+        [
+          59,
+          22
+        ],
+        [
+          59,
+          21
+        ],
+        [
+          58,
+          23
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          57,
+          23
+        ],
+        [
+          58,
+          23
+        ],
+        [
+          59,
+          21
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        65,
+        29
+      ],
+      "endpoint_circle": 9,
+      "role": "end",
+      "column": 65,
+      "target_circle": 10,
+      "boundary_row": 9,
+      "edge_kind": "lower",
+      "L": 64,
+      "R": 67,
+      "A": [
+        64,
+        29
+      ],
+      "B": [
+        67,
+        31
+      ],
+      "face_key": {
+        "circle": 10,
+        "rec_i": 38,
+        "term_i": 0
+      },
+      "face_column": 67,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          64,
+          29
+        ],
+        [
+          64,
+          30
+        ],
+        [
+          67,
+          32
+        ],
+        [
+          67,
+          31
+        ]
+      ],
+      "points_after": [
+        [
+          64,
+          29
+        ],
+        [
+          64,
+          30
+        ],
+        [
+          67,
+          32
+        ],
+        [
+          67,
+          31
+        ],
+        [
+          65,
+          29
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          64,
+          29
+        ],
+        [
+          65,
+          29
+        ],
+        [
+          67,
+          31
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        98,
+        27
+      ],
+      "endpoint_circle": 9,
+      "role": "end",
+      "column": 98,
+      "target_circle": 10,
+      "boundary_row": 9,
+      "edge_kind": "lower",
+      "L": 95,
+      "R": 100,
+      "A": [
+        95,
+        31
+      ],
+      "B": [
+        100,
+        27
+      ],
+      "face_key": {
+        "circle": 10,
+        "rec_i": 49,
+        "term_i": 0
+      },
+      "face_column": 100,
+      "face_Type_before": 2,
+      "points_before": [
+        [
+          95,
+          31
+        ],
+        [
+          95,
+          32
+        ],
+        [
+          100,
+          27
+        ]
+      ],
+      "points_after": [
+        [
+          95,
+          31
+        ],
+        [
+          95,
+          32
+        ],
+        [
+          100,
+          27
+        ],
+        [
+          98,
+          27
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          95,
+          31
+        ],
+        [
+          98,
+          27
+        ],
+        [
+          100,
+          27
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        104,
+        23
+      ],
+      "endpoint_circle": 9,
+      "role": "end",
+      "column": 104,
+      "target_circle": 10,
+      "boundary_row": 9,
+      "edge_kind": "lower",
+      "L": 103,
+      "R": 105,
+      "A": [
+        103,
+        25
+      ],
+      "B": [
+        105,
+        19
+      ],
+      "face_key": {
+        "circle": 10,
+        "rec_i": 52,
+        "term_i": 0
+      },
+      "face_column": 105,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          103,
+          25
+        ],
+        [
+          103,
+          26
+        ],
+        [
+          105,
+          20
+        ],
+        [
+          105,
+          19
+        ]
+      ],
+      "points_after": [
+        [
+          103,
+          25
+        ],
+        [
+          103,
+          26
+        ],
+        [
+          105,
+          20
+        ],
+        [
+          105,
+          19
+        ],
+        [
+          104,
+          23
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          103,
+          25
+        ],
+        [
+          104,
+          23
+        ],
+        [
+          105,
+          19
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        123,
+        17
+      ],
+      "endpoint_circle": 9,
+      "role": "end",
+      "column": 123,
+      "target_circle": 10,
+      "boundary_row": 9,
+      "edge_kind": "lower",
+      "L": 118,
+      "R": 0,
+      "A": [
+        118,
+        19
+      ],
+      "B": [
+        0,
+        15
+      ],
+      "face_key": {
+        "circle": 10,
+        "rec_i": 60,
+        "term_i": 0
+      },
+      "face_column": 0,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          118,
+          19
+        ],
+        [
+          118,
+          20
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          0,
+          15
+        ]
+      ],
+      "points_after": [
+        [
+          118,
+          19
+        ],
+        [
+          118,
+          20
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          0,
+          15
+        ],
+        [
+          123,
+          17
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          118,
+          19
+        ],
+        [
+          123,
+          17
+        ],
+        [
+          0,
+          15
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        29,
+        10
+      ],
+      "endpoint_circle": 10,
+      "role": "end",
+      "column": 29,
+      "target_circle": 11,
+      "boundary_row": 10,
+      "edge_kind": "lower",
+      "L": 28,
+      "R": 30,
+      "A": [
+        28,
+        7
+      ],
+      "B": [
+        30,
+        20
+      ],
+      "face_key": {
+        "circle": 11,
+        "rec_i": 19,
+        "term_i": 0
+      },
+      "face_column": 30,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          28,
+          7
+        ],
+        [
+          28,
+          8
+        ],
+        [
+          30,
+          21
+        ],
+        [
+          30,
+          20
+        ]
+      ],
+      "points_after": [
+        [
+          28,
+          7
+        ],
+        [
+          28,
+          8
+        ],
+        [
+          30,
+          21
+        ],
+        [
+          30,
+          20
+        ],
+        [
+          29,
+          10
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          28,
+          7
+        ],
+        [
+          29,
+          10
+        ],
+        [
+          30,
+          20
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        63,
+        28
+      ],
+      "endpoint_circle": 10,
+      "role": "end",
+      "column": 63,
+      "target_circle": 11,
+      "boundary_row": 10,
+      "edge_kind": "lower",
+      "L": 62,
+      "R": 64,
+      "A": [
+        62,
+        28
+      ],
+      "B": [
+        64,
+        30
+      ],
+      "face_key": {
+        "circle": 11,
+        "rec_i": 35,
+        "term_i": 0
+      },
+      "face_column": 64,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          62,
+          28
+        ],
+        [
+          62,
+          29
+        ],
+        [
+          64,
+          31
+        ],
+        [
+          64,
+          30
+        ]
+      ],
+      "points_after": [
+        [
+          62,
+          28
+        ],
+        [
+          62,
+          29
+        ],
+        [
+          64,
+          31
+        ],
+        [
+          64,
+          30
+        ],
+        [
+          63,
+          28
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          62,
+          28
+        ],
+        [
+          63,
+          28
+        ],
+        [
+          64,
+          30
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        74,
+        38
+      ],
+      "endpoint_circle": 10,
+      "role": "end",
+      "column": 74,
+      "target_circle": 11,
+      "boundary_row": 10,
+      "edge_kind": "lower",
+      "L": 71,
+      "R": 78,
+      "A": [
+        71,
+        36
+      ],
+      "B": [
+        78,
+        40
+      ],
+      "face_key": {
+        "circle": 11,
+        "rec_i": 39,
+        "term_i": 0
+      },
+      "face_column": 78,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          71,
+          36
+        ],
+        [
+          71,
+          37
+        ],
+        [
+          78,
+          41
+        ],
+        [
+          78,
+          40
+        ]
+      ],
+      "points_after": [
+        [
+          71,
+          36
+        ],
+        [
+          71,
+          37
+        ],
+        [
+          78,
+          41
+        ],
+        [
+          78,
+          40
+        ],
+        [
+          74,
+          38
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          71,
+          36
+        ],
+        [
+          74,
+          38
+        ],
+        [
+          78,
+          40
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        103,
+        28
+      ],
+      "endpoint_circle": 10,
+      "role": "end",
+      "column": 103,
+      "target_circle": 11,
+      "boundary_row": 10,
+      "edge_kind": "lower",
+      "L": 102,
+      "R": 106,
+      "A": [
+        102,
+        28
+      ],
+      "B": [
+        106,
+        26
+      ],
+      "face_key": {
+        "circle": 11,
+        "rec_i": 48,
+        "term_i": 0
+      },
+      "face_column": 106,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          102,
+          28
+        ],
+        [
+          102,
+          29
+        ],
+        [
+          106,
+          27
+        ],
+        [
+          106,
+          26
+        ]
+      ],
+      "points_after": [
+        [
+          102,
+          28
+        ],
+        [
+          102,
+          29
+        ],
+        [
+          106,
+          27
+        ],
+        [
+          106,
+          26
+        ],
+        [
+          103,
+          28
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          102,
+          28
+        ],
+        [
+          103,
+          28
+        ],
+        [
+          106,
+          26
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        118,
+        20
+      ],
+      "endpoint_circle": 10,
+      "role": "end",
+      "column": 118,
+      "target_circle": 11,
+      "boundary_row": 10,
+      "edge_kind": "lower",
+      "L": 117,
+      "R": 119,
+      "A": [
+        117,
+        20
+      ],
+      "B": [
+        119,
+        0
+      ],
+      "face_key": {
+        "circle": 11,
+        "rec_i": 54,
+        "term_i": 0
+      },
+      "face_column": 119,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          117,
+          20
+        ],
+        [
+          117,
+          21
+        ],
+        [
+          119,
+          1
+        ],
+        [
+          119,
+          0
+        ]
+      ],
+      "points_after": [
+        [
+          117,
+          20
+        ],
+        [
+          117,
+          21
+        ],
+        [
+          119,
+          1
+        ],
+        [
+          119,
+          0
+        ],
+        [
+          118,
+          20
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          117,
+          20
+        ],
+        [
+          118,
+          20
+        ],
+        [
+          119,
+          0
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        69,
+        37
+      ],
+      "endpoint_circle": 11,
+      "role": "end",
+      "column": 69,
+      "target_circle": 12,
+      "boundary_row": 11,
+      "edge_kind": "lower",
+      "L": 67,
+      "R": 71,
+      "A": [
+        67,
+        35
+      ],
+      "B": [
+        71,
+        39
+      ],
+      "face_key": {
+        "circle": 12,
+        "rec_i": 39,
+        "term_i": 0
+      },
+      "face_column": 71,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          67,
+          35
+        ],
+        [
+          67,
+          36
+        ],
+        [
+          71,
+          40
+        ],
+        [
+          71,
+          39
+        ]
+      ],
+      "points_after": [
+        [
+          67,
+          35
+        ],
+        [
+          67,
+          36
+        ],
+        [
+          71,
+          40
+        ],
+        [
+          71,
+          39
+        ],
+        [
+          69,
+          37
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          67,
+          35
+        ],
+        [
+          69,
+          37
+        ],
+        [
+          71,
+          39
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        100,
+        31
+      ],
+      "endpoint_circle": 11,
+      "role": "end",
+      "column": 100,
+      "target_circle": 12,
+      "boundary_row": 11,
+      "edge_kind": "lower",
+      "L": 95,
+      "R": 102,
+      "A": [
+        95,
+        35
+      ],
+      "B": [
+        102,
+        29
+      ],
+      "face_key": {
+        "circle": 12,
+        "rec_i": 46,
+        "term_i": 0
+      },
+      "face_column": 102,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          95,
+          35
+        ],
+        [
+          95,
+          36
+        ],
+        [
+          102,
+          30
+        ],
+        [
+          102,
+          29
+        ]
+      ],
+      "points_after": [
+        [
+          95,
+          35
+        ],
+        [
+          95,
+          36
+        ],
+        [
+          102,
+          30
+        ],
+        [
+          102,
+          29
+        ],
+        [
+          100,
+          31
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          95,
+          35
+        ],
+        [
+          100,
+          31
+        ],
+        [
+          102,
+          29
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        119,
+        0
+      ],
+      "endpoint_circle": 11,
+      "role": "start",
+      "column": 119,
+      "target_circle": 10,
+      "boundary_row": 10,
+      "edge_kind": "upper",
+      "L": 118,
+      "R": 0,
+      "A": [
+        118,
+        20
+      ],
+      "B": [
+        0,
+        16
+      ],
+      "face_key": {
+        "circle": 10,
+        "rec_i": 60,
+        "term_i": 0
+      },
+      "face_column": 0,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          118,
+          19
+        ],
+        [
+          118,
+          20
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          0,
+          15
+        ]
+      ],
+      "points_after": [
+        [
+          118,
+          19
+        ],
+        [
+          118,
+          20
+        ],
+        [
+          119,
+          0
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          0,
+          15
+        ],
+        [
+          123,
+          17
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          118,
+          20
+        ],
+        [
+          119,
+          0
+        ],
+        [
+          0,
+          16
+        ]
+      ],
+      "face_edge_direction": "A_to_B",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        119,
+        1
+      ],
+      "endpoint_circle": 11,
+      "role": "end",
+      "column": 119,
+      "target_circle": 12,
+      "boundary_row": 11,
+      "edge_kind": "lower",
+      "L": 117,
+      "R": 0,
+      "A": [
+        117,
+        21
+      ],
+      "B": [
+        0,
+        19
+      ],
+      "face_key": {
+        "circle": 12,
+        "rec_i": 53,
+        "term_i": 0
+      },
+      "face_column": 0,
+      "face_Type_before": 2,
+      "points_before": [
+        [
+          117,
+          21
+        ],
+        [
+          117,
+          22
+        ],
+        [
+          0,
+          19
+        ]
+      ],
+      "points_after": [
+        [
+          117,
+          21
+        ],
+        [
+          117,
+          22
+        ],
+        [
+          0,
+          19
+        ],
+        [
+          119,
+          1
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          117,
+          21
+        ],
+        [
+          119,
+          1
+        ],
+        [
+          0,
+          19
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        8,
+        14
+      ],
+      "endpoint_circle": 12,
+      "role": "end",
+      "column": 8,
+      "target_circle": 13,
+      "boundary_row": 12,
+      "edge_kind": "lower",
+      "L": 7,
+      "R": 9,
+      "A": [
+        7,
+        14
+      ],
+      "B": [
+        9,
+        22
+      ],
+      "face_key": {
+        "circle": 13,
+        "rec_i": 5,
+        "term_i": 0
+      },
+      "face_column": 9,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          7,
+          14
+        ],
+        [
+          7,
+          15
+        ],
+        [
+          9,
+          23
+        ],
+        [
+          9,
+          22
+        ]
+      ],
+      "points_after": [
+        [
+          7,
+          14
+        ],
+        [
+          7,
+          15
+        ],
+        [
+          9,
+          23
+        ],
+        [
+          9,
+          22
+        ],
+        [
+          8,
+          14
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          7,
+          14
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          9,
+          22
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        17,
+        12
+      ],
+      "endpoint_circle": 12,
+      "role": "end",
+      "column": 17,
+      "target_circle": 13,
+      "boundary_row": 12,
+      "edge_kind": "lower",
+      "L": 16,
+      "R": 19,
+      "A": [
+        16,
+        24
+      ],
+      "B": [
+        19,
+        15
+      ],
+      "face_key": {
+        "circle": 13,
+        "rec_i": 9,
+        "term_i": 0
+      },
+      "face_column": 19,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          16,
+          24
+        ],
+        [
+          16,
+          25
+        ],
+        [
+          19,
+          16
+        ],
+        [
+          19,
+          15
+        ]
+      ],
+      "points_after": [
+        [
+          16,
+          24
+        ],
+        [
+          16,
+          25
+        ],
+        [
+          19,
+          16
+        ],
+        [
+          19,
+          15
+        ],
+        [
+          17,
+          12
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          16,
+          24
+        ],
+        [
+          17,
+          12
+        ],
+        [
+          19,
+          15
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        67,
+        36
+      ],
+      "endpoint_circle": 12,
+      "role": "end",
+      "column": 67,
+      "target_circle": 13,
+      "boundary_row": 12,
+      "edge_kind": "lower",
+      "L": 64,
+      "R": 71,
+      "A": [
+        64,
+        34
+      ],
+      "B": [
+        71,
+        40
+      ],
+      "face_key": {
+        "circle": 13,
+        "rec_i": 40,
+        "term_i": 0
+      },
+      "face_column": 71,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          64,
+          34
+        ],
+        [
+          64,
+          35
+        ],
+        [
+          71,
+          41
+        ],
+        [
+          71,
+          40
+        ]
+      ],
+      "points_after": [
+        [
+          64,
+          34
+        ],
+        [
+          64,
+          35
+        ],
+        [
+          71,
+          41
+        ],
+        [
+          71,
+          40
+        ],
+        [
+          67,
+          36
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          64,
+          34
+        ],
+        [
+          67,
+          36
+        ],
+        [
+          71,
+          40
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        91,
+        40
+      ],
+      "endpoint_circle": 12,
+      "role": "end",
+      "column": 91,
+      "target_circle": 13,
+      "boundary_row": 12,
+      "edge_kind": "lower",
+      "L": 87,
+      "R": 94,
+      "A": [
+        87,
+        37
+      ],
+      "B": [
+        94,
+        34
+      ],
+      "face_key": {
+        "circle": 13,
+        "rec_i": 44,
+        "term_i": 0
+      },
+      "face_column": 94,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          87,
+          37
+        ],
+        [
+          87,
+          38
+        ],
+        [
+          94,
+          35
+        ],
+        [
+          94,
+          34
+        ]
+      ],
+      "points_after": [
+        [
+          87,
+          37
+        ],
+        [
+          87,
+          38
+        ],
+        [
+          94,
+          35
+        ],
+        [
+          94,
+          34
+        ],
+        [
+          91,
+          40
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          87,
+          37
+        ],
+        [
+          91,
+          40
+        ],
+        [
+          94,
+          34
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        117,
+        24
+      ],
+      "endpoint_circle": 12,
+      "role": "end",
+      "column": 117,
+      "target_circle": 13,
+      "boundary_row": 12,
+      "edge_kind": "lower",
+      "L": 116,
+      "R": 0,
+      "A": [
+        116,
+        18
+      ],
+      "B": [
+        0,
+        20
+      ],
+      "face_key": {
+        "circle": 13,
+        "rec_i": 51,
+        "term_i": 0
+      },
+      "face_column": 0,
+      "face_Type_before": 1,
+      "points_before": [
+        [
+          116,
+          18
+        ],
+        [
+          0,
+          21
+        ],
+        [
+          0,
+          20
+        ]
+      ],
+      "points_after": [
+        [
+          116,
+          18
+        ],
+        [
+          0,
+          21
+        ],
+        [
+          0,
+          20
+        ],
+        [
+          117,
+          24
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          116,
+          18
+        ],
+        [
+          117,
+          24
+        ],
+        [
+          0,
+          20
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        7,
+        17
+      ],
+      "endpoint_circle": 13,
+      "role": "end",
+      "column": 7,
+      "target_circle": 14,
+      "boundary_row": 13,
+      "edge_kind": "lower",
+      "L": 6,
+      "R": 10,
+      "A": [
+        6,
+        14
+      ],
+      "B": [
+        10,
+        25
+      ],
+      "face_key": {
+        "circle": 14,
+        "rec_i": 3,
+        "term_i": 0
+      },
+      "face_column": 10,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          10,
+          26
+        ],
+        [
+          10,
+          25
+        ]
+      ],
+      "points_after": [
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          10,
+          26
+        ],
+        [
+          10,
+          25
+        ],
+        [
+          7,
+          17
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          6,
+          14
+        ],
+        [
+          7,
+          17
+        ],
+        [
+          10,
+          25
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        31,
+        0
+      ],
+      "endpoint_circle": 13,
+      "role": "start",
+      "column": 31,
+      "target_circle": 12,
+      "boundary_row": 12,
+      "edge_kind": "upper",
+      "L": 30,
+      "R": 34,
+      "A": [
+        30,
+        26
+      ],
+      "B": [
+        34,
+        13
+      ],
+      "face_key": {
+        "circle": 12,
+        "rec_i": 19,
+        "term_i": 2
+      },
+      "face_column": 34,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          30,
+          25
+        ],
+        [
+          30,
+          26
+        ],
+        [
+          34,
+          13
+        ],
+        [
+          34,
+          12
+        ]
+      ],
+      "points_after": [
+        [
+          30,
+          25
+        ],
+        [
+          30,
+          26
+        ],
+        [
+          31,
+          0
+        ],
+        [
+          34,
+          13
+        ],
+        [
+          34,
+          12
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          30,
+          26
+        ],
+        [
+          31,
+          0
+        ],
+        [
+          34,
+          13
+        ]
+      ],
+      "face_edge_direction": "A_to_B",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        64,
+        37
+      ],
+      "endpoint_circle": 13,
+      "role": "end",
+      "column": 64,
+      "target_circle": 14,
+      "boundary_row": 13,
+      "edge_kind": "lower",
+      "L": 62,
+      "R": 71,
+      "A": [
+        62,
+        33
+      ],
+      "B": [
+        71,
+        43
+      ],
+      "face_key": {
+        "circle": 14,
+        "rec_i": 37,
+        "term_i": 0
+      },
+      "face_column": 71,
+      "face_Type_before": 2,
+      "points_before": [
+        [
+          62,
+          33
+        ],
+        [
+          62,
+          34
+        ],
+        [
+          71,
+          43
+        ]
+      ],
+      "points_after": [
+        [
+          62,
+          33
+        ],
+        [
+          62,
+          34
+        ],
+        [
+          71,
+          43
+        ],
+        [
+          64,
+          37
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          62,
+          33
+        ],
+        [
+          64,
+          37
+        ],
+        [
+          71,
+          43
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        87,
+        40
+      ],
+      "endpoint_circle": 13,
+      "role": "end",
+      "column": 87,
+      "target_circle": 14,
+      "boundary_row": 13,
+      "edge_kind": "lower",
+      "L": 80,
+      "R": 94,
+      "A": [
+        80,
+        48
+      ],
+      "B": [
+        94,
+        37
+      ],
+      "face_key": {
+        "circle": 14,
+        "rec_i": 40,
+        "term_i": 0
+      },
+      "face_column": 94,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          49
+        ],
+        [
+          94,
+          38
+        ],
+        [
+          94,
+          37
+        ]
+      ],
+      "points_after": [
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          49
+        ],
+        [
+          94,
+          38
+        ],
+        [
+          94,
+          37
+        ],
+        [
+          87,
+          40
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          80,
+          48
+        ],
+        [
+          87,
+          40
+        ],
+        [
+          94,
+          37
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        110,
+        29
+      ],
+      "endpoint_circle": 13,
+      "role": "end",
+      "column": 110,
+      "target_circle": 14,
+      "boundary_row": 13,
+      "edge_kind": "lower",
+      "L": 106,
+      "R": 111,
+      "A": [
+        106,
+        31
+      ],
+      "B": [
+        111,
+        29
+      ],
+      "face_key": {
+        "circle": 14,
+        "rec_i": 43,
+        "term_i": 0
+      },
+      "face_column": 111,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          106,
+          31
+        ],
+        [
+          106,
+          32
+        ],
+        [
+          111,
+          30
+        ],
+        [
+          111,
+          29
+        ]
+      ],
+      "points_after": [
+        [
+          106,
+          31
+        ],
+        [
+          106,
+          32
+        ],
+        [
+          111,
+          30
+        ],
+        [
+          111,
+          29
+        ],
+        [
+          110,
+          29
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          106,
+          31
+        ],
+        [
+          110,
+          29
+        ],
+        [
+          111,
+          29
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        116,
+        19
+      ],
+      "endpoint_circle": 13,
+      "role": "end",
+      "column": 116,
+      "target_circle": 14,
+      "boundary_row": 13,
+      "edge_kind": "lower",
+      "L": 114,
+      "R": 0,
+      "A": [
+        114,
+        25
+      ],
+      "B": [
+        0,
+        23
+      ],
+      "face_key": {
+        "circle": 14,
+        "rec_i": 45,
+        "term_i": 0
+      },
+      "face_column": 0,
+      "face_Type_before": 2,
+      "points_before": [
+        [
+          114,
+          25
+        ],
+        [
+          114,
+          26
+        ],
+        [
+          0,
+          23
+        ]
+      ],
+      "points_after": [
+        [
+          114,
+          25
+        ],
+        [
+          114,
+          26
+        ],
+        [
+          0,
+          23
+        ],
+        [
+          116,
+          19
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          114,
+          25
+        ],
+        [
+          116,
+          19
+        ],
+        [
+          0,
+          23
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        5,
+        1
+      ],
+      "endpoint_circle": 14,
+      "role": "end",
+      "column": 5,
+      "target_circle": 15,
+      "boundary_row": 14,
+      "edge_kind": "lower",
+      "L": 3,
+      "R": 6,
+      "A": [
+        3,
+        13
+      ],
+      "B": [
+        6,
+        17
+      ],
+      "face_key": {
+        "circle": 15,
+        "rec_i": 1,
+        "term_i": 0
+      },
+      "face_column": 6,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          3,
+          13
+        ],
+        [
+          3,
+          14
+        ],
+        [
+          6,
+          18
+        ],
+        [
+          6,
+          17
+        ]
+      ],
+      "points_after": [
+        [
+          3,
+          13
+        ],
+        [
+          3,
+          14
+        ],
+        [
+          6,
+          18
+        ],
+        [
+          6,
+          17
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          3,
+          13
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          17
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        42,
+        36
+      ],
+      "endpoint_circle": 14,
+      "role": "end",
+      "column": 42,
+      "target_circle": 15,
+      "boundary_row": 14,
+      "edge_kind": "lower",
+      "L": 41,
+      "R": 43,
+      "A": [
+        41,
+        12
+      ],
+      "B": [
+        43,
+        34
+      ],
+      "face_key": {
+        "circle": 15,
+        "rec_i": 20,
+        "term_i": 0
+      },
+      "face_column": 43,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          41,
+          12
+        ],
+        [
+          41,
+          13
+        ],
+        [
+          43,
+          35
+        ],
+        [
+          43,
+          34
+        ]
+      ],
+      "points_after": [
+        [
+          41,
+          12
+        ],
+        [
+          41,
+          13
+        ],
+        [
+          43,
+          35
+        ],
+        [
+          43,
+          34
+        ],
+        [
+          42,
+          36
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          41,
+          12
+        ],
+        [
+          42,
+          36
+        ],
+        [
+          43,
+          34
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        56,
+        34
+      ],
+      "endpoint_circle": 14,
+      "role": "end",
+      "column": 56,
+      "target_circle": 15,
+      "boundary_row": 14,
+      "edge_kind": "lower",
+      "L": 51,
+      "R": 57,
+      "A": [
+        51,
+        30
+      ],
+      "B": [
+        57,
+        32
+      ],
+      "face_key": {
+        "circle": 15,
+        "rec_i": 28,
+        "term_i": 0
+      },
+      "face_column": 57,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          51,
+          30
+        ],
+        [
+          51,
+          31
+        ],
+        [
+          57,
+          33
+        ],
+        [
+          57,
+          32
+        ]
+      ],
+      "points_after": [
+        [
+          51,
+          30
+        ],
+        [
+          51,
+          31
+        ],
+        [
+          57,
+          33
+        ],
+        [
+          57,
+          32
+        ],
+        [
+          56,
+          34
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          51,
+          30
+        ],
+        [
+          56,
+          34
+        ],
+        [
+          57,
+          32
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        95,
+        42
+      ],
+      "endpoint_circle": 14,
+      "role": "end",
+      "column": 95,
+      "target_circle": 15,
+      "boundary_row": 14,
+      "edge_kind": "lower",
+      "L": 94,
+      "R": 106,
+      "A": [
+        94,
+        38
+      ],
+      "B": [
+        106,
+        32
+      ],
+      "face_key": {
+        "circle": 15,
+        "rec_i": 35,
+        "term_i": 0
+      },
+      "face_column": 106,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          94,
+          38
+        ],
+        [
+          94,
+          39
+        ],
+        [
+          106,
+          33
+        ],
+        [
+          106,
+          32
+        ]
+      ],
+      "points_after": [
+        [
+          94,
+          38
+        ],
+        [
+          94,
+          39
+        ],
+        [
+          106,
+          33
+        ],
+        [
+          106,
+          32
+        ],
+        [
+          95,
+          42
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          94,
+          38
+        ],
+        [
+          95,
+          42
+        ],
+        [
+          106,
+          32
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    },
+    {
+      "endpoint": [
+        114,
+        28
+      ],
+      "endpoint_circle": 14,
+      "role": "end",
+      "column": 114,
+      "target_circle": 15,
+      "boundary_row": 14,
+      "edge_kind": "lower",
+      "L": 111,
+      "R": 0,
+      "A": [
+        111,
+        30
+      ],
+      "B": [
+        0,
+        24
+      ],
+      "face_key": {
+        "circle": 15,
+        "rec_i": 37,
+        "term_i": 0
+      },
+      "face_column": 0,
+      "face_Type_before": 0,
+      "points_before": [
+        [
+          111,
+          30
+        ],
+        [
+          111,
+          31
+        ],
+        [
+          0,
+          25
+        ],
+        [
+          0,
+          24
+        ]
+      ],
+      "points_after": [
+        [
+          111,
+          30
+        ],
+        [
+          111,
+          31
+        ],
+        [
+          0,
+          25
+        ],
+        [
+          0,
+          24
+        ],
+        [
+          114,
+          28
+        ]
+      ],
+      "vertex_order_on_edge": [
+        [
+          111,
+          30
+        ],
+        [
+          114,
+          28
+        ],
+        [
+          0,
+          24
+        ]
+      ],
+      "face_edge_direction": "B_to_A",
+      "insertion_succeeded": true
+    }
+  ]
+}
