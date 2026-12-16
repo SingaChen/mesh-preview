@@ -7942,6 +7942,18 @@ function assertBunnyStepPages() {
   assert(step4.cells.some((cell) => String(cell.token).startsWith("F")), "step4 keeps front-bed tokens");
   assert(step4.xfers.some((row) => row.moves.some((move) => move.flip)), "step4 flip lines stay on the map");
   assert(existsSync(join(root, "experiments/bunny-step-pages/readable-map-step4.xls")), "step4 xls is kept with the txt");
+  const stepMeta = JSON.parse(readFileSync(join(root, "experiments/bunny-step-pages/exp-readable-map-meta.json"), "utf8"));
+  const stepExcel = parseExcelReadableMap(readFileSync(join(root, "experiments/bunny-step-pages/exp-readable-map.xls")));
+  assert(stepMeta.partialStop == null && stepMeta.rings === 15 && stepMeta.terms === 3214, "the step readable map drew all 15 rings");
+  assert(stepExcel.source === "excel" && stepExcel.rows.length === stepMeta.sheetRows && stepExcel.rows.length === 643, "page 6 is the Excel bed chart");
+  assert(!stepExcel.cells.some((cell) => cell.termColor), "page 6 does not recolor F and B tokens");
+  assert(
+    stepExcel.cells.some((cell) => cell.fill === "rgb(204,204,255)") && stepExcel.cells.some((cell) => cell.fill === "rgb(255,204,0)"),
+    "page 6 uses the Excel transfer and wrap fills",
+  );
+  const ring8 = (stepMeta.rotations || []).find((item) => item.afterRing === 8);
+  assert(ring8 && ring8.repetitions === 1 && ring8.endBefore === "F0" && ring8.endAfter === "B0", "ring 8 rotates its end stitch from F0 to B0");
+  assert(app.includes("stepReadableXlsUrl") && app.includes("bundle.excelMap") && app.includes("page === 6 ? bundle.excelMap"), "page 6 shows the Excel schedule map");
   const knit = parseKnitCode(JSON.parse(readFileSync(join(root, "experiments/bunny-step-pages/knitcode.json"), "utf8")));
   const opening = knit.rows.filter((row) => String(row.label || "").startsWith("开头")).length;
   assert(knit.rows.length === 1032 && opening === 34, "the generated knitting code is 34 opening rows plus 998 body rows");

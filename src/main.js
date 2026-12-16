@@ -151,6 +151,8 @@ import stepMap1Url from "../experiments/bunny-step-pages/readable-map-step1.txt?
 import stepMap2Url from "../experiments/bunny-step-pages/readable-map-step2.txt?url";
 import stepMap3Url from "../experiments/bunny-step-pages/readable-map-step3.txt?url";
 import stepMap4Url from "../experiments/bunny-step-pages/readable-map-step4.txt?url";
+import stepReadableXlsUrl from "../experiments/bunny-step-pages/exp-readable-map.xls?url";
+import stepReadableMeta from "../experiments/bunny-step-pages/exp-readable-map-meta.json";
 import stepKnitCode from "../experiments/bunny-step-pages/knitcode.json";
 import trimmedColumnsUrl from "../experiments/bunny-height-cylinder-split/column-side-drop/trimmed.obj?url";
 import {
@@ -225,6 +227,7 @@ import {
   isTransferDir,
   knitBedsByFace,
   parseExcelReadableMap,
+  EXCEL_LEGEND_FILLS,
 } from "./excel-map.js";
 import { bindDualRange } from "./dual-range.js";
 import { parseStitchObj } from "./stripe-stitch.js";
@@ -3370,6 +3373,22 @@ async function buildBunnyStepBundle() {
   });
   if (!maps[3].cells.some((cell) => String(cell.token).startsWith("F"))) throw new Error("step4 没有前后床");
   if (!maps[3].xfers.some((row) => row.moves.some((move) => move.flip))) throw new Error("step4 没有翻针");
+  const excelRes = await fetch(stepReadableXlsUrl);
+  if (!excelRes.ok) throw new Error("步骤分页床图 xls 读不到");
+  const excelMap = parseExcelReadableMap(await excelRes.arrayBuffer());
+  if (excelMap.source !== "excel" || excelMap.rows.length !== stepReadableMeta.sheetRows) {
+    throw new Error("步骤分页床图不是 Excel 图例那一张");
+  }
+  if (stepReadableMeta.partialStop || stepReadableMeta.rings !== 15 || stepReadableMeta.terms !== 3214) {
+    throw new Error("步骤分页床图没有画完 15 环");
+  }
+  if (excelMap.cells.some((cell) => cell.termColor)) throw new Error("步骤分页床图不该按前后床重新上色");
+  if (!excelMap.cells.some((cell) => cell.fill === EXCEL_LEGEND_FILLS.transfer)) {
+    throw new Error("步骤分页床图没有移针的 Excel 颜色");
+  }
+  if (!excelMap.cells.some((cell) => cell.fill === EXCEL_LEGEND_FILLS.wrap)) {
+    throw new Error("步骤分页床图没有折返的 Excel 颜色");
+  }
   const knit = parseKnitCode(stepKnitCode);
   const opening = (knit?.rows || []).filter((row) => String(row.label || "").startsWith("开头")).length;
   if (!knit || knit.rows.length !== 1032 || opening !== 34) throw new Error("编织码不是 34 行开头加 998 行主体");
@@ -3392,6 +3411,7 @@ async function buildBunnyStepBundle() {
     left,
     right,
     maps,
+    excelMap,
     knit,
     scenes: {
       weld: { ...shared, columns: welded.columns, stitch: preliminary.mesh, pathStitches: prelimPath.stitches, circleOffsets: preliminary.offsets },
@@ -3444,7 +3464,8 @@ function applyBunnyStepPage(page) {
     mapMode = "readable";
   } else {
     viewer.clearMeshes();
-    scene = emptyStepScene(bundle.maps[bunnyStepMap - 1], bundle.knit);
+    const readable = page === 6 ? bundle.excelMap : bundle.maps[bunnyStepMap - 1];
+    scene = emptyStepScene(readable, bundle.knit);
     mapMode = page === 7 ? "knit" : "readable";
     mobilePane = "map";
   }
@@ -3507,15 +3528,6 @@ function rebuildStepActions() {
   } else if ((bunnyStepPage === 4 || bunnyStepPage === 5) && viewer.hasFinishedColumnOrder()) {
     add("mesh", "网格", () => viewer.finishedOrderMeshVisible(), () => viewer.setFinishedOrderMeshVisible(!viewer.finishedOrderMeshVisible()));
     add("stitch", "针目", () => viewer.finishedOrderStitchVisible(), () => viewer.setFinishedOrderStitchVisible(!viewer.finishedOrderStitchVisible()));
-  } else if (bunnyStepPage === 6 && bunnyStepBundle) {
-    for (const step of [1, 2, 3, 4]) {
-      add(`map-${step}`, `step${step}`, () => bunnyStepMap === step, () => {
-        bunnyStepMap = step;
-        if (scene) scene.readableMap = bunnyStepBundle.maps[step - 1];
-        mapMode = "readable";
-        paintReadableMap();
-      });
-    }
   }
   bunnyStepActionsPage = bunnyStepPage;
 }

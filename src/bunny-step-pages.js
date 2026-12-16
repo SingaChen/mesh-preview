@@ -42,7 +42,7 @@ export const STEP_PAGES = [
   {
     id: 6,
     label: "6. readable map",
-    note: "端点类型和挂针修正之后的 Python step4 生长图。不是旧格式床图。可以改看 step1、step2、step3。",
+    note: "第 5 页 path rings 的 Type 和 remain，用 dense-thin 那套课级时序画的床图。颜色是 Excel 图例。环结束时终点若在前床，就按床平衡转到 B0 或 B1。15 环都在这一张表上。",
   },
   {
     id: 7,
