@@ -31,13 +31,13 @@ export const STEP_PAGES = [
   },
   {
     id: 4,
-    label: "4. 各圈stitch初步生成结果",
-    note: "特殊短列端点配对之前的 stitchmesh_circles.json，坐标用同一目录的 points_final.json。不是第 5 页那份配对后的网格。双滑块按圈选，默认第一圈到第二圈。边是 #8c8c8c、2 像素。",
+    label: "4. 各圈 stitch 初步生成",
+    note: "各圈 stitch 的初步生成：生成时做完右侧插入、右侧奇偶规则和最后一圈处理，还没做端点配对。文件是 run/stitchmesh_circles.json，坐标用同一目录的 points_final.json。不是配对后的网格。双滑块按圈选，默认第一圈到第二圈。边是 #8c8c8c、2 像素。",
   },
   {
     id: 5,
-    label: "5. 完成特殊短列端点配对后的stitch生成结果，以及连续可滑动的stitch path",
-    note: "配对并做完右列奇偶之后的 KnittingStitches.obj。路径用端点类型和挂针修正后的 path rings。双滑块按 path 顺序选半开区间，拖窄后可以逐针看。",
+    label: "5. 端点配对、插入、减针与穿起来的 stitch path",
+    note: "特殊短列端点配对，插入配上的端点，排减针顺序，串联 stitch path，并写入端点类型。文件是 run/KnittingStitches-paired.obj，路径是 run/path_rings_endpoint_adjusted.json。双滑块按穿起来之后的 path 顺序选半开区间，拖窄后可以逐针看。",
   },
   {
     id: 6,
@@ -214,7 +214,12 @@ export function buildCircleStitchMesh(circles, pointColumns, circleCount = 15) {
   const offsets = [0];
   for (let circle = 1; circle <= count; circle += 1) {
     const records = circles?.[String(circle)]?.records;
-    if (!Array.isArray(records)) throw new Error(`第 ${circle} 圈没有记录`);
+    if (!Array.isArray(records)) {
+      // A failed run can stop before later circles, while the last circle was already written.
+      // Keep an empty span so circle offsets stay indexed by circle number.
+      offsets.push(offsets[offsets.length - 1]);
+      continue;
+    }
     const color = circleRgb(circle - 1);
     const start = offsets[offsets.length - 1];
     for (const record of records) {

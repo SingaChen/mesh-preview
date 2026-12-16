@@ -1,0 +1,19 @@
+{
+    "id":  "bunny-no-densify-page45-rerun",
+    "label":  "Bunny 不加密 本地重跑",
+    "unitW":  2.0,
+    "unitH":  2.0,
+    "source":  "partial-failed-run",
+    "page0":  "page0.json",
+    "dat":  null,
+    "draw_generatrix":  false,
+    "page0_note":  "只标上边缘、下边缘和两个端点，并用文字写出 unitW 和 unitH。",
+    "partial":  true,
+    "available_pages":  [
+                            "page0",
+                            "page1",
+                            "page2",
+                            "page3",
+                            "page4"
+                        ]
+}

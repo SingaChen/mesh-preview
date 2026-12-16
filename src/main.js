@@ -294,7 +294,6 @@ import {
 } from "./shared-step-pages.js";
 import {
   PARTIAL_PAIR_LABEL,
-  PRELIM_MESH_LABEL,
   PREFIX_TABLE_LABEL,
   SCHEDULE_TABLE_LABEL,
   decorateProgressKnit,
@@ -303,6 +302,8 @@ import {
   describePartialPrefix,
   describeScheduleTable,
   isFormalKnit30,
+  isReconstructedPairingPage,
+  page5ProgressNote,
   page7ProgressNote,
   partialMeshNote,
 } from "./failed-step-progress.js";
@@ -3486,7 +3487,6 @@ async function buildBunnyStepBundle() {
   const finalPath = pathSequenceFromRings(JSON.parse(ringsText), pairedOffsets);
   const finalIndex = indexPathSequence(finalPath, paired.faceCount);
   assertPathFollowsCircles(finalIndex.stitches, pairedOffsets);
-  if (preliminary.mesh.faceCount === paired.faceCount) throw new Error("初步针目不该和第 5 页是同一份面数");
   const orderedFinal = reorderStitchMesh(paired, finalIndex.faces);
   const maps = mapTexts.map((text, index) => {
     const map = loadStepReadableMap(text, index + 1);
@@ -3636,7 +3636,6 @@ async function buildDenseThinStepBundle() {
   const finalPath = pathSequenceFromRings(JSON.parse(ringsText), pairedOffsets);
   const finalIndex = indexPathSequence(finalPath, paired.faceCount);
   assertPathFollowsCircles(finalIndex.stitches, pairedOffsets);
-  if (preliminary.mesh.faceCount === paired.faceCount) throw new Error("初步针目不该和第 5 页是同一份面数");
   if (pairedOffsets.length !== DENSE_THIN_STEP_CIRCLES + 1) {
     throw new Error(`配对后的针目不是 ${DENSE_THIN_STEP_CIRCLES} 圈`);
   }
@@ -3717,20 +3716,30 @@ function applyBunnyStepPage(page) {
   if (stepPagesShownSheet !== shown) {
     bunnyStepScene = "";
     bunnyStepView = "";
-    sharedPage4Mesh = "prelim";
     sharedKnitTable = "schedule";
     if (finishedOrderRange) finishedOrderRange.dataset.sharedReset = "1";
     stepPagesShownSheet = shown;
   }
   let pages = shared ? pagesForSharedModel(sharedStepModelId) : dense ? DENSE_THIN_STEP_PAGES : STEP_PAGES;
   if (shared && Array.isArray(bundle.availablePages) && bundle.availablePages.length) {
-    pages = pages.filter((spec) => bundle.availablePages.includes(spec.id));
+    const all = pages;
+    pages = all.filter((spec) => bundle.availablePages.includes(spec.id));
+    if (isReconstructedPairingPage(5, bundle)) {
+      const page5 = all.find((spec) => spec.id === 5);
+      if (page5 && !pages.some((spec) => spec.id === 5)) pages = [...pages, page5].sort((a, b) => a.id - b.id);
+    }
   }
-  if (shared && page > 4 && !bundle.hasFinal) {
+  if (shared && page > 4 && !bundle.hasFinal && !isReconstructedPairingPage(page, bundle)) {
     setStatus(`${bundle.model.label} 没有第 ${page} 页（端点配对未完成）`, true);
     page = Math.min(page, 4);
   }
-  if (shared && Array.isArray(bundle.availablePages) && bundle.availablePages.length && !bundle.availablePages.includes(page)) {
+  if (
+    shared &&
+    Array.isArray(bundle.availablePages) &&
+    bundle.availablePages.length &&
+    !bundle.availablePages.includes(page) &&
+    !isReconstructedPairingPage(page, bundle)
+  ) {
     page = bundle.availablePages[0];
   }
   bunnyStepPage = page;
@@ -3767,8 +3776,13 @@ function applyBunnyStepPage(page) {
     scene = emptyStepScene();
     mapMode = "readable";
   } else if (page <= 5) {
-    const sceneKey = page === 2 ? "weld" : page === 3 ? "rows" : page === 4 ? (shared ? sharedPage4SceneKey(bundle) : "prelim") : "final";
-    if (shared && sceneKey === "final" && !bundle.scenes.final) {
+    const pairingOnly = isReconstructedPairingPage(page, bundle);
+    let sceneKey = "final";
+    if (page === 2) sceneKey = "weld";
+    else if (page === 3) sceneKey = "rows";
+    else if (page === 4) sceneKey = "prelim";
+    else if (pairingOnly) sceneKey = bundle.scenes.partialPair ? "partialPair" : "prelim";
+    if (shared && !pairingOnly && sceneKey === "final" && !bundle.scenes.final) {
       setStatus(`${bundle.model.label} 没有第 5 页配对针目`, true);
       return;
     }
@@ -3827,13 +3841,7 @@ function applyBunnyStepPage(page) {
 
 let bunnyStepView = "";
 let bunnyStepScene = "";
-let sharedPage4Mesh = "prelim";
 let sharedKnitTable = "schedule";
-
-function sharedPage4SceneKey(bundle) {
-  if (sharedPage4Mesh === "partial" && bundle?.scenes?.partialPair) return "partialPair";
-  return "prelim";
-}
 
 function sharedKnitProgressTable(bundle) {
   if (!bundle?.knitProgress) return null;
@@ -3842,7 +3850,7 @@ function sharedKnitProgressTable(bundle) {
 
 function sharedProgressViewLabel(bundle, page) {
   if (!bundle) return "";
-  if (page === 4 && bundle.pairingProgress && sharedPage4SceneKey(bundle) === "partialPair") return PARTIAL_PAIR_LABEL;
+  if (isReconstructedPairingPage(page, bundle) && bundle.scenes?.partialPair) return PARTIAL_PAIR_LABEL;
   if (page === 7 && bundle.knitProgress && !bundle.knit) {
     return sharedKnitTable === "prefix" ? PREFIX_TABLE_LABEL : SCHEDULE_TABLE_LABEL;
   }
@@ -3906,16 +3914,6 @@ function rebuildStepActions() {
   } else if ((bunnyStepPage === 4 || bunnyStepPage === 5) && viewer.hasFinishedColumnOrder()) {
     add("mesh", "网格", () => viewer.finishedOrderMeshVisible(), () => viewer.setFinishedOrderMeshVisible(!viewer.finishedOrderMeshVisible()));
     add("stitch", "针目", () => viewer.finishedOrderStitchVisible(), () => viewer.setFinishedOrderStitchVisible(!viewer.finishedOrderStitchVisible()));
-    if (bunnyStepPage === 4 && isSharedStepPagesSheet() && sharedStepBundle?.pairingProgress && sharedStepBundle.scenes?.partialPair) {
-      choose("prelim-mesh", PRELIM_MESH_LABEL, () => sharedPage4Mesh !== "partial", () => {
-        sharedPage4Mesh = "prelim";
-        applyBunnyStepPage(4);
-      });
-      choose("partial-mesh", PARTIAL_PAIR_LABEL, () => sharedPage4Mesh === "partial", () => {
-        sharedPage4Mesh = "partial";
-        applyBunnyStepPage(4);
-      });
-    }
   } else if (bunnyStepPage === 7 && isSharedStepPagesSheet() && sharedStepBundle?.knitProgress && !sharedStepBundle.knit) {
     choose("schedule-table", SCHEDULE_TABLE_LABEL, () => sharedKnitTable !== "prefix", () => {
       sharedKnitTable = "schedule";
@@ -3947,8 +3945,6 @@ function refreshStepActions() {
     else if (id === "columns") stepPressed(button, viewer.finishedOrderColumnsVisible());
     else if (id === "rows") stepPressed(button, viewer.finishedOrderRowsVisible());
     else if (id === "stitch") stepPressed(button, viewer.finishedOrderStitchVisible());
-    else if (id === "prelim-mesh") stepPressed(button, sharedPage4Mesh !== "partial");
-    else if (id === "partial-mesh") stepPressed(button, sharedPage4Mesh === "partial");
     else if (id === "schedule-table") stepPressed(button, sharedKnitTable !== "prefix");
     else if (id === "prefix-table") stepPressed(button, sharedKnitTable === "prefix");
     else if (id.startsWith("map-")) stepPressed(button, bunnyStepMap === Number(id.slice(4)));
@@ -3969,18 +3965,18 @@ function appendProgressDownloads(parent, downloads) {
   parent.append(row);
 }
 
-function fillPairingProgress(parent, progress) {
+function fillPairingProgress(parent, progress, showingPartial) {
   const title = document.createElement("h3");
-  title.textContent = "端点配对进度";
+  title.textContent = "端点配对进度（事后还原）";
   const counts = document.createElement("p");
-  counts.textContent = `特殊端点 ${progress.specials}，已配对 ${progress.resolved}，失败 ${progress.failures}。`;
+  counts.textContent = `特殊端点 ${progress.specials}，已配对 ${progress.resolved}，失败 ${progress.failures}。配对没有完成。`;
   const failed = progress.failure;
   const failure = document.createElement("p");
   failure.textContent = `失败端点：第 ${failed.circle} 圈${failed.roleLabel}，第 ${failed.column} 列，采样 ${failed.sampleText}，matches=${failed.matches}，左边界列 ${failed.left}，右边界列 ${failed.right}，A ${failed.pointA}，B ${failed.pointB}。目标圈第 ${failed.target} 圈，边界行第 ${failed.row} 行。L 到 R 绕过第 0 列的列是 ${failed.between}。`;
   const mesh = document.createElement("p");
-  mesh.textContent = sharedPage4Mesh === "partial"
+  mesh.textContent = showingPartial
     ? partialMeshNote()
-    : "当前针目是原运行写出的初步针目（右侧插入）。下面的部分配对可以切过去看，它不是原运行写出的文件。";
+    : "这次运行没有写出配完的第 5 页网格。第 4 页仍是初步针目。";
   const source = document.createElement("p");
   source.textContent = `${progress.provenance} ${progress.partialProvenance}`;
   parent.append(title, counts, failure, mesh, source);
@@ -4041,10 +4037,10 @@ function fillKnitProgress(parent, progress) {
 function renderSharedStepProgress() {
   if (!stepProgressEl) return;
   const bundle = isSharedStepPagesSheet() ? sharedStepBundle : null;
-  const pairing = bundle?.pairingProgress && bunnyStepPage === 4;
+  const pairing = isReconstructedPairingPage(bunnyStepPage, bundle);
   const knit = bundle?.knitProgress && !bundle.knit && bunnyStepPage === 7;
   const key = pairing
-    ? `pair:${bundle.model.id}:${sharedPage4Mesh}`
+    ? `pair:${bundle.model.id}:page5`
     : knit
       ? `knit:${bundle.model.id}:${sharedKnitTable}`
       : "";
@@ -4053,7 +4049,7 @@ function renderSharedStepProgress() {
   stepProgressEl.replaceChildren();
   if (pairing) {
     stepProgressEl.hidden = false;
-    fillPairingProgress(stepProgressEl, bundle.pairingProgress);
+    fillPairingProgress(stepProgressEl, bundle.pairingProgress, Boolean(bundle.scenes?.partialPair));
     return;
   }
   if (knit) {
@@ -4104,8 +4100,8 @@ function syncBunnyStepChrome() {
   const page0Note = isSharedStepPagesSheet() && bunnyStepPage === 0 ? sharedStepBundle?.marks?.note : "";
   const progressNote = isSharedStepPagesSheet() && sharedStepBundle?.knitProgress && !sharedStepBundle.knit && bunnyStepPage === 7
     ? page7ProgressNote()
-    : isSharedStepPagesSheet() && sharedStepBundle?.pairingProgress && bunnyStepPage === 4 && sharedPage4Mesh === "partial"
-      ? partialMeshNote()
+    : isSharedStepPagesSheet() && isReconstructedPairingPage(bunnyStepPage, sharedStepBundle)
+      ? page5ProgressNote()
       : "";
   if (stepPageNote) stepPageNote.textContent = progressNote || page0Note || pages[bunnyStepPage]?.note || "";
   renderSharedStepProgress();
@@ -4174,6 +4170,8 @@ const sharedDownloadLoaders = import.meta.glob(
     "../experiments/shared-step-pages/bunny-no-densify/progress/*",
     "../experiments/shared-step-pages/bunny-home-failed/progress/*",
     "../experiments/shared-step-pages/bunny-home-failed/stage7/schedule-knitcode.json",
+    "../experiments/shared-step-pages/bunny-page45-rerun/progress/*",
+    "../experiments/shared-step-pages/bunny-page45-rerun/stage7/schedule-knitcode.json",
   ],
   { query: "?url", import: "default" },
 );
@@ -4406,8 +4404,8 @@ async function buildSharedStepBundle(model) {
     .filter((key) => /^\d+$/.test(key))
     .map(Number)
     .sort((a, b) => a - b);
-  const circleCount = circleKeys.length;
-  if (!circleCount || circleKeys[0] !== 1 || circleKeys[circleKeys.length - 1] !== circleCount) {
+  const circleCount = circleKeys.length ? circleKeys[circleKeys.length - 1] : 0;
+  if (!circleCount || circleKeys[0] !== 1) {
     throw new Error("初步针目圈数不连续");
   }
   const preliminary = buildCircleStitchMesh(circles, pointsFinal.columns, circleCount);
@@ -4424,7 +4422,6 @@ async function buildSharedStepBundle(model) {
     const finalPath = pathSequenceFromRings(rings, pairedOffsets);
     finalIndex = indexPathSequence(finalPath, paired.faceCount);
     assertPathFollowsCircles(finalIndex.stitches, pairedOffsets);
-    if (preliminary.mesh.faceCount === paired.faceCount) throw new Error("初步针目不该和第 5 页是同一份面数");
     orderedFinal = reorderStitchMesh(paired, finalIndex.faces);
     const excelRes = await fetch(excelUrl);
     if (!excelRes.ok) throw new Error("步骤分页床图 xls 读不到");

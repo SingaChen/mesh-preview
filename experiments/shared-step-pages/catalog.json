@@ -73,6 +73,66 @@
       "page0": "dense-thin-no-densify/page0.json",
       "dat": "dense-thin-no-densify/dat/dense-thin.dat",
       "source": "full-generate"
+    },
+    {
+      "id": "bunny-page45-rerun",
+      "label": "Bunny 本地重跑（第7页失败）",
+      "unitW": 2,
+      "unitH": 2,
+      "dir": "bunny-page45-rerun",
+      "page0": "bunny-page45-rerun/page0.json",
+      "dat": null,
+      "source": "partial-failed-run",
+      "partial": true,
+      "failed_step": "stage7-knitcode",
+      "available_pages": [
+        "page0",
+        "page1",
+        "page2",
+        "page3",
+        "page4",
+        "page5",
+        "page6",
+        "page7"
+      ]
+    },
+    {
+      "id": "dense-thin-page45-rerun",
+      "label": "Dense Thin 本地重跑",
+      "unitW": 2.5,
+      "unitH": 2.5,
+      "dir": "dense-thin-page45-rerun",
+      "page0": "dense-thin-page45-rerun/page0.json",
+      "dat": "dense-thin-page45-rerun/dat/dense-thin.dat",
+      "source": "full-generate"
+    },
+    {
+      "id": "bunny-no-densify-page45-rerun",
+      "label": "Bunny 不加密 本地重跑（第5页端点配对失败）",
+      "unitW": 2,
+      "unitH": 2,
+      "dir": "bunny-no-densify-page45-rerun",
+      "page0": "bunny-no-densify-page45-rerun/page0.json",
+      "dat": null,
+      "source": "partial-failed-run",
+      "partial": true,
+      "available_pages": [
+        "page0",
+        "page1",
+        "page2",
+        "page3",
+        "page4"
+      ]
+    },
+    {
+      "id": "dense-thin-no-densify-page45-rerun",
+      "label": "Dense Thin 不加密 本地重跑",
+      "unitW": 2.5,
+      "unitH": 2.5,
+      "dir": "dense-thin-no-densify-page45-rerun",
+      "page0": "dense-thin-no-densify-page45-rerun/page0.json",
+      "dat": "dense-thin-no-densify-page45-rerun/dat/dense-thin-no-densify.dat",
+      "source": "full-generate"
     }
   ]
 }

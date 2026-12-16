@@ -1,7 +1,9 @@
 /**
- * Progress for a failed shared-step run, shown on the page where it stopped.
- * These tables and meshes are not a finished pairing and not a formal 3.0
- * knitting code. Formal 3.0 stays label "3.0" with partial unset.
+ * Progress for a failed shared-step run.
+ * Endpoint pairing is shown on page 5 as reconstructed partial progress.
+ * The run may still list only pages 0–4 and may have no finished page 5 mesh.
+ * Knit optimization stays on page 7. Neither view is a finished pairing or a
+ * formal 3.0 knitting code. Formal 3.0 stays label "3.0" with partial unset.
  */
 
 import { parseKnitCode } from "./knit-code.js";
@@ -45,9 +47,14 @@ function assertMatrix(data, rows, cols, name) {
 }
 
 /**
- * Endpoint-pairing progress for the failed page-4 step.
+ * Endpoint-pairing progress, shown on page 5.
  * The partial mesh is reconstructed and is not a file the run wrote.
+ * Equal face counts are expected: insertion does not split faces.
  */
+export function isReconstructedPairingPage(page, bundle) {
+  return page === 5 && Boolean(bundle?.pairingProgress) && bundle?.hasFinal !== true;
+}
+
 export function describeEndpointPairing(data) {
   if (!data || data.model !== "bunny-no-densify") throw new Error("端点配对进度不是这一份");
   if (data.failed_step !== "stage4-endpoint-pair") throw new Error("端点配对进度步骤不对");
@@ -113,7 +120,11 @@ export function describeEndpointPairing(data) {
 }
 
 export function partialMeshNote() {
-  return "正在看事后还原的部分配对 52/53。失败端点 (118, 20) 没有插入。不是原运行写出的文件，也没有经过减针顺序、最后一圈奇数削减和右列奇偶。切回「初步针目」仍是右侧插入生成的初步针目。";
+  return "正在看事后还原的部分进度：部分配对 52/53。失败端点 (118, 20) 没有插入。不是原运行写出的文件，配对没有完成。这份针目没有减针顺序，也没有穿起来之后的 path。第 4 页仍是这次运行写出的初步针目。";
+}
+
+export function page5ProgressNote() {
+  return `这一页是事后还原的部分进度，配对没有完成。没有配完的第 5 页网格。第 4 页仍是「${PRELIM_MESH_LABEL}」，这次运行写出的那一份。`;
 }
 
 /** Pre-optimization schedule. It is the run's plan table, not 3.0 and not a DAT. */
@@ -153,7 +164,7 @@ export function describePartialPrefix(data) {
 }
 
 export function describeOptimizerProgress(data) {
-  if (!data || data.model !== "bunny-home-failed" || data.failed_step !== "stage7-knitcode") {
+  if (!data || (data.model !== "bunny-home-failed" && data.model !== "bunny-page45-rerun") || data.failed_step !== "stage7-knitcode") {
     throw new Error("编织码进度不是这一份");
   }
   if (data.n_operation_segments !== 87 || data.n_completed_segments !== 17 || data.n_not_reached_segments !== 69) {
