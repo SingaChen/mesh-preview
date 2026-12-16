@@ -22,6 +22,18 @@
       "page0": "dense-thin/page0.json",
       "dat": "dense-thin/dat/dense-thin.dat",
       "source": "accepted-intermediate"
+    },
+    {
+      "id": "bunny-home-failed",
+      "label": "Bunny 家里失败结果",
+      "unitW": 2.0,
+      "unitH": 2.0,
+      "dir": "bunny-home-failed",
+      "page0": "bunny-home-failed/page0.json",
+      "dat": null,
+      "source": "partial-failed-run",
+      "partial": true,
+      "failed_step": "stage7-knitcode"
     }
   ]
 }
