@@ -163,6 +163,23 @@
       "source": "full-generate"
     },
     {
+      "id": "dense-thin-mesh2x-unit1-no-densify",
+      "label": "Dense Thin 网格两倍 1.0 不加密（第2页柱收尾失败）",
+      "unitW": 1.0,
+      "unitH": 1.0,
+      "dir": "dense-thin-mesh2x-unit1-no-densify",
+      "page0": "dense-thin-mesh2x-unit1-no-densify/page0.json",
+      "dat": null,
+      "source": "partial-failed-run",
+      "partial": true,
+      "failed_step": "columns-finish",
+      "available_pages": [
+        "page0",
+        "page1",
+        "page2"
+      ]
+    },
+    {
       "id": "dense-thin-no-densify",
       "label": "Dense Thin 不加密",
       "unitW": 2.5,
