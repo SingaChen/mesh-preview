@@ -58,9 +58,21 @@ for (const file of FILES) {
   for (const alias of file.aliases || []) BY_SHEET.set(alias, spec);
 }
 
+function sharedStepDat(model) {
+  const id = String(model || "").trim().toLowerCase();
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) return null;
+  return {
+    id: "shared-step-pages",
+    path: `knitcode-dat/shared-step-pages-${id}.dat`,
+    filename: `shared-step-pages-${id}.dat`,
+    source: `experiments/shared-step-pages/${id}/stage7/exp-knitcode-v3.json`,
+  };
+}
+
 /** @returns {object|null} Public DAT for the knitting code on this sheet. */
-export function datForKnitSheet(sheet) {
+export function datForKnitSheet(sheet, model) {
   const key = String(sheet || "").trim().toLowerCase();
+  if (key === "shared-step-pages") return sharedStepDat(model);
   if (key === "bunny-step-pages") {
     return {
       id: key,
@@ -93,13 +105,13 @@ const DENSE_THIN_VARIANT_SHEET = {
   optimized: "dense-thin-v3",
 };
 
-export function datForKnitView(sheet, variant = "official") {
+export function datForKnitView(sheet, variant = "official", model) {
   const key = String(sheet || "").trim().toLowerCase();
   const variantSheet = DENSE_THIN_VARIANT_SHEET[variant];
   if (variantSheet && (key === "dense-thin-cylinder" || key === "dense-thin")) {
     return datForKnitSheet(variantSheet);
   }
-  return datForKnitSheet(sheet);
+  return datForKnitSheet(sheet, model);
 }
 
 /** One entry per file, in catalog order. Aliases are not repeated. */

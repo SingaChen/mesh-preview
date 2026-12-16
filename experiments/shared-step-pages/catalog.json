@@ -1,0 +1,27 @@
+{
+  "sheet": "shared-step-pages",
+  "label": "共用步骤分页",
+  "note": "下拉选择准备好的输入。第0页只标上下边缘和两个端点，并写出 unitW/unitH。已有 bunny/dense-thin 步骤分页保持不动。",
+  "models": [
+    {
+      "id": "bunny",
+      "label": "Bunny",
+      "unitW": 2.0,
+      "unitH": 2.0,
+      "dir": "bunny",
+      "page0": "bunny/page0.json",
+      "dat": "bunny/dat/bunny.dat",
+      "source": "accepted-intermediate"
+    },
+    {
+      "id": "dense-thin",
+      "label": "Dense Thin",
+      "unitW": 2.5,
+      "unitH": 2.5,
+      "dir": "dense-thin",
+      "page0": "dense-thin/page0.json",
+      "dat": "dense-thin/dat/dense-thin.dat",
+      "source": "accepted-intermediate"
+    }
+  ]
+}

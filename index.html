@@ -48,6 +48,7 @@
             <button class="open-item" id="load-bunny-column-order" type="button" role="menuitem" title="收尾、平滑、赋上封闭网格高度，再去掉贴左右岸的柱，按左缝吞噬编号。第 0 条是左缝。不是官方 Bunny">Bunny 柱排序（实验）</button>
             <button class="open-item" id="load-bunny-step-pages" type="button" role="menuitem" title="当前 bunny 和母线，unitW=2、unitH=2。每一页是一步的结果，不改柱排序那张表。">Bunny 步骤分页（实验）</button>
             <button class="open-item" id="load-dense-thin-step-pages" type="button" role="menuitem" title="dense_thin_cylinder，unitW=2.5、unitH=2.5。每一页是一步的结果，不改官方 Dense Thin。">Dense Thin 步骤分页（实验）</button>
+            <button class="open-item" id="load-shared-step-pages" type="button" role="menuitem" title="下拉选择准备好的输入。第 0 页只标上下边缘和两个端点，并写出 unitW 和 unitH。">共用步骤分页</button>
             <button class="open-item" id="load-bunny-exp-stripe-column-order" type="button" role="menuitem" title="把现有 unitW=2 条纹段从左缝往右排，不是官方抽列，也不是下架的吞噬实验">Bunny 条纹列序（实验）</button>
             <button class="open-item" id="load-dense-bunny-4split" type="button" role="menuitem">Dense Bunny 4split</button>
             <button class="open-item" id="load-dense-bunny-le" type="button" role="menuitem">Dense Bunny LE</button>
@@ -69,6 +70,10 @@
       </header>
 
       <div class="step-pages" id="step-pages" hidden>
+        <label class="step-model" id="step-model" hidden>
+          <span>输入</span>
+          <select id="step-model-select" aria-label="准备好的输入"></select>
+        </label>
         <div class="step-page-bar" id="step-page-bar" role="tablist" aria-label="步骤分页"></div>
         <p class="step-page-note" id="step-page-note"></p>
         <div class="step-page-actions" id="step-page-actions"></div>
