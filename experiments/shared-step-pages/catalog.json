@@ -34,6 +34,16 @@
       "source": "partial-failed-run",
       "partial": true,
       "failed_step": "stage7-knitcode"
+    },
+    {
+      "id": "dense-thin-home",
+      "label": "Dense Thin 家里结果",
+      "unitW": 2.5,
+      "unitH": 2.5,
+      "dir": "dense-thin-home",
+      "page0": "dense-thin-home/page0.json",
+      "dat": "dense-thin-home/dat/dense-thin.dat",
+      "source": "full-generate"
     }
   ]
 }
