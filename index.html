@@ -46,6 +46,7 @@
             <button class="open-item" id="load-bunny-cross-bucket-columns" type="button" role="menuitem" title="相邻高度桶沿切线把柱接起来。跨桶的链用同一种颜色穿过刀口，没接上的单桶柱是虚线。可在平滑几何和原来的分桶几何之间切换。不是官方 Bunny">Bunny 跨桶柱连接（实验）</button>
             <button class="open-item" id="load-bunny-column-finish" type="button" role="menuitem" title="跨桶链收尾：端点沿曲面相接，挤在一起的端点沿自身退让，贴得太近的柱删掉。不是官方 Bunny">Bunny 柱收尾（实验）</button>
             <button class="open-item" id="load-bunny-column-order" type="button" role="menuitem" title="收尾、平滑、赋上封闭网格高度，再去掉贴左右岸的柱，按左缝吞噬编号。第 0 条是左缝。不是官方 Bunny">Bunny 柱排序（实验）</button>
+            <button class="open-item" id="load-bunny-step-pages" type="button" role="menuitem" title="当前 bunny 和母线，unitW=2、unitH=2。每一页是一步的结果，不改柱排序那张表。">Bunny 步骤分页（实验）</button>
             <button class="open-item" id="load-bunny-exp-stripe-column-order" type="button" role="menuitem" title="把现有 unitW=2 条纹段从左缝往右排，不是官方抽列，也不是下架的吞噬实验">Bunny 条纹列序（实验）</button>
             <button class="open-item" id="load-dense-bunny-4split" type="button" role="menuitem">Dense Bunny 4split</button>
             <button class="open-item" id="load-dense-bunny-le" type="button" role="menuitem">Dense Bunny LE</button>
@@ -65,6 +66,12 @@
           </div>
         </div>
       </header>
+
+      <div class="step-pages" id="step-pages" hidden>
+        <div class="step-page-bar" id="step-page-bar" role="tablist" aria-label="步骤分页"></div>
+        <p class="step-page-note" id="step-page-note"></p>
+        <div class="step-page-actions" id="step-page-actions"></div>
+      </div>
 
       <main class="workspace" id="workspace">
         <div class="pane-switch" id="pane-switch" hidden>

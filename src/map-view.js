@@ -684,6 +684,12 @@ export class ReadableMapView {
             const cc = mv.col - g.colMin;
             if (cc < 0 || cc >= g.nCols) continue;
             const x = LABEL_W + cc * CELL + CELL / 2;
+            if (mv.flip) {
+              ctx.font = "9px ui-monospace, SF Mono, Menlo, Consolas, monospace";
+              ctx.fillText("翻", x, yy + 8);
+              ctx.font = "10px ui-monospace, SF Mono, Menlo, Consolas, monospace";
+              continue;
+            }
             ctx.beginPath();
             ctx.moveTo(x - 5, yy + 4);
             ctx.lineTo(x + 5, yy + 4);

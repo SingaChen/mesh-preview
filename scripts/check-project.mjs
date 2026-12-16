@@ -68,6 +68,7 @@ import {
   stitchForMapCell,
   tokenKind,
 } from "../src/readable-map.js";
+import { loadStepReadableMap, weldCutMeshText } from "../src/bunny-step-pages.js";
 import {
   BUNNY_FLIP_NOTE,
   KNIT_CODE_CAPTION,
@@ -7913,5 +7914,26 @@ function assertFinishedColumnOrder() {
 }
 
 assertFinishedColumnOrder();
+
+function assertBunnyStepPages() {
+  const app = readFileSync(join(root, "src/main.js"), "utf8");
+  const page = readFileSync(join(root, "index.html"), "utf8");
+  assert(app.includes('BUNNY_STEP_PAGES_SHEET'), "step pages have a sheet id");
+  assert(app.includes("loadBunnyStepPages"), "the query opens the step-page loader");
+  assert(app.includes('const BUNNY_COLUMN_ORDER_SHEET = "bunny-column-finish-order"'), "the order sheet id is unchanged");
+  assert(page.includes('id="load-bunny-step-pages"'), "the step sheet is a separate menu item");
+  assert(page.includes('id="load-bunny-column-order"'), "the order sheet stays on the menu");
+  const welded = weldCutMeshText(readFileSync(join(root, "experiments/bunny-height-cylinder-split/root_mesh.obj"), "utf8"));
+  assert(welded.weldedPairs === 48 && welded.vertexCount === 5180 && welded.triangleCount === 10137 && welded.collapsed === 0, "the uncut bunny welds 48 coincident seam vertices");
+  const step4 = loadStepReadableMap(readFileSync(join(root, "experiments/bunny-step-pages/readable-map-step4.txt"), "utf8"), 4);
+  assert(step4.rows.length === 309 && step4.cells.length === 3333, "step4 readable map is 309 rows");
+  assert(step4.cells.some((cell) => String(cell.token).startsWith("F")), "step4 keeps front-bed tokens");
+  assert(step4.xfers.some((row) => row.moves.some((move) => move.flip)), "step4 flip lines stay on the map");
+  const knit = parseKnitCode(JSON.parse(readFileSync(join(root, "experiments/bunny-step-pages/knitcode.json"), "utf8")));
+  const opening = knit.rows.filter((row) => String(row.label || "").startsWith("开头")).length;
+  assert(knit.rows.length === 991 && opening === 34, "the generated knitting code is 34 opening rows plus 957 body rows");
+}
+
+assertBunnyStepPages();
 
 console.log("project checks ok");

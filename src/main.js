@@ -113,6 +113,12 @@ import {
 import finishedOrderPreview from "../experiments/bunny-height-cylinder-split/column-order/preview.json";
 import finishedOrderSummary from "../experiments/bunny-height-cylinder-split/column-order/summary.json";
 import finishedOrderColumnsUrl from "../experiments/bunny-height-cylinder-split/column-order/columns.obj?url";
+import rootMeshUrl from "../experiments/bunny-height-cylinder-split/root_mesh.obj?url";
+import stepMap1Url from "../experiments/bunny-step-pages/readable-map-step1.txt?url";
+import stepMap2Url from "../experiments/bunny-step-pages/readable-map-step2.txt?url";
+import stepMap3Url from "../experiments/bunny-step-pages/readable-map-step3.txt?url";
+import stepMap4Url from "../experiments/bunny-step-pages/readable-map-step4.txt?url";
+import stepKnitCode from "../experiments/bunny-step-pages/knitcode.json";
 import trimmedColumnsUrl from "../experiments/bunny-height-cylinder-split/column-side-drop/trimmed.obj?url";
 import {
   COLUMN_ORDER_SHEET,
@@ -189,6 +195,13 @@ import {
 } from "./excel-map.js";
 import { bindDualRange } from "./dual-range.js";
 import { parseStitchObj } from "./stripe-stitch.js";
+import {
+  BUNNY_STEP_PAGES_SHEET,
+  STEP_PAGES,
+  loadStepReadableMap,
+  polylinePositions,
+  weldCoincidentPositions,
+} from "./bunny-step-pages.js";
 import { assertPathFollowsCircles, indexPathSequence, reorderStitchMesh } from "./path-stitch.js";
 import {
   activeRingIndex,
@@ -372,6 +385,7 @@ if (bunnyColumnFinishBtn) {
   bunnyColumnFinishBtn.title = BUNNY_COLUMN_FINISH_MENU_TITLE;
 }
 const BUNNY_COLUMN_ORDER_SHEET = "bunny-column-finish-order";
+const BUNNY_STEP_PAGES_LABEL = "Bunny 步骤分页（实验）";
 const BUNNY_COLUMN_ORDER_LABEL = "Bunny 柱排序（实验）";
 const BUNNY_COLUMN_ORDER_MENU_TITLE =
   "收尾、平滑、赋上封闭网格高度，再去掉贴左右岸的柱，按左缝吞噬编号。第 0 条是左缝。不是官方 Bunny";
@@ -504,6 +518,14 @@ const finishedOrderStitchValue = document.querySelector("#finished-order-stitch-
 const finishedOrderPathSlider = document.querySelector("#finished-order-path-slider");
 const finishedOrderPathValue = document.querySelector("#finished-order-path-value");
 const finishedOrderPathDetail = document.querySelector("#finished-order-path-detail");
+const stepPagesEl = document.querySelector("#step-pages");
+const stepPageBar = document.querySelector("#step-page-bar");
+const stepPageNote = document.querySelector("#step-page-note");
+const stepPageActions = document.querySelector("#step-page-actions");
+let bunnyStepPage = 0;
+let bunnyStepMap = 4;
+let bunnyStepBundle = null;
+let bunnyStepActionsPage = -1;
 let openBoundaryColumnCounts = null;
 let openBoundaryKindCounts = null;
 const slider = document.querySelector("#mesh-slider");
@@ -778,6 +800,7 @@ function updateChrome() {
   syncCrossBucketChrome();
   syncColumnFinishChrome();
   syncFinishedColumnOrderChrome();
+  syncBunnyStepChrome();
 
   const hasCols = Boolean(scene?.columns?.length);
   const hasStitches = Boolean(scene?.stitches?.rowChunks?.length);
@@ -889,6 +912,7 @@ function setSheetQuery(sheet) {
   const next = sheet ? canonicalSheetId(sheet) : "";
   if (next) url.searchParams.set("sheet", next);
   else url.searchParams.delete("sheet");
+  if (next !== BUNNY_STEP_PAGES_SHEET) url.searchParams.delete("step");
   history.replaceState(null, "", url);
   syncExportButton();
   syncKnitDatButton();
@@ -1302,29 +1326,33 @@ document.querySelector("#stripe-stitch-range")?.addEventListener("pointerdown", 
   viewer.setStripeStitchVisible(true);
   syncStripeModeChrome();
 });
+function refreshStitchSliderChrome() {
+  if (isBunnyStepPagesSheet()) syncBunnyStepChrome();
+  else syncFinishedColumnOrderChrome();
+}
 finishedOrderStitchRange.setOnChange(({ start, end }) => {
-  if (!isBunnyFinishedOrderSheet() || !viewer.hasFinishedColumnOrder()) return;
+  if (!viewer.hasFinishedColumnOrder() || (!isBunnyFinishedOrderSheet() && !stepPageShowsCircles())) return;
   viewer.setFinishedOrderStitchCircleRange(start, end);
   if (!viewer.finishedOrderStitchVisible()) viewer.setFinishedOrderStitchVisible(true);
-  syncFinishedColumnOrderChrome();
+  refreshStitchSliderChrome();
 });
 document.querySelector("#finished-order-stitch-range")?.addEventListener("pointerdown", () => {
-  if (!isBunnyFinishedOrderSheet() || !viewer.hasFinishedColumnOrder()) return;
+  if (!viewer.hasFinishedColumnOrder() || (!isBunnyFinishedOrderSheet() && !stepPageShowsCircles())) return;
   if (viewer.finishedOrderStitchVisible()) return;
   viewer.setFinishedOrderStitchVisible(true);
-  syncFinishedColumnOrderChrome();
+  refreshStitchSliderChrome();
 });
 finishedOrderPathRange.setOnChange(({ start, end }) => {
-  if (!isBunnyFinishedOrderSheet() || !viewer.hasFinishedColumnOrder()) return;
+  if (!viewer.hasFinishedColumnOrder() || (!isBunnyFinishedOrderSheet() && !stepPageShowsPath())) return;
   viewer.setFinishedOrderStitchPathRange(start, end, finishedOrderPathRange.handle);
   if (!viewer.finishedOrderStitchVisible()) viewer.setFinishedOrderStitchVisible(true);
-  syncFinishedColumnOrderChrome();
+  refreshStitchSliderChrome();
 });
 document.querySelector("#finished-order-path-range")?.addEventListener("pointerdown", () => {
-  if (!isBunnyFinishedOrderSheet() || !viewer.hasFinishedColumnOrder()) return;
+  if (!viewer.hasFinishedColumnOrder() || (!isBunnyFinishedOrderSheet() && !stepPageShowsPath())) return;
   if (viewer.finishedOrderStitchVisible()) return;
   viewer.setFinishedOrderStitchVisible(true);
-  syncFinishedColumnOrderChrome();
+  refreshStitchSliderChrome();
 });
 
 async function showOutput(index, { fit = false } = {}) {
@@ -2167,6 +2195,18 @@ function isBunnyFinishedOrderSheet(sheet = sheetQuery()) {
   return String(sheet || "").trim().toLowerCase() === BUNNY_COLUMN_ORDER_SHEET;
 }
 
+function isBunnyStepPagesSheet(sheet = sheetQuery()) {
+  return String(sheet || "").trim().toLowerCase() === BUNNY_STEP_PAGES_SHEET;
+}
+
+function stepPageShowsCircles() {
+  return isBunnyStepPagesSheet() && (bunnyStepPage === 4 || bunnyStepPage === 5);
+}
+
+function stepPageShowsPath() {
+  return isBunnyStepPagesSheet() && bunnyStepPage === 5;
+}
+
 function finishedOrderSummaryText() {
   const consumed = finishedOrderSummary.stages?.side?.consumed ?? 0;
   const rejoined = finishedOrderSummary.stages?.rejoin?.joins ?? 0;
@@ -2209,7 +2249,8 @@ function syncFinishedColumnOrderChrome() {
 }
 
 function syncFinishedOrderStitchSlider() {
-  const show = isBunnyFinishedOrderSheet() && viewer.hasFinishedColumnOrder() && viewer.finishedOrderStitchCircleCount() > 0;
+  const show = viewer.hasFinishedColumnOrder() && viewer.finishedOrderStitchCircleCount() > 0
+    && (isBunnyFinishedOrderSheet() || stepPageShowsCircles());
   if (!show || !finishedOrderStitchRange) {
     if (finishedOrderStitchSlider) finishedOrderStitchSlider.hidden = true;
     return;
@@ -2230,7 +2271,8 @@ function syncFinishedOrderStitchSlider() {
 }
 
 function syncFinishedOrderPathSlider() {
-  const show = isBunnyFinishedOrderSheet() && viewer.hasFinishedColumnOrder() && viewer.finishedOrderStitchPathCount() > 0;
+  const show = viewer.hasFinishedColumnOrder() && viewer.finishedOrderStitchPathCount() > 0
+    && (isBunnyFinishedOrderSheet() || stepPageShowsPath());
   if (!show || !finishedOrderPathRange) {
     if (finishedOrderPathSlider) finishedOrderPathSlider.hidden = true;
     if (finishedOrderPathDetail) finishedOrderPathDetail.hidden = true;
@@ -3168,6 +3210,313 @@ async function loadBunnyFinishedColumnOrder() {
   }
 }
 
+function stepFromQuery() {
+  try {
+    const raw = Number(new URLSearchParams(location.search).get("step"));
+    if (Number.isInteger(raw) && raw >= 0 && raw < STEP_PAGES.length) return raw;
+  } catch {
+    /* keep the first page */
+  }
+  return 0;
+}
+
+function setStepQuery(step) {
+  const url = new URL(location.href);
+  url.searchParams.set("sheet", BUNNY_STEP_PAGES_SHEET);
+  url.searchParams.set("step", String(step));
+  history.replaceState(null, "", url);
+  syncExportButton();
+  syncKnitDatButton();
+}
+
+function emptyStepScene(readableMap = null, knitCode = null) {
+  return {
+    models: [],
+    columns: null,
+    extract: null,
+    stitches: null,
+    readableMap,
+    knitCode,
+  };
+}
+
+async function buildBunnyStepBundle() {
+  const [seamText, columnText, trimmedText, firstRowText, firstRowDashText, stitchText, mapTexts] = await Promise.all([
+    readStripeText(bodySeamUrl),
+    readStripeText(finishedOrderColumnsUrl),
+    readStripeText(trimmedColumnsUrl),
+    readStripeText(finishedOrderFirstRowUrl),
+    readStripeText(finishedOrderFirstRowDashUrl),
+    readStripeText(finishedOrderStitchUrl),
+    Promise.all([stepMap1Url, stepMap2Url, stepMap3Url, stepMap4Url].map((url) => readStripeText(url))),
+  ]);
+  const cut = await parseStripeResource(rootMeshUrl, "triangles");
+  const closed = weldCoincidentPositions(cut);
+  if (closed.weldedPairs !== 48 || closed.collapsed !== 0 || closed.triangleCount !== cut.triangleCount) {
+    throw new Error(`焊回母线之后不是 48 对重合顶点（焊上 ${closed.weldedPairs}，塌掉 ${closed.collapsed}）`);
+  }
+  const seams = JSON.parse(seamText);
+  if (!Array.isArray(seams.left) || seams.left.length < 2 || !Array.isArray(seams.right) || seams.right.length < 2) {
+    throw new Error("左右缝不完整");
+  }
+  const parsed = parseObjPolylines(columnText);
+  if (parsed.extraComponents) throw new Error("排序后的柱不是一条折线");
+  const columns = orderColumnLayers(parsed.polylines, finishedOrderPreview.columns);
+  if (columns.length !== 118 || columns.length !== finishedOrderPreview.count) throw new Error("焊接结果不是 118 条柱");
+  if (columns[0].index !== 0 || columns[0].role !== "column" || columns[0].seamSide) {
+    throw new Error("第 0 条被画成了切缝");
+  }
+  if (!samePointList(parsed.polylines[0], seams.left)) throw new Error("第 0 条和左缝几何不重合");
+  const trimmed = trimmedLayers(parseObjPolylines(trimmedText).polylines);
+  const seamLayers = [seamOverlay(seams.left, "left"), seamOverlay(seams.right, "right")];
+  if (seamLayers.some((layer) => layer.hidesColumn0 || layer.role !== "seam")) {
+    throw new Error("左缝叠线和第 0 条绑在一起了");
+  }
+  const firstRows = parseColoredSegmentObj(firstRowText);
+  const firstRowDash = parseColoredSegmentObj(firstRowDashText);
+  if (firstRows.segmentCount !== finishedOrderStitchSummary.solidEdges) throw new Error(`行带实线是 ${firstRows.segmentCount}`);
+  if (firstRowDash.segmentCount !== finishedOrderStitchSummary.dashEdges) throw new Error(`行带虚线是 ${firstRowDash.segmentCount}`);
+  const stitch = parseStitchObj(stitchText);
+  if (stitch.faceCount !== 3183 || stitch.faceCount !== finishedOrderStitchSummary.stitch.faces) {
+    throw new Error(`针目面数是 ${stitch.faceCount}`);
+  }
+  const pathIndex = indexPathSequence(finishedOrderPath, stitch.faceCount);
+  assertPathFollowsCircles(pathIndex.stitches, finishedOrderStitchSummary.circleFaceOffsets);
+  const orderedStitch = reorderStitchMesh(stitch, pathIndex.faces);
+  const pieces = [];
+  for (const spec of HEIGHT_CYLINDER_PIECES) {
+    const mesh = await parseStripeResource(spec.meshUrl, "triangles");
+    const isolines = await parseStripeResource(spec.isoUrl, "segments");
+    if (mesh.vertexCount !== spec.stats.V || mesh.triangleCount !== spec.stats.F) {
+      throw new Error(`${spec.id} 网格和 stats 不一致`);
+    }
+    if (!isolines.segmentCount) throw new Error(`${spec.id} 没有等值线`);
+    pieces.push({ id: spec.id, color: spec.color, mesh, isolines });
+  }
+  const maps = mapTexts.map((text, index) => {
+    const map = loadStepReadableMap(text, index + 1);
+    if (map.rows.length !== 309) throw new Error(`readable map step${index + 1} 不是 309 行`);
+    return map;
+  });
+  if (!maps[3].cells.some((cell) => String(cell.token).startsWith("F"))) throw new Error("step4 没有前后床");
+  if (!maps[3].xfers.some((row) => row.moves.some((move) => move.flip))) throw new Error("step4 没有翻针");
+  const knit = parseKnitCode(stepKnitCode);
+  const opening = (knit?.rows || []).filter((row) => String(row.label || "").startsWith("开头")).length;
+  if (!knit || knit.rows.length !== 991 || opening !== 34) throw new Error("编织码不是 34 行开头加 957 行主体");
+  return {
+    cut,
+    closed,
+    seams,
+    maps,
+    knit,
+    order: {
+      pieces,
+      seamCenter: meanPoint(seams.left),
+      columns,
+      seams: seamLayers,
+      trimmed,
+      stitch: orderedStitch,
+      pathStitches: pathIndex.stitches,
+      firstRows,
+      firstRowDash,
+      samples: finishedOrderSamples.columns,
+      firstRowRecords: finishedOrderFirstRows.columns,
+      circleOffsets: finishedOrderStitchSummary.circleFaceOffsets,
+    },
+  };
+}
+
+function applyBunnyStepPage(page) {
+  const bundle = bunnyStepBundle;
+  if (!bundle) return;
+  bunnyStepPage = page;
+  bunnyStepActionsPage = -1;
+  setStepQuery(page);
+  const spec = STEP_PAGES[page];
+  const kind = page <= 1 ? "surface" : page <= 5 ? "order" : "map";
+  const frame = kind !== bunnyStepView;
+  if (page <= 1) {
+    const lines = page === 0
+      ? [{ id: "generatrix", positions: polylinePositions(bundle.seams.left), color: 0xffd56a, width: 4, order: 8 }]
+      : [
+          { id: "right", positions: polylinePositions(bundle.seams.right), color: 0x3ec6ff, order: 8, bias: 0.0014 },
+          { id: "left", positions: polylinePositions(bundle.seams.left), color: 0xff2d3a, order: 9, bias: 0.0018 },
+        ];
+    baseLayers = defaultBaseLayers();
+    viewer.setBaseLayers(baseLayers);
+    viewer.setStepSurface({
+      mesh: page === 0 ? bundle.closed : bundle.cut,
+      lines,
+      seamCenter: meanPoint(bundle.seams.left),
+    });
+    if (frame) syncViewportAfterLayout(() => viewer.frameStepSurface());
+    scene = emptyStepScene();
+    mapMode = "readable";
+  } else if (page <= 5) {
+    if (!viewer.hasFinishedColumnOrder()) {
+      baseLayers = defaultBaseLayers();
+      viewer.setBaseLayers(baseLayers);
+      viewer.setFinishedColumnOrder(bundle.order);
+    }
+    const mode = page === 2 ? "welded" : page === 3 ? "resample" : page === 4 ? "stitch" : "path";
+    viewer.setFinishedOrderStepMode(mode);
+    if (frame) syncViewportAfterLayout(() => viewer.frameFinishedColumnOrder());
+    scene = emptyStepScene();
+    mapMode = "readable";
+  } else {
+    viewer.clearMeshes();
+    scene = emptyStepScene(bundle.maps[bunnyStepMap - 1], bundle.knit);
+    mapMode = page === 7 ? "knit" : "readable";
+    mobilePane = "map";
+  }
+  bunnyStepView = kind;
+  project = {
+    name: BUNNY_STEP_PAGES_LABEL,
+    banner: `实验 · ${spec.label} · unitW=2 · unitH=2 · 不是官方 Bunny`,
+    source: "manifest",
+    warnings: [],
+    outputs: [{ label: spec.label, meshFile: null, overlayFile: null, stitchFile: null, columnExtract: false }],
+  };
+  outputIndex = 0;
+  paintStitchPick(null);
+  paintReadableMap();
+  paintBaseChecks();
+  updateChrome();
+  statsEl.textContent = spec.label;
+  if (!statusEl.classList.contains("error")) setStatus(`${BUNNY_STEP_PAGES_LABEL} · ${spec.label}`);
+}
+
+let bunnyStepView = "";
+
+function stepPressed(button, on) {
+  pressed(button, on);
+}
+
+function rebuildStepActions() {
+  if (!stepPageActions) return;
+  stepPageActions.replaceChildren();
+  const add = (id, label, isOn, toggle) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "fit";
+    button.dataset.stepAction = id;
+    button.textContent = label;
+    stepPressed(button, isOn());
+    button.addEventListener("click", () => {
+      toggle();
+      stepPressed(button, isOn());
+    });
+    stepPageActions.append(button);
+  };
+  if (bunnyStepPage === 0 && viewer.hasStepSurface()) {
+    add("mesh", "网格", () => viewer.stepMeshVisible(), () => viewer.setStepMeshVisible(!viewer.stepMeshVisible()));
+    add("generatrix", "母线", () => viewer.stepLineVisible("generatrix"), () => viewer.setStepLineVisible("generatrix", !viewer.stepLineVisible("generatrix")));
+  } else if (bunnyStepPage === 1 && viewer.hasStepSurface()) {
+    add("mesh", "网格", () => viewer.stepMeshVisible(), () => viewer.setStepMeshVisible(!viewer.stepMeshVisible()));
+    add("left", "左缝", () => viewer.stepLineVisible("left"), () => viewer.setStepLineVisible("left", !viewer.stepLineVisible("left")));
+    add("right", "右缝", () => viewer.stepLineVisible("right"), () => viewer.setStepLineVisible("right", !viewer.stepLineVisible("right")));
+  } else if (bunnyStepPage === 2 && viewer.hasFinishedColumnOrder()) {
+    add("mesh", "网格", () => viewer.finishedOrderMeshVisible(), () => viewer.setFinishedOrderMeshVisible(!viewer.finishedOrderMeshVisible()));
+    add("iso", "等值线", () => viewer.finishedOrderIsolinesVisible(), () => viewer.setFinishedOrderIsolinesVisible(!viewer.finishedOrderIsolinesVisible()));
+    add("columns", "柱", () => viewer.finishedOrderColumnsVisible(), () => viewer.setFinishedOrderColumnsVisible(!viewer.finishedOrderColumnsVisible()));
+    add("left", "左缝", () => viewer.finishedOrderSeamVisible("left"), () => viewer.setFinishedOrderSeamVisible("left", !viewer.finishedOrderSeamVisible("left")));
+    add("right", "右缝", () => viewer.finishedOrderSeamVisible("right"), () => viewer.setFinishedOrderSeamVisible("right", !viewer.finishedOrderSeamVisible("right")));
+  } else if (bunnyStepPage === 3 && viewer.hasFinishedColumnOrder()) {
+    add("mesh", "网格", () => viewer.finishedOrderMeshVisible(), () => viewer.setFinishedOrderMeshVisible(!viewer.finishedOrderMeshVisible()));
+    add("rows", "行带", () => viewer.finishedOrderRowsVisible(), () => viewer.setFinishedOrderRowsVisible(!viewer.finishedOrderRowsVisible()));
+  } else if ((bunnyStepPage === 4 || bunnyStepPage === 5) && viewer.hasFinishedColumnOrder()) {
+    add("mesh", "网格", () => viewer.finishedOrderMeshVisible(), () => viewer.setFinishedOrderMeshVisible(!viewer.finishedOrderMeshVisible()));
+    add("stitch", "针目", () => viewer.finishedOrderStitchVisible(), () => viewer.setFinishedOrderStitchVisible(!viewer.finishedOrderStitchVisible()));
+  } else if (bunnyStepPage === 6 && bunnyStepBundle) {
+    for (const step of [1, 2, 3, 4]) {
+      add(`map-${step}`, `step${step}`, () => bunnyStepMap === step, () => {
+        bunnyStepMap = step;
+        if (scene) scene.readableMap = bunnyStepBundle.maps[step - 1];
+        mapMode = "readable";
+        paintReadableMap();
+      });
+    }
+  }
+  bunnyStepActionsPage = bunnyStepPage;
+}
+
+function refreshStepActions() {
+  if (!stepPageActions) return;
+  for (const button of stepPageActions.querySelectorAll("[data-step-action]")) {
+    const id = button.dataset.stepAction;
+    if (id === "mesh" && bunnyStepPage <= 1) stepPressed(button, viewer.stepMeshVisible());
+    else if (id === "mesh") stepPressed(button, viewer.finishedOrderMeshVisible());
+    else if (id === "generatrix") stepPressed(button, viewer.stepLineVisible("generatrix"));
+    else if (id === "left" && bunnyStepPage === 1) stepPressed(button, viewer.stepLineVisible("left"));
+    else if (id === "right" && bunnyStepPage === 1) stepPressed(button, viewer.stepLineVisible("right"));
+    else if (id === "left") stepPressed(button, viewer.finishedOrderSeamVisible("left"));
+    else if (id === "right") stepPressed(button, viewer.finishedOrderSeamVisible("right"));
+    else if (id === "iso") stepPressed(button, viewer.finishedOrderIsolinesVisible());
+    else if (id === "columns") stepPressed(button, viewer.finishedOrderColumnsVisible());
+    else if (id === "rows") stepPressed(button, viewer.finishedOrderRowsVisible());
+    else if (id === "stitch") stepPressed(button, viewer.finishedOrderStitchVisible());
+    else if (id.startsWith("map-")) stepPressed(button, bunnyStepMap === Number(id.slice(4)));
+  }
+}
+
+function syncBunnyStepChrome() {
+  const on = isBunnyStepPagesSheet();
+  if (stepPagesEl) stepPagesEl.hidden = !on;
+  document.body.classList.toggle("bunny-step-map", on && bunnyStepPage >= 6);
+  if (!on) {
+    bunnyStepView = "";
+    return;
+  }
+  if (stepPageBar && !stepPageBar.childElementCount) {
+    for (const page of STEP_PAGES) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "step-tab";
+      button.setAttribute("role", "tab");
+      button.dataset.step = String(page.id);
+      button.title = page.label;
+      button.textContent = page.label;
+      button.addEventListener("click", () => applyBunnyStepPage(page.id));
+      stepPageBar.append(button);
+    }
+  }
+  for (const button of stepPageBar?.querySelectorAll(".step-tab") || []) {
+    button.setAttribute("aria-selected", Number(button.dataset.step) === bunnyStepPage ? "true" : "false");
+  }
+  if (stepPageNote) stepPageNote.textContent = STEP_PAGES[bunnyStepPage]?.note || "";
+  if (bunnyStepActionsPage !== bunnyStepPage) rebuildStepActions();
+  else refreshStepActions();
+  if (bunnyStepPage === 2 && viewer.hasFinishedColumnOrder() && finishedOrderSlider && finishedOrderRange && finishedOrderValue) {
+    finishedOrderSlider.hidden = false;
+    const max = Math.max(0, viewer.finishedOrderColumnCount() - 1);
+    finishedOrderRange.max = String(max);
+    if (Number(finishedOrderRange.value) > max) finishedOrderRange.value = String(max);
+    const value = Number(finishedOrderRange.value);
+    finishedOrderValue.textContent = value >= max ? "全部" : String(value);
+  } else if (!isBunnyFinishedOrderSheet() && finishedOrderSlider) {
+    finishedOrderSlider.hidden = true;
+  }
+  syncFinishedOrderStitchSlider();
+  syncFinishedOrderPathSlider();
+  if (bunnyStepPage >= 6) syncPaneLayout();
+}
+
+async function loadBunnyStepPages(page = stepFromQuery()) {
+  if (!isBunnyStepPagesSheet()) setSheetQuery(BUNNY_STEP_PAGES_SHEET);
+  setStatus(`加载 ${BUNNY_STEP_PAGES_LABEL}…`);
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  try {
+    if (!bunnyStepBundle) bunnyStepBundle = await buildBunnyStepBundle();
+    applyBunnyStepPage(page);
+  } catch (err) {
+    statsEl.textContent = "";
+    scene = null;
+    paintReadableMap();
+    updateChrome();
+    setStatus(err.message || String(err), true);
+  }
+}
+
 function setOpenMenu(open) {
   if (!openMenuBtn || !openMenuList) return;
   openMenuBtn.setAttribute("aria-expanded", open ? "true" : "false");
@@ -3311,6 +3660,11 @@ bunnyColumnFinishBtn?.addEventListener("click", () => {
   setSheetQuery(BUNNY_COLUMN_FINISH_SHEET);
   loadBunnyColumnFinish();
 });
+document.querySelector("#load-bunny-step-pages")?.addEventListener("click", () => {
+  setOpenMenu(false);
+  setSheetQuery(BUNNY_STEP_PAGES_SHEET);
+  loadBunnyStepPages(0);
+});
 bunnyColumnOrderBtn?.addEventListener("click", () => {
   setOpenMenu(false);
   setSheetQuery(BUNNY_COLUMN_ORDER_SHEET);
@@ -3426,24 +3780,28 @@ columnOrderStitchBtn?.addEventListener("click", () => {
   viewer.setFinishedOrderStitchVisible(!viewer.finishedOrderStitchVisible());
   syncFinishedColumnOrderChrome();
 });
+function orderColumnSliderLive() {
+  return isBunnyFinishedOrderSheet() || (isBunnyStepPagesSheet() && bunnyStepPage === 2);
+}
 function commitFinishedOrderSlider(value) {
   if (!finishedOrderRange) return;
   const max = Number(finishedOrderRange.max);
   const next = Math.max(0, Math.min(max, value));
   finishedOrderRange.value = String(next);
   viewer.setFinishedColumnOrderLimit(next >= max ? null : next);
-  syncFinishedColumnOrderChrome();
+  if (isBunnyStepPagesSheet()) syncBunnyStepChrome();
+  else syncFinishedColumnOrderChrome();
 }
 finishedOrderRange?.addEventListener("input", () => {
-  if (!isBunnyFinishedOrderSheet()) return;
+  if (!orderColumnSliderLive()) return;
   commitFinishedOrderSlider(Number(finishedOrderRange.value));
 });
 document.querySelector("#finished-order-prev")?.addEventListener("click", () => {
-  if (!isBunnyFinishedOrderSheet() || !finishedOrderRange) return;
+  if (!orderColumnSliderLive() || !finishedOrderRange) return;
   commitFinishedOrderSlider(Number(finishedOrderRange.value) - 1);
 });
 document.querySelector("#finished-order-next")?.addEventListener("click", () => {
-  if (!isBunnyFinishedOrderSheet() || !finishedOrderRange) return;
+  if (!orderColumnSliderLive() || !finishedOrderRange) return;
   commitFinishedOrderSlider(Number(finishedOrderRange.value) + 1);
 });
 bunnyStripeOrderBtn?.addEventListener("click", () => {
@@ -5011,8 +5369,8 @@ function paintReadableMap() {
     const excelMeta =
       map.source === "excel"
         ? `${map.sheet === "step4-ring0" ? "step4-ring0" : map.sheet === "ring0" ? "Bunny" : map.sheet || "step3"} ${map.rows.length}×${map.needleCols.length} · ${map.colMin}…${map.colMax} · Excel${map.sheet === "step4-ring0" ? " · 第二圈继承床位，前床第一针 F0" : map.sheet === "ring0" ? " · 第一环和第二环接在一张表上" : ""}${stoppedMapSuffix(map)}`
-        : h
-          ? `${h.rows} rows · ${h.cells} cells · circle ${h.circle ?? "—"}`
+          : h
+          ? `${map.stepLabel ? `${map.stepLabel} · ` : ""}${h.rows} rows · ${h.cells} cells${map.stepLabel ? "" : ` · circle ${h.circle ?? "—"}`}`
           : `${map.rows.length} rows · ${map.cells.length} cells`;
     mapMeta.textContent = legacy ? `旧官方时序 · ${excelMeta}` : excelMeta;
   }
@@ -5461,6 +5819,7 @@ else if (isBunnyCorridorSheet(sheetQuery())) loadBunnyCorridorFieldSwallow();
 else if (isBunnyStripeOrderSheet(sheetQuery())) loadBunnyStripeColumnOrder();
 else if (isBunnyDenseStripeSheet(sheetQuery())) loadBunnyDenseOpenBoundaryStripes();
 else if (isBunnyOpenBoundaryStripeSheet(sheetQuery())) loadBunnyOpenBoundaryStripes();
+else if (isBunnyStepPagesSheet(sheetQuery())) loadBunnyStepPages();
 else if (isBunnyFinishedOrderSheet(sheetQuery())) loadBunnyFinishedColumnOrder();
 else if (isBunnyColumnFinishSheet(sheetQuery())) loadBunnyColumnFinish();
 else if (isBunnyCrossBucketSheet(sheetQuery())) loadBunnyCrossBucketColumns();

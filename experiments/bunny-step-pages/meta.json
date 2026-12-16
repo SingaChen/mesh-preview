@@ -1,0 +1,18 @@
+{
+  "sheet": "bunny-step-pages",
+  "unitW": 2,
+  "unitH": 2,
+  "mesh": "experiments/bunny-height-cylinder-split/root_mesh.obj",
+  "generatrix": "experiments/bunny-exp-open-boundary-stripes/cut_iteration_0_seams.json left bank",
+  "uncut": "48 coincident left/right seam vertex pairs welded back together; faces stay 10137",
+  "orderedColumns": "experiments/bunny-height-cylinder-split/column-order/columns.obj",
+  "columnCount": 118,
+  "column0": "left seam polyline, separate from the red seam toggle",
+  "firstRow": "experiments/bunny-height-cylinder-split/column-order/first_row_solid.obj and first_row_dash.obj",
+  "stitch": "experiments/bunny-height-cylinder-split/column-order/KnittingStitches.obj",
+  "stitchFaces": 3183,
+  "stitchNote": "Right-parity generation. Target faces already contain the 44 special-endpoint positions, so page 5 does not insert a second copy. The older 3205-face paired OBJ is not used.",
+  "readableMap": "step4 is the default; step1, step2, and step3 are the earlier Python dumps",
+  "knitcode": "991 rows = 34 opening rows + 957 body rows. DAT ending is not included.",
+  "missing": "Per-piece vertex-color stripe textures were not saved. Page 2 draws each piece's stored stripe isolines."
+}
