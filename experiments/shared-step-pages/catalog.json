@@ -6,8 +6,8 @@
     {
       "id": "bunny",
       "label": "Bunny",
-      "unitW": 2.0,
-      "unitH": 2.0,
+      "unitW": 2,
+      "unitH": 2,
       "dir": "bunny",
       "page0": "bunny/page0.json",
       "dat": "bunny/dat/bunny.dat",
@@ -26,8 +26,8 @@
     {
       "id": "bunny-home-failed",
       "label": "Bunny 家里失败结果",
-      "unitW": 2.0,
-      "unitH": 2.0,
+      "unitW": 2,
+      "unitH": 2,
       "dir": "bunny-home-failed",
       "page0": "bunny-home-failed/page0.json",
       "dat": null,
@@ -43,6 +43,35 @@
       "dir": "dense-thin-home",
       "page0": "dense-thin-home/page0.json",
       "dat": "dense-thin-home/dat/dense-thin.dat",
+      "source": "full-generate"
+    },
+    {
+      "id": "bunny-no-densify",
+      "label": "Bunny 不加密",
+      "unitW": 2,
+      "unitH": 2,
+      "dir": "bunny-no-densify",
+      "page0": "bunny-no-densify/page0.json",
+      "dat": null,
+      "source": "partial-failed-run",
+      "partial": true,
+      "failed_step": "stage4-endpoint-pair",
+      "available_pages": [
+        "page0",
+        "page1",
+        "page2",
+        "page3",
+        "page4"
+      ]
+    },
+    {
+      "id": "dense-thin-no-densify",
+      "label": "Dense Thin 不加密",
+      "unitW": 2.5,
+      "unitH": 2.5,
+      "dir": "dense-thin-no-densify",
+      "page0": "dense-thin-no-densify/page0.json",
+      "dat": "dense-thin-no-densify/dat/dense-thin.dat",
       "source": "full-generate"
     }
   ]

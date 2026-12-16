@@ -3701,12 +3701,22 @@ function applyBunnyStepPage(page) {
     if (finishedOrderRange) finishedOrderRange.dataset.sharedReset = "1";
     stepPagesShownSheet = shown;
   }
+  let pages = shared ? pagesForSharedModel(sharedStepModelId) : dense ? DENSE_THIN_STEP_PAGES : STEP_PAGES;
+  if (shared && Array.isArray(bundle.availablePages) && bundle.availablePages.length) {
+    pages = pages.filter((spec) => bundle.availablePages.includes(spec.id));
+  }
+  if (shared && page > 4 && !bundle.hasFinal) {
+    setStatus(`${bundle.model.label} 没有第 ${page} 页（端点配对未完成）`, true);
+    page = Math.min(page, 4);
+  }
+  if (shared && Array.isArray(bundle.availablePages) && bundle.availablePages.length && !bundle.availablePages.includes(page)) {
+    page = bundle.availablePages[0];
+  }
   bunnyStepPage = page;
   bunnyStepActionsPage = -1;
   setStepQuery(page);
-  const pages = shared ? pagesForSharedModel(sharedStepModelId) : dense ? DENSE_THIN_STEP_PAGES : STEP_PAGES;
   const label = shared ? `${SHARED_STEP_PAGES_LABEL} · ${bundle.model.label}` : dense ? DENSE_THIN_STEP_PAGES_LABEL : BUNNY_STEP_PAGES_LABEL;
-  const spec = pages[page];
+  const spec = pages.find((entry) => entry.id === page) || pages[0];
   const kind = page <= 1 ? "surface" : page <= 5 ? "order" : "map";
   const frame = kind !== bunnyStepView;
   if (page <= 1) {
@@ -3737,6 +3747,10 @@ function applyBunnyStepPage(page) {
     mapMode = "readable";
   } else if (page <= 5) {
     const sceneKey = page === 2 ? "weld" : page === 3 ? "rows" : page === 4 ? "prelim" : "final";
+    if (shared && sceneKey === "final" && !bundle.scenes.final) {
+      setStatus(`${bundle.model.label} 没有第 5 页配对针目`, true);
+      return;
+    }
     if (bunnyStepScene !== sceneKey || !viewer.hasFinishedColumnOrder()) {
       baseLayers = defaultBaseLayers();
       viewer.setBaseLayers(baseLayers);
@@ -3750,6 +3764,14 @@ function applyBunnyStepPage(page) {
     mapMode = "readable";
   } else {
     viewer.clearMeshes();
+    if (shared && !bundle.excelMap && page === 6) {
+      setStatus(`${bundle.model.label} 没有第 6 页床图`, true);
+      return;
+    }
+    if (shared && !bundle.knit && page === 7) {
+      setStatus(`${bundle.model.label} 没有第 7 页编织码`, true);
+      return;
+    }
     const readable = page === 6 ? bundle.excelMap : bundle.maps?.[bunnyStepMap - 1] || bundle.excelMap;
     scene = emptyStepScene(readable, bundle.knit);
     mapMode = page === 7 ? "knit" : "readable";
@@ -4000,13 +4022,27 @@ async function sharedUrl(modelId, rel) {
   return sharedUrlLoaders[key]();
 }
 
-async function sharedUrlFirst(modelId, rels) {
+async function sharedUrlFirst(modelId, rels, required = true) {
   for (const rel of rels) {
     const key = sharedAssetKey(sharedUrlLoaders, modelId, rel);
     if (!key) continue;
     return sharedUrlLoaders[key]();
   }
+  if (!required) return null;
   throw new Error(`缺少 ${modelId}/${rels[0]}`);
+}
+
+async function sharedUrlOptional(modelId, rel) {
+  const key = sharedAssetKey(sharedUrlLoaders, modelId, rel);
+  if (!key) return null;
+  return sharedUrlLoaders[key]();
+}
+
+async function sharedJsonOptional(modelId, rel) {
+  const key = sharedAssetKey(sharedJsonLoaders, modelId, rel);
+  if (!key) return null;
+  const mod = await sharedJsonLoaders[key]();
+  return mod.default ?? mod;
 }
 
 function sharedPieceIds(modelId) {
@@ -4028,6 +4064,7 @@ async function buildSharedStepBundle(model) {
   const id = sharedModelDir(model);
   const pieceIds = sharedPieceIds(id);
   if (!pieceIds.length) throw new Error(`${model.label} 缺少高度圆筒`);
+  const partial = model.partial === true;
   const [
     uncutUrl,
     cutUrl,
@@ -4060,7 +4097,7 @@ async function buildSharedStepBundle(model) {
     sharedUrl(id, "run/first_row_solid.obj"),
     sharedUrl(id, "run/first_row_dash.obj"),
     sharedUrl(id, "run/stripe-isolines.obj"),
-    sharedUrl(id, "run/KnittingStitches-paired.obj"),
+    partial ? sharedUrlOptional(id, "run/KnittingStitches-paired.obj") : sharedUrl(id, "run/KnittingStitches-paired.obj"),
     sharedJson(id, "page0.json"),
     sharedJson(id, "run/cut_boundaries.json"),
     sharedJson(id, "run/welded-preview.json"),
@@ -4071,10 +4108,10 @@ async function buildSharedStepBundle(model) {
     sharedJson(id, "run/turns.json"),
     sharedJson(id, "run/stitchmesh_circles.json"),
     sharedJson(id, "run/points_final.json"),
-    sharedJson(id, "run/path_rings_endpoint_adjusted.json"),
-    sharedJsonFirst(id, SHARED_STAGE_META),
-    sharedJsonFirst(id, SHARED_STAGE_KNIT, model.partial !== true),
-    sharedUrlFirst(id, SHARED_STAGE_XLS),
+    partial ? sharedJsonOptional(id, "run/path_rings_endpoint_adjusted.json") : sharedJson(id, "run/path_rings_endpoint_adjusted.json"),
+    sharedJsonFirst(id, SHARED_STAGE_META, !partial),
+    sharedJsonFirst(id, SHARED_STAGE_KNIT, !partial),
+    sharedUrlFirst(id, SHARED_STAGE_XLS, !partial),
     Promise.all(pieceIds.map(async (pieceId) => ({
       id: pieceId,
       color: SHARED_PIECE_COLORS[pieceId] ?? 0x7eb6ff,
@@ -4104,7 +4141,7 @@ async function buildSharedStepBundle(model) {
     readStripeText(solidUrl),
     readStripeText(dashUrl),
     parseStripeResource(stripeUrl, "segments"),
-    readStripeText(pairedUrl),
+    pairedUrl ? readStripeText(pairedUrl) : Promise.resolve(null),
   ]);
   if (!uncut.vertexCount) throw new Error("未切开网格是空的");
   const left = polylineFromVertexIds(cut.positions, boundaries.left);
@@ -4120,8 +4157,15 @@ async function buildSharedStepBundle(model) {
     throw new Error("左缝叠线和第 0 条绑在一起了");
   }
   const firstRows = parseColoredSegmentObj(solidText);
-  const firstRowDash = parseColoredSegmentObj(dashText);
-  if (!firstRows.segmentCount || !firstRowDash.segmentCount) throw new Error("first_row 行带是空的");
+  let firstRowDash;
+  try {
+    firstRowDash = parseColoredSegmentObj(dashText);
+  } catch (err) {
+    // Dense-thin without short columns can ship an empty first_row_dash.obj (comment only).
+    if (!String(err?.message || err).includes("没有线段")) throw err;
+    firstRowDash = { positions: new Float32Array(0), colors: new Float32Array(0), segmentCount: 0 };
+  }
+  if (!firstRows.segmentCount) throw new Error("first_row 行带是空的");
   const rowRecords = firstRowsJson.columns.map((column) => ({
     column: column.column,
     samples: rowsSmoothed.map((row) => row[column.column]),
@@ -4150,29 +4194,38 @@ async function buildSharedStepBundle(model) {
   const preliminary = buildCircleStitchMesh(circles, pointsFinal.columns, circleCount);
   const prelimPath = indexPathSequence(preliminary.path, preliminary.mesh.faceCount);
   assertPathFollowsCircles(prelimPath.stitches, preliminary.offsets);
-  const paired = parseStitchObj(pairedText);
-  const pairedOffsets = circleOffsetsFromHeader(pairedText);
-  const finalPath = pathSequenceFromRings(rings, pairedOffsets);
-  const finalIndex = indexPathSequence(finalPath, paired.faceCount);
-  assertPathFollowsCircles(finalIndex.stitches, pairedOffsets);
-  if (preliminary.mesh.faceCount === paired.faceCount) throw new Error("初步针目不该和第 5 页是同一份面数");
-  const orderedFinal = reorderStitchMesh(paired, finalIndex.faces);
-  const excelRes = await fetch(excelUrl);
-  if (!excelRes.ok) throw new Error("步骤分页床图 xls 读不到");
-  const excelMap = parseExcelReadableMap(await excelRes.arrayBuffer());
-  if (excelMap.source !== "excel" || excelMap.rows.length !== readableMeta.sheetRows) {
-    throw new Error("步骤分页床图不是 Excel 图例那一张");
-  }
-  if (readableMeta.partialStop) throw new Error("步骤分页床图没有画完");
-  if (Number.isInteger(readableMeta.terms) && paired.faceCount !== readableMeta.terms) {
-    throw new Error("步骤分页床图和配对针目面数不一致");
-  }
-  if (excelMap.cells.some((cell) => cell.termColor)) throw new Error("步骤分页床图不该按前后床重新上色");
-  if (!excelMap.cells.some((cell) => cell.fill === EXCEL_LEGEND_FILLS.transfer)) {
-    throw new Error("步骤分页床图没有移针的 Excel 颜色");
-  }
-  if (!excelMap.cells.some((cell) => cell.fill === EXCEL_LEGEND_FILLS.wrap)) {
-    console.warn("步骤分页床图没有折返的 Excel 颜色");
+  const hasFinal = Boolean(pairedText && rings && readableMeta && excelUrl);
+  let orderedFinal = null;
+  let finalIndex = { stitches: [] };
+  let pairedOffsets = [];
+  let excelMap = null;
+  if (hasFinal) {
+    const paired = parseStitchObj(pairedText);
+    pairedOffsets = circleOffsetsFromHeader(pairedText);
+    const finalPath = pathSequenceFromRings(rings, pairedOffsets);
+    finalIndex = indexPathSequence(finalPath, paired.faceCount);
+    assertPathFollowsCircles(finalIndex.stitches, pairedOffsets);
+    if (preliminary.mesh.faceCount === paired.faceCount) throw new Error("初步针目不该和第 5 页是同一份面数");
+    orderedFinal = reorderStitchMesh(paired, finalIndex.faces);
+    const excelRes = await fetch(excelUrl);
+    if (!excelRes.ok) throw new Error("步骤分页床图 xls 读不到");
+    excelMap = parseExcelReadableMap(await excelRes.arrayBuffer());
+    if (excelMap.source !== "excel" || excelMap.rows.length !== readableMeta.sheetRows) {
+      throw new Error("步骤分页床图不是 Excel 图例那一张");
+    }
+    if (readableMeta.partialStop) throw new Error("步骤分页床图没有画完");
+    if (Number.isInteger(readableMeta.terms) && paired.faceCount !== readableMeta.terms) {
+      throw new Error("步骤分页床图和配对针目面数不一致");
+    }
+    if (excelMap.cells.some((cell) => cell.termColor)) throw new Error("步骤分页床图不该按前后床重新上色");
+    if (!excelMap.cells.some((cell) => cell.fill === EXCEL_LEGEND_FILLS.transfer)) {
+      throw new Error("步骤分页床图没有移针的 Excel 颜色");
+    }
+    if (!excelMap.cells.some((cell) => cell.fill === EXCEL_LEGEND_FILLS.wrap)) {
+      console.warn("步骤分页床图没有折返的 Excel 颜色");
+    }
+  } else if (!partial) {
+    throw new Error(`缺少 ${id}/run/KnittingStitches-paired.obj 或床图`);
   }
   const knit = knitJson ? parseKnitCode(knitJson) : null;
   if (knitJson) {
@@ -4186,7 +4239,7 @@ async function buildSharedStepBundle(model) {
     ) {
       throw new Error("编织码和 3.0 表对不上");
     }
-  } else if (model.partial !== true) {
+  } else if (!partial) {
     throw new Error(`缺少 ${id}/${SHARED_STAGE_KNIT[0]}`);
   }
   const geometry = {
@@ -4216,8 +4269,14 @@ async function buildSharedStepBundle(model) {
       weld: { ...geometry, columns: welded.columns, stitch: preliminary.mesh, pathStitches: prelimPath.stitches, circleOffsets: preliminary.offsets },
       rows: { ...geometry, columns: band.columns, stitch: preliminary.mesh, pathStitches: prelimPath.stitches, circleOffsets: preliminary.offsets, extraIsolines: null, turns: null },
       prelim: { ...geometry, columns: band.columns, stitch: preliminary.mesh, pathStitches: prelimPath.stitches, circleOffsets: preliminary.offsets, extraIsolines: null, turns: null },
-      final: { ...geometry, columns: band.columns, stitch: orderedFinal, pathStitches: finalIndex.stitches, circleOffsets: pairedOffsets, extraIsolines: null, turns: null },
+      final: orderedFinal
+        ? { ...geometry, columns: band.columns, stitch: orderedFinal, pathStitches: finalIndex.stitches, circleOffsets: pairedOffsets, extraIsolines: null, turns: null }
+        : null,
     },
+    hasFinal,
+    availablePages: Array.isArray(model.available_pages)
+      ? model.available_pages.map((name) => Number(String(name).replace(/^page/i, ""))).filter((n) => Number.isInteger(n))
+      : null,
   };
 }
 
