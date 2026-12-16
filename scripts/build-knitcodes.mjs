@@ -1177,8 +1177,52 @@ function rowBlocks(text) {
 }
 
 /** ⬆@F is front→back (20). ⬇@B is back→front (30). The note has to name the same beds. */
-function flipSpec(token, block) {
-  const courseLine = block.split("\n").find((line) => /course \d+:/.test(line));
+function rotationFlip(token, line, course) {
+  const direct = line.match(/([FB])(\d+)\s*翻到\s*([FB])(\d+)/);
+  const backLast = line.match(/后床最后一针\s*B(\d+)\s*翻到前床/);
+  const frontLast = line.match(/前床最后一针\s*F(\d+)\s*翻到后床/);
+  let fromBed;
+  let fromPhys;
+  let toBed;
+  let toPhys;
+  if (direct) {
+    fromBed = direct[1];
+    fromPhys = Number(direct[2]);
+    toBed = direct[3];
+    toPhys = Number(direct[4]);
+  } else if (backLast) {
+    fromBed = "B";
+    fromPhys = Number(backLast[1]);
+    toBed = "F";
+    toPhys = fromPhys;
+  } else if (frontLast) {
+    fromBed = "F";
+    fromPhys = Number(frontLast[1]);
+    toBed = "B";
+    toPhys = fromPhys;
+  } else {
+    throw new Error(`flip ${token.raw} 转筒 note has no beds: ${line.trim()}`);
+  }
+  if (fromPhys !== token.phys || toPhys !== token.phys) {
+    throw new Error(`flip ${token.raw} 转筒 changes needle: ${line.trim()}`);
+  }
+  if (token.glyph === "⬆" && token.bed === "F" && fromBed === "F" && toBed === "B") {
+    return { code: 20, course, motion: `转筒 前床翻后床 F${token.phys}→B${token.phys}` };
+  }
+  if (token.glyph === "⬇" && token.bed === "B" && fromBed === "B" && toBed === "F") {
+    return { code: 30, course, motion: `转筒 后床翻前床 B${token.phys}→F${token.phys}` };
+  }
+  throw new Error(`unrecognized 转筒 flip ${token.raw} (${line.trim()})`);
+}
+
+function flipSpec(token, block, fallbackCourse = null) {
+  const lines = block.split("\n");
+  const courseLine = lines.find((line) => /course \d+:/.test(line));
+  const rotationLine = lines.find((line) => line.includes("转筒"));
+  if (!courseLine && rotationLine) {
+    if (!Number.isInteger(fallbackCourse)) throw new Error(`flip ${token.raw} 转筒 has no course`);
+    return rotationFlip(token, rotationLine, fallbackCourse);
+  }
   if (!courseLine) throw new Error(`flip ${token.raw} has no course note`);
   const course = Number(courseLine.match(/course (\d+):/)[1]);
   const arrow = courseLine.match(/([FB])(\d+)→([FB])(\d+)/);
@@ -1235,10 +1279,13 @@ function rackCodeFor(shift) {
   return code;
 }
 
-function courseNote(block, row) {
-  const line = String(block || "").split("\n").find((item) => /course \d+:/.test(item));
-  if (!line) throw new Error(`row ${row} has no course note`);
-  return { course: Number(line.match(/course (\d+):/)[1]), line: line.trim() };
+function courseNote(block, row, fallbackCourse = null) {
+  const lines = String(block || "").split("\n");
+  const line = lines.find((item) => /course \d+:/.test(item));
+  if (line) return { course: Number(line.match(/course (\d+):/)[1]), line: line.trim() };
+  const rotation = lines.find((item) => item.includes("转筒"));
+  if (rotation && Number.isInteger(fallbackCourse)) return { course: fallbackCourse, line: rotation.trim() };
+  throw new Error(`row ${row} has no course note`);
 }
 
 /** Occupancy written on the next sheet row, after this move has landed. */
@@ -1256,6 +1303,7 @@ function statedSpan(block, bed) {
 
 /** Balance, whole-bed rack, and front reseat use the same words as a transfer label. */
 function balanceWord(line) {
+  if (/转筒/.test(line)) return "整床横移";
   if (/front seats toward/.test(line)) return "回座";
   if (/rack the back \+1|rack B \+1|clear B\d+ with a/i.test(line)) return "整床横移";
   return "平衡";
@@ -1367,8 +1415,8 @@ function balanceFromWindow(sheetRow, block, nextBlock, noteLine) {
  * a note that says only … steps to …. Left/right for those racks is the
  * needle-index change of the window. The return row is not drawn.
  */
-function transferAction(sheetRow, block, nextBlock) {
-  const note = courseNote(block, sheetRow.row);
+function transferAction(sheetRow, block, nextBlock, fallbackCourse = null) {
+  const note = courseNote(block, sheetRow.row, fallbackCourse);
   const beds = new Set(sheetRow.tokens.map((token) => token.bed));
   const glyphs = new Set(sheetRow.tokens.map((token) => token.glyph));
   if (beds.size !== 1 || glyphs.size !== 1) {
@@ -1383,7 +1431,7 @@ function transferAction(sheetRow, block, nextBlock) {
   // same one-needle opening. Direction still comes from the needle window.
   const increase =
     sheetRow.dir === "X+" && /partial increase move|Transfer this increase|开口/.test(note.line);
-  const rack = /rack|clear B\d+ with a|front seats toward|counts match and the beds are one needle apart|counts match and the front is already/i.test(note.line);
+  const rack = /rack|clear B\d+ with a|front seats toward|counts match and the beds are one needle apart|counts match and the front is already|转筒/i.test(note.line);
   const step = note.line.match(/only ([FB])(\d+) steps to ([FB])(\d+)/);
   if (move && rack) throw new Error(`row ${sheetRow.row} is both a loop move and a rack`);
   if (sheetRow.dir === "X+" && rack) throw new Error(`increase row ${sheetRow.row} reads as a rack`);
@@ -1485,6 +1533,8 @@ function transferAction(sheetRow, block, nextBlock) {
   const single = true;
   drawn = { ...drawn, code: rackCodeFor(drawn) };
   const clause = word ? `，${word}` : "";
+  const rotation = /转筒/.test(note.line);
+  const rotationMark = rotation ? "，转筒" : "";
   return {
     draw: true,
     balance: Boolean(word),
@@ -1496,10 +1546,11 @@ function transferAction(sheetRow, block, nextBlock) {
     dests,
     course: note.course,
     word,
-    labelShift: `移针  ${drawn.name} ${drawn.code} · ${spanText(sources)}（床图 row ${sheetRow.row} / course ${note.course} ${sheetRow.dir}${clause}，操作行，无方向）`,
+    rotation,
+    labelShift: `移针  ${drawn.name} ${drawn.code} · ${spanText(sources)}（床图 row ${sheetRow.row} / course ${note.course} ${sheetRow.dir}${clause}${rotationMark}，操作行，无方向）`,
     labelCompanion: single
       ? null
-      : `移针回翻  ${drawn.companion === 30 ? "后床翻前床" : "前床翻后床"} ${drawn.companion} · 落在 ${spanText(dests)}（床图 row ${sheetRow.row} / course ${note.course} ${sheetRow.dir}${clause}，操作行，无方向）`,
+      : `移针回翻  ${drawn.companion === 30 ? "后床翻前床" : "前床翻后床"} ${drawn.companion} · 落在 ${spanText(dests)}（床图 row ${sheetRow.row} / course ${note.course} ${sheetRow.dir}${clause}${rotationMark}，操作行，无方向）`,
   };
 }
 
@@ -1547,11 +1598,12 @@ function parkOneStep(feeder) {
 
 function transferPiece(item, sources) {
   const clause = item.word ? `，${item.word}` : "";
+  const rotationMark = item.rotation ? "，转筒" : "";
   return {
     ...item,
     sources,
     dests: sources.map((needle) => needle + item.shift.delta),
-    labelShift: `移针  ${item.shift.name} ${item.shift.code} · ${needleSpanText(item.shift.bed, sources)}（床图 row ${item.bedRow} / course ${item.course} ${item.dir}${clause}，操作行，无方向）`,
+    labelShift: `移针  ${item.shift.name} ${item.shift.code} · ${needleSpanText(item.shift.bed, sources)}（床图 row ${item.bedRow} / course ${item.course} ${item.dir}${clause}${rotationMark}，操作行，无方向）`,
   };
 }
 
@@ -2027,7 +2079,7 @@ function bedAsset(spec, relKey) {
   return join(base, spec[relKey]);
 }
 
-function buildOperationTable(standrad, spec) {
+export function buildOperationTable(standrad, spec) {
   const bedPath = bedAsset(spec, "bedRel");
   const xlsPath = bedAsset(spec, "xlsRel");
   const layoutPath = bedAsset(spec, "layoutRel");
@@ -2040,6 +2092,10 @@ function buildOperationTable(standrad, spec) {
   if (spec.forbidStopped && bed.stopped) throw new Error(`${spec.model} bed is unfinished: ${bed.stopped}`);
   const visual = visualRows(bed);
   const loopState = spec.experiment ? loadLoopState(bedPath, bed) : null;
+  const sheetCourses = spec.experiment
+    ? JSON.parse(readFileSync(bedPath.replace(/\.txt$/, ".json"), "utf8")).sheet.map((row) => row.course)
+    : null;
+  const courseOf = (row) => (sheetCourses ? sheetCourses[row] : null);
   if (!spec.experiment) markLegacyTurns(visual);
   const tuckNotes = [];
   if (!visual.length) throw new Error(`${spec.model} has no knit rows`);
@@ -2106,7 +2162,12 @@ function buildOperationTable(standrad, spec) {
       continue;
     }
     if (sheetRow.dir === "X" || sheetRow.dir === "X+") {
-      const action = transferAction(sheetRow, blocks.get(sheetRow.row) || "", blocks.get(sheetRow.row + 1) || "");
+      const action = transferAction(
+        sheetRow,
+        blocks.get(sheetRow.row) || "",
+        blocks.get(sheetRow.row + 1) || "",
+        courseOf(sheetRow.row),
+      );
       if (!action.draw) {
         transfersOmitted += 1;
         continue;
@@ -2145,7 +2206,7 @@ function buildOperationTable(standrad, spec) {
       throw new Error(`flip row ${sheetRow.row} has ${sheetRow.tokens.length} tokens`);
     }
     const token = sheetRow.tokens[0];
-    const flip = flipSpec(token, blocks.get(sheetRow.row) || "");
+    const flip = flipSpec(token, blocks.get(sheetRow.row) || "", courseOf(sheetRow.row));
     const cell = byCell.get(`${sheetRow.row},${token.bed},${token.phys}`);
     const occupied = xls.rows[sheetRow.row].cells.filter(
       (item) => item.token && (item.bed === "F" || item.bed === "B"),
