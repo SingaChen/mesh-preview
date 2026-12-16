@@ -1135,7 +1135,260 @@ function coveredFrom(sheet, offset) {
   return n - offset;
 }
 
-function buildExperiment(path, copy = null) {
+function needleSnap(stitches) {
+  return [...stitches.values()].map((st) => ({ id: st.id, bed: st.bed, phys: st.phys }));
+}
+
+function restoreNeedles(stitches, snap) {
+  for (const item of snap) {
+    const st = stitches.get(item.id);
+    if (!st) fail("seam rotation lost a stitch while restoring the bed");
+    st.bed = item.bed;
+    st.phys = item.phys;
+  }
+}
+
+function contiguousFrom(list) {
+  if (!list.length) return false;
+  for (let i = 1; i < list.length; i += 1) {
+    if (list[i].phys !== list[i - 1].phys + 1) return false;
+  }
+  return true;
+}
+
+/**
+ * Seam needle required by the bed after a ring, before the next ring starts.
+ * Equal counts with the back on B0 target B0. Front one longer, back on B1,
+ * and B0 empty, target B1. Any other balance is not one of these two rotations.
+ */
+function seamTargetOf(stitches) {
+  const { f, b } = listsOf(stitches);
+  const text = liveWindow(stitches);
+  if (!contiguousFrom(f) || !contiguousFrom(b) || f[0].phys !== 0) {
+    return { ok: false, error: `床不是从 F0 起的一整段（${text}）` };
+  }
+  const b0 = b.some((st) => st.phys === 0);
+  if (f.length === b.length && b[0].phys === 0) {
+    return { ok: true, targetPhys: 0, kind: "equal-B0", text };
+  }
+  if (f.length === b.length + 1 && b[0].phys === 1 && !b0) {
+    return { ok: true, targetPhys: 1, kind: "front-long-B1", text };
+  }
+  return { ok: false, error: `床平衡不是 B0，也不是 B0 空着、后床从 B1 起的多一针前床（${text}）` };
+}
+
+function rackSeam(stitches, bed, delta, note) {
+  const movers = [...stitches.values()].filter((st) => st.bed === bed).sort((a, b) => a.phys - b.phys);
+  if (!movers.length) return { ok: false, error: `${note}: ${bed} 没有针可以横移` };
+  for (const st of movers) {
+    if (delta < 0 && st.phys + delta < 0) {
+      return { ok: false, error: `${note}: ${bed}${st.phys} 再往左会低于 0` };
+    }
+  }
+  const beds = liveWindow(stitches);
+  const token = moveToken(bed, 0, delta);
+  const cells = movers.map((st) => ({
+    col: columnForPhys(bed, st.phys),
+    token,
+    fill: FILL.xfer,
+    phys: st.phys,
+    bed,
+    id: st.id,
+    role: "rack",
+  }));
+  for (const st of movers) st.phys += delta;
+  assertNoShare(stitches, note);
+  cells.sort((a, b) => a.col - b.col);
+  return { ok: true, row: { dir: "X", kind: "balance", cells, beds, note } };
+}
+
+function flipSeam(stitches, fromBed, phys, note) {
+  const hits = [...stitches.values()].filter((st) => st.bed === fromBed && st.phys === phys);
+  if (hits.length !== 1) return { ok: false, error: `${note}: ${fromBed}${phys} 不是一枚活针` };
+  const st = hits[0];
+  const toBed = fromBed === "F" ? "B" : "F";
+  if ([...stitches.values()].some((other) => other.bed === toBed && other.phys === phys)) {
+    return { ok: false, error: `${note}: ${toBed}${phys} 上已经有线圈，不能翻` };
+  }
+  const beds = liveWindow(stitches);
+  const cell = {
+    col: columnForPhys(st.bed, st.phys),
+    token: flipToken(st.bed, toBed),
+    fill: FILL.flip,
+    phys: st.phys,
+    bed: st.bed,
+    id: st.id,
+    role: "flip",
+  };
+  st.bed = toBed;
+  assertNoShare(stitches, note);
+  return { ok: true, row: { dir: "Flip", kind: "flip", cells: [cell], beds, note }, id: st.id };
+}
+
+function lastPhys(stitches, bedName) {
+  const list = [...stitches.values()].filter((st) => st.bed === bedName);
+  if (!list.length) return null;
+  return Math.max(...list.map((st) => st.phys));
+}
+
+/** One cylinder rotation. The cursor object is the end stitch and is moved in place. */
+function rotateSeamOnce(stitches, cursor, targetPhys, where, rep) {
+  const endId = cursor.id;
+  const rows = [];
+  const take = (step) => {
+    if (!step.ok) return step;
+    rows.push(step.row);
+    if (stitches.get(endId) !== cursor) return { ok: false, error: `${where}: 游标离开了终点线圈 ${endId}` };
+    return { ok: true, id: step.id };
+  };
+  if (targetPhys === 0) {
+    const rackBack = take(rackSeam(stitches, "B", 1, `${where}: 第 ${rep} 次转筒，后床右移一针，B0 空出。`));
+    if (!rackBack.ok) return rackBack;
+    const flipFront = take(flipSeam(stitches, "F", 0, `${where}: 第 ${rep} 次转筒，F0 翻到 B0。`));
+    if (!flipFront.ok) return flipFront;
+    const backLast = lastPhys(stitches, "B");
+    const flipBack = take(flipSeam(stitches, "B", backLast, `${where}: 第 ${rep} 次转筒，后床最后一针 B${backLast} 翻到前床。`));
+    if (!flipBack.ok) return flipBack;
+    if (flipBack.id === endId) return { ok: false, error: `${where}: 第 ${rep} 次转筒把终点线圈自己翻出了后床` };
+    const rackFront = take(rackSeam(stitches, "F", -1, `${where}: 第 ${rep} 次转筒，前床左移一针。`));
+    if (!rackFront.ok) return rackFront;
+  } else {
+    const flipFront = take(flipSeam(stitches, "F", 0, `${where}: 第 ${rep} 次转筒，F0 翻到 B0。`));
+    if (!flipFront.ok) return flipFront;
+    const rackFront = take(rackSeam(stitches, "F", -1, `${where}: 第 ${rep} 次转筒，前床左移一针。`));
+    if (!rackFront.ok) return rackFront;
+    const backLast = lastPhys(stitches, "B");
+    const flipBack = take(flipSeam(stitches, "B", backLast, `${where}: 第 ${rep} 次转筒，后床最后一针 B${backLast} 翻到前床。`));
+    if (!flipBack.ok) return flipBack;
+    if (flipBack.id === endId) return { ok: false, error: `${where}: 第 ${rep} 次转筒把终点线圈自己翻出了后床` };
+    const rackBack = take(rackSeam(stitches, "B", 1, `${where}: 第 ${rep} 次转筒，后床右移一针。`));
+    if (!rackBack.ok) return rackBack;
+  }
+  return { ok: true, rows };
+}
+
+/**
+ * After a ring, before the next ring's first stitch. Opt-in: cylinder sheets
+ * do not pass seamRotation, so their beds and files stay as they were.
+ * Repeat the matching one-needle rotation until the same end stitch sits on
+ * the seam needle. A ring that already ends there is left alone.
+ */
+export function rotateCylinderSeam(bed, course, where) {
+  const stitches = bed?.stitches;
+  const cursor = bed?.cursor;
+  if (!stitches || !cursor || stitches.get(cursor.id) !== cursor) {
+    return { ok: false, error: `${where}: 没有终点游标，不能转筒` };
+  }
+  const classified = seamTargetOf(stitches);
+  const endBefore = `${cursor.bed}${cursor.phys}`;
+  const bedsBefore = liveWindow(stitches);
+  const endId = cursor.id;
+  if (!classified.ok) {
+    if (cursor.bed === "F") return { ok: false, error: `${where}: 终点在 ${endBefore}。${classified.error}` };
+    return {
+      ok: true,
+      rows: [],
+      record: {
+        course,
+        target: null,
+        repetitions: 0,
+        endId,
+        endBefore,
+        endAfter: endBefore,
+        bedsBefore,
+        bedsAfter: bedsBefore,
+        skipped: classified.error,
+      },
+    };
+  }
+  const target = `B${classified.targetPhys}`;
+  if (cursor.bed === "B" && cursor.phys === classified.targetPhys) {
+    return {
+      ok: true,
+      rows: [],
+      record: {
+        course,
+        target,
+        kind: classified.kind,
+        repetitions: 0,
+        endId,
+        endBefore,
+        endAfter: endBefore,
+        bedsBefore,
+        bedsAfter: bedsBefore,
+        skipped: null,
+      },
+    };
+  }
+  if (cursor.bed !== "F") {
+    return {
+      ok: true,
+      rows: [],
+      record: {
+        course,
+        target,
+        kind: classified.kind,
+        repetitions: 0,
+        endId,
+        endBefore,
+        endAfter: endBefore,
+        bedsBefore,
+        bedsAfter: bedsBefore,
+        skipped: `终点在 ${endBefore}，不是前床，也不是 ${target}，这两种转筒都不做`,
+      },
+    };
+  }
+  const snap = needleSnap(stitches);
+  const limit = listsOf(stitches).f.length + 1;
+  const rows = [];
+  let repetitions = 0;
+  while (!(cursor.bed === "B" && cursor.phys === classified.targetPhys)) {
+    repetitions += 1;
+    if (repetitions > limit) {
+      restoreNeedles(stitches, snap);
+      return { ok: false, error: `${where}: 转了 ${limit} 次，终点仍不是 ${target}（开始时 ${endBefore}）` };
+    }
+    if (cursor.bed !== "F") {
+      restoreNeedles(stitches, snap);
+      return { ok: false, error: `${where}: 第 ${repetitions} 次之前终点在 ${cursor.bed}${cursor.phys}，不在前床，也还没到 ${target}` };
+    }
+    const once = rotateSeamOnce(stitches, cursor, classified.targetPhys, where, repetitions);
+    if (!once.ok) {
+      restoreNeedles(stitches, snap);
+      return once;
+    }
+    for (const row of once.rows) rows.push({ ...row, course });
+    const again = seamTargetOf(stitches);
+    if (!again.ok || again.targetPhys !== classified.targetPhys) {
+      const text = liveWindow(stitches);
+      restoreNeedles(stitches, snap);
+      return { ok: false, error: `${where}: 第 ${repetitions} 次转筒之后床不再是 ${target} 那种平衡（${text}）` };
+    }
+  }
+  if (stitches.get(endId) !== cursor) {
+    restoreNeedles(stitches, snap);
+    return { ok: false, error: `${where}: 转筒之后游标不是原来的终点线圈 ${endId}` };
+  }
+  bed.cursor = cursor;
+  return {
+    ok: true,
+    rows,
+    record: {
+      course,
+      target,
+      kind: classified.kind,
+      repetitions,
+      endId,
+      endBefore,
+      endAfter: `${cursor.bed}${cursor.phys}`,
+      bedsBefore,
+      bedsAfter: liveWindow(stitches),
+      skipped: null,
+    },
+  };
+}
+
+export function buildExperiment(path, copy = null) {
   const layout = loadLayout(path);
   const ring0 = layout.rings[0];
   const courses0 = coursesFromTypes(ring0.types, ring0.hangs);
@@ -1153,6 +1406,31 @@ function buildExperiment(path, copy = null) {
   let carried = first.bed;
   let prevDir = first.prevDir;
   let partialStop = null;
+  const seamRotations = [];
+
+  const turnSeam = (finishedRing) => {
+    if (!copy?.seamRotation) return true;
+    if (finishedRing + 1 >= layout.rings.length) return true;
+    const where = `第 ${finishedRing + 1} 环结束之后`;
+    const turned = rotateCylinderSeam(carried, courseOffset - 1, where);
+    if (!turned.ok) {
+      partialStop = {
+        ring: finishedRing,
+        course: courseOffset - 1,
+        dir: "",
+        message: turned.error,
+        sentence: turned.error,
+      };
+      ringSeats.push({ label: turned.error, seated: seatLoose(carried.stitches), partial: true });
+      return false;
+    }
+    if (turned.record) {
+      seamRotations.push({ afterRing: finishedRing + 1, ...turned.record });
+      events.push({ type: "seam-rotation", ring: finishedRing, ...turned.record });
+    }
+    if (turned.rows.length) sheets.push(turned.rows);
+    return true;
+  };
 
   const takeTerms = (types, hangList, n) => {
     termTypes.push(...types.slice(0, n));
@@ -1168,7 +1446,8 @@ function buildExperiment(path, copy = null) {
   } else {
     takeTerms(ring0.types, ring0.hangs, ring0.types.length);
     ringSeats.push({ label: "第一环落座之后", seated: first.seated });
-    for (let index = 1; index < layout.rings.length; index++) {
+    let seamOpen = turnSeam(0);
+    for (let index = 1; seamOpen && index < layout.rings.length; index++) {
       const ring = layout.rings[index];
       const local = coursesFromTypes(ring.types, ring.hangs);
       ringBreaks.push(termOffset);
@@ -1223,6 +1502,7 @@ function buildExperiment(path, copy = null) {
         break;
       }
       ringSeats.push({ label: `第 ${index + 1} 环结束`, seated: seat });
+      seamOpen = turnSeam(index);
     }
   }
 
@@ -1255,6 +1535,7 @@ function buildExperiment(path, copy = null) {
         ? `${partialStop.sentence} Later rows were not invented.`
         : copy?.scopeDone || "Official Bunny only. Experimental readable-map row schedule. Production bed files were not written.",
       partialStop,
+      seamRotations,
       courseInput: copy?.courseInput || "faces_ring_layout.json",
     },
     events,
@@ -1662,7 +1943,7 @@ function fullTable(sheet) {
   return `<div class="scroller"><table>${head}${body}</table></div>`;
 }
 
-function sheetJson(sheet) {
+export function sheetJson(sheet) {
   return sheet.map((row, index) => ({
     index,
     dir: row.dir,
