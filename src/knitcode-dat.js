@@ -66,7 +66,7 @@ export function datForKnitSheet(sheet) {
       id: key,
       path: "knitcode-dat/bunny-step-pages.dat",
       filename: "bunny-step-pages.dat",
-      source: "experiments/bunny-step-pages/knitcode.json",
+      source: "experiments/bunny-step-pages/exp-knitcode-v3.json",
     };
   }
   return BY_SHEET.get(key) || null;

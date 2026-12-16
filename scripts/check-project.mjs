@@ -7954,10 +7954,20 @@ function assertBunnyStepPages() {
   const ring8 = (stepMeta.rotations || []).find((item) => item.afterRing === 8);
   assert(ring8 && ring8.repetitions === 1 && ring8.endBefore === "F0" && ring8.endAfter === "B0", "ring 8 rotates its end stitch from F0 to B0");
   assert(app.includes("stepReadableXlsUrl") && app.includes("bundle.excelMap") && app.includes("page === 6 ? bundle.excelMap"), "page 6 shows the Excel schedule map");
-  const knit = parseKnitCode(JSON.parse(readFileSync(join(root, "experiments/bunny-step-pages/knitcode.json"), "utf8")));
+  assert(existsSync(join(root, "experiments/bunny-step-pages/knitcode.json")), "the earlier step4 knitting table stays on disk");
+  const knit = parseKnitCode(JSON.parse(readFileSync(join(root, "experiments/bunny-step-pages/exp-knitcode-v3.json"), "utf8")));
   const opening = knit.rows.filter((row) => String(row.label || "").startsWith("开头")).length;
-  assert(knit.rows.length === 1032 && opening === 34, "the generated knitting code is 34 opening rows plus 998 body rows");
+  assert(knit.rows.length === 902 && knit.rows[0].cells.length === 54 && opening === 34, "page 7 is the 3.0 table, 34 opening rows and 54 columns");
+  assert(
+    knit.rows.some((row) => row.label.includes("转筒") && row.label.includes("course 157")) &&
+      knit.rows.some((row) => row.label.includes("转筒") && row.label.includes("course 299")),
+    "3.0 keeps the rotations after rings 8 and 14",
+  );
   assert(existsSync(join(root, "public/knitcode-dat/bunny-step-pages.dat")), "the step sheet dat is published with the table");
+  assert(
+    readFileSync(join(root, "src/knitcode-dat.js"), "utf8").includes("experiments/bunny-step-pages/exp-knitcode-v3.json"),
+    "the step sheet dat is the 3.0 table",
+  );
   const sharedFaces = readFileSync(join(root, "experiments/bunny-height-cylinder-split/column-order/KnittingStitches.obj"), "utf8").split("\n").filter((line) => line.startsWith("f ")).length;
   assert(sharedFaces === 3183, "the order sheet stitch mesh stays 3183 faces");
 }

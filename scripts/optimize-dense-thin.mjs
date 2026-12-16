@@ -784,13 +784,14 @@ function logicalFromOfficial(official, indexes, needle0) {
     const course = Number(courseMatch[1]);
     const dir = courseMatch[2];
     const word = label.includes("整床横移") ? "整床横移" : label.includes("回座") ? "回座" : label.includes("，平衡") ? "平衡" : "";
+    const rotation = label.includes("转筒");
     const move = readMove(official.matrix[index], needle0);
     let group = byBed.get(bedRow);
     if (!group) {
-      group = { bedRow, course, dir, word, code: move.code, sources: [] };
+      group = { bedRow, course, dir, word, rotation, code: move.code, sources: [] };
       byBed.set(bedRow, group);
       groups.push(group);
-    } else if (group.code !== move.code || group.word !== word) {
+    } else if (group.code !== move.code || group.word !== word || group.rotation !== rotation) {
       throw new Error(`床图 row ${bedRow} joins different moves`);
     }
     group.sources.push(...move.sources);
@@ -799,7 +800,7 @@ function logicalFromOfficial(official, indexes, needle0) {
     const sources = [...new Set(group.sources)].sort((a, b) => a - b);
     if (group.code === 20 || group.code === 30) {
       const from = group.code === 20 ? "F" : "B";
-      return { kind: "flip", from, sources, course: group.course, bedRow: group.bedRow, word: group.word, dir: group.dir };
+      return { kind: "flip", from, sources, course: group.course, bedRow: group.bedRow, word: group.word, rotation: group.rotation, dir: group.dir };
     }
     const spec = CODE_MOVE[group.code];
     if (!spec) throw new Error(`bed row ${group.bedRow} code ${group.code} is not a rack or flip`);
@@ -812,6 +813,7 @@ function logicalFromOfficial(official, indexes, needle0) {
       course: group.course,
       bedRow: group.bedRow,
       word: group.word,
+      rotation: group.rotation,
       dir: group.dir,
       name: spec.name,
       role: spec.role,
@@ -870,6 +872,7 @@ function assertExpansionMatchesOfficial(expanded, officialMovesRows, course) {
 
 function labelFor(part, stage) {
   const course = part.course;
+  const rotationMark = part.rotation ? "，转筒" : "";
   if (part.kind === "feeder") {
     const motion =
       part.park === part.rest
@@ -877,26 +880,27 @@ function labelFor(part, stage) {
         : part.from === part.rest
           ? `停针 ${part.feederBed}${part.rest} 移到 ${part.feederBed}${part.park}`
           : `${part.feederBed}${part.from} 移到 ${part.feederBed}${part.park}`;
-    return `纱嘴移动  16 · ${motion}（course ${course} 纱嘴，操作行，无方向）`;
+    return `纱嘴移动  16 · ${motion}（course ${course} 纱嘴${rotationMark}，操作行，无方向）`;
   }
   if (part.kind === "flip") {
     const to = part.from === "F" ? "B" : "F";
     const motion = part.sources.map((phys) => `${part.from}${phys}→${to}${phys}`).join("、");
     const name = part.from === "F" ? "前床翻后床" : "后床翻前床";
+    const titled = part.rotation ? `转筒 ${name}` : name;
     if (stage === "v1") {
-      return `翻针  ${name} ${motion}（床图 row ${part.bedRow} / course ${course} Flip，基础，操作行，无方向）`;
+      return `翻针  ${titled} ${motion}（床图 row ${part.bedRow} / course ${course} Flip，基础，操作行，无方向）`;
     }
     const tag = stage === "v2" ? "合并" : "纱嘴";
-    return `翻针  ${name} ${motion}（course ${course} ${tag}，操作行，无方向）`;
+    return `翻针  ${titled} ${motion}（course ${course} ${tag}，操作行，无方向）`;
   }
   const rack = RACK[`${part.bed}${part.delta}`];
   const span = spanText(part.bed, part.sources);
   if (stage === "v1") {
     const clause = part.word ? `，${part.word}` : "";
-    return `移针  ${rack.name} ${rack.code} · ${span}（床图 row ${part.bedRow} / course ${course} ${part.dir}${clause}，基础，操作行，无方向）`;
+    return `移针  ${rack.name} ${rack.code} · ${span}（床图 row ${part.bedRow} / course ${course} ${part.dir}${clause}${rotationMark}，基础，操作行，无方向）`;
   }
   const tag = stage === "v2" ? "合并" : "纱嘴";
-  return `移针  ${rack.name} ${rack.code} · ${span}（course ${course} ${tag}，操作行，无方向）`;
+  return `移针  ${rack.name} ${rack.code} · ${span}（course ${course} ${tag}${rotationMark}，操作行，无方向）`;
 }
 
 function paintPart(part, needle0, width) {
@@ -960,14 +964,16 @@ function choosePlans(pieces, groups, feeder, course, baseRows) {
 
   const hop = searchPlans(pieces, "hops", costOf);
   const cost = searchPlans(pieces, "cost", costOf);
-  if (!hop.plan) throw new Error(`course ${course} has no legal merge (${hop.popped} states)`);
-  if (!cost.plan) throw new Error(`course ${course} feeder search found nothing`);
+  if (hop.plan ? !cost.plan : Boolean(cost.plan)) {
+    if (!hop.plan) throw new Error(`course ${course} has no legal merge (${hop.popped} states)`);
+    throw new Error(`course ${course} feeder search found nothing`);
+  }
   const lower = maxDist(pieces);
   const candidates = [
-    { ...hop.plan, origin: "shortest" },
-    { ...cost.plan, origin: "feeder" },
+    hop.plan ? { ...hop.plan, origin: "shortest" } : null,
+    cost.plan ? { ...cost.plan, origin: "feeder" } : null,
     { actions: baseRows, hops: baseRows.length, cost: baseCost, origin: "base", popped: 0, capped: false },
-  ];
+  ].filter(Boolean);
   const shortest = candidates.reduce((best, plan) => {
     if (!best) return plan;
     if (plan.hops < best.hops) return plan;
@@ -1046,7 +1052,7 @@ const STAGE_COPY = {
   },
 };
 
-function buildDoc(official, stage, runs, gapPlans) {
+function buildDoc(official, stage, runs, gapPlans, meta = {}) {
   const needle0 = official.opening.needle0_column;
   const width = official.n_cols;
   const matrix = [];
@@ -1084,7 +1090,8 @@ function buildDoc(official, stage, runs, gapPlans) {
     const plan = gapPlans[gapCursor];
     gapCursor += 1;
     const parts = stage === "v1" ? plan.base : stage === "v2" ? plan.shortest.actions : plan.expanded;
-    for (const part of parts) pushPart(part);
+    const rotation = plan.base.some((part) => part.rotation);
+    for (const part of parts) pushPart(rotation ? { ...part, rotation: true } : part);
   }
   if (gapCursor !== gapPlans.length) throw new Error("gap cursor drifted");
   const bodyEnd = matrix.length;
@@ -1095,11 +1102,11 @@ function buildDoc(official, stage, runs, gapPlans) {
   const nFeeder = countRole("feeder");
   const copy = STAGE_COPY[stage];
   const doc = {
-    model: copy.model,
+    model: meta.modelName ? `${meta.modelName} 实验（${copy.label}）` : copy.model,
     optimization: {
       stage,
       label: STAGES.find((item) => item.id === stage).label,
-      baseline: "experiments/official-dense-thin-readable-row-schedule/exp-knitcode.json",
+      baseline: meta.baseline || "experiments/official-dense-thin-readable-row-schedule/exp-knitcode.json",
       baseline_n_rows: official.n_rows,
       baseline_body_rows: official.n_body_rows,
       method: copy.method,
@@ -1194,9 +1201,9 @@ function assertStage(doc, official, stage) {
   }
 }
 
-function legacyByCourse() {
-  if (!existsSync(LEGACY_REPORT)) return new Map();
-  const legacy = JSON.parse(readFileSync(LEGACY_REPORT, "utf8"));
+function legacyByCourse(path = LEGACY_REPORT) {
+  if (!path || !existsSync(path)) return new Map();
+  const legacy = JSON.parse(readFileSync(path, "utf8"));
   const map = new Map();
   for (const gap of [...(legacy.merged_gaps || []), ...(legacy.unchanged_gaps || [])]) {
     map.set(gap.opCourse, gap);
@@ -1204,15 +1211,16 @@ function legacyByCourse() {
   return map;
 }
 
-function build() {
-  const sheet = JSON.parse(readFileSync(SHEET_PATH, "utf8")).sheet;
-  const official = JSON.parse(readFileSync(OFFICIAL_PATH, "utf8"));
+export function build(options = {}) {
+  const sheet = JSON.parse(readFileSync(options.sheetPath || SHEET_PATH, "utf8")).sheet;
+  const official = JSON.parse(readFileSync(options.officialPath || OFFICIAL_PATH, "utf8"));
+  if (official.n_ending_rows == null) official.n_ending_rows = 0;
   const gaps = loadGaps(sheet);
   const runs = bodyRuns(official);
   const opRuns = runs.filter((run) => !run.knit);
   if (opRuns.length !== gaps.length) throw new Error(`official operation runs ${opRuns.length} != sheet gaps ${gaps.length}`);
   const needle0 = official.opening.needle0_column;
-  const legacy = legacyByCourse();
+  const legacy = legacyByCourse("legacyReport" in options ? options.legacyReport : LEGACY_REPORT);
   const gapPlans = [];
   opRuns.forEach((run, index) => {
     const gap = gaps[index];
@@ -1261,9 +1269,9 @@ function build() {
     );
   });
   const docs = {
-    v1: buildDoc(official, "v1", runs, gapPlans),
-    v2: buildDoc(official, "v2", runs, gapPlans),
-    v3: buildDoc(official, "v3", runs, gapPlans),
+    v1: buildDoc(official, "v1", runs, gapPlans, options),
+    v2: buildDoc(official, "v2", runs, gapPlans, options),
+    v3: buildDoc(official, "v3", runs, gapPlans, options),
   };
   for (const stage of ["v1", "v2", "v3"]) assertStage(docs[stage], official, stage);
   const records = gapPlans.map((plan) => plan.record);
@@ -1363,4 +1371,5 @@ function main() {
   }
 }
 
-main();
+const invokedDirectly = process.argv[1]?.endsWith("optimize-dense-thin.mjs");
+if (invokedDirectly) main();

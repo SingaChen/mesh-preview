@@ -47,7 +47,7 @@ export const STEP_PAGES = [
   {
     id: 7,
     label: "7. 编织码",
-    note: "由这份 step4 生长图生成的编织码，并带同一次写出的 DAT。开头 34 行还在表里。",
+    note: "同一张 Excel 床图做出的 dense-thin 3.0 编织码。1.0 去掉纱嘴 16，2.0 合并移针，3.0 按源针重算纱嘴。第 8 环和第 14 环的转筒在 course 157 和 course 299。开头 34 行，没有收尾。DAT 是这张 3.0 表。",
   },
 ];
 

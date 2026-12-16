@@ -153,7 +153,7 @@ import stepMap3Url from "../experiments/bunny-step-pages/readable-map-step3.txt?
 import stepMap4Url from "../experiments/bunny-step-pages/readable-map-step4.txt?url";
 import stepReadableXlsUrl from "../experiments/bunny-step-pages/exp-readable-map.xls?url";
 import stepReadableMeta from "../experiments/bunny-step-pages/exp-readable-map-meta.json";
-import stepKnitCode from "../experiments/bunny-step-pages/knitcode.json";
+import stepKnitCode from "../experiments/bunny-step-pages/exp-knitcode-v3.json";
 import trimmedColumnsUrl from "../experiments/bunny-height-cylinder-split/column-side-drop/trimmed.obj?url";
 import {
   COLUMN_ORDER_SHEET,
@@ -3391,7 +3391,15 @@ async function buildBunnyStepBundle() {
   }
   const knit = parseKnitCode(stepKnitCode);
   const opening = (knit?.rows || []).filter((row) => String(row.label || "").startsWith("开头")).length;
-  if (!knit || knit.rows.length !== 1032 || opening !== 34) throw new Error("编织码不是 34 行开头加 998 行主体");
+  if (!knit || knit.rows.length !== 902 || knit.rows[0].cells.length !== 54 || opening !== 34) {
+    throw new Error("编织码不是 34 行开头的 3.0 表");
+  }
+  if (!knit.rows.some((row) => row.label.includes("转筒") && row.label.includes("course 157"))) {
+    throw new Error("3.0 表没有第 8 环的转筒");
+  }
+  if (!knit.rows.some((row) => row.label.includes("转筒") && row.label.includes("course 299"))) {
+    throw new Error("3.0 表没有第 14 环的转筒");
+  }
   const shared = {
     pieces,
     seamCenter: meanPoint(left),
