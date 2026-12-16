@@ -1,0 +1,23 @@
+{
+  "piece": "root",
+  "height_scale": "original_uncut_height_restricted",
+  "prominence": 0.02,
+  "counts": {
+    "markers": 0,
+    "linesWithMarkers": 0,
+    "isolines": 73
+  },
+  "markers": [],
+  "stats": {
+    "polylines": 73,
+    "markers": 0,
+    "linesWithMarkers": 0,
+    "clean": 0,
+    "unclear": 0,
+    "h_lo": 0.0,
+    "h_hi": 1.0,
+    "V": 8321,
+    "F": 16384,
+    "source": "precomputed_root_uncut_height_turns"
+  }
+}

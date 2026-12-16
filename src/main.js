@@ -154,6 +154,31 @@ import stepMap4Url from "../experiments/bunny-step-pages/readable-map-step4.txt?
 import stepReadableXlsUrl from "../experiments/bunny-step-pages/exp-readable-map.xls?url";
 import stepReadableMeta from "../experiments/bunny-step-pages/exp-readable-map-meta.json";
 import stepKnitCode from "../experiments/bunny-step-pages/exp-knitcode-v3.json";
+import denseStepUncutUrl from "../experiments/dense-thin-step-pages/run/uncut.obj?url";
+import denseStepCutUrl from "../experiments/dense-thin-step-pages/run/cut.obj?url";
+import denseStepCenterline from "../experiments/dense-thin-step-pages/run/centerline.json";
+import denseStepBoundaries from "../experiments/dense-thin-step-pages/run/cut_boundaries.json";
+import denseStepStripeIsoUrl from "../experiments/dense-thin-step-pages/run/stripe-isolines.obj?url";
+import denseStepTurns from "../experiments/dense-thin-step-pages/run/turns.json";
+import denseStepC0MeshUrl from "../experiments/dense-thin-step-pages/run/pieces/C0/mesh.obj?url";
+import denseStepC0IsoUrl from "../experiments/dense-thin-step-pages/run/pieces/C0/isolines.obj?url";
+import denseStepC0Stats from "../experiments/dense-thin-step-pages/run/pieces/C0/stats.json";
+import denseStepWeldedColumnsUrl from "../experiments/dense-thin-step-pages/run/welded-columns.obj?url";
+import denseStepWeldedPreview from "../experiments/dense-thin-step-pages/run/welded-preview.json";
+import denseStepBandColumnsUrl from "../experiments/dense-thin-step-pages/run/band-columns.obj?url";
+import denseStepBandColumns from "../experiments/dense-thin-step-pages/run/band-columns.json";
+import denseStepResampledPoints from "../experiments/dense-thin-step-pages/run/resampled-points.json";
+import denseStepRowsSmoothed from "../experiments/dense-thin-step-pages/run/rows_smoothed.json";
+import denseStepFirstRowSolidUrl from "../experiments/dense-thin-step-pages/run/first_row_solid.obj?url";
+import denseStepFirstRowDashUrl from "../experiments/dense-thin-step-pages/run/first_row_dash.obj?url";
+import denseStepFirstRows from "../experiments/dense-thin-step-pages/run/first-rows.json";
+import denseStepCirclesUrl from "../experiments/dense-thin-step-pages/run/stitchmesh_circles.json?url";
+import denseStepPointsFinalUrl from "../experiments/dense-thin-step-pages/run/points_final.json?url";
+import denseStepPairedStitchUrl from "../experiments/dense-thin-step-pages/run/KnittingStitches-paired.obj?url";
+import denseStepPathRingsUrl from "../experiments/dense-thin-step-pages/run/path_rings_endpoint_adjusted.json?url";
+import denseStepReadableXlsUrl from "../experiments/dense-thin-step-pages/exp-readable-map.xls?url";
+import denseStepReadableMeta from "../experiments/dense-thin-step-pages/exp-readable-map-meta.json";
+import denseStepKnitCode from "../experiments/dense-thin-step-pages/exp-knitcode-v3.json";
 import trimmedColumnsUrl from "../experiments/bunny-height-cylinder-split/column-side-drop/trimmed.obj?url";
 import {
   COLUMN_ORDER_SHEET,
@@ -241,6 +266,22 @@ import {
   polylineFromVertexIds,
   polylinePositions,
 } from "./bunny-step-pages.js";
+import {
+  DENSE_THIN_STEP_CIRCLES,
+  DENSE_THIN_STEP_COLUMNS,
+  DENSE_THIN_STEP_GENERATRIX_POINTS,
+  DENSE_THIN_STEP_KNIT_COLS,
+  DENSE_THIN_STEP_KNIT_ROWS,
+  DENSE_THIN_STEP_OPENING_ROWS,
+  DENSE_THIN_STEP_PAGES,
+  DENSE_THIN_STEP_PAGES_LABEL,
+  DENSE_THIN_STEP_PAGES_MENU_TITLE,
+  DENSE_THIN_STEP_PAGES_SHEET,
+  DENSE_THIN_STEP_RINGS,
+  DENSE_THIN_STEP_TERMS,
+  DENSE_THIN_STEP_UNCUT_VERTICES,
+  DENSE_THIN_STEP_UNIT,
+} from "./dense-thin-step-pages.js";
 import { assertPathFollowsCircles, indexPathSequence, reorderStitchMesh } from "./path-stitch.js";
 import {
   activeRingIndex,
@@ -425,6 +466,11 @@ if (bunnyColumnFinishBtn) {
 }
 const BUNNY_COLUMN_ORDER_SHEET = "bunny-column-finish-order";
 const BUNNY_STEP_PAGES_LABEL = "Bunny 步骤分页（实验）";
+const denseThinStepPagesBtn = document.querySelector("#load-dense-thin-step-pages");
+if (denseThinStepPagesBtn) {
+  denseThinStepPagesBtn.textContent = DENSE_THIN_STEP_PAGES_LABEL;
+  denseThinStepPagesBtn.title = DENSE_THIN_STEP_PAGES_MENU_TITLE;
+}
 const BUNNY_COLUMN_ORDER_LABEL = "Bunny 柱排序（实验）";
 const BUNNY_COLUMN_ORDER_MENU_TITLE =
   "收尾、平滑、赋上封闭网格高度，再去掉贴左右岸的柱，按左缝吞噬编号。第 0 条是左缝。不是官方 Bunny";
@@ -564,6 +610,8 @@ const stepPageActions = document.querySelector("#step-page-actions");
 let bunnyStepPage = 0;
 let bunnyStepMap = 4;
 let bunnyStepBundle = null;
+let denseThinStepBundle = null;
+let stepPagesShownSheet = "";
 let bunnyStepActionsPage = -1;
 let openBoundaryColumnCounts = null;
 let openBoundaryKindCounts = null;
@@ -951,7 +999,7 @@ function setSheetQuery(sheet) {
   const next = sheet ? canonicalSheetId(sheet) : "";
   if (next) url.searchParams.set("sheet", next);
   else url.searchParams.delete("sheet");
-  if (next !== BUNNY_STEP_PAGES_SHEET) url.searchParams.delete("step");
+  if (next !== BUNNY_STEP_PAGES_SHEET && next !== DENSE_THIN_STEP_PAGES_SHEET) url.searchParams.delete("step");
   history.replaceState(null, "", url);
   syncExportButton();
   syncKnitDatButton();
@@ -1366,7 +1414,7 @@ document.querySelector("#stripe-stitch-range")?.addEventListener("pointerdown", 
   syncStripeModeChrome();
 });
 function refreshStitchSliderChrome() {
-  if (isBunnyStepPagesSheet()) syncBunnyStepChrome();
+  if (isStepPagesSheet()) syncBunnyStepChrome();
   else syncFinishedColumnOrderChrome();
 }
 finishedOrderStitchRange.setOnChange(({ start, end }) => {
@@ -2238,12 +2286,24 @@ function isBunnyStepPagesSheet(sheet = sheetQuery()) {
   return String(sheet || "").trim().toLowerCase() === BUNNY_STEP_PAGES_SHEET;
 }
 
+function isDenseThinStepPagesSheet(sheet = sheetQuery()) {
+  return String(sheet || "").trim().toLowerCase() === DENSE_THIN_STEP_PAGES_SHEET;
+}
+
+function isStepPagesSheet(sheet = sheetQuery()) {
+  return isBunnyStepPagesSheet(sheet) || isDenseThinStepPagesSheet(sheet);
+}
+
+function currentStepPages() {
+  return isDenseThinStepPagesSheet() ? DENSE_THIN_STEP_PAGES : STEP_PAGES;
+}
+
 function stepPageShowsCircles() {
-  return isBunnyStepPagesSheet() && (bunnyStepPage === 4 || bunnyStepPage === 5);
+  return isStepPagesSheet() && (bunnyStepPage === 4 || bunnyStepPage === 5);
 }
 
 function stepPageShowsPath() {
-  return isBunnyStepPagesSheet() && bunnyStepPage === 5;
+  return isStepPagesSheet() && bunnyStepPage === 5;
 }
 
 function finishedOrderSummaryText() {
@@ -3261,7 +3321,8 @@ function stepFromQuery() {
 
 function setStepQuery(step) {
   const url = new URL(location.href);
-  url.searchParams.set("sheet", BUNNY_STEP_PAGES_SHEET);
+  const sheet = isDenseThinStepPagesSheet() ? DENSE_THIN_STEP_PAGES_SHEET : BUNNY_STEP_PAGES_SHEET;
+  url.searchParams.set("sheet", sheet);
   url.searchParams.set("step", String(step));
   history.replaceState(null, "", url);
   syncExportButton();
@@ -3287,12 +3348,12 @@ const STEP_PIECES = [
   { id: "C4", color: 0xd9a0ff, meshUrl: stepC4MeshUrl, isoUrl: stepC4IsoUrl, stats: stepC4Stats },
 ];
 
-function stepColumnLayers(text, record) {
+function stepColumnLayers(text, record, columnCount = 118) {
   const parsed = parseObjPolylines(text);
   if (parsed.extraComponents) throw new Error("排序后的柱不是一条折线");
   const columns = orderColumnLayers(parsed.polylines, record.columns);
-  if (columns.length !== 118 || columns[0].index !== 0 || columns[0].role !== "column" || columns[0].seamSide) {
-    throw new Error("焊接结果不是 118 条柱，或第 0 条被画成了切缝");
+  if (columns.length !== columnCount || columns[0].index !== 0 || columns[0].role !== "column" || columns[0].seamSide) {
+    throw new Error(`焊接结果不是 ${columnCount} 条柱，或第 0 条被画成了切缝`);
   }
   return { parsed, columns };
 }
@@ -3430,13 +3491,177 @@ async function buildBunnyStepBundle() {
   };
 }
 
+const DENSE_THIN_STEP_PIECES = [
+  { id: "C0", color: 0x7eb6ff, meshUrl: denseStepC0MeshUrl, isoUrl: denseStepC0IsoUrl, stats: denseStepC0Stats },
+];
+
+async function buildDenseThinStepBundle() {
+  const [
+    uncut,
+    cut,
+    weldedText,
+    bandText,
+    solidText,
+    dashText,
+    stripeIso,
+    circleText,
+    pointsText,
+    pairedText,
+    ringsText,
+  ] = await Promise.all([
+    parseStripeResource(denseStepUncutUrl, "triangles"),
+    parseStripeResource(denseStepCutUrl, "triangles"),
+    readStripeText(denseStepWeldedColumnsUrl),
+    readStripeText(denseStepBandColumnsUrl),
+    readStripeText(denseStepFirstRowSolidUrl),
+    readStripeText(denseStepFirstRowDashUrl),
+    parseStripeResource(denseStepStripeIsoUrl, "segments"),
+    readStripeText(denseStepCirclesUrl),
+    readStripeText(denseStepPointsFinalUrl),
+    readStripeText(denseStepPairedStitchUrl),
+    readStripeText(denseStepPathRingsUrl),
+  ]);
+  if (uncut.vertexCount !== DENSE_THIN_STEP_UNCUT_VERTICES) {
+    throw new Error(`未切开网格顶点数是 ${uncut.vertexCount}`);
+  }
+  if (!Array.isArray(denseStepCenterline.points_xyz) || denseStepCenterline.points_xyz.length !== DENSE_THIN_STEP_GENERATRIX_POINTS) {
+    throw new Error(`母线不是 ${DENSE_THIN_STEP_GENERATRIX_POINTS} 个点`);
+  }
+  const left = polylineFromVertexIds(cut.positions, denseStepBoundaries.left);
+  const right = polylineFromVertexIds(cut.positions, denseStepBoundaries.right);
+  if (left.length < 2 || right.length < 2) throw new Error("左右缝不完整");
+  const welded = stepColumnLayers(weldedText, denseStepWeldedPreview, DENSE_THIN_STEP_COLUMNS);
+  if (!samePointList(welded.parsed.polylines[0], left)) throw new Error("第 0 条和左缝几何不重合");
+  const band = stepColumnLayers(bandText, denseStepBandColumns, DENSE_THIN_STEP_COLUMNS);
+  const seamLayers = [seamOverlay(left, "left"), seamOverlay(right, "right")];
+  const firstRows = parseColoredSegmentObj(solidText);
+  const firstRowDash = parseColoredSegmentObj(dashText);
+  if (!firstRows.segmentCount || !firstRowDash.segmentCount) throw new Error("first_row 行带是空的");
+  const rowRecords = denseStepFirstRows.columns.map((column) => ({
+    column: column.column,
+    samples: denseStepRowsSmoothed.map((row) => row[column.column]),
+  }));
+  if (rowRecords.some((column, index) => column.samples.join(",") !== denseStepFirstRows.columns[index].samples.join(","))) {
+    throw new Error("平滑后的行带和 first_row 预览对不上");
+  }
+  const pieces = [];
+  for (const spec of DENSE_THIN_STEP_PIECES) {
+    const mesh = await parseStripeResource(spec.meshUrl, "triangles");
+    const isolines = await parseStripeResource(spec.isoUrl, "segments");
+    if (mesh.vertexCount !== spec.stats.V || mesh.triangleCount !== spec.stats.F) {
+      throw new Error(`${spec.id} 网格和 stats 不一致`);
+    }
+    if (!isolines.segmentCount) throw new Error(`${spec.id} 没有等值线`);
+    pieces.push({ id: spec.id, color: spec.color, mesh, isolines });
+  }
+  if (pieces.length !== 1 || pieces[0].id !== "C0") throw new Error("高度圆筒不是单独一块 C0");
+  const circles = JSON.parse(circleText);
+  const circleKeys = Object.keys(circles)
+    .filter((key) => /^\d+$/.test(key))
+    .map(Number)
+    .sort((a, b) => a - b);
+  if (
+    circleKeys.length !== DENSE_THIN_STEP_CIRCLES ||
+    circleKeys[0] !== 1 ||
+    circleKeys[circleKeys.length - 1] !== DENSE_THIN_STEP_CIRCLES
+  ) {
+    throw new Error(`初步针目不是 ${DENSE_THIN_STEP_CIRCLES} 圈`);
+  }
+  const preliminary = buildCircleStitchMesh(circles, JSON.parse(pointsText).columns, DENSE_THIN_STEP_CIRCLES);
+  const prelimPath = indexPathSequence(preliminary.path, preliminary.mesh.faceCount);
+  assertPathFollowsCircles(prelimPath.stitches, preliminary.offsets);
+  const paired = parseStitchObj(pairedText);
+  const pairedOffsets = circleOffsetsFromHeader(pairedText);
+  const finalPath = pathSequenceFromRings(JSON.parse(ringsText), pairedOffsets);
+  const finalIndex = indexPathSequence(finalPath, paired.faceCount);
+  assertPathFollowsCircles(finalIndex.stitches, pairedOffsets);
+  if (preliminary.mesh.faceCount === paired.faceCount) throw new Error("初步针目不该和第 5 页是同一份面数");
+  if (pairedOffsets.length !== DENSE_THIN_STEP_CIRCLES + 1) {
+    throw new Error(`配对后的针目不是 ${DENSE_THIN_STEP_CIRCLES} 圈`);
+  }
+  const orderedFinal = reorderStitchMesh(paired, finalIndex.faces);
+  const excelRes = await fetch(denseStepReadableXlsUrl);
+  if (!excelRes.ok) throw new Error("步骤分页床图 xls 读不到");
+  const excelMap = parseExcelReadableMap(await excelRes.arrayBuffer());
+  if (excelMap.source !== "excel" || excelMap.rows.length !== denseStepReadableMeta.sheetRows) {
+    throw new Error("步骤分页床图不是 Excel 图例那一张");
+  }
+  if (
+    denseStepReadableMeta.partialStop ||
+    denseStepReadableMeta.rings !== DENSE_THIN_STEP_RINGS ||
+    denseStepReadableMeta.terms !== DENSE_THIN_STEP_TERMS ||
+    paired.faceCount !== DENSE_THIN_STEP_TERMS
+  ) {
+    throw new Error(`步骤分页床图没有画完 ${DENSE_THIN_STEP_RINGS} 环`);
+  }
+  if (excelMap.cells.some((cell) => cell.termColor)) throw new Error("步骤分页床图不该按前后床重新上色");
+  if (!excelMap.cells.some((cell) => cell.fill === EXCEL_LEGEND_FILLS.transfer)) {
+    throw new Error("步骤分页床图没有移针的 Excel 颜色");
+  }
+  if (!excelMap.cells.some((cell) => cell.fill === EXCEL_LEGEND_FILLS.wrap)) {
+    throw new Error("步骤分页床图没有折返的 Excel 颜色");
+  }
+  const knit = parseKnitCode(denseStepKnitCode);
+  const opening = (knit?.rows || []).filter((row) => String(row.label || "").startsWith("开头")).length;
+  if (denseStepKnitCode.optimization?.label !== "3.0") throw new Error("编织码不是 3.0");
+  if (
+    !knit ||
+    knit.rows.length !== DENSE_THIN_STEP_KNIT_ROWS ||
+    knit.rows[0].cells.length !== DENSE_THIN_STEP_KNIT_COLS ||
+    opening !== DENSE_THIN_STEP_OPENING_ROWS ||
+    knit.rows.length !== denseStepKnitCode.n_rows ||
+    knit.rows[0].cells.length !== denseStepKnitCode.n_cols ||
+    opening !== denseStepKnitCode.n_opening_rows
+  ) {
+    throw new Error("编织码不是 34 行开头的 3.0 表");
+  }
+  const shared = {
+    pieces,
+    pieceCount: pieces.length,
+    seamCenter: meanPoint(left),
+    seams: seamLayers,
+    trimmed: [],
+    firstRows,
+    firstRowDash,
+    samples: denseStepResampledPoints.columns,
+    firstRowRecords: rowRecords,
+    extraIsolines: stripeIso,
+    turns: denseStepTurns.markers,
+  };
+  return {
+    uncut,
+    cut,
+    generatrix: denseStepCenterline.points_xyz,
+    left,
+    right,
+    maps: [],
+    excelMap,
+    knit,
+    scenes: {
+      weld: { ...shared, columns: welded.columns, stitch: preliminary.mesh, pathStitches: prelimPath.stitches, circleOffsets: preliminary.offsets },
+      rows: { ...shared, columns: band.columns, stitch: preliminary.mesh, pathStitches: prelimPath.stitches, circleOffsets: preliminary.offsets, extraIsolines: null, turns: null },
+      prelim: { ...shared, columns: band.columns, stitch: preliminary.mesh, pathStitches: prelimPath.stitches, circleOffsets: preliminary.offsets, extraIsolines: null, turns: null },
+      final: { ...shared, columns: band.columns, stitch: orderedFinal, pathStitches: finalIndex.stitches, circleOffsets: pairedOffsets, extraIsolines: null, turns: null },
+    },
+  };
+}
+
 function applyBunnyStepPage(page) {
-  const bundle = bunnyStepBundle;
+  const dense = isDenseThinStepPagesSheet();
+  const bundle = dense ? denseThinStepBundle : bunnyStepBundle;
   if (!bundle) return;
+  const sheet = dense ? DENSE_THIN_STEP_PAGES_SHEET : BUNNY_STEP_PAGES_SHEET;
+  if (stepPagesShownSheet !== sheet) {
+    bunnyStepScene = "";
+    bunnyStepView = "";
+    stepPagesShownSheet = sheet;
+  }
   bunnyStepPage = page;
   bunnyStepActionsPage = -1;
   setStepQuery(page);
-  const spec = STEP_PAGES[page];
+  const pages = dense ? DENSE_THIN_STEP_PAGES : STEP_PAGES;
+  const label = dense ? DENSE_THIN_STEP_PAGES_LABEL : BUNNY_STEP_PAGES_LABEL;
+  const spec = pages[page];
   const kind = page <= 1 ? "surface" : page <= 5 ? "order" : "map";
   const frame = kind !== bunnyStepView;
   if (page <= 1) {
@@ -3472,15 +3697,17 @@ function applyBunnyStepPage(page) {
     mapMode = "readable";
   } else {
     viewer.clearMeshes();
-    const readable = page === 6 ? bundle.excelMap : bundle.maps[bunnyStepMap - 1];
+    const readable = page === 6 ? bundle.excelMap : bundle.maps[bunnyStepMap - 1] || bundle.excelMap;
     scene = emptyStepScene(readable, bundle.knit);
     mapMode = page === 7 ? "knit" : "readable";
     mobilePane = "map";
   }
   bunnyStepView = kind;
   project = {
-    name: BUNNY_STEP_PAGES_LABEL,
-    banner: `实验 · ${spec.label} · unitW=2 · unitH=2 · 不是官方 Bunny`,
+    name: label,
+    banner: dense
+      ? `实验 · ${spec.label} · unitW=${DENSE_THIN_STEP_UNIT} · unitH=${DENSE_THIN_STEP_UNIT} · 不是官方 Dense Thin Cylinder`
+      : `实验 · ${spec.label} · unitW=2 · unitH=2 · 不是官方 Bunny`,
     source: "manifest",
     warnings: [],
     outputs: [{ label: spec.label, meshFile: null, overlayFile: null, stitchFile: null, columnExtract: false }],
@@ -3491,7 +3718,7 @@ function applyBunnyStepPage(page) {
   paintBaseChecks();
   updateChrome();
   statsEl.textContent = spec.label;
-  if (!statusEl.classList.contains("error")) setStatus(`${BUNNY_STEP_PAGES_LABEL} · ${spec.label}`);
+  if (!statusEl.classList.contains("error")) setStatus(`${label} · ${spec.label}`);
 }
 
 let bunnyStepView = "";
@@ -3560,16 +3787,21 @@ function refreshStepActions() {
 }
 
 function syncBunnyStepChrome() {
-  const on = isBunnyStepPagesSheet();
+  const on = isStepPagesSheet();
   if (stepPagesEl) stepPagesEl.hidden = !on;
   document.body.classList.toggle("bunny-step-map", on && bunnyStepPage >= 6);
   if (!on) {
     bunnyStepView = "";
     bunnyStepScene = "";
+    stepPagesShownSheet = "";
     return;
   }
-  if (stepPageBar && !stepPageBar.childElementCount) {
-    for (const page of STEP_PAGES) {
+  const pages = currentStepPages();
+  const sheet = sheetQuery();
+  if (stepPageBar && stepPageBar.dataset.sheet !== sheet) {
+    stepPageBar.replaceChildren();
+    stepPageBar.dataset.sheet = sheet;
+    for (const page of pages) {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "step-tab";
@@ -3577,14 +3809,21 @@ function syncBunnyStepChrome() {
       button.dataset.step = String(page.id);
       button.title = page.label;
       button.textContent = page.label;
-      button.addEventListener("click", () => applyBunnyStepPage(page.id));
+      button.addEventListener("click", () => {
+        try {
+          applyBunnyStepPage(page.id);
+        } catch (err) {
+          statsEl.textContent = "";
+          setStatus(err.message || String(err), true);
+        }
+      });
       stepPageBar.append(button);
     }
   }
   for (const button of stepPageBar?.querySelectorAll(".step-tab") || []) {
     button.setAttribute("aria-selected", Number(button.dataset.step) === bunnyStepPage ? "true" : "false");
   }
-  if (stepPageNote) stepPageNote.textContent = STEP_PAGES[bunnyStepPage]?.note || "";
+  if (stepPageNote) stepPageNote.textContent = pages[bunnyStepPage]?.note || "";
   if (bunnyStepActionsPage !== bunnyStepPage) rebuildStepActions();
   else refreshStepActions();
   if (bunnyStepPage === 2 && viewer.hasFinishedColumnOrder() && finishedOrderSlider && finishedOrderRange && finishedOrderValue) {
@@ -3608,6 +3847,22 @@ async function loadBunnyStepPages(page = stepFromQuery()) {
   await new Promise((resolve) => setTimeout(resolve, 0));
   try {
     if (!bunnyStepBundle) bunnyStepBundle = await buildBunnyStepBundle();
+    applyBunnyStepPage(page);
+  } catch (err) {
+    statsEl.textContent = "";
+    scene = null;
+    paintReadableMap();
+    updateChrome();
+    setStatus(err.message || String(err), true);
+  }
+}
+
+async function loadDenseThinStepPages(page = stepFromQuery()) {
+  if (!isDenseThinStepPagesSheet()) setSheetQuery(DENSE_THIN_STEP_PAGES_SHEET);
+  setStatus(`加载 ${DENSE_THIN_STEP_PAGES_LABEL}…`);
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  try {
+    if (!denseThinStepBundle) denseThinStepBundle = await buildDenseThinStepBundle();
     applyBunnyStepPage(page);
   } catch (err) {
     statsEl.textContent = "";
@@ -3766,6 +4021,11 @@ document.querySelector("#load-bunny-step-pages")?.addEventListener("click", () =
   setSheetQuery(BUNNY_STEP_PAGES_SHEET);
   loadBunnyStepPages(0);
 });
+document.querySelector("#load-dense-thin-step-pages")?.addEventListener("click", () => {
+  setOpenMenu(false);
+  setSheetQuery(DENSE_THIN_STEP_PAGES_SHEET);
+  loadDenseThinStepPages(0);
+});
 bunnyColumnOrderBtn?.addEventListener("click", () => {
   setOpenMenu(false);
   setSheetQuery(BUNNY_COLUMN_ORDER_SHEET);
@@ -3882,7 +4142,7 @@ columnOrderStitchBtn?.addEventListener("click", () => {
   syncFinishedColumnOrderChrome();
 });
 function orderColumnSliderLive() {
-  return isBunnyFinishedOrderSheet() || (isBunnyStepPagesSheet() && bunnyStepPage === 2);
+  return isBunnyFinishedOrderSheet() || (isStepPagesSheet() && bunnyStepPage === 2);
 }
 function commitFinishedOrderSlider(value) {
   if (!finishedOrderRange) return;
@@ -3890,7 +4150,7 @@ function commitFinishedOrderSlider(value) {
   const next = Math.max(0, Math.min(max, value));
   finishedOrderRange.value = String(next);
   viewer.setFinishedColumnOrderLimit(next >= max ? null : next);
-  if (isBunnyStepPagesSheet()) syncBunnyStepChrome();
+  if (isStepPagesSheet()) syncBunnyStepChrome();
   else syncFinishedColumnOrderChrome();
 }
 finishedOrderRange?.addEventListener("input", () => {
@@ -5921,6 +6181,7 @@ else if (isBunnyStripeOrderSheet(sheetQuery())) loadBunnyStripeColumnOrder();
 else if (isBunnyDenseStripeSheet(sheetQuery())) loadBunnyDenseOpenBoundaryStripes();
 else if (isBunnyOpenBoundaryStripeSheet(sheetQuery())) loadBunnyOpenBoundaryStripes();
 else if (isBunnyStepPagesSheet(sheetQuery())) loadBunnyStepPages();
+else if (isDenseThinStepPagesSheet(sheetQuery())) loadDenseThinStepPages();
 else if (isBunnyFinishedOrderSheet(sheetQuery())) loadBunnyFinishedColumnOrder();
 else if (isBunnyColumnFinishSheet(sheetQuery())) loadBunnyColumnFinish();
 else if (isBunnyCrossBucketSheet(sheetQuery())) loadBunnyCrossBucketColumns();

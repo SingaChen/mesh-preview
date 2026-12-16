@@ -69,6 +69,14 @@ export function datForKnitSheet(sheet) {
       source: "experiments/bunny-step-pages/exp-knitcode-v3.json",
     };
   }
+  if (key === "dense-thin-step-pages") {
+    return {
+      id: key,
+      path: "knitcode-dat/dense-thin-step-pages.dat",
+      filename: "dense-thin-step-pages.dat",
+      source: "experiments/dense-thin-step-pages/exp-knitcode-v3.json",
+    };
+  }
   return BY_SHEET.get(key) || null;
 }
 

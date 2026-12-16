@@ -204,13 +204,15 @@ function buffersFromFaces(faces, faceColors) {
 }
 
 /** Preliminary stitch faces, before special-endpoint pairing. Points are column samples. */
-export function buildCircleStitchMesh(circles, pointColumns) {
+export function buildCircleStitchMesh(circles, pointColumns, circleCount = 15) {
+  const count = Number(circleCount);
+  if (!Number.isInteger(count) || count < 1) throw new Error("针目圈数不对");
   const byColumn = new Map((pointColumns || []).map((column) => [column.column, column.points]));
   const faces = [];
   const faceColors = [];
   const stitches = [];
   const offsets = [0];
-  for (let circle = 1; circle <= 15; circle += 1) {
+  for (let circle = 1; circle <= count; circle += 1) {
     const records = circles?.[String(circle)]?.records;
     if (!Array.isArray(records)) throw new Error(`第 ${circle} 圈没有记录`);
     const color = circleRgb(circle - 1);
