@@ -1,0 +1,15 @@
+{
+  "field_energy": 0.06819670055974482,
+  "eigenvalue": 0.0015200762319775058,
+  "branch_nonzero": 3,
+  "stripe_nonzero": 6,
+  "polylines": 53,
+  "markers": 0,
+  "linesWithMarkers": 0,
+  "clean": 0,
+  "unclear": 0,
+  "h_lo": 0.6142468930079422,
+  "h_hi": 0.7070815071271144,
+  "V": 291,
+  "F": 400
+}
