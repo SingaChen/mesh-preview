@@ -113,7 +113,40 @@ import {
 import finishedOrderPreview from "../experiments/bunny-height-cylinder-split/column-order/preview.json";
 import finishedOrderSummary from "../experiments/bunny-height-cylinder-split/column-order/summary.json";
 import finishedOrderColumnsUrl from "../experiments/bunny-height-cylinder-split/column-order/columns.obj?url";
-import rootMeshUrl from "../experiments/bunny-height-cylinder-split/root_mesh.obj?url";
+import stepUncutUrl from "../experiments/bunny-step-pages/run/uncut.obj?url";
+import stepCutUrl from "../experiments/bunny-step-pages/run/cut.obj?url";
+import stepCenterline from "../experiments/bunny-step-pages/run/centerline.json";
+import stepBoundaries from "../experiments/bunny-step-pages/run/cut_boundaries.json";
+import stepStripeIsoUrl from "../experiments/bunny-step-pages/run/stripe-isolines.obj?url";
+import stepTurns from "../experiments/bunny-step-pages/run/turns.json";
+import stepC0MeshUrl from "../experiments/bunny-step-pages/run/pieces/C0/mesh.obj?url";
+import stepC0IsoUrl from "../experiments/bunny-step-pages/run/pieces/C0/isolines.obj?url";
+import stepC0Stats from "../experiments/bunny-step-pages/run/pieces/C0/stats.json";
+import stepC1MeshUrl from "../experiments/bunny-step-pages/run/pieces/C1/mesh.obj?url";
+import stepC1IsoUrl from "../experiments/bunny-step-pages/run/pieces/C1/isolines.obj?url";
+import stepC1Stats from "../experiments/bunny-step-pages/run/pieces/C1/stats.json";
+import stepC2MeshUrl from "../experiments/bunny-step-pages/run/pieces/C2/mesh.obj?url";
+import stepC2IsoUrl from "../experiments/bunny-step-pages/run/pieces/C2/isolines.obj?url";
+import stepC2Stats from "../experiments/bunny-step-pages/run/pieces/C2/stats.json";
+import stepC3MeshUrl from "../experiments/bunny-step-pages/run/pieces/C3/mesh.obj?url";
+import stepC3IsoUrl from "../experiments/bunny-step-pages/run/pieces/C3/isolines.obj?url";
+import stepC3Stats from "../experiments/bunny-step-pages/run/pieces/C3/stats.json";
+import stepC4MeshUrl from "../experiments/bunny-step-pages/run/pieces/C4/mesh.obj?url";
+import stepC4IsoUrl from "../experiments/bunny-step-pages/run/pieces/C4/isolines.obj?url";
+import stepC4Stats from "../experiments/bunny-step-pages/run/pieces/C4/stats.json";
+import stepWeldedColumnsUrl from "../experiments/bunny-step-pages/run/welded-columns.obj?url";
+import stepWeldedPreview from "../experiments/bunny-step-pages/run/welded-preview.json";
+import stepBandColumnsUrl from "../experiments/bunny-step-pages/run/band-columns.obj?url";
+import stepBandColumns from "../experiments/bunny-step-pages/run/band-columns.json";
+import stepResampledPoints from "../experiments/bunny-step-pages/run/resampled-points.json";
+import stepRowsSmoothed from "../experiments/bunny-step-pages/run/rows_smoothed.json";
+import stepFirstRowSolidUrl from "../experiments/bunny-step-pages/run/first_row_solid.obj?url";
+import stepFirstRowDashUrl from "../experiments/bunny-step-pages/run/first_row_dash.obj?url";
+import stepFirstRows from "../experiments/bunny-step-pages/run/first-rows.json";
+import stepCirclesUrl from "../experiments/bunny-step-pages/run/stitchmesh_circles.json?url";
+import stepPointsFinalUrl from "../experiments/bunny-step-pages/run/points_final.json?url";
+import stepPairedStitchUrl from "../experiments/bunny-step-pages/run/KnittingStitches-paired.obj?url";
+import stepPathRingsUrl from "../experiments/bunny-step-pages/run/path_rings_endpoint_adjusted.json?url";
 import stepMap1Url from "../experiments/bunny-step-pages/readable-map-step1.txt?url";
 import stepMap2Url from "../experiments/bunny-step-pages/readable-map-step2.txt?url";
 import stepMap3Url from "../experiments/bunny-step-pages/readable-map-step3.txt?url";
@@ -198,9 +231,12 @@ import { parseStitchObj } from "./stripe-stitch.js";
 import {
   BUNNY_STEP_PAGES_SHEET,
   STEP_PAGES,
+  buildCircleStitchMesh,
+  circleOffsetsFromHeader,
   loadStepReadableMap,
+  pathSequenceFromRings,
+  polylineFromVertexIds,
   polylinePositions,
-  weldCoincidentPositions,
 } from "./bunny-step-pages.js";
 import { assertPathFollowsCircles, indexPathSequence, reorderStitchMesh } from "./path-stitch.js";
 import {
@@ -3240,51 +3276,75 @@ function emptyStepScene(readableMap = null, knitCode = null) {
   };
 }
 
+const STEP_PIECES = [
+  { id: "C0", color: 0x7eb6ff, meshUrl: stepC0MeshUrl, isoUrl: stepC0IsoUrl, stats: stepC0Stats },
+  { id: "C1", color: 0x3dce7a, meshUrl: stepC1MeshUrl, isoUrl: stepC1IsoUrl, stats: stepC1Stats },
+  { id: "C2", color: 0xffd56a, meshUrl: stepC2MeshUrl, isoUrl: stepC2IsoUrl, stats: stepC2Stats },
+  { id: "C3", color: 0xff9a62, meshUrl: stepC3MeshUrl, isoUrl: stepC3IsoUrl, stats: stepC3Stats },
+  { id: "C4", color: 0xd9a0ff, meshUrl: stepC4MeshUrl, isoUrl: stepC4IsoUrl, stats: stepC4Stats },
+];
+
+function stepColumnLayers(text, record) {
+  const parsed = parseObjPolylines(text);
+  if (parsed.extraComponents) throw new Error("排序后的柱不是一条折线");
+  const columns = orderColumnLayers(parsed.polylines, record.columns);
+  if (columns.length !== 118 || columns[0].index !== 0 || columns[0].role !== "column" || columns[0].seamSide) {
+    throw new Error("焊接结果不是 118 条柱，或第 0 条被画成了切缝");
+  }
+  return { parsed, columns };
+}
+
 async function buildBunnyStepBundle() {
-  const [seamText, columnText, trimmedText, firstRowText, firstRowDashText, stitchText, mapTexts] = await Promise.all([
-    readStripeText(bodySeamUrl),
-    readStripeText(finishedOrderColumnsUrl),
-    readStripeText(trimmedColumnsUrl),
-    readStripeText(finishedOrderFirstRowUrl),
-    readStripeText(finishedOrderFirstRowDashUrl),
-    readStripeText(finishedOrderStitchUrl),
+  const [
+    uncut,
+    cut,
+    weldedText,
+    bandText,
+    solidText,
+    dashText,
+    stripeIso,
+    circleText,
+    pointsText,
+    pairedText,
+    ringsText,
+    mapTexts,
+  ] = await Promise.all([
+    parseStripeResource(stepUncutUrl, "triangles"),
+    parseStripeResource(stepCutUrl, "triangles"),
+    readStripeText(stepWeldedColumnsUrl),
+    readStripeText(stepBandColumnsUrl),
+    readStripeText(stepFirstRowSolidUrl),
+    readStripeText(stepFirstRowDashUrl),
+    parseStripeResource(stepStripeIsoUrl, "segments"),
+    readStripeText(stepCirclesUrl),
+    readStripeText(stepPointsFinalUrl),
+    readStripeText(stepPairedStitchUrl),
+    readStripeText(stepPathRingsUrl),
     Promise.all([stepMap1Url, stepMap2Url, stepMap3Url, stepMap4Url].map((url) => readStripeText(url))),
   ]);
-  const cut = await parseStripeResource(rootMeshUrl, "triangles");
-  const closed = weldCoincidentPositions(cut);
-  if (closed.weldedPairs !== 48 || closed.collapsed !== 0 || closed.triangleCount !== cut.triangleCount) {
-    throw new Error(`焊回母线之后不是 48 对重合顶点（焊上 ${closed.weldedPairs}，塌掉 ${closed.collapsed}）`);
+  if (uncut.vertexCount !== 2090) throw new Error(`未切开网格顶点数是 ${uncut.vertexCount}`);
+  if (!Array.isArray(stepCenterline.points_xyz) || stepCenterline.points_xyz.length !== 25) {
+    throw new Error("母线不是 25 个点");
   }
-  const seams = JSON.parse(seamText);
-  if (!Array.isArray(seams.left) || seams.left.length < 2 || !Array.isArray(seams.right) || seams.right.length < 2) {
-    throw new Error("左右缝不完整");
+  const left = polylineFromVertexIds(cut.positions, stepBoundaries.left);
+  const right = polylineFromVertexIds(cut.positions, stepBoundaries.right);
+  if (left.length < 2 || right.length < 2) throw new Error("左右缝不完整");
+  const welded = stepColumnLayers(weldedText, stepWeldedPreview);
+  if (!samePointList(welded.parsed.polylines[0], left)) throw new Error("第 0 条和左缝几何不重合");
+  const band = stepColumnLayers(bandText, stepBandColumns);
+  const seamLayers = [seamOverlay(left, "left"), seamOverlay(right, "right")];
+  const firstRows = parseColoredSegmentObj(solidText);
+  const firstRowDash = parseColoredSegmentObj(dashText);
+  if (!firstRows.segmentCount || !firstRowDash.segmentCount) throw new Error("first_row 行带是空的");
+  const rowRecords = stepFirstRows.columns.map((column) => ({
+    column: column.column,
+    samples: stepRowsSmoothed.map((row) => row[column.column]),
+  }));
+  if (rowRecords.some((column, index) => column.samples.join(",") !== stepFirstRows.columns[index].samples.join(","))) {
+    throw new Error("平滑后的行带和 first_row 预览对不上");
   }
-  const parsed = parseObjPolylines(columnText);
-  if (parsed.extraComponents) throw new Error("排序后的柱不是一条折线");
-  const columns = orderColumnLayers(parsed.polylines, finishedOrderPreview.columns);
-  if (columns.length !== 118 || columns.length !== finishedOrderPreview.count) throw new Error("焊接结果不是 118 条柱");
-  if (columns[0].index !== 0 || columns[0].role !== "column" || columns[0].seamSide) {
-    throw new Error("第 0 条被画成了切缝");
-  }
-  if (!samePointList(parsed.polylines[0], seams.left)) throw new Error("第 0 条和左缝几何不重合");
-  const trimmed = trimmedLayers(parseObjPolylines(trimmedText).polylines);
-  const seamLayers = [seamOverlay(seams.left, "left"), seamOverlay(seams.right, "right")];
-  if (seamLayers.some((layer) => layer.hidesColumn0 || layer.role !== "seam")) {
-    throw new Error("左缝叠线和第 0 条绑在一起了");
-  }
-  const firstRows = parseColoredSegmentObj(firstRowText);
-  const firstRowDash = parseColoredSegmentObj(firstRowDashText);
-  if (firstRows.segmentCount !== finishedOrderStitchSummary.solidEdges) throw new Error(`行带实线是 ${firstRows.segmentCount}`);
-  if (firstRowDash.segmentCount !== finishedOrderStitchSummary.dashEdges) throw new Error(`行带虚线是 ${firstRowDash.segmentCount}`);
-  const stitch = parseStitchObj(stitchText);
-  if (stitch.faceCount !== 3183 || stitch.faceCount !== finishedOrderStitchSummary.stitch.faces) {
-    throw new Error(`针目面数是 ${stitch.faceCount}`);
-  }
-  const pathIndex = indexPathSequence(finishedOrderPath, stitch.faceCount);
-  assertPathFollowsCircles(pathIndex.stitches, finishedOrderStitchSummary.circleFaceOffsets);
-  const orderedStitch = reorderStitchMesh(stitch, pathIndex.faces);
   const pieces = [];
-  for (const spec of HEIGHT_CYLINDER_PIECES) {
+  for (const spec of STEP_PIECES) {
     const mesh = await parseStripeResource(spec.meshUrl, "triangles");
     const isolines = await parseStripeResource(spec.isoUrl, "segments");
     if (mesh.vertexCount !== spec.stats.V || mesh.triangleCount !== spec.stats.F) {
@@ -3293,35 +3353,51 @@ async function buildBunnyStepBundle() {
     if (!isolines.segmentCount) throw new Error(`${spec.id} 没有等值线`);
     pieces.push({ id: spec.id, color: spec.color, mesh, isolines });
   }
+  const preliminary = buildCircleStitchMesh(JSON.parse(circleText), JSON.parse(pointsText).columns);
+  const prelimPath = indexPathSequence(preliminary.path, preliminary.mesh.faceCount);
+  assertPathFollowsCircles(prelimPath.stitches, preliminary.offsets);
+  const paired = parseStitchObj(pairedText);
+  const pairedOffsets = circleOffsetsFromHeader(pairedText);
+  const finalPath = pathSequenceFromRings(JSON.parse(ringsText), pairedOffsets);
+  const finalIndex = indexPathSequence(finalPath, paired.faceCount);
+  assertPathFollowsCircles(finalIndex.stitches, pairedOffsets);
+  if (preliminary.mesh.faceCount === paired.faceCount) throw new Error("初步针目不该和第 5 页是同一份面数");
+  const orderedFinal = reorderStitchMesh(paired, finalIndex.faces);
   const maps = mapTexts.map((text, index) => {
     const map = loadStepReadableMap(text, index + 1);
-    if (map.rows.length !== 309) throw new Error(`readable map step${index + 1} 不是 309 行`);
+    if (map.rows.length !== 313) throw new Error(`readable map step${index + 1} 不是 313 行`);
     return map;
   });
   if (!maps[3].cells.some((cell) => String(cell.token).startsWith("F"))) throw new Error("step4 没有前后床");
   if (!maps[3].xfers.some((row) => row.moves.some((move) => move.flip))) throw new Error("step4 没有翻针");
   const knit = parseKnitCode(stepKnitCode);
   const opening = (knit?.rows || []).filter((row) => String(row.label || "").startsWith("开头")).length;
-  if (!knit || knit.rows.length !== 991 || opening !== 34) throw new Error("编织码不是 34 行开头加 957 行主体");
+  if (!knit || knit.rows.length !== 1032 || opening !== 34) throw new Error("编织码不是 34 行开头加 998 行主体");
+  const shared = {
+    pieces,
+    seamCenter: meanPoint(left),
+    seams: seamLayers,
+    trimmed: [],
+    firstRows,
+    firstRowDash,
+    samples: stepResampledPoints.columns,
+    firstRowRecords: rowRecords,
+    extraIsolines: stripeIso,
+    turns: stepTurns.markers,
+  };
   return {
+    uncut,
     cut,
-    closed,
-    seams,
+    generatrix: stepCenterline.points_xyz,
+    left,
+    right,
     maps,
     knit,
-    order: {
-      pieces,
-      seamCenter: meanPoint(seams.left),
-      columns,
-      seams: seamLayers,
-      trimmed,
-      stitch: orderedStitch,
-      pathStitches: pathIndex.stitches,
-      firstRows,
-      firstRowDash,
-      samples: finishedOrderSamples.columns,
-      firstRowRecords: finishedOrderFirstRows.columns,
-      circleOffsets: finishedOrderStitchSummary.circleFaceOffsets,
+    scenes: {
+      weld: { ...shared, columns: welded.columns, stitch: preliminary.mesh, pathStitches: prelimPath.stitches, circleOffsets: preliminary.offsets },
+      rows: { ...shared, columns: band.columns, stitch: preliminary.mesh, pathStitches: prelimPath.stitches, circleOffsets: preliminary.offsets, extraIsolines: null, turns: null },
+      prelim: { ...shared, columns: band.columns, stitch: preliminary.mesh, pathStitches: prelimPath.stitches, circleOffsets: preliminary.offsets, extraIsolines: null, turns: null },
+      final: { ...shared, columns: band.columns, stitch: orderedFinal, pathStitches: finalIndex.stitches, circleOffsets: pairedOffsets, extraIsolines: null, turns: null },
     },
   };
 }
@@ -3337,26 +3413,29 @@ function applyBunnyStepPage(page) {
   const frame = kind !== bunnyStepView;
   if (page <= 1) {
     const lines = page === 0
-      ? [{ id: "generatrix", positions: polylinePositions(bundle.seams.left), color: 0xffd56a, width: 4, order: 8 }]
+      ? [{ id: "generatrix", positions: polylinePositions(bundle.generatrix), color: 0xffd56a, width: 4, order: 8 }]
       : [
-          { id: "right", positions: polylinePositions(bundle.seams.right), color: 0x3ec6ff, order: 8, bias: 0.0014 },
-          { id: "left", positions: polylinePositions(bundle.seams.left), color: 0xff2d3a, order: 9, bias: 0.0018 },
+          { id: "right", positions: polylinePositions(bundle.right), color: 0x3ec6ff, order: 8, bias: 0.0014 },
+          { id: "left", positions: polylinePositions(bundle.left), color: 0xff2d3a, order: 9, bias: 0.0018 },
         ];
     baseLayers = defaultBaseLayers();
     viewer.setBaseLayers(baseLayers);
     viewer.setStepSurface({
-      mesh: page === 0 ? bundle.closed : bundle.cut,
+      mesh: page === 0 ? bundle.uncut : bundle.cut,
       lines,
-      seamCenter: meanPoint(bundle.seams.left),
+      seamCenter: meanPoint(page === 0 ? bundle.generatrix : bundle.left),
     });
+    bunnyStepScene = "";
     if (frame) syncViewportAfterLayout(() => viewer.frameStepSurface());
     scene = emptyStepScene();
     mapMode = "readable";
   } else if (page <= 5) {
-    if (!viewer.hasFinishedColumnOrder()) {
+    const sceneKey = page === 2 ? "weld" : page === 3 ? "rows" : page === 4 ? "prelim" : "final";
+    if (bunnyStepScene !== sceneKey || !viewer.hasFinishedColumnOrder()) {
       baseLayers = defaultBaseLayers();
       viewer.setBaseLayers(baseLayers);
-      viewer.setFinishedColumnOrder(bundle.order);
+      viewer.setFinishedColumnOrder(bundle.scenes[sceneKey]);
+      bunnyStepScene = sceneKey;
     }
     const mode = page === 2 ? "welded" : page === 3 ? "resample" : page === 4 ? "stitch" : "path";
     viewer.setFinishedOrderStepMode(mode);
@@ -3387,6 +3466,7 @@ function applyBunnyStepPage(page) {
 }
 
 let bunnyStepView = "";
+let bunnyStepScene = "";
 
 function stepPressed(button, on) {
   pressed(button, on);
@@ -3465,6 +3545,7 @@ function syncBunnyStepChrome() {
   document.body.classList.toggle("bunny-step-map", on && bunnyStepPage >= 6);
   if (!on) {
     bunnyStepView = "";
+    bunnyStepScene = "";
     return;
   }
   if (stepPageBar && !stepPageBar.childElementCount) {

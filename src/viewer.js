@@ -1950,7 +1950,7 @@ export class MeshViewer {
    * polyline and is a column, role "column". The red seam is role "seam".
    * Hiding the seam does not hide column 0.
    */
-  setFinishedColumnOrder({ pieces, seamCenter, columns, seams, trimmed, stitch, firstRows, firstRowDash, samples, firstRowRecords, circleOffsets, pathStitches }) {
+  setFinishedColumnOrder({ pieces, seamCenter, columns, seams, trimmed, stitch, firstRows, firstRowDash, samples, firstRowRecords, circleOffsets, pathStitches, extraIsolines, turns }) {
     this.clearMeshes();
     const group = new THREE.Group();
     group.name = "finished-column-order";
@@ -1983,6 +1983,7 @@ export class MeshViewer {
     this._foIsolines = [];
     this._foIsolinesOn = false;
     this._foIsolineMaterial = null;
+    this._foTurns = null;
     this._foSeamCenter = seamCenter || null;
     this._foMeshOn = true;
     this._foColumnsOn = true;
@@ -2027,6 +2028,48 @@ export class MeshViewer {
           iso.visible = false;
           group.add(iso);
           this._foIsolines.push(iso);
+        }
+      }
+      if (extraIsolines?.positions?.length) {
+        if (!this._foIsolineMaterial) {
+          this._foIsolineMaterial = new THREE.LineBasicMaterial({
+            color: 0x141414,
+            polygonOffset: true,
+            polygonOffsetFactor: -3,
+            polygonOffsetUnits: -3,
+          });
+        }
+        const iso = new THREE.LineSegments(segmentGeometry(extraIsolines), this._foIsolineMaterial);
+        iso.name = "stripe-isolines";
+        iso.userData.role = "isoline";
+        iso.renderOrder = 10;
+        iso.visible = false;
+        group.add(iso);
+        this._foIsolines.push(iso);
+      }
+      if (Array.isArray(turns) && turns.length) {
+        const coords = [];
+        for (const marker of turns) {
+          const point = marker?.xyz;
+          if (!Array.isArray(point) || point.length < 3) continue;
+          coords.push(point[0], point[1], point[2]);
+        }
+        if (coords.length) {
+          const geom = new THREE.BufferGeometry();
+          geom.setAttribute("position", new THREE.Float32BufferAttribute(coords, 3));
+          const dots = new THREE.Points(geom, new THREE.PointsMaterial({
+            color: 0xffe14a,
+            size: 9,
+            sizeAttenuation: false,
+            depthTest: false,
+            depthWrite: false,
+          }));
+          dots.name = "stripe-turns";
+          dots.userData.role = "turn";
+          dots.renderOrder = 15;
+          dots.visible = false;
+          group.add(dots);
+          this._foTurns = dots;
         }
       }
       if (this._foPieces.length !== 5) throw new Error("排序预览应该是 5 块");
@@ -2522,6 +2565,7 @@ export class MeshViewer {
     for (const line of this._foRowLines || []) line.visible = rowsOn;
     const isolinesOn = this._foIsolinesOn === true;
     for (const line of this._foIsolines || []) line.visible = isolinesOn;
+    if (this._foTurns) this._foTurns.visible = isolinesOn;
     this._applyPathCueVisibility();
   }
 
@@ -2606,6 +2650,7 @@ export class MeshViewer {
     this._foIsolines = [];
     this._foIsolinesOn = false;
     this._foIsolineMaterial = null;
+    this._foTurns = null;
     this._foRowsOn = true;
     this._foSeamCenter = null;
     this._foMeshOn = true;

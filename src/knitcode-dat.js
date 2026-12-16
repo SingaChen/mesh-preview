@@ -61,6 +61,14 @@ for (const file of FILES) {
 /** @returns {object|null} Public DAT for the knitting code on this sheet. */
 export function datForKnitSheet(sheet) {
   const key = String(sheet || "").trim().toLowerCase();
+  if (key === "bunny-step-pages") {
+    return {
+      id: key,
+      path: "knitcode-dat/bunny-step-pages.dat",
+      filename: "bunny-step-pages.dat",
+      source: "experiments/bunny-step-pages/knitcode.json",
+    };
+  }
   return BY_SHEET.get(key) || null;
 }
 
