@@ -3983,13 +3983,14 @@ async function sharedJson(modelId, rel) {
   return mod.default ?? mod;
 }
 
-async function sharedJsonFirst(modelId, rels) {
+async function sharedJsonFirst(modelId, rels, required = true) {
   for (const rel of rels) {
     const key = sharedAssetKey(sharedJsonLoaders, modelId, rel);
     if (!key) continue;
     const mod = await sharedJsonLoaders[key]();
     return mod.default ?? mod;
   }
+  if (!required) return null;
   throw new Error(`缺少 ${modelId}/${rels[0]}`);
 }
 
@@ -4072,7 +4073,7 @@ async function buildSharedStepBundle(model) {
     sharedJson(id, "run/points_final.json"),
     sharedJson(id, "run/path_rings_endpoint_adjusted.json"),
     sharedJsonFirst(id, SHARED_STAGE_META),
-    sharedJsonFirst(id, SHARED_STAGE_KNIT),
+    sharedJsonFirst(id, SHARED_STAGE_KNIT, model.partial !== true),
     sharedUrlFirst(id, SHARED_STAGE_XLS),
     Promise.all(pieceIds.map(async (pieceId) => ({
       id: pieceId,
@@ -4173,16 +4174,20 @@ async function buildSharedStepBundle(model) {
   if (!excelMap.cells.some((cell) => cell.fill === EXCEL_LEGEND_FILLS.wrap)) {
     throw new Error("步骤分页床图没有折返的 Excel 颜色");
   }
-  const knit = parseKnitCode(knitJson);
-  const opening = (knit?.rows || []).filter((row) => String(row.label || "").startsWith("开头")).length;
-  if (knitJson.optimization?.label !== "3.0") throw new Error("编织码不是 3.0");
-  if (
-    !knit?.rows?.length ||
-    (Number.isInteger(knitJson.n_rows) && knit.rows.length !== knitJson.n_rows) ||
-    (Number.isInteger(knitJson.n_cols) && knit.rows[0].cells.length !== knitJson.n_cols) ||
-    (Number.isInteger(knitJson.n_opening_rows) && opening !== knitJson.n_opening_rows)
-  ) {
-    throw new Error("编织码和 3.0 表对不上");
+  const knit = knitJson ? parseKnitCode(knitJson) : null;
+  if (knitJson) {
+    const opening = (knit?.rows || []).filter((row) => String(row.label || "").startsWith("开头")).length;
+    if (knitJson.optimization?.label !== "3.0") throw new Error("编织码不是 3.0");
+    if (
+      !knit?.rows?.length ||
+      (Number.isInteger(knitJson.n_rows) && knit.rows.length !== knitJson.n_rows) ||
+      (Number.isInteger(knitJson.n_cols) && knit.rows[0].cells.length !== knitJson.n_cols) ||
+      (Number.isInteger(knitJson.n_opening_rows) && opening !== knitJson.n_opening_rows)
+    ) {
+      throw new Error("编织码和 3.0 表对不上");
+    }
+  } else if (model.partial !== true) {
+    throw new Error(`缺少 ${id}/${SHARED_STAGE_KNIT[0]}`);
   }
   const geometry = {
     pieces,
