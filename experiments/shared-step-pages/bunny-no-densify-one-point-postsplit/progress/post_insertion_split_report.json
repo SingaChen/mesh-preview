@@ -1,0 +1,223 @@
+{
+  "ok": true,
+  "rule": "m=min(a,b); split if m>=1 into m plains + closing (gap emit)",
+  "cut_construction": "path=reverse(lower_extras)+left_edge+upper_extras; left_edge is the original same-col side edge",
+  "face_key_rule": "end->first plain; start->closing; same-record higher terms shift by +m",
+  "n_splits": 1,
+  "splits": [
+    {
+      "circle": 10,
+      "rec_i": 60,
+      "old_term_i": 0,
+      "column": 0,
+      "a": 1,
+      "b": 1,
+      "m": 1,
+      "upper_extras": [
+        [
+          119,
+          0
+        ]
+      ],
+      "lower_extras": [
+        [
+          123,
+          17
+        ]
+      ],
+      "before_points": [
+        [
+          118,
+          19
+        ],
+        [
+          118,
+          20
+        ],
+        [
+          119,
+          0
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          0,
+          15
+        ],
+        [
+          123,
+          17
+        ]
+      ],
+      "before_Type": 0,
+      "n_extra": 0,
+      "close_type": 0,
+      "cut_construction": "path = reverse(lower_extras) + left_edge + upper_extras; same emit as short-col gap (m plains + closing)",
+      "path": [
+        [
+          123,
+          17
+        ],
+        [
+          118,
+          19
+        ],
+        [
+          118,
+          20
+        ],
+        [
+          119,
+          0
+        ]
+      ],
+      "after_terms": [
+        {
+          "Type": 0,
+          "points": [
+            [
+              118,
+              19
+            ],
+            [
+              118,
+              20
+            ],
+            [
+              119,
+              0
+            ],
+            [
+              123,
+              17
+            ]
+          ],
+          "left_edge": [
+            [
+              118,
+              19
+            ],
+            [
+              118,
+              20
+            ]
+          ],
+          "right_edge": [
+            [
+              123,
+              17
+            ],
+            [
+              119,
+              0
+            ]
+          ]
+        },
+        {
+          "Type": 0,
+          "points": [
+            [
+              123,
+              17
+            ],
+            [
+              119,
+              0
+            ],
+            [
+              0,
+              16
+            ],
+            [
+              0,
+              15
+            ]
+          ],
+          "left_edge": [
+            [
+              123,
+              17
+            ],
+            [
+              119,
+              0
+            ]
+          ],
+          "right_edge": [
+            [
+              0,
+              15
+            ],
+            [
+              0,
+              16
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "reassignments": [
+    {
+      "endpoint": [
+        123,
+        17
+      ],
+      "role": "end",
+      "from": {
+        "circle": 10,
+        "rec_i": 60,
+        "term_i": 0
+      },
+      "to": {
+        "circle": 10,
+        "rec_i": 60,
+        "term_i": 0
+      },
+      "offset": 0
+    },
+    {
+      "endpoint": [
+        119,
+        0
+      ],
+      "role": "start",
+      "from": {
+        "circle": 10,
+        "rec_i": 60,
+        "term_i": 0
+      },
+      "to": {
+        "circle": 10,
+        "rec_i": 60,
+        "term_i": 1
+      },
+      "offset": 1
+    }
+  ],
+  "vertex_count": 12195,
+  "face_count": 3136,
+  "circleFaceOffsets": [
+    0,
+    83,
+    284,
+    528,
+    859,
+    1256,
+    1577,
+    1850,
+    2053,
+    2206,
+    2348,
+    2499,
+    2607,
+    2772,
+    2950,
+    3136
+  ],
+  "sha256": "95a6013d593ed19a37be35095b81d3332f4b89ed4c665d3088cb45207d11ce93",
+  "n_insertions": 52,
+  "mixed_role_faces_after": 0
+}
