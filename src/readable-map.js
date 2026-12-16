@@ -167,7 +167,7 @@ export function buildReadableMapGrid(map, stitches = []) {
       dir: cell.dir,
       stitchIndex: stitch?.index ?? i,
       termType: stitch?.termType ?? null,
-      termColor: stitch?.termColor ?? null,
+      termColor: stitch?.termColor ?? cell.termColor ?? null,
       source: "txt",
     };
   });

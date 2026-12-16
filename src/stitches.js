@@ -223,13 +223,15 @@ export function parseReadableMapXfers(text) {
     if (!m) continue;
     const moves = [];
     for (const tok of m[4].trim().split(/\s+/).filter(Boolean)) {
-      const tm = tok.match(/^([←→])(\d+)@(-?\d+)$/);
+      const tm = tok.match(/^([FB])?([←→])([LR])?(\d+)@(-?\d+)$/);
       if (!tm) continue;
       moves.push({
-        dir: tm[1] === "→" ? 1 : -1,
-        count: Number(tm[2]),
-        col: Number(tm[3]),
+        dir: tm[2] === "→" ? 1 : -1,
+        count: Number(tm[4]),
+        col: Number(tm[5]),
         raw: tok,
+        bed: tm[1] || "",
+        side: tm[3] || "",
       });
     }
     xfers.push({

@@ -270,6 +270,9 @@ export class MeshViewer {
     for (const material of this._foLineMaterials || []) {
       if (material?.resolution) material.resolution.set(size.x, size.y);
     }
+    for (const material of this._stepLineMaterials || []) {
+      if (material?.resolution) material.resolution.set(size.x, size.y);
+    }
   }
 
   /** Skip the WebGL frame while the knitting-code gesture is painting. */
@@ -1977,6 +1980,9 @@ export class MeshViewer {
     this._foRowLines = [];
     this._foSampleDots = [];
     this._foRowsOn = true;
+    this._foIsolines = [];
+    this._foIsolinesOn = false;
+    this._foIsolineMaterial = null;
     this._foSeamCenter = seamCenter || null;
     this._foMeshOn = true;
     this._foColumnsOn = true;
@@ -2005,6 +2011,23 @@ export class MeshViewer {
         mesh.renderOrder = 1;
         group.add(mesh);
         this._foPieces.push({ id: piece.id, mesh });
+        if (piece.isolines?.positions?.length) {
+          if (!this._foIsolineMaterial) {
+            this._foIsolineMaterial = new THREE.LineBasicMaterial({
+              color: 0x141414,
+              polygonOffset: true,
+              polygonOffsetFactor: -3,
+              polygonOffsetUnits: -3,
+            });
+          }
+          const iso = new THREE.LineSegments(segmentGeometry(piece.isolines), this._foIsolineMaterial);
+          iso.name = `${piece.id}-isolines`;
+          iso.userData.role = "isoline";
+          iso.renderOrder = 10;
+          iso.visible = false;
+          group.add(iso);
+          this._foIsolines.push(iso);
+        }
       }
       if (this._foPieces.length !== 5) throw new Error("排序预览应该是 5 块");
       const addStroke = (layer) => {
@@ -2497,7 +2520,60 @@ export class MeshViewer {
     const stitchOn = this._foStitchOn === true;
     for (const mesh of this._foStitchMeshes || []) mesh.visible = stitchOn;
     for (const line of this._foRowLines || []) line.visible = rowsOn;
+    const isolinesOn = this._foIsolinesOn === true;
+    for (const line of this._foIsolines || []) line.visible = isolinesOn;
     this._applyPathCueVisibility();
+  }
+
+  finishedOrderIsolinesVisible() {
+    return this._foIsolinesOn === true && (this._foIsolines || []).length > 0;
+  }
+
+  setFinishedOrderIsolinesVisible(on) {
+    if (!(this._foIsolines || []).length) return;
+    this._foIsolinesOn = Boolean(on);
+    this._applyFinishedColumnOrder();
+  }
+
+  /**
+   * Visibility for the step-page sheet. The order sheet does not call this.
+   * stitch resets the path to the full interval so the circle slider decides.
+   * path leaves the current path interval alone.
+   */
+  setFinishedOrderStepMode(mode) {
+    if (!this.hasFinishedColumnOrder()) return;
+    const showMesh = true;
+    this._foMeshOn = showMesh;
+    this._foTrimOn = false;
+    this._foLimit = null;
+    if (mode === "welded") {
+      this._foColumnsOn = true;
+      this._foLabelsOn = true;
+      this._foLeftOn = true;
+      this._foRightOn = true;
+      this._foRowsOn = false;
+      this._foStitchOn = false;
+      this._foIsolinesOn = true;
+    } else if (mode === "resample") {
+      this._foColumnsOn = false;
+      this._foLeftOn = false;
+      this._foRightOn = false;
+      this._foRowsOn = true;
+      this._foStitchOn = false;
+      this._foIsolinesOn = false;
+    } else if (mode === "stitch" || mode === "path") {
+      this._foColumnsOn = false;
+      this._foLeftOn = false;
+      this._foRightOn = false;
+      this._foRowsOn = false;
+      this._foStitchOn = true;
+      this._foIsolinesOn = false;
+      if (mode === "stitch") {
+        const count = this._finishedOrderStitchCount();
+        if (count) this.setFinishedOrderStitchPathRange(0, count, "end");
+      }
+    }
+    this._applyFinishedColumnOrder();
   }
 
   frameFinishedColumnOrder() {
@@ -2527,6 +2603,9 @@ export class MeshViewer {
     this._foStitchMeshes = [];
     this._foRowLines = [];
     this._foSampleDots = [];
+    this._foIsolines = [];
+    this._foIsolinesOn = false;
+    this._foIsolineMaterial = null;
     this._foRowsOn = true;
     this._foSeamCenter = null;
     this._foMeshOn = true;
@@ -2550,7 +2629,119 @@ export class MeshViewer {
     }
   }
 
+  /**
+   * One unrotated mesh plus named screen-space polylines.
+   * Page 0 draws the welded mesh and the generatrix. Page 1 draws the cut
+   * mesh and the two seam banks. Neither page has column 0.
+   */
+  setStepSurface({ mesh, lines, seamCenter }) {
+    this.clearMeshes();
+    const group = new THREE.Group();
+    group.name = "bunny-step-surface";
+    group.rotation.set(0, 0, 0);
+    this.stepSurfaceGroup = group;
+    this._stepMesh = null;
+    this._stepLines = [];
+    this._stepLineMaterials = [];
+    this._stepSeamCenter = seamCenter || null;
+    this.root.add(group);
+    try {
+      if (!mesh?.triangleCount) throw new Error("步骤网格不完整");
+      const color = new THREE.Color(0xc9c0b4);
+      const body = new THREE.Mesh(plainMeshGeometry(mesh), new THREE.MeshStandardMaterial({
+        color,
+        emissive: color.clone().multiplyScalar(0.08),
+        roughness: 0.78,
+        metalness: 0,
+        side: THREE.DoubleSide,
+        polygonOffset: true,
+        polygonOffsetFactor: 1,
+        polygonOffsetUnits: 1,
+      }));
+      body.name = "step-mesh";
+      body.renderOrder = 1;
+      group.add(body);
+      this._stepMesh = body;
+      for (const line of lines || []) {
+        const positions = line?.positions;
+        if (!positions?.length) throw new Error("步骤折线是空的");
+        const geom = new LineSegmentsGeometry();
+        geom.setPositions(positions);
+        const material = new LineMaterial({
+          color: line.color,
+          linewidth: line.width || COLUMN_ORDER_LINE_PX,
+          worldUnits: false,
+          toneMapped: false,
+          depthTest: true,
+          depthWrite: false,
+          polygonOffset: true,
+          polygonOffsetFactor: -4,
+          polygonOffsetUnits: -4,
+        });
+        this._stepLineMaterials.push(clipBiasLineMaterial(material, line.bias || 0.0012));
+        const stroke = new LineSegments2(geom, material);
+        stroke.name = `step-${line.id}`;
+        stroke.userData.id = line.id;
+        stroke.renderOrder = line.order || 6;
+        stroke.visible = line.visible !== false;
+        group.add(stroke);
+        this._stepLines.push(stroke);
+      }
+      this._syncStitchEdgeResolution();
+    } catch (err) {
+      this._disposeStepSurface();
+      throw err;
+    }
+  }
+
+  hasStepSurface() {
+    return Boolean(this._stepMesh);
+  }
+
+  setStepMeshVisible(on) {
+    if (!this._stepMesh) return;
+    this._stepMesh.visible = Boolean(on);
+  }
+
+  stepMeshVisible() {
+    return this._stepMesh?.visible !== false;
+  }
+
+  setStepLineVisible(id, on) {
+    const line = (this._stepLines || []).find((item) => item.userData.id === id);
+    if (!line) return;
+    line.visible = Boolean(on);
+  }
+
+  stepLineVisible(id) {
+    const line = (this._stepLines || []).find((item) => item.userData.id === id);
+    return line ? line.visible !== false : false;
+  }
+
+  frameStepSurface() {
+    if (!this._stepMesh) return;
+    this._frameOpenSeam([this._stepMesh], this._stepSeamCenter);
+  }
+
+  _disposeStepSurface() {
+    const group = this.stepSurfaceGroup;
+    this.stepSurfaceGroup = null;
+    this._stepMesh = null;
+    this._stepLines = [];
+    this._stepLineMaterials = [];
+    this._stepSeamCenter = null;
+    if (!group) return;
+    this.root.remove(group);
+    const materials = new Set();
+    group.traverse((child) => {
+      child.geometry?.dispose();
+      if (child.material) materials.add(child.material);
+    });
+    for (const material of materials) material.dispose();
+  }
+
   clearMeshes() {
+    this._disposeStepSurface();
     this._disposeFinishedColumnOrder();
     this._disposeColumnFinish();
     this._disposeCrossBucketColumns();
