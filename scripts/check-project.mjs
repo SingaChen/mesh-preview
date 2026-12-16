@@ -68,7 +68,7 @@ import {
   stitchForMapCell,
   tokenKind,
 } from "../src/readable-map.js";
-import { buildCircleStitchMesh, loadStepReadableMap, pathSequenceFromRings, weldCutMeshText } from "../src/bunny-step-pages.js";
+import { buildCircleStitchMesh, circleOffsetsFromHeader, loadStepReadableMap, pathSequenceFromRings, polylineFromVertexIds, weldCutMeshText } from "../src/bunny-step-pages.js";
 import {
   BUNNY_FLIP_NOTE,
   KNIT_CODE_CAPTION,
@@ -7973,5 +7973,95 @@ function assertBunnyStepPages() {
 }
 
 assertBunnyStepPages();
+
+function assertDenseThinStepPages() {
+  const app = readFileSync(join(root, "src/main.js"), "utf8");
+  const page = readFileSync(join(root, "index.html"), "utf8");
+  const dir = join(root, "experiments/dense-thin-step-pages");
+  const bunnyStart = app.indexOf("async function buildBunnyStepBundle");
+  const denseStart = app.indexOf("async function buildDenseThinStepBundle");
+  const denseEnd = app.indexOf("function applyBunnyStepPage", denseStart);
+  const bunnyBody = app.slice(bunnyStart, denseStart);
+  const denseBody = app.slice(denseStart, denseEnd);
+  assert(app.includes('DENSE_THIN_STEP_PAGES_SHEET') && app.includes("loadDenseThinStepPages"), "dense thin step pages have a loader");
+  assert(page.includes('id="load-dense-thin-step-pages"'), "dense thin step pages are a separate menu item");
+  assert(page.includes('id="load-bunny-step-pages"') && page.includes('id="load-dense-thin-cylinder"'), "bunny step pages and official dense thin stay on the menu");
+  assert(bunnyBody.includes("uncut.vertexCount !== 2090"), "bunny step pages still require 2090 uncut vertices");
+  assert(bunnyBody.includes('columns.length !== 118') || bunnyBody.includes("stepColumnLayers(weldedText, stepWeldedPreview)"), "bunny columns stay on the 118-column call");
+  assert(bunnyBody.includes("course 157") && bunnyBody.includes("course 299"), "bunny 3.0 still checks its own rotation courses");
+  assert(!denseBody.includes("2090"), "dense thin step pages do not require 2090 vertices");
+  assert(!denseBody.includes("!== 118"), "dense thin step pages do not require 118 columns");
+  assert(!denseBody.includes("!== 25"), "dense thin step pages do not require a 25-point generatrix");
+  assert(!denseBody.includes("3214"), "dense thin step pages do not require 3214 terms");
+  assert(!denseBody.includes("!== 15") && !denseBody.includes("!== 313") && !denseBody.includes("!== 902"), "dense thin step pages do not reuse bunny ring, row, or knit sizes");
+  assert(!denseBody.includes("course 157") && !denseBody.includes("course 299"), "dense thin step pages do not require bunny rotation labels");
+  assert(!denseBody.includes("readable-map-step1") && !denseBody.includes("readable-map-step2") && !denseBody.includes("readable-map-step3"), "dense thin step pages do not read the missing readable-map steps");
+  assert(denseBody.includes("4160") || denseBody.includes("DENSE_THIN_STEP_UNCUT_VERTICES"), "dense thin uncut mesh is 4160 vertices");
+  assert(denseBody.includes("DENSE_THIN_STEP_CIRCLES"), "dense thin stitch circles come from this run");
+  assert(denseBody.includes("pieceCount: pieces.length"), "dense thin step pages pass one height piece");
+  assert(
+    readFileSync(join(root, "src/viewer.js"), "utf8").includes('expectedPieces === 5 ? "排序预览应该是 5 块"'),
+    "the order sheet still requires 5 pieces when no count is passed",
+  );
+  assert(app.includes("page === 6 ? bundle.excelMap"), "page 6 still shows the Excel bed chart");
+  for (const name of ["readable-map-step1.txt", "readable-map-step2.txt", "readable-map-step3.txt", "readable-map-step1.xls", "readable-map-step2.xls", "readable-map-step3.xls"]) {
+    assert(!existsSync(join(dir, name)), `${name} is not invented for this run`);
+  }
+  assert(existsSync(join(dir, "exp-readable-map.xls")) && existsSync(join(dir, "exp-readable-map-meta.json")), "page 6 is the excel readable map and its meta");
+  assert(existsSync(join(dir, "exp-knitcode-v3.json")), "page 7 is exp-knitcode-v3.json");
+  assert(!existsSync(join(dir, "run/pieces/C1")), "this run has one height piece, C0");
+  const uncut = parseVertexColoredTriangles(readFileSync(join(dir, "run/uncut.obj"), "utf8"));
+  assert(uncut.vertexCount === 4160, "uncut mesh has 4160 vertices");
+  const center = JSON.parse(readFileSync(join(dir, "run/centerline.json"), "utf8"));
+  assert(center.points_xyz.length === 65 && center.unit_w === 2.5 && center.unit_h === 2.5, "generatrix is 65 points at unitW = unitH = 2.5");
+  const cut = parseVertexColoredTriangles(readFileSync(join(dir, "run/cut.obj"), "utf8"));
+  const boundaries = JSON.parse(readFileSync(join(dir, "run/cut_boundaries.json"), "utf8"));
+  const left = polylineFromVertexIds(cut.positions, boundaries.left);
+  const weldedParsed = parseObjPolylines(readFileSync(join(dir, "run/welded-columns.obj"), "utf8"));
+  const weldedPreview = JSON.parse(readFileSync(join(dir, "run/welded-preview.json"), "utf8"));
+  assert(!weldedParsed.extraComponents && weldedPreview.columns.length === 72, "welded columns are 72 polylines");
+  const welded = orderColumnLayers(weldedParsed.polylines, weldedPreview.columns);
+  assert(welded.length === 72 && welded[0].role === "column" && !welded[0].seamSide, "column 0 stays a column, separate from the seam toggle");
+  assert(samePointList(weldedParsed.polylines[0], left), "column 0 coincides with the left seam");
+  const stats = JSON.parse(readFileSync(join(dir, "run/pieces/C0/stats.json"), "utf8"));
+  const piece = parseVertexColoredTriangles(readFileSync(join(dir, "run/pieces/C0/mesh.obj"), "utf8"));
+  assert(piece.vertexCount === stats.V && piece.triangleCount === stats.F, "C0 mesh matches its stats");
+  const circles = JSON.parse(readFileSync(join(dir, "run/stitchmesh_circles.json"), "utf8"));
+  const points = JSON.parse(readFileSync(join(dir, "run/points_final.json"), "utf8"));
+  const preliminary = buildCircleStitchMesh(circles, points.columns, 30);
+  assert(preliminary.offsets.length === 31 && preliminary.mesh.faceCount === 1216, "page 4 is 30 preliminary stitch circles");
+  const pairedText = readFileSync(join(dir, "run/KnittingStitches-paired.obj"), "utf8");
+  const paired = parseStitchObj(pairedText);
+  const offsets = circleOffsetsFromHeader(pairedText);
+  const rings = JSON.parse(readFileSync(join(dir, "run/path_rings_endpoint_adjusted.json"), "utf8"));
+  const sequenced = pathSequenceFromRings(rings, offsets);
+  assert(paired.faceCount === 1217 && sequenced.count === paired.faceCount && offsets.length === 31, "page 5 path covers the paired 30-circle mesh");
+  assert(preliminary.mesh.faceCount !== paired.faceCount, "page 4 is not the paired mesh");
+  const meta = JSON.parse(readFileSync(join(dir, "exp-readable-map-meta.json"), "utf8"));
+  const excel = parseExcelReadableMap(readFileSync(join(dir, "exp-readable-map.xls")));
+  assert(meta.partialStop == null && meta.rings === 30 && meta.terms === 1217 && excel.rows.length === meta.sheetRows, "page 6 draws all 30 rings from the excel map");
+  assert(!excel.cells.some((cell) => cell.termColor), "page 6 does not recolor F and B tokens");
+  assert(
+    excel.cells.some((cell) => cell.fill === "rgb(204,204,255)") && excel.cells.some((cell) => cell.fill === "rgb(255,204,0)"),
+    "page 6 uses the Excel transfer and wrap fills",
+  );
+  const knitRaw = JSON.parse(readFileSync(join(dir, "exp-knitcode-v3.json"), "utf8"));
+  const knit = parseKnitCode(knitRaw);
+  const opening = knit.rows.filter((row) => String(row.label || "").startsWith("开头")).length;
+  assert(knitRaw.optimization.label === "3.0" && knit.rows.length === 154 && knit.rows[0].cells.length === 35 && opening === 34, "page 7 is this run's 3.0 table");
+  assert(existsSync(join(root, "public/knitcode-dat/dense-thin-step-pages.dat")), "the dense thin step dat is published with the table");
+  const dat = datForKnitSheet("dense-thin-step-pages");
+  assert(dat?.source === "experiments/dense-thin-step-pages/exp-knitcode-v3.json" && dat.filename === "dense-thin-step-pages.dat", "the step dat is this run's 3.0 table");
+  assert(
+    datForKnitSheet("dense-thin-cylinder")?.source.includes("official-dense-thin-readable-row-schedule"),
+    "official dense thin dat is unchanged",
+  );
+  assert(
+    datForKnitSheet("bunny-step-pages")?.source === "experiments/bunny-step-pages/exp-knitcode-v3.json",
+    "bunny step dat is unchanged",
+  );
+}
+
+assertDenseThinStepPages();
 
 console.log("project checks ok");

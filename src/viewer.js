@@ -1950,7 +1950,7 @@ export class MeshViewer {
    * polyline and is a column, role "column". The red seam is role "seam".
    * Hiding the seam does not hide column 0.
    */
-  setFinishedColumnOrder({ pieces, seamCenter, columns, seams, trimmed, stitch, firstRows, firstRowDash, samples, firstRowRecords, circleOffsets, pathStitches, extraIsolines, turns }) {
+  setFinishedColumnOrder({ pieces, pieceCount, seamCenter, columns, seams, trimmed, stitch, firstRows, firstRowDash, samples, firstRowRecords, circleOffsets, pathStitches, extraIsolines, turns }) {
     this.clearMeshes();
     const group = new THREE.Group();
     group.name = "finished-column-order";
@@ -2072,7 +2072,10 @@ export class MeshViewer {
           this._foTurns = dots;
         }
       }
-      if (this._foPieces.length !== 5) throw new Error("排序预览应该是 5 块");
+      const expectedPieces = Number.isInteger(pieceCount) ? pieceCount : 5;
+      if (this._foPieces.length !== expectedPieces) {
+        throw new Error(expectedPieces === 5 ? "排序预览应该是 5 块" : `排序预览应该是 ${expectedPieces} 块`);
+      }
       const addStroke = (layer) => {
         const positions = layer?.positions;
         if (!positions?.length) throw new Error("排序预览有一条空线");
