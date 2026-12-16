@@ -102,7 +102,7 @@ export function recordsByColumn(entries, count, label) {
  */
 export function rowBandMarks(samples, points) {
   if (!Array.isArray(samples) || !samples.length) throw new Error("first_row 没有记录");
-  if (!Array.isArray(points) || points.length < 2) throw new Error("重采样点不完整");
+  if (!Array.isArray(points) || points.length < 1) throw new Error("重采样点不完整");
   const seen = new Set();
   const dots = [];
   for (let row = 0; row < samples.length; row += 1) {
