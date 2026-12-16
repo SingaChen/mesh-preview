@@ -56,10 +56,13 @@ export function isReconstructedPairingPage(page, bundle) {
 }
 
 export function describeEndpointPairing(data) {
-  if (!data || data.model !== "bunny-no-densify") throw new Error("端点配对进度不是这一份");
+  if (!data || (data.model !== "bunny-no-densify" && data.model !== "bunny-no-densify-one-point")) throw new Error("端点配对进度不是这一份");
   if (data.failed_step !== "stage4-endpoint-pair") throw new Error("端点配对进度步骤不对");
-  if (data.n_specials !== 53 || data.n_resolved !== 52 || data.n_failures !== 1) {
-    throw new Error("端点配对进度不是 53、52、1");
+  const nSpecials = Number(data.n_specials);
+  const nResolved = Number(data.n_resolved);
+  const nFailures = Number(data.n_failures);
+  if (!Number.isInteger(nSpecials) || !Number.isInteger(nResolved) || nFailures !== 1 || nResolved + nFailures !== nSpecials) {
+    throw new Error("端点配对进度的特殊端点、已配对和失败数对不上");
   }
   if (data.original_run_wrote_paired_mesh !== false) throw new Error("端点配对进度不该写成原运行已经写出配对");
   const failure = Array.isArray(data.failures) ? data.failures[0] : null;
@@ -70,7 +73,7 @@ export function describeEndpointPairing(data) {
   if (!samePair(failure.A, 117, 20) || !samePair(failure.B, 0, 16)) throw new Error("失败端点的 A、B 不对");
   const rows = Array.isArray(data.by_circle) ? data.by_circle : [];
   const sum = (key) => rows.reduce((total, row) => total + Number(row[key] || 0), 0);
-  if (sum("specials") !== 53 || sum("resolved") !== 52 || sum("failed") !== 1) throw new Error("按圈统计加总不是 53、52、1");
+  if (sum("specials") !== nSpecials || sum("resolved") !== nResolved || sum("failed") !== nFailures) throw new Error("按圈统计加总和进度总数对不上");
   const failedRow = rows.find((row) => row.circle === 10);
   if (!failedRow || failedRow.failed !== 1 || failedRow.resolved !== 4) throw new Error("第 10 圈不是 4 个已配对、1 个失败");
   const present = new Set(rows.map((row) => row.circle));
@@ -80,16 +83,16 @@ export function describeEndpointPairing(data) {
   }
   if (missing.join(",") !== "4,15") throw new Error("没有特殊端点的圈不是第 4 和第 15 圈");
   const checks = data.partial_insertion?.checks;
-  if (data.partial_insertion?.inserted !== 52 || checks?.face_count_input !== 3144 || checks?.face_count_partial !== 3144) {
-    throw new Error("部分配对不是 52 个端点、3144 面");
+  if (data.partial_insertion?.inserted !== nResolved || !Number.isInteger(checks?.face_count_input) || checks.face_count_partial !== checks.face_count_input) {
+    throw new Error("部分配对插入数或面数不对");
   }
-  if (checks.points_added_total !== 52 || checks.vertex_count_input !== 12176 || checks.vertex_count_partial !== 12228) {
+  if (checks.points_added_total !== nResolved || checks.vertex_count_partial !== checks.vertex_count_input + nResolved) {
     throw new Error("部分配对顶点数不对");
   }
   return {
-    specials: 53,
-    resolved: 52,
-    failures: 1,
+    specials: nSpecials,
+    resolved: nResolved,
+    failures: nFailures,
     lastCircle: Number(data.last_circle),
     provenance: String(data.provenance || ""),
     partialProvenance: String(data.partial_insertion?.provenance || ""),
@@ -119,8 +122,15 @@ export function describeEndpointPairing(data) {
   };
 }
 
-export function partialMeshNote() {
-  return "正在看事后还原的部分进度：部分配对 52/53。失败端点 (118, 20) 没有插入。不是原运行写出的文件，配对没有完成。这份针目没有减针顺序，也没有穿起来之后的 path。第 4 页仍是这次运行写出的初步针目。";
+export function partialPairLabel(progress) {
+  if (!progress) return PARTIAL_PAIR_LABEL;
+  return `部分配对 ${progress.resolved}/${progress.specials}（事后还原）`;
+}
+
+export function partialMeshNote(progress) {
+  const resolved = progress?.resolved ?? 52;
+  const specials = progress?.specials ?? 53;
+  return `正在看事后还原的部分进度：部分配对 ${resolved}/${specials}。失败端点 (118, 20) 没有插入。不是原运行写出的文件，配对没有完成。这份针目没有减针顺序，也没有穿起来之后的 path。第 4 页仍是这次运行写出的初步针目。`;
 }
 
 export function page5ProgressNote() {

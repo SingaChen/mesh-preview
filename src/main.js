@@ -294,6 +294,7 @@ import {
 } from "./shared-step-pages.js";
 import {
   PARTIAL_PAIR_LABEL,
+  partialPairLabel,
   PREFIX_TABLE_LABEL,
   SCHEDULE_TABLE_LABEL,
   decorateProgressKnit,
@@ -3850,7 +3851,7 @@ function sharedKnitProgressTable(bundle) {
 
 function sharedProgressViewLabel(bundle, page) {
   if (!bundle) return "";
-  if (isReconstructedPairingPage(page, bundle) && bundle.scenes?.partialPair) return PARTIAL_PAIR_LABEL;
+  if (isReconstructedPairingPage(page, bundle) && bundle.scenes?.partialPair) return partialPairLabel(bundle.pairingProgress);
   if (page === 7 && bundle.knitProgress && !bundle.knit) {
     return sharedKnitTable === "prefix" ? PREFIX_TABLE_LABEL : SCHEDULE_TABLE_LABEL;
   }
@@ -3975,7 +3976,7 @@ function fillPairingProgress(parent, progress, showingPartial) {
   failure.textContent = `失败端点：第 ${failed.circle} 圈${failed.roleLabel}，第 ${failed.column} 列，采样 ${failed.sampleText}，matches=${failed.matches}，左边界列 ${failed.left}，右边界列 ${failed.right}，A ${failed.pointA}，B ${failed.pointB}。目标圈第 ${failed.target} 圈，边界行第 ${failed.row} 行。L 到 R 绕过第 0 列的列是 ${failed.between}。`;
   const mesh = document.createElement("p");
   mesh.textContent = showingPartial
-    ? partialMeshNote()
+    ? partialMeshNote(progress)
     : "这次运行没有写出配完的第 5 页网格。第 4 页仍是初步针目。";
   const source = document.createElement("p");
   source.textContent = `${progress.provenance} ${progress.partialProvenance}`;
@@ -4168,6 +4169,7 @@ const sharedUrlLoaders = import.meta.glob("../experiments/shared-step-pages/**/*
 const sharedDownloadLoaders = import.meta.glob(
   [
     "../experiments/shared-step-pages/bunny-no-densify/progress/*",
+    "../experiments/shared-step-pages/bunny-no-densify-one-point/progress/*",
     "../experiments/shared-step-pages/bunny-home-failed/progress/*",
     "../experiments/shared-step-pages/bunny-home-failed/stage7/schedule-knitcode.json",
     "../experiments/shared-step-pages/bunny-page45-rerun/progress/*",
