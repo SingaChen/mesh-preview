@@ -1,0 +1,11 @@
+{
+  "skippedCrossBucketConnection": true,
+  "reason": "height split produced one piece; no cross-bucket connection needed",
+  "buckets": [
+    "C0"
+  ],
+  "columns": {
+    "C0": 188
+  },
+  "chains": 188
+}
