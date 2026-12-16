@@ -12,32 +12,32 @@ export const STEP_PAGES = [
   {
     id: 0,
     label: "0. 原始网格与母线",
-    note: "切开前的网格。把当前 bunny 切口上 48 对重合的左右缝顶点焊回去，面数仍是 10137。母线是这条切缝，画的是左岸折线。unitW = 2，unitH = 2，没有改间距。",
+    note: "未切开的 Single_Cylinder_Test.clean.obj。母线是 centerline.json 里从下缘到上缘的 25 个点。编织间距是 unitW = 2，unitH = 2。",
   },
   {
     id: 1,
     label: "1. 切开网格与左右缝",
-    note: "沿母线切开之后的网格。左右缝在空间里重合，但是两条线，可以分别开关。这一页没有第 0 条柱，左缝开关不会藏柱。",
+    note: "这次沿母线切开的 cut_iteration_0.obj。左右缝顶点来自 cut_boundaries.json，在空间里重合，开关分开。这一页没有第 0 条柱。",
   },
   {
     id: 2,
     label: "2. 切开结果与各部分条纹与等值线以及整体最终焊接结果",
-    note: "五块按高度切开的圆筒，每块重跑之后的条纹等值线，以及排序后的 118 条柱。第 0 条是左缝折线。左缝开关只藏红色切缝，不藏第 0 条。各块没有另存顶点色条纹纹理，等值线就是存下来的条纹结果。",
+    note: "五块高度圆筒和每块的条纹等值线，加上整网的条纹等值线，以及排序后焊好的 118 条柱。第 0 条是左缝折线。左缝开关只藏红色切缝，不藏第 0 条。",
   },
   {
     id: 3,
     label: "3. 重采样结果与first_row行带显示",
-    note: "重采样间距是现在的 unitH = 2。行带用当前认可的 first_row：实线是记到的采样，虚线是短列接到那一圈之前的一段，都是 3 像素。白点和序号跟着行带开关。",
+    note: "band-smooth 的重采样柱，以及 curve-fit 之后的 first_row 行带。实线和短列虚线都是 3 像素。白点和序号跟着行带开关。unitH = 2。",
   },
   {
     id: 4,
     label: "4. 各圈stitch初步生成结果",
-    note: "右列奇偶和末圈规则之后的 15 圈针目，3183 个面。双滑块按圈选闭区间，默认第一圈到第二圈。边是 #8c8c8c、2 像素。这份网格的目标面上已经含有特殊端点的位置。",
+    note: "特殊短列端点配对之前的 stitchmesh_circles.json，坐标用同一目录的 points_final.json。不是第 5 页那份配对后的网格。双滑块按圈选，默认第一圈到第二圈。边是 #8c8c8c、2 像素。",
   },
   {
     id: 5,
     label: "5. 完成特殊短列端点配对后的stitch生成结果，以及连续可滑动的stitch path",
-    note: "当前这代针目。44 个特殊端点的位置已经在目标面上，没有再插第二遍顶点；旧的 3205 面端点网格不用。路径双滑块按 path 顺序选半开区间，拖窄后可以逐针看。圈滑块仍然在。",
+    note: "配对并做完右列奇偶之后的 KnittingStitches.obj。路径用端点类型和挂针修正后的 path rings。双滑块按 path 顺序选半开区间，拖窄后可以逐针看。",
   },
   {
     id: 6,
@@ -47,7 +47,7 @@ export const STEP_PAGES = [
   {
     id: 7,
     label: "7. 编织码",
-    note: "由这份 step4 生长图生成的编织码。991 行：开头 34 行，主体 957 行。DAT 收尾不在这里，开头移针也没有另写。显示的是已经生成的表。",
+    note: "由这份 step4 生长图生成的编织码，并带同一次写出的 DAT。开头 34 行还在表里。",
   },
 ];
 
@@ -145,6 +145,146 @@ export function polylinePositions(points) {
 }
 
 /** Step dumps use the same row lines as readable_map.txt, plus F/B and flip lines. */
+function circleRgb(index) {
+  const h = (index * 47) % 360;
+  const s = 0.62;
+  const l = 0.58;
+  const a = s * Math.min(l, 1 - l);
+  const f = (n) => {
+    const k = (n + h / 30) % 12;
+    return l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
+  };
+  return [f(0), f(8), f(4)];
+}
+
+function buffersFromFaces(faces, faceColors) {
+  let triVerts = 0;
+  let edgeSegs = 0;
+  const triOffsets = new Int32Array(faces.length + 1);
+  const edgeOffsets = new Int32Array(faces.length + 1);
+  for (let faceIndex = 0; faceIndex < faces.length; faceIndex += 1) {
+    const face = faces[faceIndex];
+    triOffsets[faceIndex] = triVerts;
+    edgeOffsets[faceIndex] = edgeSegs;
+    triVerts += Math.max(0, face.length - 2) * 3;
+    edgeSegs += face.length;
+  }
+  triOffsets[faces.length] = triVerts;
+  edgeOffsets[faces.length] = edgeSegs;
+  const positions = new Float32Array(triVerts * 3);
+  const colors = new Float32Array(triVerts * 3);
+  const edges = new Float32Array(edgeSegs * 6);
+  let positionCursor = 0;
+  let edgeCursor = 0;
+  faces.forEach((face, faceIndex) => {
+    const color = faceColors[faceIndex];
+    for (let index = 1; index + 1 < face.length; index += 1) {
+      for (const id of [0, index, index + 1]) {
+        const vert = face[id];
+        positions[positionCursor++] = vert[0];
+        positions[positionCursor++] = vert[1];
+        positions[positionCursor++] = vert[2];
+        colors[positionCursor - 3] = color[0];
+        colors[positionCursor - 2] = color[1];
+        colors[positionCursor - 1] = color[2];
+      }
+    }
+    for (let index = 0; index < face.length; index += 1) {
+      const a = face[index];
+      const b = face[(index + 1) % face.length];
+      edges[edgeCursor++] = a[0];
+      edges[edgeCursor++] = a[1];
+      edges[edgeCursor++] = a[2];
+      edges[edgeCursor++] = b[0];
+      edges[edgeCursor++] = b[1];
+      edges[edgeCursor++] = b[2];
+    }
+  });
+  return { positions, colors, edges, faceCount: faces.length, triOffsets, edgeOffsets };
+}
+
+/** Preliminary stitch faces, before special-endpoint pairing. Points are column samples. */
+export function buildCircleStitchMesh(circles, pointColumns) {
+  const byColumn = new Map((pointColumns || []).map((column) => [column.column, column.points]));
+  const faces = [];
+  const faceColors = [];
+  const stitches = [];
+  const offsets = [0];
+  for (let circle = 1; circle <= 15; circle += 1) {
+    const records = circles?.[String(circle)]?.records;
+    if (!Array.isArray(records)) throw new Error(`第 ${circle} 圈没有记录`);
+    const color = circleRgb(circle - 1);
+    const start = offsets[offsets.length - 1];
+    for (const record of records) {
+      for (const term of record.terms || []) {
+        const xyz = (term.points || []).map(([column, sample]) => {
+          const point = byColumn.get(column)?.[sample];
+          if (!Array.isArray(point) || point.length < 3) throw new Error(`缺少采样 ${column},${sample}`);
+          return point;
+        });
+        if (xyz.length < 3) throw new Error(`第 ${circle} 圈有一面不够三个点`);
+        const face = faces.length;
+        faces.push(xyz);
+        faceColors.push(color);
+        stitches.push({
+          face,
+          circle,
+          index_in_circle: face - start,
+          direction: 0,
+          Type: Number(term.Type) || 0,
+          column: record.column,
+          left: term.left_edge || [],
+          right: term.right_edge || [],
+        });
+      }
+    }
+    offsets.push(faces.length);
+  }
+  return {
+    mesh: buffersFromFaces(faces, faceColors),
+    offsets,
+    path: { count: stitches.length, stitches },
+  };
+}
+
+/** Path rings stored one circle at a time. `i` is the face inside that circle. */
+export function pathSequenceFromRings(rings, offsets) {
+  const stitches = [];
+  for (let circle = 1; circle < offsets.length; circle += 1) {
+    const path = rings?.[String(circle)]?.path;
+    const start = offsets[circle - 1];
+    if (!Array.isArray(path)) throw new Error(`第 ${circle} 圈没有 path`);
+    path.forEach((item, index) => {
+      stitches.push({
+        face: start + item.i,
+        circle,
+        index_in_circle: index,
+        direction: item.direction,
+        Type: item.Type,
+        column: item.column,
+        left: item.left,
+        right: item.right,
+      });
+    });
+  }
+  return { count: stitches.length, stitches };
+}
+
+export function circleOffsetsFromHeader(text) {
+  const match = String(text).match(/circleFaceOffsets=([0-9,]+)/);
+  if (!match) return null;
+  return match[1].split(",").map((value) => Number(value));
+}
+
+export function polylineFromVertexIds(positions, ids) {
+  const points = [];
+  for (const id of ids || []) {
+    const o = id * 3;
+    points.push([positions[o], positions[o + 1], positions[o + 2]]);
+  }
+  return points;
+}
+
 export function loadStepReadableMap(text, step) {
   const map = parseReadableMap(text);
   const head = String(text).match(/readable_map_step(\d+):.*?(\d+)\s*rows,\s*(\d+)\s*cells/i);

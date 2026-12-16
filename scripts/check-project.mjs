@@ -68,7 +68,7 @@ import {
   stitchForMapCell,
   tokenKind,
 } from "../src/readable-map.js";
-import { loadStepReadableMap, weldCutMeshText } from "../src/bunny-step-pages.js";
+import { buildCircleStitchMesh, loadStepReadableMap, pathSequenceFromRings, weldCutMeshText } from "../src/bunny-step-pages.js";
 import {
   BUNNY_FLIP_NOTE,
   KNIT_CODE_CAPTION,
@@ -7924,14 +7924,30 @@ function assertBunnyStepPages() {
   assert(page.includes('id="load-bunny-step-pages"'), "the step sheet is a separate menu item");
   assert(page.includes('id="load-bunny-column-order"'), "the order sheet stays on the menu");
   const welded = weldCutMeshText(readFileSync(join(root, "experiments/bunny-height-cylinder-split/root_mesh.obj"), "utf8"));
-  assert(welded.weldedPairs === 48 && welded.vertexCount === 5180 && welded.triangleCount === 10137 && welded.collapsed === 0, "the uncut bunny welds 48 coincident seam vertices");
+  assert(welded.weldedPairs === 48 && welded.vertexCount === 5180 && welded.triangleCount === 10137 && welded.collapsed === 0, "the old cut still welds 48 coincident seam vertices");
+  const cutSha = createHash("sha256").update(readFileSync(join(root, "experiments/bunny-step-pages/run/cut.obj"))).digest("hex");
+  assert(cutSha === "1a00127aee3d7bb19a04ef6bba3d1ea872592379bf66b5cef38e3cc44a7db683", "step page 1 uses this run's cut mesh");
+  const circles = JSON.parse(readFileSync(join(root, "experiments/bunny-step-pages/run/stitchmesh_circles.json"), "utf8"));
+  const points = JSON.parse(readFileSync(join(root, "experiments/bunny-step-pages/run/points_final.json"), "utf8"));
+  const preliminary = buildCircleStitchMesh(circles, points.columns);
+  const pairedText = readFileSync(join(root, "experiments/bunny-step-pages/run/KnittingStitches-paired.obj"), "utf8");
+  const pairedFaces = pairedText.split("\n").filter((line) => line.startsWith("f ")).length;
+  assert(preliminary.mesh.faceCount !== pairedFaces && pairedFaces === 3214, "page 4 is the pre-pairing stitch mesh, not the paired 3214-face mesh");
+  const rings = JSON.parse(readFileSync(join(root, "experiments/bunny-step-pages/run/path_rings_endpoint_adjusted.json"), "utf8"));
+  const offsets = pairedText.match(/circleFaceOffsets=([0-9,]+)/)[1].split(",").map(Number);
+  const sequenced = pathSequenceFromRings(rings, offsets);
+  assert(sequenced.count === pairedFaces, "the endpoint-adjusted path covers the paired stitch mesh");
   const step4 = loadStepReadableMap(readFileSync(join(root, "experiments/bunny-step-pages/readable-map-step4.txt"), "utf8"), 4);
-  assert(step4.rows.length === 309 && step4.cells.length === 3333, "step4 readable map is 309 rows");
+  assert(step4.rows.length === 313 && step4.cells.length === 3365, "step4 readable map is 313 rows");
   assert(step4.cells.some((cell) => String(cell.token).startsWith("F")), "step4 keeps front-bed tokens");
   assert(step4.xfers.some((row) => row.moves.some((move) => move.flip)), "step4 flip lines stay on the map");
+  assert(existsSync(join(root, "experiments/bunny-step-pages/readable-map-step4.xls")), "step4 xls is kept with the txt");
   const knit = parseKnitCode(JSON.parse(readFileSync(join(root, "experiments/bunny-step-pages/knitcode.json"), "utf8")));
   const opening = knit.rows.filter((row) => String(row.label || "").startsWith("开头")).length;
-  assert(knit.rows.length === 991 && opening === 34, "the generated knitting code is 34 opening rows plus 957 body rows");
+  assert(knit.rows.length === 1032 && opening === 34, "the generated knitting code is 34 opening rows plus 998 body rows");
+  assert(existsSync(join(root, "public/knitcode-dat/bunny-step-pages.dat")), "the step sheet dat is published with the table");
+  const sharedFaces = readFileSync(join(root, "experiments/bunny-height-cylinder-split/column-order/KnittingStitches.obj"), "utf8").split("\n").filter((line) => line.startsWith("f ")).length;
+  assert(sharedFaces === 3183, "the order sheet stitch mesh stays 3183 faces");
 }
 
 assertBunnyStepPages();
