@@ -133,6 +133,23 @@
       "page0": "dense-thin-no-densify-page45-rerun/page0.json",
       "dat": "dense-thin-no-densify-page45-rerun/dat/dense-thin-no-densify.dat",
       "source": "full-generate"
+    },
+    {
+      "id": "dense-thin-unit025-no-densify",
+      "label": "Dense Thin 0.25 不加密（第2页柱连接未完成）",
+      "unitW": 0.25,
+      "unitH": 0.25,
+      "dir": "dense-thin-unit025-no-densify",
+      "page0": "dense-thin-unit025-no-densify/page0.json",
+      "dat": null,
+      "source": "partial-failed-run",
+      "partial": true,
+      "failed_step": "columns-connect",
+      "available_pages": [
+        "page0",
+        "page1",
+        "page2"
+      ]
     }
   ]
 }

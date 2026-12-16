@@ -4282,6 +4282,9 @@ async function buildSharedStepBundle(model) {
   const pieceIds = sharedPieceIds(id);
   if (!pieceIds.length) throw new Error(`${model.label} 缺少高度圆筒`);
   const partial = model.partial === true;
+  const earlyPartial = partial && !sharedAssetKey(sharedUrlLoaders, id, "run/welded-columns.obj");
+  const laterUrl = (rel) => (earlyPartial ? sharedUrlOptional(id, rel) : sharedUrl(id, rel));
+  const laterJson = (rel) => (earlyPartial ? sharedJsonOptional(id, rel) : sharedJson(id, rel));
   const [
     uncutUrl,
     cutUrl,
@@ -4309,22 +4312,22 @@ async function buildSharedStepBundle(model) {
   ] = await Promise.all([
     sharedUrl(id, "run/uncut.obj"),
     sharedUrl(id, "run/cut.obj"),
-    sharedUrl(id, "run/welded-columns.obj"),
-    sharedUrl(id, "run/band-columns.obj"),
-    sharedUrl(id, "run/first_row_solid.obj"),
-    sharedUrl(id, "run/first_row_dash.obj"),
+    laterUrl("run/welded-columns.obj"),
+    laterUrl("run/band-columns.obj"),
+    laterUrl("run/first_row_solid.obj"),
+    laterUrl("run/first_row_dash.obj"),
     sharedUrl(id, "run/stripe-isolines.obj"),
     partial ? sharedUrlOptional(id, "run/KnittingStitches-paired.obj") : sharedUrl(id, "run/KnittingStitches-paired.obj"),
     sharedJson(id, "page0.json"),
     sharedJson(id, "run/cut_boundaries.json"),
-    sharedJson(id, "run/welded-preview.json"),
-    sharedJson(id, "run/band-columns.json"),
-    sharedJson(id, "run/first-rows.json"),
-    sharedJson(id, "run/rows_smoothed.json"),
-    sharedJson(id, "run/resampled-points.json"),
+    laterJson("run/welded-preview.json"),
+    laterJson("run/band-columns.json"),
+    laterJson("run/first-rows.json"),
+    laterJson("run/rows_smoothed.json"),
+    laterJson("run/resampled-points.json"),
     sharedJson(id, "run/turns.json"),
-    sharedJson(id, "run/stitchmesh_circles.json"),
-    sharedJson(id, "run/points_final.json"),
+    laterJson("run/stitchmesh_circles.json"),
+    laterJson("run/points_final.json"),
     partial ? sharedJsonOptional(id, "run/path_rings_endpoint_adjusted.json") : sharedJson(id, "run/path_rings_endpoint_adjusted.json"),
     sharedJsonFirst(id, SHARED_STAGE_META, !partial),
     sharedJsonFirst(id, SHARED_STAGE_KNIT, !partial),
@@ -4353,10 +4356,10 @@ async function buildSharedStepBundle(model) {
   ] = await Promise.all([
     parseStripeResource(uncutUrl, "triangles"),
     parseStripeResource(cutUrl, "triangles"),
-    readStripeText(weldedUrl),
-    readStripeText(bandUrl),
-    readStripeText(solidUrl),
-    readStripeText(dashUrl),
+    weldedUrl ? readStripeText(weldedUrl) : Promise.resolve(null),
+    bandUrl ? readStripeText(bandUrl) : Promise.resolve(null),
+    solidUrl ? readStripeText(solidUrl) : Promise.resolve(null),
+    dashUrl ? readStripeText(dashUrl) : Promise.resolve(null),
     parseStripeResource(stripeUrl, "segments"),
     pairedUrl ? readStripeText(pairedUrl) : Promise.resolve(null),
   ]);
@@ -4364,30 +4367,35 @@ async function buildSharedStepBundle(model) {
   const left = polylineFromVertexIds(cut.positions, boundaries.left);
   const right = polylineFromVertexIds(cut.positions, boundaries.right);
   if (left.length < 2 || right.length < 2) throw new Error("左右缝不完整");
-  const columnCount = weldedPreview.columns?.length;
-  if (!columnCount) throw new Error("没有焊好的柱");
-  const welded = stepColumnLayers(weldedText, weldedPreview, columnCount);
-  if (!samePointList(welded.parsed.polylines[0], left)) throw new Error("第 0 条和左缝几何不重合");
-  const band = stepColumnLayers(bandText, bandColumns, columnCount);
+  const columnCount = weldedPreview?.columns?.length;
+  if (!earlyPartial && !columnCount) throw new Error("没有焊好的柱");
+  const welded = earlyPartial ? { columns: [] } : stepColumnLayers(weldedText, weldedPreview, columnCount);
+  if (!earlyPartial && !samePointList(welded.parsed.polylines[0], left)) throw new Error("第 0 条和左缝几何不重合");
+  const band = earlyPartial ? { columns: [] } : stepColumnLayers(bandText, bandColumns, columnCount);
   const seamLayers = [seamOverlay(left, "left"), seamOverlay(right, "right")];
   if (seamLayers.some((layer) => layer.hidesColumn0 || layer.role !== "seam")) {
     throw new Error("左缝叠线和第 0 条绑在一起了");
   }
-  const firstRows = parseColoredSegmentObj(solidText);
+  const emptyBands = { positions: new Float32Array(0), colors: new Float32Array(0), segmentCount: 0 };
+  const firstRows = earlyPartial ? emptyBands : parseColoredSegmentObj(solidText);
   let firstRowDash;
-  try {
-    firstRowDash = parseColoredSegmentObj(dashText);
-  } catch (err) {
-    // Dense-thin without short columns can ship an empty first_row_dash.obj (comment only).
-    if (!String(err?.message || err).includes("没有线段")) throw err;
-    firstRowDash = { positions: new Float32Array(0), colors: new Float32Array(0), segmentCount: 0 };
+  if (earlyPartial) {
+    firstRowDash = emptyBands;
+  } else {
+    try {
+      firstRowDash = parseColoredSegmentObj(dashText);
+    } catch (err) {
+      // Dense-thin without short columns can ship an empty first_row_dash.obj (comment only).
+      if (!String(err?.message || err).includes("没有线段")) throw err;
+      firstRowDash = { positions: new Float32Array(0), colors: new Float32Array(0), segmentCount: 0 };
+    }
   }
-  if (!firstRows.segmentCount) throw new Error("first_row 行带是空的");
-  const rowRecords = firstRowsJson.columns.map((column) => ({
+  if (!earlyPartial && !firstRows.segmentCount) throw new Error("first_row 行带是空的");
+  const rowRecords = earlyPartial ? [] : firstRowsJson.columns.map((column) => ({
     column: column.column,
     samples: rowsSmoothed.map((row) => row[column.column]),
   }));
-  if (rowRecords.some((column, index) => column.samples.join(",") !== firstRowsJson.columns[index].samples.join(","))) {
+  if (!earlyPartial && rowRecords.some((column, index) => column.samples.join(",") !== firstRowsJson.columns[index].samples.join(","))) {
     throw new Error("平滑后的行带和 first_row 预览对不上");
   }
   const pieces = [];
@@ -4400,17 +4408,21 @@ async function buildSharedStepBundle(model) {
     if (!isolines.segmentCount) throw new Error(`${spec.id} 没有等值线`);
     pieces.push({ id: spec.id, color: spec.color, mesh, isolines });
   }
-  const circleKeys = Object.keys(circles)
+  const circleKeys = earlyPartial ? [] : Object.keys(circles)
     .filter((key) => /^\d+$/.test(key))
     .map(Number)
     .sort((a, b) => a - b);
   const circleCount = circleKeys.length ? circleKeys[circleKeys.length - 1] : 0;
-  if (!circleCount || circleKeys[0] !== 1) {
+  if (!earlyPartial && (!circleCount || circleKeys[0] !== 1)) {
     throw new Error("初步针目圈数不连续");
   }
-  const preliminary = buildCircleStitchMesh(circles, pointsFinal.columns, circleCount);
-  const prelimPath = indexPathSequence(preliminary.path, preliminary.mesh.faceCount);
-  assertPathFollowsCircles(prelimPath.stitches, preliminary.offsets);
+  const preliminary = earlyPartial
+    ? { mesh: null, path: [], offsets: [] }
+    : buildCircleStitchMesh(circles, pointsFinal.columns, circleCount);
+  const prelimPath = earlyPartial
+    ? { stitches: [] }
+    : indexPathSequence(preliminary.path, preliminary.mesh.faceCount);
+  if (!earlyPartial) assertPathFollowsCircles(prelimPath.stitches, preliminary.offsets);
   const hasFinal = Boolean(pairedText && rings && readableMeta && excelUrl);
   let orderedFinal = null;
   let finalIndex = { stitches: [] };
@@ -4512,7 +4524,8 @@ async function buildSharedStepBundle(model) {
     trimmed: [],
     firstRows,
     firstRowDash,
-    samples: resampled.columns,
+    samples: earlyPartial ? [] : resampled.columns,
+    allowMissingColumns: earlyPartial,
     firstRowRecords: rowRecords,
     extraIsolines: stripeIso,
     turns: turns.markers,

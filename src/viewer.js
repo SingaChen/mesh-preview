@@ -1950,7 +1950,7 @@ export class MeshViewer {
    * polyline and is a column, role "column". The red seam is role "seam".
    * Hiding the seam does not hide column 0.
    */
-  setFinishedColumnOrder({ pieces, pieceCount, seamCenter, columns, seams, trimmed, stitch, firstRows, firstRowDash, samples, firstRowRecords, circleOffsets, pathStitches, extraIsolines, turns }) {
+  setFinishedColumnOrder({ pieces, pieceCount, seamCenter, columns, seams, trimmed, stitch, firstRows, firstRowDash, samples, firstRowRecords, circleOffsets, pathStitches, extraIsolines, turns, allowMissingColumns }) {
     this.clearMeshes();
     const group = new THREE.Group();
     group.name = "finished-column-order";
@@ -2137,7 +2137,7 @@ export class MeshViewer {
         group.add(sprite);
         this._foSprites.push(sprite);
       }
-      if (!columnCount || this._foLines[0]?.userData.index !== 0) throw new Error("排序预览没有第 0 条");
+      if (!allowMissingColumns && (!columnCount || this._foLines[0]?.userData.index !== 0)) throw new Error("排序预览没有第 0 条");
       for (const layer of seams || []) {
         if (layer.role !== "seam" || layer.hidesColumn0) throw new Error("切缝叠线不能藏第 0 条");
         addStroke(layer);
@@ -2171,10 +2171,15 @@ export class MeshViewer {
       if (firstRowDash?.positions?.length) {
         addFirstRowBands(group, this._foRowLines, { name: "finished-order", firstRowBands: firstRowDash }, "firstRowBands", "first-row-bands-dash", 6, { dashed: true });
       }
-      if (!this._foRowLines.length) throw new Error("排序预览没有行带");
+      if (!this._foRowLines.length && !allowMissingColumns) throw new Error("排序预览没有行带");
       for (const line of this._foRowLines) {
         line.userData.role = "first-row";
         if (line.material?.isLineMaterial) this._foLineMaterials.push(line.material);
+      }
+      if (allowMissingColumns && !columnCount) {
+        this._syncStitchEdgeResolution();
+        this._applyFinishedColumnOrder();
+        return;
       }
       const sampleColumns = recordsByColumn(samples, columnCount, "重采样点");
       this._foSampleByColumn = sampleColumns;
