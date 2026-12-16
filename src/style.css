@@ -222,6 +222,27 @@ input {
   border-bottom: 1px solid var(--line);
 }
 
+.step-model {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.step-model[hidden] {
+  display: none;
+}
+
+.step-model select {
+  font: inherit;
+  color: var(--text);
+  background: var(--btn);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 12px;
+}
+
 .step-pages[hidden] {
   display: none;
 }

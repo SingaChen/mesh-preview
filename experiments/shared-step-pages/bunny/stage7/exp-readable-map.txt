@@ -1,0 +1,2299 @@
+Bunny 步骤分页床图：第一环用官方落座，之后按 2026-11-17 的课级时序，环与环之间按床平衡转筒
+实验调度，只读 experiments/bunny-step-pages/run/path_rings_endpoint_adjusted.json 的 15 圈。types 是 Term.Type，hangs 是 Term.remain。环结束时如果终点在前床，而床平衡要求接缝针是 B0 或 B1，就按那一种转筒一次转一针，直到终点落在那枚接缝针上。游标跟着同一枚线圈。
+Step1、Step2、Step3 的 xls / txt / map 都不是输入，没有读取、没有拼接，也没有把它们的列号、负列或标签当成针号。
+底圈 N=87，拆成 F=44、B=43。前床低端是物理针 F0。差 1 针时多出来的那一针是折返空档。
+第一环落座之后 N=87，窗 F44[0…43] / B43[1…43]。
+第 2 环结束 N=90，窗 90针 · 前45[0…44] · 后45[0…44]。
+第 3 环结束 N=89，窗 89针 · 前45[0…44] · 后44[1…44]。
+第 4 环结束 N=87，窗 87针 · 前44[0…43] · 后43[1…43]。
+第 5 环结束 N=87，窗 87针 · 前44[0…43] · 后43[1…43]。
+第 6 环结束 N=87，窗 87针 · 前44[0…43] · 后43[1…43]。
+第 7 环结束 N=82，窗 82针 · 前41[0…40] · 后41[0…40]。
+第 8 环结束 N=76，窗 76针 · 前38[0…37] · 后38[0…37]。
+第 9 环结束 N=68，窗 68针 · 前34[0…33] · 后34[0…33]。
+第 10 环结束 N=60，窗 60针 · 前30[0…29] · 后30[0…29]。
+第 11 环结束 N=52，窗 52针 · 前26[0…25] · 后26[0…25]。
+第 12 环结束 N=51，窗 51针 · 前26[0…25] · 后25[1…25]。
+第 13 环结束 N=47，窗 47针 · 前24[0…23] · 后23[1…23]。
+第 14 环结束 N=40，窗 40针 · 前20[0…19] · 后20[0…19]。
+第 15 环结束 N=28，窗 28针 · 前14[0…13] · 后14[0…13]。
+针号是 F# / B#。表宽 95，由占用列最宽的一课决定：course 249 R 占 35 列，跨度 92。前床列 = 物理针，后床列 = 91 − 物理针。短课中间可以空。
+15 环都在这一张表上。每一环都用这一份 faces_ring 自己落座的针。
+
+行程（织行）起点针、终点针：
+  course 0 R  start F0  end B1  （87 针）
+  course 1 R  start F0  end F7  （9 针）
+  course 2 L  start F7  end F6  （2 针）
+  course 3 R  start F6  end F20  （15 针）
+  course 4 L  start F20  end F15  （6 针）
+  course 5 R  start F15  end F27  （16 针）
+  course 6 L  start F27  end F24  （4 针）
+  course 7 R  start F24  end B21  （39 针）
+  course 8 L  start B21  end F31  （36 针）
+  course 9 R  start F31  end B0  （59 针）
+  course 10 R  start F0  end F6  （10 针）
+  course 11 L  start F6  end F2  （5 针）
+  course 12 R  start F2  end F11  （11 针）
+  course 13 L  start F11  end F8  （4 针）
+  course 14 R  start F8  end F14  （8 针）
+  course 15 L  start F14  end F12  （3 针）
+  course 16 R  start F12  end F19  （8 针）
+  course 17 L  start F19  end F16  （4 针）
+  course 18 R  start F16  end F27  （12 针）
+  course 19 L  start F27  end F22  （6 针）
+  course 20 R  start F22  end B32  （34 针）
+  course 21 L  start B31  end F36  （21 针）
+  course 22 R  start F36  end B36  （16 针）
+  course 23 L  start B36  end B43  （8 针）
+  course 24 R  start F44  end B25  （21 针）
+  course 25 L  start B25  end B34  （10 针）
+  course 26 R  start B34  end B3  （32 针）
+  course 27 L  start B3  end B22  （20 针）
+  course 28 R  start B22  end B1  （22 针）
+  course 29 R  start F0  end F2  （3 针）
+  course 30 L  start F2  end B1  （4 针）
+  course 31 R  start B1  end F8  （10 针）
+  course 32 L  start F8  end F6  （3 针）
+  course 33 R  start F6  end F12  （7 针）
+  course 34 L  start F12  end F11  （2 针）
+  course 35 R  start F11  end F16  （6 针）
+  course 36 L  start F16  end F14  （3 针）
+  course 37 R  start F14  end F23  （10 针）
+  course 38 L  start F23  end F17  （7 针）
+  course 39 R  start F17  end F36  （20 针）
+  course 40 L  start F36  end F24  （13 针）
+  course 41 R  start F24  end F44  （21 针）
+  course 42 L  start F44  end F30  （15 针）
+  course 43 R  start F30  end B34  （26 针）
+  course 44 L  start B34  end B37  （4 针）
+  course 45 R  start B37  end B12  （26 针）
+  course 46 L  start B11  end B25  （15 针）
+  course 47 R  start B25  end B22  （4 针）
+  course 48 L  start B22  end F37  （31 针）
+  course 49 R  start F37  end B27  （27 针）
+  course 50 L  start B27  end B42  （18 针）
+  course 51 R  start B42  end B36  （7 针）
+  course 52 L  start B36  end B40  （5 针）
+  course 53 R  start B42  end B4  （39 针）
+  course 54 L  start B4  end B8  （5 针）
+  course 55 R  start B8  end B2  （7 针）
+  course 56 L  start B2  end B3  （2 针）
+  course 57 R  start B3  end B1  （3 针）
+  course 58 R  start F0  end F12  （13 针）
+  course 59 L  start F12  end F4  （9 针）
+  course 60 R  start F4  end F25  （22 针）
+  course 61 L  start F25  end F24  （2 针）
+  course 62 R  start F24  end F31  （8 针）
+  course 63 L  start F31  end F13  （19 针）
+  course 64 R  start F13  end B43  （32 针）
+  course 65 L  start B43  end F26  （19 针）
+  course 66 R  start F26  end B41  （21 针）
+  course 67 L  start B41  end F32  （15 针）
+  course 68 R  start F32  end B7  （49 针）
+  course 69 L  start B7  end B22  （16 针）
+  course 70 R  start B22  end B18  （5 针）
+  course 71 L  start B18  end B26  （9 针）
+  course 72 R  start B26  end B24  （3 针）
+  course 73 L  start B24  end B36  （13 针）
+  course 74 R  start B36  end B28  （9 针）
+  course 75 L  start B28  end F42  （18 针）
+  course 76 R  start F42  end B35  （11 针）
+  course 77 L  start B35  end B42  （8 针）
+  course 78 R  start B42  end B38  （5 针）
+  course 79 L  start B38  end B39  （2 针）
+  course 80 R  start B39  end B2  （38 针）
+  course 81 L  start B2  end B6  （5 针）
+  course 82 R  start B6  end B1  （6 针）
+  course 83 L  start B1  end B2  （2 针）
+  course 84 R  start B2  end B1  （2 针）
+  course 85 R  start F0  end F2  （3 针）
+  course 86 L  start F3  end B2  （8 针）
+  course 87 R  start B2  end F6  （10 针）
+  course 88 L  start F6  end F5  （2 针）
+  course 89 R  start F5  end F17  （13 针）
+  course 90 L  start F18  end F16  （3 针）
+  course 91 R  start F16  end F23  （8 针）
+  course 92 L  start F23  end F22  （2 针）
+  course 93 R  start F22  end F37  （16 针）
+  course 94 L  start F37  end F24  （14 针）
+  course 95 R  start F24  end B43  （24 针）
+  course 96 L  start B43  end F34  （13 针）
+  course 97 R  start F34  end B37  （19 针）
+  course 98 L  start B37  end B42  （6 针）
+  course 99 R  start B42  end B29  （14 针）
+  course 100 L  start B29  end B36  （8 针）
+  course 101 R  start B36  end B4  （33 针）
+  course 102 L  start B4  end B16  （13 针）
+  course 103 R  start B16  end B11  （6 针）
+  course 104 L  start B11  end B26  （16 针）
+  course 105 R  start B26  end B17  （10 针）
+  course 106 L  start B17  end B44  （28 针）
+  course 107 R  start B44  end B25  （20 针）
+  course 108 L  start B25  end F38  （27 针）
+  course 109 R  start F38  end B7  （44 针）
+  course 110 L  start B7  end B9  （3 针）
+  course 111 R  start B9  end B1  （9 针）
+  course 112 R  start F0  end F6  （7 针）
+  course 113 L  start F6  end F4  （3 针）
+  course 114 R  start F4  end F17  （14 针）
+  course 115 L  start F17  end F8  （10 针）
+  course 116 R  start F8  end F25  （18 针）
+  course 117 L  start F25  end F19  （7 针）
+  course 118 R  start F19  end F27  （9 针）
+  course 119 L  start F27  end F26  （2 针）
+  course 120 R  start F26  end F40  （16 针）
+  course 121 L  start F40  end F39  （2 针）
+  course 122 R  start F39  end B21  （29 针）
+  course 123 L  start B21  end B23  （3 针）
+  course 124 R  start B23  end B3  （22 针）
+  course 125 L  start B3  end F42  （43 针）
+  course 126 R  start F42  end B21  （22 针）
+  course 127 L  start B21  end F32  （31 针）
+  course 128 R  start F32  end B16  （35 针）
+  course 129 L  start B16  end B17  （2 针）
+  course 130 R  start B17  end B0  （18 针）
+  course 131 R  start F0  end F2  （3 针）
+  course 132 L  start F2  end B0  （4 针）
+  course 133 R  start B0  end F6  （8 针）
+  course 134 L  start F6  end F3  （4 针）
+  course 135 R  start F3  end F10  （8 针）
+  course 136 L  start F10  end F8  （3 针）
+  course 137 R  start F8  end F21  （14 针）
+  course 138 L  start F21  end F14  （8 针）
+  course 139 R  start F14  end F28  （15 针）
+  course 140 L  start F28  end F27  （2 针）
+  course 141 R  start F27  end F34  （9 针）
+  course 142 L  start F34  end F29  （6 针）
+  course 143 R  start F29  end F37  （9 针）
+  course 144 L  start F37  end F35  （3 针）
+  course 145 R  start F35  end B25  （21 针）
+  course 146 L  start B25  end B32  （8 针）
+  course 147 R  start B32  end B31  （2 针）
+  course 148 L  start B31  end F38  （11 针）
+  course 149 R  start F38  end B15  （27 针）
+  course 150 L  start B15  end B28  （14 针）
+  course 151 R  start B28  end B22  （7 针）
+  course 152 L  start B22  end B23  （2 针）
+  course 153 R  start B23  end B9  （16 针）
+  course 154 L  start B9  end B13  （7 针）
+  course 155 R  start B13  end B5  （9 针）
+  course 156 L  start B5  end B7  （3 针）
+  course 157 R  start B7  end F0  （9 针）
+  course 158 R  start F0  end F2  （3 针）
+  course 159 L  start F2  end F1  （2 针）
+  course 160 R  start F1  end F7  （7 针）
+  course 161 L  start F7  end F5  （3 针）
+  course 162 R  start F5  end F13  （9 针）
+  course 163 L  start F13  end F9  （5 针）
+  course 164 R  start F9  end F26  （18 针）
+  course 165 L  start F26  end F19  （8 针）
+  course 166 R  start F19  end F28  （10 针）
+  course 167 L  start F28  end F27  （2 针）
+  course 168 R  start F27  end F34  （8 针）
+  course 169 L  start F34  end F33  （2 针）
+  course 170 R  start F33  end F37  （6 针）
+  course 171 L  start F37  end F35  （3 针）
+  course 172 R  start F35  end B31  （10 针）
+  course 173 L  start B31  end B37  （7 针）
+  course 174 R  start B37  end B23  （15 针）
+  course 175 L  start B23  end B29  （7 针）
+  course 176 R  start B29  end B18  （12 针）
+  course 177 L  start B18  end B22  （5 针）
+  course 178 R  start B22  end B14  （9 针）
+  course 179 L  start B14  end B16  （3 针）
+  course 180 R  start B16  end B11  （6 针）
+  course 181 L  start B11  end B11  （3 针）
+  course 182 R  start B11  end B8  （4 针）
+  course 183 L  start B8  end B9  （2 针）
+  course 184 R  start B9  end B5  （5 针）
+  course 185 L  start B5  end B6  （2 针）
+  course 186 R  start B6  end B2  （6 针）
+  course 187 L  start B2  end B4  （3 针）
+  course 188 R  start B4  end B0  （4 针）
+  course 189 R  start F0  end F1  （2 针）
+  course 190 L  start F1  end B1  （4 针）
+  course 191 R  start B1  end F6  （9 针）
+  course 192 L  start F6  end F2  （5 针）
+  course 193 R  start F2  end F11  （10 针）
+  course 194 L  start F11  end F7  （5 针）
+  course 195 R  start F7  end F19  （13 针）
+  course 196 L  start F19  end F12  （8 针）
+  course 197 R  start F12  end F21  （10 针）
+  course 198 L  start F21  end F20  （2 针）
+  course 199 R  start F20  end F23  （4 针）
+  course 200 L  start F23  end F22  （2 针）
+  course 201 R  start F22  end F27  （6 针）
+  course 202 L  start F27  end F25  （3 针）
+  course 203 R  start F25  end F33  （9 针）
+  course 204 L  start F33  end F28  （6 针）
+  course 205 R  start F28  end B32  （8 针）
+  course 206 L  start B32  end B33  （2 针）
+  course 207 R  start B33  end B29  （5 针）
+  course 208 L  start B29  end B31  （3 针）
+  course 209 R  start B31  end B12  （20 针）
+  course 210 L  start B12  end B21  （12 针）
+  course 211 R  start B21  end B9  （12 针）
+  course 212 L  start B9  end B10  （2 针）
+  course 213 R  start B10  end B7  （4 针）
+  course 214 L  start B7  end B8  （2 针）
+  course 215 R  start B8  end B4  （5 针）
+  course 216 L  start B4  end B6  （3 针）
+  course 217 R  start B6  end B2  （5 针）
+  course 218 L  start B2  end B3  （2 针）
+  course 219 R  start B3  end B0  （4 针）
+  course 220 R  start F0  end F2  （3 针）
+  course 221 L  start F2  end F1  （2 针）
+  course 222 R  start F1  end F5  （5 针）
+  course 223 L  start F5  end F3  （3 针）
+  course 224 R  start F3  end F9  （7 针）
+  course 225 L  start F9  end F6  （4 针）
+  course 226 R  start F6  end F20  （15 针）
+  course 227 L  start F20  end F11  （10 针）
+  course 228 R  start F11  end F22  （12 针）
+  course 229 L  start F22  end F21  （2 针）
+  course 230 R  start F21  end F25  （5 针）
+  course 231 L  start F25  end F23  （3 针）
+  course 232 R  start F23  end F28  （6 针）
+  course 233 L  start F28  end F26  （3 针）
+  course 234 R  start F26  end B25  （9 针）
+  course 235 L  start B25  end B26  （2 针）
+  course 236 R  start B26  end B23  （4 针）
+  course 237 L  start B23  end B24  （2 针）
+  course 238 R  start B24  end B20  （6 针）
+  course 239 L  start B20  end B22  （3 针）
+  course 240 R  start B22  end B13  （9 针）
+  course 241 L  start B13  end B14  （2 针）
+  course 242 R  start B14  end B9  （7 针）
+  course 243 L  start B9  end B12  （4 针）
+  course 244 R  start B12  end B0  （12 针）
+  course 245 L  start B0  end B2  （3 针）
+  course 246 R  start B2  end B0  （3 针）
+  course 247 R  start F0  end F3  （4 针）
+  course 248 L  start F3  end B0  （5 针）
+  course 249 R  start B0  end B18  （35 针）
+  course 250 L  start B18  end F6  （28 针）
+  course 251 R  start F6  end F20  （16 针）
+  course 252 L  start F20  end F19  （2 针）
+  course 253 R  start F19  end B17  （18 针）
+  course 254 L  start B17  end B18  （2 针）
+  course 255 R  start B18  end B11  （8 针）
+  course 256 L  start B11  end B16  （6 针）
+  course 257 R  start B16  end B8  （8 针）
+  course 258 L  start B8  end B9  （2 针）
+  course 259 R  start B9  end B1  （9 针）
+  course 260 L  start B1  end B5  （5 针）
+  course 261 R  start B5  end B1  （5 针）
+  course 262 R  start F0  end F1  （2 针）
+  course 263 L  start F1  end F0  （2 针）
+  course 264 R  start F0  end F13  （16 针）
+  course 265 L  start F14  end F2  （13 针）
+  course 266 R  start F2  end F18  （17 针）
+  course 267 L  start F18  end F12  （7 针）
+  course 268 R  start F12  end B24  （16 针）
+  course 269 L  start B24  end F15  （13 针）
+  course 270 R  start F15  end B16  （21 针）
+  course 271 L  start B16  end F17  （19 针）
+  course 272 R  start F17  end B22  （13 针）
+  course 273 L  start B22  end F19  （11 针）
+  course 274 R  start F19  end B13  （19 针）
+  course 275 L  start B13  end B14  （2 针）
+  course 276 R  start B14  end B4  （12 针）
+  course 277 L  start B4  end B7  （6 针）
+  course 278 R  start B7  end B1  （8 针）
+  course 279 L  start B1  end B2  （2 针）
+  course 280 R  start B2  end B1  （2 针）
+  course 281 R  start F0  end F1  （2 针）
+  course 282 L  start F1  end F0  （2 针）
+  course 283 R  start F0  end F13  （14 针）
+  course 284 L  start F13  end F8  （6 针）
+  course 285 R  start F8  end F18  （11 针）
+  course 286 L  start F18  end F17  （2 针）
+  course 287 R  start F17  end F20  （4 针）
+  course 288 L  start F20  end F19  （2 针）
+  course 289 R  start F19  end B15  （13 针）
+  course 290 L  start B15  end F14  （17 针）
+  course 291 R  start F14  end B22  （11 针）
+  course 292 L  start B22  end F2  （22 针）
+  course 293 R  start F2  end B5  （39 针）
+  course 294 L  start B5  end B18  （16 针）
+  course 295 R  start B18  end B16  （3 针）
+  course 296 L  start B16  end F12  （14 针）
+  course 297 R  start F12  end B11  （18 针）
+  course 298 L  start B11  end B14  （4 针）
+  course 299 R  start B14  end F0  （16 针）
+  course 300 R  start F0  end F1  （2 针）
+  course 301 L  start F1  end F0  （2 针）
+  course 302 R  start F0  end F9  （12 针）
+  course 303 L  start F9  end F8  （2 针）
+  course 304 R  start F8  end F13  （6 针）
+  course 305 L  start F13  end F12  （2 针）
+  course 306 R  start F12  end B18  （8 针）
+  course 307 L  start B18  end F10  （10 针）
+  course 308 R  start F10  end B15  （12 针）
+  course 309 L  start B15  end B17  （3 针）
+  course 310 R  start B17  end B10  （8 针）
+  course 311 L  start B10  end F3  （23 针）
+  course 312 R  start F3  end B0  （29 针）
+
+表行（格子按织的顺序，不是按表列从左到右）：
+  row 0 R  这一行开始时 0针 · 前空 · 后空
+    F·@F0 F·@F1 F·@F2 F·@F3 F·@F4 F·@F5 F·@F6 F·@F7 F·@F8 F·@F9 F·@F10 F·@F11 F·@F12 F·@F13 F·@F14 F·@F15 F·@F16 F·@F17 F·@F18 F·@F19 F·@F20 F·@F21 F·@F22 F·@F23 F·@F24 F·@F25 F·@F26 F·@F27 F·@F28 F·@F29 F·@F30 F·@F31 F·@F32 F·@F33 F·@F34 F·@F35 F·@F36 F·@F37 F·@F38 F·@F39 F·@F40 F·@F41 F+R1@F42 F·@F43 B·@B43 B·@B42 B·@B41 B·@B40 B·@B39 B·@B38 B·@B37 B·@B36 B+R1@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 B+R1@B22 B·@B21 B·@B20 B·@B19 B·@B18 B·@B17 B·@B16 B·@B15 B·@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 B·@B7 B·@B6 B·@B5 B·@B4 B·@B3 B·@B2 B·@B1
+  row 1 R  这一行开始时 87针 · 前44[0…43] · 后43[1…43]
+    F·@F0 F·@F1 F·@F2 F-R1@F3 F·@F4 F·@F5 F·@F6 F·@F7 FvR@F8
+    course 1: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 2 X  这一行开始时 87针 · 前44[0…43] · 后43[1…43]
+    F←@F4 F←@F5 F←@F6 F←@F7 F←@F8 F←@F9 F←@F10 F←@F11 F←@F12 F←@F13 F←@F14 F←@F15 F←@F16 F←@F17 F←@F18 F←@F19 F←@F20 F←@F21 F←@F22 F←@F23 F←@F24 F←@F25 F←@F26 F←@F27 F←@F28 F←@F29 F←@F30 F←@F31 F←@F32 F←@F33 F←@F34 F←@F35 F←@F36 F←@F37 F←@F38 F←@F39 F←@F40 F←@F41 F←@F42 F←@F43
+    course 1: 实验：整课织完后，第 1 次从 F4 套到 F3（carried:3）。
+  row 3 X  这一行开始时 F43[0…42] / B43[1…43]
+    B←@B43 B←@B42 B←@B41 B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 3 减针之后平衡。course 1: counts match and the beds are one needle apart. Rack B -1 (F43[0…42] / B43[1…43] → F43[0…42] / B43[0…42]).
+  row 4 L  这一行开始时 86针 · 前43[0…42] · 后43[0…42]
+    F^R@F7 FvL@F6
+    course 2: 实验课。这一课没有加减针，整课织一次。
+  row 5 R  这一行开始时 86针 · 前43[0…42] · 后43[0…42]
+    F^L@F6 F·@F7 F·@F8 F·@F9 F·@F10 F·@F11 F·@F12 F·@F13 F·@F14 F·@F15 F·@F16 F·@F17 F·@F18 F·@F19 FvR@F20
+    course 3: 实验课。这一课没有加减针，整课织一次。
+  row 6 L  这一行开始时 86针 · 前43[0…42] · 后43[0…42]
+    F^R@F20 F-L1@F19 F·@F18 F·@F17 F·@F16 FvL@F15
+    course 4: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 7 X  这一行开始时 86针 · 前43[0…42] · 后43[0…42]
+    F→@F0 F→@F1 F→@F2 F→@F3 F→@F4 F→@F5 F→@F6 F→@F7 F→@F8 F→@F9 F→@F10 F→@F11 F→@F12 F→@F13 F→@F14 F→@F15 F→@F16 F→@F17 F→@F18
+    course 4: 实验：整课织完后，第 1 次从 F18 套到 F19（carried:20）。
+  row 8 X  这一行开始时 F42[1…42] / B43[0…42]
+    F←@F1 F←@F2 F←@F3 F←@F4 F←@F5 F←@F6 F←@F7 F←@F8 F←@F9 F←@F10 F←@F11 F←@F12 F←@F13 F←@F14 F←@F15 F←@F16 F←@F17 F←@F18 F←@F19 F←@F20 F←@F21 F←@F22 F←@F23 F←@F24 F←@F25 F←@F26 F←@F27 F←@F28 F←@F29 F←@F30 F←@F31 F←@F32 F←@F33 F←@F34 F←@F35 F←@F36 F←@F37 F←@F38 F←@F39 F←@F40 F←@F41 F←@F42
+    实验：项 26 减针之后平衡。course 4: front seats toward F0 by −1 (F42[1…42] / B43[0…42] → F42[0…41] / B43[0…42]).
+  row 9 Flip  这一行开始时 F42[0…41] / B43[0…42]
+    ⬇@B42
+    实验：项 26 减针之后平衡。course 4: right-fold flip B42→F42 (same index).
+  row 10 X  这一行开始时 F43[0…42] / B42[0…41]
+    B→@B41 B→@B40 B→@B39 B→@B38 B→@B37 B→@B36 B→@B35 B→@B34 B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 26 减针之后平衡。course 4: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F43[0…42] / B42[1…42]).
+  row 11 R  这一行开始时 85针 · 前43[0…42] · 后42[1…42]
+    F^L@F15 F-R1@F16 F·@F17 F-R1@F18 F·@F19 F·@F20 F·@F21 F·@F22 F·@F23 F·@F24 F·@F25 F·@F26 F·@F27 F·@F28 F-R1@F29 FvR@F30
+    course 5: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 12 X  这一行开始时 85针 · 前43[0…42] · 后42[1…42]
+    F←@F17 F←@F18 F←@F19 F←@F20 F←@F21 F←@F22 F←@F23 F←@F24 F←@F25 F←@F26 F←@F27 F←@F28 F←@F29 F←@F30 F←@F31 F←@F32 F←@F33 F←@F34 F←@F35 F←@F36 F←@F37 F←@F38 F←@F39 F←@F40 F←@F41 F←@F42
+    course 5: 实验：整课织完后，第 1 次从 F17 套到 F16（carried:17）。
+  row 13 X  这一行开始时 F42[0…41] / B42[1…42]
+    B←@B42 B←@B41 B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 31 减针之后平衡。course 5: counts match and the beds are one needle apart. Rack B -1 (F42[0…41] / B42[1…42] → F42[0…41] / B42[0…41]).
+  row 14 X  这一行开始时 84针 · 前42[0…41] · 后42[0…41]
+    F←@F18 F←@F19 F←@F20 F←@F21 F←@F22 F←@F23 F←@F24 F←@F25 F←@F26 F←@F27 F←@F28 F←@F29 F←@F30 F←@F31 F←@F32 F←@F33 F←@F34 F←@F35 F←@F36 F←@F37 F←@F38 F←@F39 F←@F40 F←@F41
+    course 5: 实验：整课织完后，第 1 次从 F18 套到 F17（carried:20）。
+  row 15 Flip  这一行开始时 F41[0…40] / B42[0…41]
+    ⬇@B41
+    实验：项 32 减针之后平衡。course 5: right-fold flip B41→F41 (same index).
+  row 16 X  这一行开始时 F42[0…41] / B41[0…40]
+    B→@B40 B→@B39 B→@B38 B→@B37 B→@B36 B→@B35 B→@B34 B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 32 减针之后平衡。course 5: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F42[0…41] / B41[1…41]).
+  row 17 X  这一行开始时 83针 · 前42[0…41] · 后41[1…41]
+    F←@F28 F←@F29 F←@F30 F←@F31 F←@F32 F←@F33 F←@F34 F←@F35 F←@F36 F←@F37 F←@F38 F←@F39 F←@F40 F←@F41
+    course 5: 实验：整课织完后，第 1 次从 F28 套到 F27（carried:31）。
+  row 18 X  这一行开始时 F41[0…40] / B41[1…41]
+    B←@B41 B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 42 减针之后平衡。course 5: counts match and the beds are one needle apart. Rack B -1 (F41[0…40] / B41[1…41] → F41[0…40] / B41[0…40]).
+  row 19 L  这一行开始时 82针 · 前41[0…40] · 后41[0…40]
+    F^R@F27 F·@F26 F·@F25 FvL@F24
+    course 6: 实验课。这一课没有加减针，整课织一次。
+  row 20 X+  这一行开始时 82针 · 前41[0…40] · 后41[0…40]
+    B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1 B←@B0
+    course 7: 实验：织这一课之前，在 carried:55 所在的 B31 开口。空针先记下，这一课里只织一次。
+  row 21 X  这一行开始时 F41[0…40] / B42[-1…40]
+    B→@B40 B→@B39 B→@B38 B→@B37 B→@B36 B→@B35 B→@B34 B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0 B→@B-1
+    实验：项 73 加针开口之后平衡。course 7: rack B +1 so the right fold can flip one stitch (F41[0…40] / B42[-1…40] → F41[0…40] / B42[0…41]).
+  row 22 Flip  这一行开始时 F41[0…40] / B42[0…41]
+    ⬇@B41
+    实验：项 73 加针开口之后平衡。course 7: right-fold flip B41→F41 (same index).
+  row 23 X  这一行开始时 F42[0…41] / B41[0…40]
+    B→@B40 B→@B39 B→@B38 B→@B37 B→@B36 B→@B35 B→@B34 B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 73 加针开口之后平衡。course 7: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F42[0…41] / B41[1…41]).
+  row 24 X+  这一行开始时 83针 · 前42[0…41] · 后41[1…41]
+    F→@F35 F→@F36 F→@F37 F→@F38 F→@F39 F→@F40 F→@F41
+    course 7: 实验：织这一课之前，在 carried:39 所在的 F34 开口。空针先记下，这一课里只织一次。
+  row 25 Flip  这一行开始时 F43[0…42] / B41[1…41]
+    ⬆@F42
+    实验：项 57 加针开口之后平衡。course 7: right-fold flip F42→B42 (same index).
+  row 26 X  这一行开始时 F42[0…41] / B42[1…42]
+    B←@B42 B←@B41 B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 57 加针开口之后平衡。course 7: counts match and the beds are one needle apart. Rack B -1 (F42[0…41] / B42[1…42] → F42[0…41] / B42[0…41]).
+  row 27 R  这一行开始时 84针 · 前42[0…41] · 后42[0…41]
+    F^L@F24 F·@F25 F·@F26 F·@F27 F·@F28 F·@F29 F·@F30 F·@F31 F·@F32 F·@F33 F+R1@F34 F·@F35 F·@F36 F·@F37 F·@F38 F·@F39 F·@F40 F·@F41 B·@B41 B·@B40 B·@B39 B·@B38 B·@B37 B·@B36 B·@B35 B·@B34 B·@B33 B+R1@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 B·@B22 BvR@B21
+    course 7: 实验课。先做完全部加针开口，每完成一处就平衡；然后整课织一次，包括开口空针。
+  row 28 X+  这一行开始时 84针 · 前42[0…41] · 后42[0…41]
+    B→@B41 B→@B40 B→@B39 B→@B38 B→@B37
+    course 8: 实验：织这一课之前，在 carried:51 所在的 B36 开口。空针先记下，这一课里只织一次。
+  row 29 Flip  这一行开始时 F42[0…41] / B43[0…42]
+    ⬇@B42
+    实验：项 99 加针开口之后平衡。course 8: right-fold flip B42→F42 (same index).
+  row 30 X  这一行开始时 F43[0…42] / B42[0…41]
+    B→@B41 B→@B40 B→@B39 B→@B38 B→@B37 B→@B36 B→@B35 B→@B34 B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 99 加针开口之后平衡。course 8: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F43[0…42] / B42[1…42]).
+  row 31 X+  这一行开始时 85针 · 前43[0…42] · 后42[1…42]
+    B→@B42 B→@B41 B→@B40 B→@B39 B→@B38 B→@B37
+    course 8: 实验：织这一课之前，在 carried:52 所在的 B36 开口。空针先记下，这一课里只织一次。
+  row 32 X  这一行开始时 F43[0…42] / B43[1…43]
+    B←@B43 B←@B42 B←@B41 B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 98 加针开口之后平衡。course 8: counts match and the beds are one needle apart. Rack B -1 (F43[0…42] / B43[1…43] → F43[0…42] / B43[0…42]).
+  row 33 X+  这一行开始时 86针 · 前43[0…42] · 后43[0…42]
+    B→@B42 B→@B41 B→@B40 B→@B39 B→@B38 B→@B37 B→@B36 B→@B35 B→@B34
+    course 8: 实验：织这一课之前，在 carried:54 所在的 B33 开口。空针先记下，这一课里只织一次。
+  row 34 X+  这一行开始时 86针 · 前43[0…42] · 后43[0…43]
+    B→@B43 B→@B42 B→@B41 B→@B40 B→@B39 B→@B38 B→@B37 B→@B36 B→@B35
+    course 8: 实验：织这一课之前，在 carried:54 所在的 B33 开口。空针先记下，这一课里只织一次。
+  row 35 Flip  这一行开始时 F43[0…42] / B45[0…44]
+    ⬇@B44
+    实验：项 96 加针开口之后平衡。course 8: right-fold flip B44→F44 (same index).
+  row 36 X  这一行开始时 F43[0…42] / B45[0…44]
+    F←@F44
+    实验：项 96 加针开口之后平衡。course 8: only F44 steps to F43.
+  row 37 L  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    B^R@B21 B·@B22 B·@B23 B·@B24 B·@B25 B·@B26 B·@B27 B·@B28 B·@B29 B·@B30 B·@B31 B·@B32 B+L2@B33 B·@B34 B·@B35 B·@B36 B+L1@B37 B·@B38 B+L1@B39 B·@B40 B·@B41 B·@B42 B·@B43 F·@F43 F·@F42 F·@F41 F·@F40 F·@F39 F·@F38 F·@F37 F·@F36 F·@F35 F·@F34 F·@F33 F·@F32 FvL@F31
+    course 8: 实验课。先做完全部加针开口，每完成一处就平衡；然后整课织一次，包括开口空针。
+  row 38 X+  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1 B←@B0
+    course 9: 实验：织这一课之前，在 carried:53 所在的 B36 开口。空针先记下，这一课里只织一次。
+  row 39 X  这一行开始时 F44[0…43] / B45[-1…43]
+    B→@B43 B→@B42 B→@B41 B→@B40 B→@B39 B→@B38 B→@B37 B→@B36 B→@B35 B→@B34 B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0 B→@B-1
+    实验：项 136 加针开口之后平衡。course 9: rack B +1 so the right fold can flip one stitch (F44[0…43] / B45[-1…43] → F44[0…43] / B45[0…44]).
+  row 40 Flip  这一行开始时 F44[0…43] / B45[0…44]
+    ⬇@B44
+    实验：项 136 加针开口之后平衡。course 9: right-fold flip B44→F44 (same index).
+  row 41 X  这一行开始时 F45[0…44] / B44[0…43]
+    B→@B43 B→@B42 B→@B41 B→@B40 B→@B39 B→@B38 B→@B37 B→@B36 B→@B35 B→@B34 B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 136 加针开口之后平衡。course 9: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F45[0…44] / B44[1…44]).
+  row 42 X+  这一行开始时 89针 · 前45[0…44] · 后44[1…44]
+    F→@F44
+    course 9: 实验：织这一课之前，在 carried:47 所在的 F43 开口。空针先记下，这一课里只织一次。
+  row 43 Flip  这一行开始时 F46[0…45] / B44[1…44]
+    ⬆@F45
+    实验：项 128 加针开口之后平衡。course 9: right-fold flip F45→B45 (same index).
+  row 44 X  这一行开始时 F45[0…44] / B45[1…45]
+    B←@B45 B←@B44 B←@B43 B←@B42 B←@B41 B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 128 加针开口之后平衡。course 9: counts match and the beds are one needle apart. Rack B -1 (F45[0…44] / B45[1…45] → F45[0…44] / B45[0…44]).
+  row 45 R  这一行开始时 90针 · 前45[0…44] · 后45[0…44]
+    F^L@F31 F·@F32 F·@F33 F·@F34 F·@F35 F·@F36 F·@F37 F·@F38 F·@F39 F·@F40 F·@F41 F·@F42 F+R1@F43 F·@F44 B·@B44 B·@B43 B·@B42 B·@B41 B·@B40 B·@B39 B·@B38 B+R1@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 B·@B22 B·@B21 B·@B20 B·@B19 B·@B18 B·@B17 B·@B16 B·@B15 B·@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 B·@B7 B·@B6 B·@B5 B·@B4 B·@B3 B·@B2 B·@B1 B·@B0
+    course 9: 实验课。先做完全部加针开口，每完成一处就平衡；然后整课织一次，包括开口空针。
+  row 46 R  这一行开始时 90针 · 前45[0…44] · 后45[0…44]
+    F·@F0 F·@F1 F·@F2 F-R1@F3 F·@F4 F-R2@F5 F·@F6 F·@F7 F·@F8 FvR@F9
+    course 10: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 47 X  这一行开始时 90针 · 前45[0…44] · 后45[0…44]
+    F←@F4 F←@F5 F←@F6 F←@F7 F←@F8 F←@F9 F←@F10 F←@F11 F←@F12 F←@F13 F←@F14 F←@F15 F←@F16 F←@F17 F←@F18 F←@F19 F←@F20 F←@F21 F←@F22 F←@F23 F←@F24 F←@F25 F←@F26 F←@F27 F←@F28 F←@F29 F←@F30 F←@F31 F←@F32 F←@F33 F←@F34 F←@F35 F←@F36 F←@F37 F←@F38 F←@F39 F←@F40 F←@F41 F←@F42 F←@F43 F←@F44
+    course 10: 实验：整课织完后，第 1 次从 F4 套到 F3（carried:3）。
+  row 48 Flip  这一行开始时 F44[0…43] / B45[0…44]
+    ⬇@B44
+    实验：项 3 减针之后平衡。course 10: right-fold flip B44→F44 (same index).
+  row 49 X  这一行开始时 F45[0…44] / B44[0…43]
+    B→@B43 B→@B42 B→@B41 B→@B40 B→@B39 B→@B38 B→@B37 B→@B36 B→@B35 B→@B34 B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 3 减针之后平衡。course 10: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F45[0…44] / B44[1…44]).
+  row 50 X  这一行开始时 89针 · 前45[0…44] · 后44[1…44]
+    F←@F5 F←@F6 F←@F7 F←@F8 F←@F9 F←@F10 F←@F11 F←@F12 F←@F13 F←@F14 F←@F15 F←@F16 F←@F17 F←@F18 F←@F19 F←@F20 F←@F21 F←@F22 F←@F23 F←@F24 F←@F25 F←@F26 F←@F27 F←@F28 F←@F29 F←@F30 F←@F31 F←@F32 F←@F33 F←@F34 F←@F35 F←@F36 F←@F37 F←@F38 F←@F39 F←@F40 F←@F41 F←@F42 F←@F43 F←@F44
+    course 10: 实验：整课织完后，第 1 次从 F5 套到 F4（carried:6）。
+  row 51 X  这一行开始时 88针 · 前44[0…43] · 后44[1…44]
+    F←@F5 F←@F6 F←@F7 F←@F8 F←@F9 F←@F10 F←@F11 F←@F12 F←@F13 F←@F14 F←@F15 F←@F16 F←@F17 F←@F18 F←@F19 F←@F20 F←@F21 F←@F22 F←@F23 F←@F24 F←@F25 F←@F26 F←@F27 F←@F28 F←@F29 F←@F30 F←@F31 F←@F32 F←@F33 F←@F34 F←@F35 F←@F36 F←@F37 F←@F38 F←@F39 F←@F40 F←@F41 F←@F42 F←@F43
+    course 10: 实验：整课织完后，第 2 次从 F5 套到 F4（carried:6）。
+  row 52 X  这一行开始时 F43[0…42] / B44[1…44]
+    B←@B44 B←@B43 B←@B42 B←@B41 B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 4 减针之后平衡。course 10: rack B −1 so the right fold can flip one stitch (F43[0…42] / B44[1…44] → F43[0…42] / B44[0…43]).
+  row 53 Flip  这一行开始时 F43[0…42] / B44[0…43]
+    ⬇@B43
+    实验：项 4 减针之后平衡。course 10: right-fold flip B43→F43 (same index).
+  row 54 X  这一行开始时 F44[0…43] / B43[0…42]
+    B→@B42 B→@B41 B→@B40 B→@B39 B→@B38 B→@B37 B→@B36 B→@B35 B→@B34 B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 4 减针之后平衡。course 10: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F44[0…43] / B43[1…43]).
+  row 55 L  这一行开始时 87针 · 前44[0…43] · 后43[1…43]
+    F^R@F6 F·@F5 F·@F4 F·@F3 FvL@F2
+    course 11: 实验课。这一课没有加减针，整课织一次。
+  row 56 R  这一行开始时 87针 · 前44[0…43] · 后43[1…43]
+    F^L@F2 F·@F3 F·@F4 F·@F5 F·@F6 F·@F7 F·@F8 F·@F9 F·@F10 F-R1@F11 FvR@F12
+    course 12: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 57 X  这一行开始时 87针 · 前44[0…43] · 后43[1…43]
+    F←@F12 F←@F13 F←@F14 F←@F15 F←@F16 F←@F17 F←@F18 F←@F19 F←@F20 F←@F21 F←@F22 F←@F23 F←@F24 F←@F25 F←@F26 F←@F27 F←@F28 F←@F29 F←@F30 F←@F31 F←@F32 F←@F33 F←@F34 F←@F35 F←@F36 F←@F37 F←@F38 F←@F39 F←@F40 F←@F41 F←@F42 F←@F43
+    course 12: 实验：整课织完后，第 1 次从 F12 套到 F11（carried:15）。
+  row 58 X  这一行开始时 F43[0…42] / B43[1…43]
+    B←@B43 B←@B42 B←@B41 B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 21 减针之后平衡。course 12: counts match and the beds are one needle apart. Rack B -1 (F43[0…42] / B43[1…43] → F43[0…42] / B43[0…42]).
+  row 59 L  这一行开始时 86针 · 前43[0…42] · 后43[0…42]
+    F^R@F11 F·@F10 F·@F9 FvL@F8
+    course 13: 实验课。这一课没有加减针，整课织一次。
+  row 60 R  这一行开始时 86针 · 前43[0…42] · 后43[0…42]
+    F^L@F8 F·@F9 F·@F10 F·@F11 F-R1@F12 F·@F13 F·@F14 FvR@F15
+    course 14: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 61 X  这一行开始时 86针 · 前43[0…42] · 后43[0…42]
+    F←@F13 F←@F14 F←@F15 F←@F16 F←@F17 F←@F18 F←@F19 F←@F20 F←@F21 F←@F22 F←@F23 F←@F24 F←@F25 F←@F26 F←@F27 F←@F28 F←@F29 F←@F30 F←@F31 F←@F32 F←@F33 F←@F34 F←@F35 F←@F36 F←@F37 F←@F38 F←@F39 F←@F40 F←@F41 F←@F42
+    course 14: 实验：整课织完后，第 1 次从 F13 套到 F12（carried:17）。
+  row 62 Flip  这一行开始时 F42[0…41] / B43[0…42]
+    ⬇@B42
+    实验：项 30 减针之后平衡。course 14: right-fold flip B42→F42 (same index).
+  row 63 X  这一行开始时 F43[0…42] / B42[0…41]
+    B→@B41 B→@B40 B→@B39 B→@B38 B→@B37 B→@B36 B→@B35 B→@B34 B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 30 减针之后平衡。course 14: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F43[0…42] / B42[1…42]).
+  row 64 L  这一行开始时 85针 · 前43[0…42] · 后42[1…42]
+    F^R@F14 F·@F13 FvL@F12
+    course 15: 实验课。这一课没有加减针，整课织一次。
+  row 65 R  这一行开始时 85针 · 前43[0…42] · 后42[1…42]
+    F^L@F12 F·@F13 F·@F14 F·@F15 F·@F16 F·@F17 F·@F18 FvR@F19
+    course 16: 实验课。这一课没有加减针，整课织一次。
+  row 66 L  这一行开始时 85针 · 前43[0…42] · 后42[1…42]
+    F^R@F19 F·@F18 F·@F17 FvL@F16
+    course 17: 实验课。这一课没有加减针，整课织一次。
+  row 67 X+  这一行开始时 85针 · 前43[0…42] · 后42[1…42]
+    F→@F24 F→@F25 F→@F26 F→@F27 F→@F28 F→@F29 F→@F30 F→@F31 F→@F32 F→@F33 F→@F34 F→@F35 F→@F36 F→@F37 F→@F38 F→@F39 F→@F40 F→@F41 F→@F42
+    course 18: 实验：织这一课之前，在 carried:33 所在的 F23 开口。空针先记下，这一课里只织一次。
+  row 68 Flip  这一行开始时 F44[0…43] / B42[1…42]
+    ⬆@F43
+    实验：项 55 加针开口之后平衡。course 18: right-fold flip F43→B43 (same index).
+  row 69 X  这一行开始时 F43[0…42] / B43[1…43]
+    B←@B43 B←@B42 B←@B41 B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 55 加针开口之后平衡。course 18: counts match and the beds are one needle apart. Rack B -1 (F43[0…42] / B43[1…43] → F43[0…42] / B43[0…42]).
+  row 70 R  这一行开始时 86针 · 前43[0…42] · 后43[0…42]
+    F^L@F16 F·@F17 F·@F18 F·@F19 F·@F20 F·@F21 F·@F22 F+R1@F23 F·@F24 F·@F25 F·@F26 FvR@F27
+    course 18: 实验课。先做完全部加针开口，每完成一处就平衡；然后整课织一次，包括开口空针。
+  row 71 L  这一行开始时 86针 · 前43[0…42] · 后43[0…42]
+    F^R@F27 F·@F26 F·@F25 F·@F24 F·@F23 FvL@F22
+    course 19: 实验课。这一课没有加减针，整课织一次。
+  row 72 X+  这一行开始时 86针 · 前43[0…42] · 后43[0…42]
+    B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1 B←@B0
+    course 20: 实验：织这一课之前，在 carried:53 所在的 B37 开口。空针先记下，这一课里只织一次。
+  row 73 X  这一行开始时 F43[0…42] / B44[-1…42]
+    B→@B42 B→@B41 B→@B40 B→@B39 B→@B38 B→@B37 B→@B36 B→@B35 B→@B34 B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0 B→@B-1
+    实验：项 91 加针开口之后平衡。course 20: rack B +1 so the right fold can flip one stitch (F43[0…42] / B44[-1…42] → F43[0…42] / B44[0…43]).
+  row 74 Flip  这一行开始时 F43[0…42] / B44[0…43]
+    ⬇@B43
+    实验：项 91 加针开口之后平衡。course 20: right-fold flip B43→F43 (same index).
+  row 75 X  这一行开始时 F44[0…43] / B43[0…42]
+    B→@B42 B→@B41 B→@B40 B→@B39 B→@B38 B→@B37 B→@B36 B→@B35 B→@B34 B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 91 加针开口之后平衡。course 20: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F44[0…43] / B43[1…43]).
+  row 76 R  这一行开始时 87针 · 前44[0…43] · 后43[1…43]
+    F^L@F22 F·@F23 F·@F24 F·@F25 F·@F26 F·@F27 F·@F28 F·@F29 F·@F30 F·@F31 F·@F32 F·@F33 F·@F34 F·@F35 F·@F36 F·@F37 F·@F38 F·@F39 F·@F40 F·@F41 F·@F42 F·@F43 B·@B43 B·@B42 B·@B41 B·@B40 B+R1@B39 B·@B38 B·@B37 B·@B36 B·@B35 B·@B34 B·@B33 BvR@B32
+    course 20: 实验课。先做完全部加针开口，每完成一处就平衡；然后整课织一次，包括开口空针。
+  row 77 X+  这一行开始时 87针 · 前44[0…43] · 后43[1…43]
+    B→@B43 B→@B42 B→@B41 B→@B40 B→@B39 B→@B38 B→@B37 B→@B36 B→@B35 B→@B34 B→@B33
+    course 21: 实验：织这一课之前，在 hole:c7:t73:g1 所在的 B32 开口。空针先记下，这一课里只织一次。
+  row 78 X  这一行开始时 F44[0…43] / B44[1…44]
+    B←@B44 B←@B43 B←@B42 B←@B41 B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 98 加针开口之后平衡。course 21: counts match and the beds are one needle apart. Rack B -1 (F44[0…43] / B44[1…44] → F44[0…43] / B44[0…43]).
+  row 79 L  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    B+R1@B31 B^R@B32 B·@B33 B·@B34 B·@B35 B·@B36 B·@B37 B·@B38 B·@B39 B·@B40 B·@B41 B·@B42 B·@B43 F·@F43 F·@F42 F·@F41 F·@F40 F·@F39 F·@F38 F·@F37 FvL@F36
+    course 21: 实验课。先做完全部加针开口，每完成一处就平衡；然后整课织一次，包括开口空针。
+  row 80 R  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    F^L@F36 F·@F37 F·@F38 F·@F39 F·@F40 F·@F41 F·@F42 F·@F43 B·@B43 B·@B42 B·@B41 B·@B40 B·@B39 B·@B38 B·@B37 BvR@B36
+    course 22: 实验课。这一课没有加减针，整课织一次。
+  row 81 L  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    B^R@B36 B·@B37 B·@B38 B·@B39 B·@B40 B·@B41 B·@B42 BvL@B43
+    course 23: 实验课。这一课没有加减针，整课织一次。
+  row 82 X+  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1 B←@B0
+    course 24: 实验：织这一课之前，在 hole:c20:t91:g1 所在的 B38 开口。空针先记下，这一课里只织一次。
+  row 83 X  这一行开始时 F44[0…43] / B45[-1…43]
+    B→@B43 B→@B42 B→@B41 B→@B40 B→@B39 B→@B38 B→@B37 B→@B36 B→@B35 B→@B34 B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0 B→@B-1
+    实验：项 147 加针开口之后平衡。course 24: rack B +1 so the right fold can flip one stitch (F44[0…43] / B45[-1…43] → F44[0…43] / B45[0…44]).
+  row 84 Flip  这一行开始时 F44[0…43] / B45[0…44]
+    ⬇@B44
+    实验：项 147 加针开口之后平衡。course 24: right-fold flip B44→F44 (same index).
+  row 85 X  这一行开始时 F45[0…44] / B44[0…43]
+    B→@B43 B→@B42 B→@B41 B→@B40 B→@B39 B→@B38 B→@B37 B→@B36 B→@B35 B→@B34 B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 147 加针开口之后平衡。course 24: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F45[0…44] / B44[1…44]).
+  row 86 R  这一行开始时 89针 · 前45[0…44] · 后44[1…44]
+    F^L@F44 B·@B44 B·@B43 B·@B42 B·@B41 B+R1@B40 B·@B39 B·@B38 B·@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 BvR@B25
+    course 24: 实验课。先做完全部加针开口，每完成一处就平衡；然后整课织一次，包括开口空针。
+  row 87 L  这一行开始时 89针 · 前45[0…44] · 后44[1…44]
+    B^R@B25 B·@B26 B·@B27 B·@B28 B·@B29 B·@B30 B·@B31 B·@B32 B·@B33 BvL@B34
+    course 25: 实验课。这一课没有加减针，整课织一次。
+  row 88 R  这一行开始时 89针 · 前45[0…44] · 后44[1…44]
+    B^L@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 B·@B22 B·@B21 B·@B20 B·@B19 B·@B18 B·@B17 B·@B16 B·@B15 B·@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 B·@B7 B·@B6 B·@B5 B·@B4 BvR@B3
+    course 26: 实验课。这一课没有加减针，整课织一次。
+  row 89 L  这一行开始时 89针 · 前45[0…44] · 后44[1…44]
+    B^R@B3 B·@B4 B·@B5 B·@B6 B·@B7 B·@B8 B·@B9 B·@B10 B·@B11 B·@B12 B·@B13 B·@B14 B·@B15 B·@B16 B·@B17 B·@B18 B·@B19 B·@B20 B·@B21 BvL@B22
+    course 27: 实验课。这一课没有加减针，整课织一次。
+  row 90 R  这一行开始时 89针 · 前45[0…44] · 后44[1…44]
+    B^L@B22 B·@B21 B·@B20 B·@B19 B·@B18 B·@B17 B·@B16 B·@B15 B·@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 B·@B7 B·@B6 B·@B5 B·@B4 B·@B3 B·@B2 B·@B1
+    course 28: 实验课。这一课没有加减针，整课织一次。
+  row 91 R  这一行开始时 89针 · 前45[0…44] · 后44[1…44]
+    F·@F0 F·@F1 FvR@F2
+    course 29: 实验课。这一课没有加减针，整课织一次。
+  row 92 L  这一行开始时 89针 · 前45[0…44] · 后44[1…44]
+    F^R@F2 F·@F1 F·@F0 BvL@B1
+    course 30: 实验课。这一课没有加减针，整课织一次。
+  row 93 R  这一行开始时 89针 · 前45[0…44] · 后44[1…44]
+    B^L@B1 F·@F0 F·@F1 F·@F2 F·@F3 F·@F4 F·@F5 F·@F6 F·@F7 FvR@F8
+    course 31: 实验课。这一课没有加减针，整课织一次。
+  row 94 L  这一行开始时 89针 · 前45[0…44] · 后44[1…44]
+    F^R@F8 F·@F7 FvL@F6
+    course 32: 实验课。这一课没有加减针，整课织一次。
+  row 95 R  这一行开始时 89针 · 前45[0…44] · 后44[1…44]
+    F^L@F6 F·@F7 F·@F8 F·@F9 F·@F10 F·@F11 FvR@F12
+    course 33: 实验课。这一课没有加减针，整课织一次。
+  row 96 L  这一行开始时 89针 · 前45[0…44] · 后44[1…44]
+    F^R@F12 FvL@F11
+    course 34: 实验课。这一课没有加减针，整课织一次。
+  row 97 R  这一行开始时 89针 · 前45[0…44] · 后44[1…44]
+    F^L@F11 F·@F12 F·@F13 F·@F14 F·@F15 FvR@F16
+    course 35: 实验课。这一课没有加减针，整课织一次。
+  row 98 L  这一行开始时 89针 · 前45[0…44] · 后44[1…44]
+    F^R@F16 F·@F15 FvL@F14
+    course 36: 实验课。这一课没有加减针，整课织一次。
+  row 99 R  这一行开始时 89针 · 前45[0…44] · 后44[1…44]
+    F^L@F14 F·@F15 F·@F16 F·@F17 F·@F18 F·@F19 F·@F20 F·@F21 F·@F22 FvR@F23
+    course 37: 实验课。这一课没有加减针，整课织一次。
+  row 100 L  这一行开始时 89针 · 前45[0…44] · 后44[1…44]
+    F^R@F23 F·@F22 F·@F21 F·@F20 F·@F19 F·@F18 FvL@F17
+    course 38: 实验课。这一课没有加减针，整课织一次。
+  row 101 R  这一行开始时 89针 · 前45[0…44] · 后44[1…44]
+    F^L@F17 F·@F18 F·@F19 F·@F20 F·@F21 F·@F22 F·@F23 F·@F24 F·@F25 F·@F26 F·@F27 F·@F28 F·@F29 F·@F30 F·@F31 F·@F32 F·@F33 F·@F34 F·@F35 FvR@F36
+    course 39: 实验课。这一课没有加减针，整课织一次。
+  row 102 L  这一行开始时 89针 · 前45[0…44] · 后44[1…44]
+    F^R@F36 F·@F35 F·@F34 F·@F33 F·@F32 F·@F31 F·@F30 F·@F29 F·@F28 F·@F27 F·@F26 F·@F25 FvL@F24
+    course 40: 实验课。这一课没有加减针，整课织一次。
+  row 103 R  这一行开始时 89针 · 前45[0…44] · 后44[1…44]
+    F^L@F24 F·@F25 F·@F26 F·@F27 F·@F28 F·@F29 F·@F30 F·@F31 F·@F32 F·@F33 F·@F34 F·@F35 F·@F36 F·@F37 F·@F38 F·@F39 F·@F40 F·@F41 F·@F42 F·@F43 FvR@F44
+    course 41: 实验课。这一课没有加减针，整课织一次。
+  row 104 L  这一行开始时 89针 · 前45[0…44] · 后44[1…44]
+    F^R@F44 F·@F43 F·@F42 F·@F41 F·@F40 F·@F39 F·@F38 F·@F37 F·@F36 F·@F35 F·@F34 F·@F33 F·@F32 F·@F31 FvL@F30
+    course 42: 实验课。这一课没有加减针，整课织一次。
+  row 105 R  这一行开始时 89针 · 前45[0…44] · 后44[1…44]
+    F^L@F30 F·@F31 F·@F32 F·@F33 F·@F34 F·@F35 F·@F36 F·@F37 F·@F38 F·@F39 F·@F40 F·@F41 F·@F42 F·@F43 F·@F44 B·@B44 B·@B43 B·@B42 B·@B41 B·@B40 B·@B39 B·@B38 B·@B37 B·@B36 B·@B35 BvR@B34
+    course 43: 实验课。这一课没有加减针，整课织一次。
+  row 106 L  这一行开始时 89针 · 前45[0…44] · 后44[1…44]
+    B^R@B34 B·@B35 B·@B36 BvL@B37
+    course 44: 实验课。这一课没有加减针，整课织一次。
+  row 107 R  这一行开始时 89针 · 前45[0…44] · 后44[1…44]
+    B^L@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 B·@B22 B·@B21 B·@B20 B·@B19 B·@B18 B·@B17 B·@B16 B·@B15 B·@B14 B·@B13 BvR@B12
+    course 45: 实验课。这一课没有加减针，整课织一次。
+  row 108 X+  这一行开始时 89针 · 前45[0…44] · 后44[1…44]
+    B→@B44 B→@B43 B→@B42 B→@B41 B→@B40 B→@B39 B→@B38 B→@B37 B→@B36 B→@B35 B→@B34 B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13
+    course 46: 实验：织这一课之前，在 carried:75 所在的 B12 开口。空针先记下，这一课里只织一次。
+  row 109 X  这一行开始时 F45[0…44] / B45[1…45]
+    B←@B45 B←@B44 B←@B43 B←@B42 B←@B41 B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 180 加针开口之后平衡。course 46: counts match and the beds are one needle apart. Rack B -1 (F45[0…44] / B45[1…45] → F45[0…44] / B45[0…44]).
+  row 110 L  这一行开始时 90针 · 前45[0…44] · 后45[0…44]
+    B+R1@B11 B^R@B12 B·@B13 B·@B14 B·@B15 B·@B16 B·@B17 B·@B18 B·@B19 B·@B20 B·@B21 B·@B22 B·@B23 B·@B24 BvL@B25
+    course 46: 实验课。先做完全部加针开口，每完成一处就平衡；然后整课织一次，包括开口空针。
+  row 111 R  这一行开始时 90针 · 前45[0…44] · 后45[0…44]
+    B^L@B25 B·@B24 B·@B23 BvR@B22
+    course 47: 实验课。这一课没有加减针，整课织一次。
+  row 112 L  这一行开始时 90针 · 前45[0…44] · 后45[0…44]
+    B^R@B22 B·@B23 B·@B24 B·@B25 B·@B26 B·@B27 B·@B28 B·@B29 B·@B30 B·@B31 B·@B32 B·@B33 B·@B34 B·@B35 B·@B36 B·@B37 B·@B38 B·@B39 B·@B40 B·@B41 B·@B42 B·@B43 B·@B44 F·@F44 F·@F43 F·@F42 F·@F41 F·@F40 F·@F39 F·@F38 FvL@F37
+    course 48: 实验课。这一课没有加减针，整课织一次。
+  row 113 R  这一行开始时 90针 · 前45[0…44] · 后45[0…44]
+    F^L@F37 F·@F38 F·@F39 F·@F40 F·@F41 F·@F42 F·@F43 F·@F44 B·@B44 B-L1@B43 B·@B42 B-L1@B41 B·@B40 B·@B39 B·@B38 B-L1@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 BvR@B26
+    course 49: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 114 X  这一行开始时 90针 · 前45[0…44] · 后45[0…44]
+    B→@B42 B→@B41 B→@B40 B→@B39 B→@B38 B→@B37 B→@B36 B→@B35 B→@B34 B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    course 49: 实验：整课织完后，第 1 次从 B42 套到 B43（hole:c8:t98:g1）。
+  row 115 X  这一行开始时 89针 · 前45[0…44] · 后44[1…44]
+    B→@B41 B→@B40 B→@B39 B→@B38 B→@B37 B→@B36 B→@B35 B→@B34 B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1
+    course 49: 实验：整课织完后，第 1 次从 B41 套到 B42（carried:53）。
+  row 116 X  这一行开始时 F45[0…44] / B43[2…44]
+    B←@B44 B←@B43 B←@B42 B←@B41 B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2
+    实验：项 239 减针之后平衡。course 49: clear B44 with a −1 rack before the same-index flip (F45[0…44] / B43[2…44] → F45[0…44] / B43[1…43]).
+  row 117 Flip  这一行开始时 F45[0…44] / B43[1…43]
+    ⬆@F44
+    实验：项 239 减针之后平衡。course 49: right-fold flip F44→B44 (same index).
+  row 118 X  这一行开始时 F44[0…43] / B44[1…44]
+    B←@B44 B←@B43 B←@B42 B←@B41 B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 239 减针之后平衡。course 49: counts match and the beds are one needle apart. Rack B -1 (F44[0…43] / B44[1…44] → F44[0…43] / B44[0…43]).
+  row 119 X  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    B→@B36 B→@B35 B→@B34 B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    course 49: 实验：整课织完后，第 1 次从 B36 套到 B37（hole:c8:t96:g2）。
+  row 120 L  这一行开始时 87针 · 前44[0…43] · 后43[1…43]
+    B^R@B27 B·@B28 B·@B29 B·@B30 B·@B31 B·@B32 B·@B33 B·@B34 B·@B35 B·@B36 B-R1@B37 B·@B38 B·@B39 B·@B40 B·@B41 B·@B42 B·@B43 FvL@F43
+    course 50: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 121 X  这一行开始时 87针 · 前44[0…43] · 后43[1…43]
+    B←@B43 B←@B42 B←@B41 B←@B40 B←@B39 B←@B38
+    course 50: 实验：整课织完后，第 1 次从 B38 套到 B37（hole:c8:t96:g2）。
+  row 122 Flip  这一行开始时 F44[0…43] / B42[1…42]
+    ⬆@F43
+    实验：项 263 减针之后平衡。course 50: right-fold flip F43→B43 (same index).
+  row 123 X  这一行开始时 F43[0…42] / B43[1…43]
+    B←@B43 B←@B42 B←@B41 B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 263 减针之后平衡。course 50: counts match and the beds are one needle apart. Rack B -1 (F43[0…42] / B43[1…43] → F43[0…42] / B43[0…42]).
+  row 124 R  这一行开始时 86针 · 前43[0…42] · 后43[0…42]
+    B^L@B42 B·@B41 B·@B40 B·@B39 B·@B38 B·@B37 BvR@B36
+    course 51: 实验课。这一课没有加减针，整课织一次。
+  row 125 L  这一行开始时 86针 · 前43[0…42] · 后43[0…42]
+    B^R@B36 B·@B37 B·@B38 B·@B39 BvL@B40
+    course 52: 实验课。这一课没有加减针，整课织一次。
+  row 126 X+  这一行开始时 86针 · 前43[0…42] · 后43[0…42]
+    B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1 B←@B0
+    course 53: 实验：织这一课之前，在 hole:c8:t96:g2 所在的 B36 开口。空针先记下，这一课里只织一次。
+  row 127 X  这一行开始时 F43[0…42] / B44[-1…42]
+    B→@B42 B→@B41 B→@B40 B→@B39 B→@B38 B→@B37 B→@B36 B→@B35 B→@B34 B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0 B→@B-1
+    实验：项 286 加针开口之后平衡。course 53: rack B +1 so the right fold can flip one stitch (F43[0…42] / B44[-1…42] → F43[0…42] / B44[0…43]).
+  row 128 Flip  这一行开始时 F43[0…42] / B44[0…43]
+    ⬇@B43
+    实验：项 286 加针开口之后平衡。course 53: right-fold flip B43→F43 (same index).
+  row 129 X  这一行开始时 F44[0…43] / B43[0…42]
+    B→@B42 B→@B41 B→@B40 B→@B39 B→@B38 B→@B37 B→@B36 B→@B35 B→@B34 B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 286 加针开口之后平衡。course 53: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F44[0…43] / B43[1…43]).
+  row 130 R  这一行开始时 87针 · 前44[0…43] · 后43[1…43]
+    B^L@B42 B·@B41 B·@B40 B·@B39 B+R1@B38 B·@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 B·@B22 B·@B21 B·@B20 B·@B19 B·@B18 B·@B17 B·@B16 B·@B15 B·@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 B·@B7 B·@B6 B·@B5 BvR@B4
+    course 53: 实验课。先做完全部加针开口，每完成一处就平衡；然后整课织一次，包括开口空针。
+  row 131 L  这一行开始时 87针 · 前44[0…43] · 后43[1…43]
+    B^R@B4 B·@B5 B·@B6 B·@B7 BvL@B8
+    course 54: 实验课。这一课没有加减针，整课织一次。
+  row 132 R  这一行开始时 87针 · 前44[0…43] · 后43[1…43]
+    B^L@B8 B·@B7 B·@B6 B·@B5 B·@B4 B·@B3 BvR@B2
+    course 55: 实验课。这一课没有加减针，整课织一次。
+  row 133 L  这一行开始时 87针 · 前44[0…43] · 后43[1…43]
+    B^R@B2 BvL@B3
+    course 56: 实验课。这一课没有加减针，整课织一次。
+  row 134 R  这一行开始时 87针 · 前44[0…43] · 后43[1…43]
+    B^L@B3 B·@B2 B·@B1
+    course 57: 实验课。这一课没有加减针，整课织一次。
+  row 135 X+  这一行开始时 87针 · 前44[0…43] · 后43[1…43]
+    F→@F3 F→@F4 F→@F5 F→@F6 F→@F7 F→@F8 F→@F9 F→@F10 F→@F11 F→@F12 F→@F13 F→@F14 F→@F15 F→@F16 F→@F17 F→@F18 F→@F19 F→@F20 F→@F21 F→@F22 F→@F23 F→@F24 F→@F25 F→@F26 F→@F27 F→@F28 F→@F29 F→@F30 F→@F31 F→@F32 F→@F33 F→@F34 F→@F35 F→@F36 F→@F37 F→@F38 F→@F39 F→@F40 F→@F41 F→@F42 F→@F43
+    course 58: 实验：织这一课之前，在 carried:2 所在的 F2 开口。空针先记下，这一课里只织一次。
+  row 136 Flip  这一行开始时 F45[0…44] / B43[1…43]
+    ⬆@F44
+    实验：项 2 加针开口之后平衡。course 58: right-fold flip F44→B44 (same index).
+  row 137 X  这一行开始时 F44[0…43] / B44[1…44]
+    B←@B44 B←@B43 B←@B42 B←@B41 B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 2 加针开口之后平衡。course 58: counts match and the beds are one needle apart. Rack B -1 (F44[0…43] / B44[1…44] → F44[0…43] / B44[0…43]).
+  row 138 R  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    F·@F0 F·@F1 F+R1@F2 F·@F3 F·@F4 F·@F5 F·@F6 F·@F7 F·@F8 F·@F9 F·@F10 F·@F11 FvR@F12
+    course 58: 实验课。先做完全部加针开口，每完成一处就平衡；然后整课织一次，包括开口空针。
+  row 139 L  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    F^R@F12 F·@F11 F·@F10 F·@F9 F·@F8 F·@F7 F·@F6 F·@F5 FvL@F4
+    course 59: 实验课。这一课没有加减针，整课织一次。
+  row 140 R  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    F^L@F4 F·@F5 F·@F6 F·@F7 F·@F8 F·@F9 F·@F10 F·@F11 F·@F12 F·@F13 F·@F14 F·@F15 F·@F16 F·@F17 F·@F18 F·@F19 F·@F20 F·@F21 F·@F22 F·@F23 F·@F24 FvR@F25
+    course 60: 实验课。这一课没有加减针，整课织一次。
+  row 141 L  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    F^R@F25 FvL@F24
+    course 61: 实验课。这一课没有加减针，整课织一次。
+  row 142 R  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    F^L@F24 F·@F25 F·@F26 F·@F27 F·@F28 F·@F29 F·@F30 FvR@F31
+    course 62: 实验课。这一课没有加减针，整课织一次。
+  row 143 L  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    F^R@F31 F·@F30 F·@F29 F·@F28 F·@F27 F·@F26 F·@F25 F·@F24 F·@F23 F·@F22 F·@F21 F·@F20 F·@F19 F·@F18 F·@F17 F·@F16 F·@F15 F·@F14 FvL@F13
+    course 63: 实验课。这一课没有加减针，整课织一次。
+  row 144 R  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    F^L@F13 F·@F14 F·@F15 F·@F16 F·@F17 F·@F18 F·@F19 F·@F20 F·@F21 F·@F22 F·@F23 F·@F24 F·@F25 F·@F26 F·@F27 F·@F28 F·@F29 F·@F30 F·@F31 F·@F32 F·@F33 F·@F34 F·@F35 F·@F36 F·@F37 F·@F38 F·@F39 F·@F40 F·@F41 F·@F42 F·@F43 BvR@B43
+    course 64: 实验课。这一课没有加减针，整课织一次。
+  row 145 L  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    B^R@B43 F·@F43 F·@F42 F·@F41 F·@F40 F·@F39 F·@F38 F·@F37 F·@F36 F·@F35 F·@F34 F·@F33 F·@F32 F·@F31 F·@F30 F·@F29 F·@F28 F·@F27 FvL@F26
+    course 65: 实验课。这一课没有加减针，整课织一次。
+  row 146 R  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    F^L@F26 F·@F27 F·@F28 F·@F29 F·@F30 F·@F31 F·@F32 F·@F33 F·@F34 F·@F35 F·@F36 F·@F37 F·@F38 F·@F39 F·@F40 F·@F41 F·@F42 F·@F43 B·@B43 B·@B42 BvR@B41
+    course 66: 实验课。这一课没有加减针，整课织一次。
+  row 147 L  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    B^R@B41 B·@B42 B·@B43 F·@F43 F·@F42 F·@F41 F·@F40 F·@F39 F·@F38 F·@F37 F·@F36 F·@F35 F·@F34 F·@F33 FvL@F32
+    course 67: 实验课。这一课没有加减针，整课织一次。
+  row 148 R  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    F^L@F32 F·@F33 F·@F34 F·@F35 F·@F36 F·@F37 F·@F38 F·@F39 F·@F40 F·@F41 F·@F42 F·@F43 B·@B43 B·@B42 B·@B41 B·@B40 B·@B39 B·@B38 B·@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 B·@B22 B·@B21 B·@B20 B·@B19 B·@B18 B·@B17 B·@B16 B·@B15 B·@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 BvR@B7
+    course 68: 实验课。这一课没有加减针，整课织一次。
+  row 149 L  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    B^R@B7 B·@B8 B·@B9 B·@B10 B·@B11 B·@B12 B·@B13 B·@B14 B·@B15 B·@B16 B·@B17 B·@B18 B·@B19 B·@B20 B·@B21 BvL@B22
+    course 69: 实验课。这一课没有加减针，整课织一次。
+  row 150 R  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    B^L@B22 B·@B21 B·@B20 B·@B19 BvR@B18
+    course 70: 实验课。这一课没有加减针，整课织一次。
+  row 151 L  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    B^R@B18 B·@B19 B·@B20 B·@B21 B·@B22 B·@B23 B·@B24 B·@B25 BvL@B26
+    course 71: 实验课。这一课没有加减针，整课织一次。
+  row 152 R  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    B^L@B26 B·@B25 BvR@B24
+    course 72: 实验课。这一课没有加减针，整课织一次。
+  row 153 L  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    B^R@B24 B·@B25 B·@B26 B·@B27 B·@B28 B·@B29 B·@B30 B·@B31 B·@B32 B·@B33 B·@B34 B·@B35 BvL@B36
+    course 73: 实验课。这一课没有加减针，整课织一次。
+  row 154 R  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    B^L@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 BvR@B28
+    course 74: 实验课。这一课没有加减针，整课织一次。
+  row 155 L  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    B^R@B28 B·@B29 B·@B30 B·@B31 B·@B32 B·@B33 B·@B34 B·@B35 B·@B36 B·@B37 B·@B38 B·@B39 B·@B40 B·@B41 B·@B42 B·@B43 F·@F43 FvL@F42
+    course 75: 实验课。这一课没有加减针，整课织一次。
+  row 156 R  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    F^L@F42 F·@F43 B·@B43 B·@B42 B·@B41 B·@B40 B·@B39 B·@B38 B·@B37 B·@B36 BvR@B35
+    course 76: 实验课。这一课没有加减针，整课织一次。
+  row 157 L  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    B^R@B35 B·@B36 B·@B37 B·@B38 B·@B39 B·@B40 B·@B41 BvL@B42
+    course 77: 实验课。这一课没有加减针，整课织一次。
+  row 158 R  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    B^L@B42 B·@B41 B·@B40 B·@B39 BvR@B38
+    course 78: 实验课。这一课没有加减针，整课织一次。
+  row 159 L  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    B^R@B38 BvL@B39
+    course 79: 实验课。这一课没有加减针，整课织一次。
+  row 160 R  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    B^L@B39 B·@B38 B·@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 B·@B22 B·@B21 B·@B20 B·@B19 B·@B18 B·@B17 B·@B16 B·@B15 B·@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 B·@B7 B·@B6 B·@B5 B·@B4 B·@B3 BvR@B2
+    course 80: 实验课。这一课没有加减针，整课织一次。
+  row 161 L  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    B-R1@B2 B^R@B3 B·@B4 B·@B5 BvL@B6
+    course 81: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 162 X  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    B←@B43 B←@B42 B←@B41 B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3
+    course 81: 实验：整课织完后，第 1 次从 B3 套到 B2（carried:84）。
+  row 163 X  这一行开始时 F44[0…43] / B43[0…42]
+    B→@B42 B→@B41 B→@B40 B→@B39 B→@B38 B→@B37 B→@B36 B→@B35 B→@B34 B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 345 减针之后平衡。course 81: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F44[0…43] / B43[1…43]).
+  row 164 R  这一行开始时 87针 · 前44[0…43] · 后43[1…43]
+    B^L@B6 B·@B5 B·@B4 B·@B3 B·@B2 BvR@B1
+    course 82: 实验课。这一课没有加减针，整课织一次。
+  row 165 L  这一行开始时 87针 · 前44[0…43] · 后43[1…43]
+    B^R@B1 BvL@B2
+    course 83: 实验课。这一课没有加减针，整课织一次。
+  row 166 R  这一行开始时 87针 · 前44[0…43] · 后43[1…43]
+    B^L@B2 B·@B1
+    course 84: 实验课。这一课没有加减针，整课织一次。
+  row 167 X+  这一行开始时 87针 · 前44[0…43] · 后43[1…43]
+    F→@F1 F→@F2 F→@F3 F→@F4 F→@F5 F→@F6 F→@F7 F→@F8 F→@F9 F→@F10 F→@F11 F→@F12 F→@F13 F→@F14 F→@F15 F→@F16 F→@F17 F→@F18 F→@F19 F→@F20 F→@F21 F→@F22 F→@F23 F→@F24 F→@F25 F→@F26 F→@F27 F→@F28 F→@F29 F→@F30 F→@F31 F→@F32 F→@F33 F→@F34 F→@F35 F→@F36 F→@F37 F→@F38 F→@F39 F→@F40 F→@F41 F→@F42 F→@F43
+    course 85: 实验：织这一课之前，在 carried:0 所在的 F0 开口。空针先记下，这一课里只织一次。
+  row 168 Flip  这一行开始时 F45[0…44] / B43[1…43]
+    ⬆@F44
+    实验：项 0 加针开口之后平衡。course 85: right-fold flip F44→B44 (same index).
+  row 169 X  这一行开始时 F44[0…43] / B44[1…44]
+    B←@B44 B←@B43 B←@B42 B←@B41 B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 0 加针开口之后平衡。course 85: counts match and the beds are one needle apart. Rack B -1 (F44[0…43] / B44[1…44] → F44[0…43] / B44[0…43]).
+  row 170 R  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    F+R1@F0 F·@F1 FvR@F2
+    course 85: 实验课。先做完全部加针开口，每完成一处就平衡；然后整课织一次，包括开口空针。
+  row 171 X  这一行开始时 F45[-1…43] / B44[0…43]
+    F→@F-1 F→@F0 F→@F1 F→@F2 F→@F3 F→@F4 F→@F5 F→@F6 F→@F7 F→@F8 F→@F9 F→@F10 F→@F11 F→@F12 F→@F13 F→@F14 F→@F15 F→@F16 F→@F17 F→@F18 F→@F19 F→@F20 F→@F21 F→@F22 F→@F23 F→@F24 F→@F25 F→@F26 F→@F27 F→@F28 F→@F29 F→@F30 F→@F31 F→@F32 F→@F33 F→@F34 F→@F35 F→@F36 F→@F37 F→@F38 F→@F39 F→@F40 F→@F41 F→@F42 F→@F43
+    实验：项 4 加针开口之后平衡。course 86: front seats toward F0 by +1 (F45[-1…43] / B44[0…43] → F45[0…44] / B44[0…43]).
+  row 172 X  这一行开始时 F45[0…44] / B44[0…43]
+    B→@B43 B→@B42 B→@B41 B→@B40 B→@B39 B→@B38 B→@B37 B→@B36 B→@B35 B→@B34 B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 4 加针开口之后平衡。course 86: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F45[0…44] / B44[1…44]).
+  row 173 L  这一行开始时 89针 · 前45[0…44] · 后44[1…44]
+    F^R@F3 F·@F2 F+L1@F1 F·@F0 B-R1@B1 B·@B2 B·@B3 BvL@B4
+    course 86: 实验课。先做完全部加针开口，每完成一处就平衡；然后整课织一次，包括开口空针和将要减掉的针；再按走向逐个减针，每减完一处就平衡。
+  row 174 X  这一行开始时 89针 · 前45[0…44] · 后44[1…44]
+    B←@B44 B←@B43 B←@B42 B←@B41 B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2
+    course 86: 实验：整课织完后，第 1 次从 B2 套到 B1（carried:86）。
+  row 175 Flip  这一行开始时 F45[0…44] / B43[1…43]
+    ⬆@F44
+    实验：项 5 减针之后平衡。course 86: right-fold flip F44→B44 (same index).
+  row 176 X  这一行开始时 F44[0…43] / B44[1…44]
+    B←@B44 B←@B43 B←@B42 B←@B41 B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 5 减针之后平衡。course 86: counts match and the beds are one needle apart. Rack B -1 (F44[0…43] / B44[1…44] → F44[0…43] / B44[0…43]).
+  row 177 R  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    B^L@B2 B·@B1 B·@B0 F·@F0 F·@F1 F·@F2 F·@F3 F·@F4 F·@F5 FvR@F6
+    course 87: 实验课。这一课没有加减针，整课织一次。
+  row 178 L  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    F^R@F6 FvL@F5
+    course 88: 实验课。这一课没有加减针，整课织一次。
+  row 179 X+  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    F→@F10 F→@F11 F→@F12 F→@F13 F→@F14 F→@F15 F→@F16 F→@F17 F→@F18 F→@F19 F→@F20 F→@F21 F→@F22 F→@F23 F→@F24 F→@F25 F→@F26 F→@F27 F→@F28 F→@F29 F→@F30 F→@F31 F→@F32 F→@F33 F→@F34 F→@F35 F→@F36 F→@F37 F→@F38 F→@F39 F→@F40 F→@F41 F→@F42 F→@F43
+    course 89: 实验：织这一课之前，在 carried:10 所在的 F9 开口。空针先记下，这一课里只织一次。
+  row 180 X  这一行开始时 F45[0…44] / B44[0…43]
+    B→@B43 B→@B42 B→@B41 B→@B40 B→@B39 B→@B38 B→@B37 B→@B36 B→@B35 B→@B34 B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 24 加针开口之后平衡。course 89: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F45[0…44] / B44[1…44]).
+  row 181 X+  这一行开始时 89针 · 前45[0…44] · 后44[1…44]
+    F→@F7 F→@F8 F→@F9 F→@F10 F→@F11 F→@F12 F→@F13 F→@F14 F→@F15 F→@F16 F→@F17 F→@F18 F→@F19 F→@F20 F→@F21 F→@F22 F→@F23 F→@F24 F→@F25 F→@F26 F→@F27 F→@F28 F→@F29 F→@F30 F→@F31 F→@F32 F→@F33 F→@F34 F→@F35 F→@F36 F→@F37 F→@F38 F→@F39 F→@F40 F→@F41 F→@F42 F→@F43 F→@F44
+    course 89: 实验：织这一课之前，在 carried:3 所在的 F6 开口。空针先记下，这一课里只织一次。
+  row 182 Flip  这一行开始时 F46[0…45] / B44[1…44]
+    ⬆@F45
+    实验：项 21 加针开口之后平衡。course 89: right-fold flip F45→B45 (same index).
+  row 183 X  这一行开始时 F45[0…44] / B45[1…45]
+    B←@B45 B←@B44 B←@B43 B←@B42 B←@B41 B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 21 加针开口之后平衡。course 89: counts match and the beds are one needle apart. Rack B -1 (F45[0…44] / B45[1…45] → F45[0…44] / B45[0…44]).
+  row 184 R  这一行开始时 90针 · 前45[0…44] · 后45[0…44]
+    F^L@F5 F+R1@F6 F·@F7 F·@F8 F·@F9 F+R1@F10 F·@F11 F·@F12 F·@F13 F·@F14 F·@F15 F·@F16 FvR@F17
+    course 89: 实验课。先做完全部加针开口，每完成一处就平衡；然后整课织一次，包括开口空针。
+  row 185 X+  这一行开始时 90针 · 前45[0…44] · 后45[0…44]
+    F←@F0 F←@F1 F←@F2 F←@F3 F←@F4 F←@F5 F←@F6 F←@F7 F←@F8 F←@F9 F←@F10 F←@F11 F←@F12 F←@F13 F←@F14 F←@F15 F←@F16
+    course 90: 实验：织这一课之前，在 carried:17 所在的 F17 开口。空针先记下，这一课里只织一次。
+  row 186 X  这一行开始时 F46[-1…44] / B45[0…44]
+    F→@F-1 F→@F0 F→@F1 F→@F2 F→@F3 F→@F4 F→@F5 F→@F6 F→@F7 F→@F8 F→@F9 F→@F10 F→@F11 F→@F12 F→@F13 F→@F14 F→@F15 F→@F16 F→@F17 F→@F18 F→@F19 F→@F20 F→@F21 F→@F22 F→@F23 F→@F24 F→@F25 F→@F26 F→@F27 F→@F28 F→@F29 F→@F30 F→@F31 F→@F32 F→@F33 F→@F34 F→@F35 F→@F36 F→@F37 F→@F38 F→@F39 F→@F40 F→@F41 F→@F42 F→@F43 F→@F44
+    实验：项 31 加针开口之后平衡。course 90: front seats toward F0 by +1 (F46[-1…44] / B45[0…44] → F46[0…45] / B45[0…44]).
+  row 187 X  这一行开始时 F46[0…45] / B45[0…44]
+    B→@B44 B→@B43 B→@B42 B→@B41 B→@B40 B→@B39 B→@B38 B→@B37 B→@B36 B→@B35 B→@B34 B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 31 加针开口之后平衡。course 90: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F46[0…45] / B45[1…45]).
+  row 188 L  这一行开始时 91针 · 前46[0…45] · 后45[1…45]
+    F+R1@F18 F^R@F17 FvL@F16
+    course 90: 实验课。先做完全部加针开口，每完成一处就平衡；然后整课织一次，包括开口空针。
+  row 189 R  这一行开始时 91针 · 前46[0…45] · 后45[1…45]
+    F^L@F16 F·@F17 F·@F18 F·@F19 F·@F20 F·@F21 F·@F22 FvR@F23
+    course 91: 实验课。这一课没有加减针，整课织一次。
+  row 190 L  这一行开始时 91针 · 前46[0…45] · 后45[1…45]
+    F^R@F23 FvL@F22
+    course 92: 实验课。这一课没有加减针，整课织一次。
+  row 191 R  这一行开始时 91针 · 前46[0…45] · 后45[1…45]
+    F^L@F22 F·@F23 F·@F24 F·@F25 F·@F26 F·@F27 F·@F28 F·@F29 F·@F30 F·@F31 F·@F32 F·@F33 F·@F34 F·@F35 F·@F36 FvR@F37
+    course 93: 实验课。这一课没有加减针，整课织一次。
+  row 192 L  这一行开始时 91针 · 前46[0…45] · 后45[1…45]
+    F^R@F37 F·@F36 F·@F35 F·@F34 F·@F33 F·@F32 F·@F31 F·@F30 F·@F29 F·@F28 F·@F27 F·@F26 F·@F25 FvL@F24
+    course 94: 实验课。这一课没有加减针，整课织一次。
+  row 193 R  这一行开始时 91针 · 前46[0…45] · 后45[1…45]
+    F^L@F24 F·@F25 F-R1@F26 F·@F27 F·@F28 F·@F29 F·@F30 F·@F31 F·@F32 F·@F33 F·@F34 F·@F35 F·@F36 F·@F37 F·@F38 F·@F39 F·@F40 F·@F41 F·@F42 F·@F43 F·@F44 F·@F45 B·@B45 BvR@B44
+    course 95: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 194 X  这一行开始时 91针 · 前46[0…45] · 后45[1…45]
+    F←@F27 F←@F28 F←@F29 F←@F30 F←@F31 F←@F32 F←@F33 F←@F34 F←@F35 F←@F36 F←@F37 F←@F38 F←@F39 F←@F40 F←@F41 F←@F42 F←@F43 F←@F44 F←@F45
+    course 95: 实验：整课织完后，第 1 次从 F27 套到 F26（carried:29）。
+  row 195 X  这一行开始时 F45[0…44] / B45[1…45]
+    B←@B45 B←@B44 B←@B43 B←@B42 B←@B41 B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 75 减针之后平衡。course 95: counts match and the beds are one needle apart. Rack B -1 (F45[0…44] / B45[1…45] → F45[0…44] / B45[0…44]).
+  row 196 L  这一行开始时 90针 · 前45[0…44] · 后45[0…44]
+    B^R@B43 B·@B44 F·@F44 F·@F43 F·@F42 F·@F41 F·@F40 F·@F39 F·@F38 F·@F37 F·@F36 F·@F35 FvL@F34
+    course 96: 实验课。这一课没有加减针，整课织一次。
+  row 197 R  这一行开始时 90针 · 前45[0…44] · 后45[0…44]
+    F^L@F34 F·@F35 F·@F36 F·@F37 F·@F38 F·@F39 F·@F40 F·@F41 F·@F42 F·@F43 F·@F44 B·@B44 B·@B43 B·@B42 B·@B41 B·@B40 B·@B39 B·@B38 BvR@B37
+    course 97: 实验课。这一课没有加减针，整课织一次。
+  row 198 L  这一行开始时 90针 · 前45[0…44] · 后45[0…44]
+    B^R@B37 B·@B38 B·@B39 B·@B40 B·@B41 BvL@B42
+    course 98: 实验课。这一课没有加减针，整课织一次。
+  row 199 R  这一行开始时 90针 · 前45[0…44] · 后45[0…44]
+    B^L@B42 B·@B41 B·@B40 B·@B39 B·@B38 B·@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 BvR@B29
+    course 99: 实验课。这一课没有加减针，整课织一次。
+  row 200 L  这一行开始时 90针 · 前45[0…44] · 后45[0…44]
+    B^R@B29 B·@B30 B·@B31 B·@B32 B·@B33 B·@B34 B·@B35 BvL@B36
+    course 100: 实验课。这一课没有加减针，整课织一次。
+  row 201 R  这一行开始时 90针 · 前45[0…44] · 后45[0…44]
+    B^L@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 B·@B22 B·@B21 B·@B20 B·@B19 B·@B18 B·@B17 B·@B16 B·@B15 B·@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 B·@B7 B·@B6 B·@B5 BvR@B4
+    course 101: 实验课。这一课没有加减针，整课织一次。
+  row 202 L  这一行开始时 90针 · 前45[0…44] · 后45[0…44]
+    B^R@B4 B·@B5 B·@B6 B·@B7 B·@B8 B·@B9 B·@B10 B·@B11 B·@B12 B·@B13 B·@B14 B·@B15 BvL@B16
+    course 102: 实验课。这一课没有加减针，整课织一次。
+  row 203 R  这一行开始时 90针 · 前45[0…44] · 后45[0…44]
+    B^L@B16 B·@B15 B·@B14 B·@B13 B·@B12 BvR@B11
+    course 103: 实验课。这一课没有加减针，整课织一次。
+  row 204 L  这一行开始时 90针 · 前45[0…44] · 后45[0…44]
+    B^R@B11 B·@B12 B·@B13 B·@B14 B·@B15 B·@B16 B·@B17 B·@B18 B·@B19 B·@B20 B·@B21 B·@B22 B·@B23 B·@B24 B·@B25 BvL@B26
+    course 104: 实验课。这一课没有加减针，整课织一次。
+  row 205 R  这一行开始时 90针 · 前45[0…44] · 后45[0…44]
+    B^L@B26 B·@B25 B·@B24 B·@B23 B·@B22 B·@B21 B·@B20 B·@B19 B·@B18 BvR@B17
+    course 105: 实验课。这一课没有加减针，整课织一次。
+  row 206 L  这一行开始时 90针 · 前45[0…44] · 后45[0…44]
+    B-R1@B17 B^R@B18 B·@B19 B·@B20 B·@B21 B·@B22 B·@B23 B·@B24 B·@B25 B·@B26 B·@B27 B·@B28 B·@B29 B·@B30 B·@B31 B·@B32 B·@B33 B·@B34 B·@B35 B·@B36 B·@B37 B·@B38 B·@B39 B·@B40 B·@B41 B·@B42 B·@B43 BvL@B44
+    course 106: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 207 X  这一行开始时 90针 · 前45[0…44] · 后45[0…44]
+    B←@B44 B←@B43 B←@B42 B←@B41 B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18
+    course 106: 实验：整课织完后，第 1 次从 B18 套到 B17（carried:68）。
+  row 208 X  这一行开始时 F45[0…44] / B44[0…43]
+    B→@B43 B→@B42 B→@B41 B→@B40 B→@B39 B→@B38 B→@B37 B→@B36 B→@B35 B→@B34 B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 234 减针之后平衡。course 106: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F45[0…44] / B44[1…44]).
+  row 209 R  这一行开始时 89针 · 前45[0…44] · 后44[1…44]
+    B^L@B44 B·@B43 B·@B42 B·@B41 B·@B40 B·@B39 B·@B38 B·@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 BvR@B25
+    course 107: 实验课。这一课没有加减针，整课织一次。
+  row 210 L  这一行开始时 89针 · 前45[0…44] · 后44[1…44]
+    B^R@B25 B·@B26 B·@B27 B·@B28 B·@B29 B·@B30 B·@B31 B·@B32 B·@B33 B·@B34 B·@B35 B·@B36 B·@B37 B·@B38 B·@B39 B·@B40 B·@B41 B·@B42 B·@B43 B·@B44 F·@F44 F·@F43 F·@F42 F·@F41 F·@F40 F·@F39 FvL@F38
+    course 108: 实验课。这一课没有加减针，整课织一次。
+  row 211 R  这一行开始时 89针 · 前45[0…44] · 后44[1…44]
+    F^L@F38 F·@F39 F·@F40 F·@F41 F·@F42 F-R1@F43 F·@F44 B·@B44 B·@B43 B·@B42 B·@B41 B·@B40 B·@B39 B·@B38 B·@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 B·@B22 B·@B21 B·@B20 B·@B19 B·@B18 B·@B17 B·@B16 B·@B15 B·@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 BvR@B8
+    course 109: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 212 X  这一行开始时 89针 · 前45[0…44] · 后44[1…44]
+    F←@F44
+    course 109: 实验：整课织完后，第 1 次从 F44 套到 F43（carried:46）。
+  row 213 X  这一行开始时 F44[0…43] / B44[1…44]
+    B←@B44 B←@B43 B←@B42 B←@B41 B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 313 减针之后平衡。course 109: counts match and the beds are one needle apart. Rack B -1 (F44[0…43] / B44[1…44] → F44[0…43] / B44[0…43]).
+  row 214 L  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    B-R1@B7 B^R@B8 BvL@B9
+    course 110: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 215 X  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    B←@B43 B←@B42 B←@B41 B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8
+    course 110: 实验：整课织完后，第 1 次从 B8 套到 B7（carried:77）。
+  row 216 X  这一行开始时 F44[0…43] / B43[0…42]
+    B→@B42 B→@B41 B→@B40 B→@B39 B→@B38 B→@B37 B→@B36 B→@B35 B→@B34 B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 351 减针之后平衡。course 110: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F44[0…43] / B43[1…43]).
+  row 217 R  这一行开始时 87针 · 前44[0…43] · 后43[1…43]
+    B^L@B9 B·@B8 B·@B7 B·@B6 B·@B5 B·@B4 B·@B3 B·@B2 B·@B1
+    course 111: 实验课。这一课没有加减针，整课织一次。
+  row 218 X+  这一行开始时 87针 · 前44[0…43] · 后43[1…43]
+    F→@F1 F→@F2 F→@F3 F→@F4 F→@F5 F→@F6 F→@F7 F→@F8 F→@F9 F→@F10 F→@F11 F→@F12 F→@F13 F→@F14 F→@F15 F→@F16 F→@F17 F→@F18 F→@F19 F→@F20 F→@F21 F→@F22 F→@F23 F→@F24 F→@F25 F→@F26 F→@F27 F→@F28 F→@F29 F→@F30 F→@F31 F→@F32 F→@F33 F→@F34 F→@F35 F→@F36 F→@F37 F→@F38 F→@F39 F→@F40 F→@F41 F→@F42 F→@F43
+    course 112: 实验：织这一课之前，在 hole:c86:t4:g1 所在的 F0 开口。空针先记下，这一课里只织一次。
+  row 219 Flip  这一行开始时 F45[0…44] / B43[1…43]
+    ⬆@F44
+    实验：项 0 加针开口之后平衡。course 112: right-fold flip F44→B44 (same index).
+  row 220 X  这一行开始时 F44[0…43] / B44[1…44]
+    B←@B44 B←@B43 B←@B42 B←@B41 B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 0 加针开口之后平衡。course 112: counts match and the beds are one needle apart. Rack B -1 (F44[0…43] / B44[1…44] → F44[0…43] / B44[0…43]).
+  row 221 R  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    F+R1@F0 F·@F1 F·@F2 F·@F3 F·@F4 F·@F5 FvR@F6
+    course 112: 实验课。先做完全部加针开口，每完成一处就平衡；然后整课织一次，包括开口空针。
+  row 222 L  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    F^R@F6 F·@F5 FvL@F4
+    course 113: 实验课。这一课没有加减针，整课织一次。
+  row 223 R  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    F^L@F4 F·@F5 F·@F6 F·@F7 F·@F8 F·@F9 F·@F10 F·@F11 F·@F12 F·@F13 F·@F14 F·@F15 F·@F16 FvR@F17
+    course 114: 实验课。这一课没有加减针，整课织一次。
+  row 224 L  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    F^R@F17 F·@F16 F·@F15 F·@F14 F·@F13 F·@F12 F·@F11 F·@F10 F·@F9 FvL@F8
+    course 115: 实验课。这一课没有加减针，整课织一次。
+  row 225 X+  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    F→@F19 F→@F20 F→@F21 F→@F22 F→@F23 F→@F24 F→@F25 F→@F26 F→@F27 F→@F28 F→@F29 F→@F30 F→@F31 F→@F32 F→@F33 F→@F34 F→@F35 F→@F36 F→@F37 F→@F38 F→@F39 F→@F40 F→@F41 F→@F42 F→@F43
+    course 116: 实验：织这一课之前，在 hole:c90:t31:g1 所在的 F18 开口。空针先记下，这一课里只织一次。
+  row 226 X  这一行开始时 F45[0…44] / B44[0…43]
+    B→@B43 B→@B42 B→@B41 B→@B40 B→@B39 B→@B38 B→@B37 B→@B36 B→@B35 B→@B34 B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 43 加针开口之后平衡。course 116: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F45[0…44] / B44[1…44]).
+  row 227 X+  这一行开始时 89针 · 前45[0…44] · 后44[1…44]
+    F→@F11 F→@F12 F→@F13 F→@F14 F→@F15 F→@F16 F→@F17 F→@F18 F→@F19 F→@F20 F→@F21 F→@F22 F→@F23 F→@F24 F→@F25 F→@F26 F→@F27 F→@F28 F→@F29 F→@F30 F→@F31 F→@F32 F→@F33 F→@F34 F→@F35 F→@F36 F→@F37 F→@F38 F→@F39 F→@F40 F→@F41 F→@F42 F→@F43 F→@F44
+    course 116: 实验：织这一课之前，在 carried:9 所在的 F10 开口。空针先记下，这一课里只织一次。
+  row 228 Flip  这一行开始时 F46[0…45] / B44[1…44]
+    ⬆@F45
+    实验：项 35 加针开口之后平衡。course 116: right-fold flip F45→B45 (same index).
+  row 229 X  这一行开始时 F45[0…44] / B45[1…45]
+    B←@B45 B←@B44 B←@B43 B←@B42 B←@B41 B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 35 加针开口之后平衡。course 116: counts match and the beds are one needle apart. Rack B -1 (F45[0…44] / B45[1…45] → F45[0…44] / B45[0…44]).
+  row 230 R  这一行开始时 90针 · 前45[0…44] · 后45[0…44]
+    F^L@F8 F·@F9 F+R1@F10 F·@F11 F·@F12 F·@F13 F·@F14 F·@F15 F·@F16 F·@F17 F·@F18 F+R1@F19 F·@F20 F·@F21 F·@F22 F·@F23 F·@F24 FvR@F25
+    course 116: 实验课。先做完全部加针开口，每完成一处就平衡；然后整课织一次，包括开口空针。
+  row 231 L  这一行开始时 90针 · 前45[0…44] · 后45[0…44]
+    F^R@F25 F·@F24 F·@F23 F·@F22 F·@F21 F·@F20 FvL@F19
+    course 117: 实验课。这一课没有加减针，整课织一次。
+  row 232 R  这一行开始时 90针 · 前45[0…44] · 后45[0…44]
+    F^L@F19 F·@F20 F·@F21 F·@F22 F·@F23 F·@F24 F·@F25 F·@F26 FvR@F27
+    course 118: 实验课。这一课没有加减针，整课织一次。
+  row 233 L  这一行开始时 90针 · 前45[0…44] · 后45[0…44]
+    F^R@F27 FvL@F26
+    course 119: 实验课。这一课没有加减针，整课织一次。
+  row 234 R  这一行开始时 90针 · 前45[0…44] · 后45[0…44]
+    F^L@F26 F·@F27 F·@F28 F·@F29 F·@F30 F·@F31 F·@F32 F·@F33 F·@F34 F·@F35 F-R1@F36 F·@F37 F·@F38 F·@F39 F·@F40 FvR@F41
+    course 120: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 235 X  这一行开始时 90针 · 前45[0…44] · 后45[0…44]
+    F←@F37 F←@F38 F←@F39 F←@F40 F←@F41 F←@F42 F←@F43 F←@F44
+    course 120: 实验：整课织完后，第 1 次从 F37 套到 F36（carried:37）。
+  row 236 Flip  这一行开始时 F44[0…43] / B45[0…44]
+    ⬇@B44
+    实验：项 77 减针之后平衡。course 120: right-fold flip B44→F44 (same index).
+  row 237 X  这一行开始时 F45[0…44] / B44[0…43]
+    B→@B43 B→@B42 B→@B41 B→@B40 B→@B39 B→@B38 B→@B37 B→@B36 B→@B35 B→@B34 B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 77 减针之后平衡。course 120: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F45[0…44] / B44[1…44]).
+  row 238 L  这一行开始时 89针 · 前45[0…44] · 后44[1…44]
+    F^R@F40 FvL@F39
+    course 121: 实验课。这一课没有加减针，整课织一次。
+  row 239 R  这一行开始时 89针 · 前45[0…44] · 后44[1…44]
+    F^L@F39 F·@F40 F·@F41 F·@F42 F·@F43 F·@F44 B·@B44 B·@B43 B·@B42 B·@B41 B·@B40 B·@B39 B·@B38 B·@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B-L1@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 BvR@B22
+    course 122: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 240 X  这一行开始时 89针 · 前45[0…44] · 后44[1…44]
+    B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1
+    course 122: 实验：整课织完后，第 1 次从 B27 套到 B28（carried:56）。
+  row 241 X  这一行开始时 F45[0…44] / B43[2…44]
+    B←@B44 B←@B43 B←@B42 B←@B41 B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2
+    实验：项 106 减针之后平衡。course 122: clear B44 with a −1 rack before the same-index flip (F45[0…44] / B43[2…44] → F45[0…44] / B43[1…43]).
+  row 242 Flip  这一行开始时 F45[0…44] / B43[1…43]
+    ⬆@F44
+    实验：项 106 减针之后平衡。course 122: right-fold flip F44→B44 (same index).
+  row 243 X  这一行开始时 F44[0…43] / B44[1…44]
+    B←@B44 B←@B43 B←@B42 B←@B41 B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 106 减针之后平衡。course 122: counts match and the beds are one needle apart. Rack B -1 (F44[0…43] / B44[1…44] → F44[0…43] / B44[0…43]).
+  row 244 L  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    B^R@B21 B·@B22 BvL@B23
+    course 123: 实验课。这一课没有加减针，整课织一次。
+  row 245 R  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    B^L@B23 B·@B22 B·@B21 B·@B20 B·@B19 B·@B18 B·@B17 B·@B16 B·@B15 B·@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B-L1@B8 B·@B7 B·@B6 B·@B5 B·@B4 B·@B3 BvR@B2
+    course 124: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 246 X  这一行开始时 88针 · 前44[0…43] · 后44[0…43]
+    B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    course 124: 实验：整课织完后，第 1 次从 B7 套到 B8（carried:75）。
+  row 247 L  这一行开始时 87针 · 前44[0…43] · 后43[1…43]
+    B^R@B3 B·@B4 B·@B5 B·@B6 B·@B7 B·@B8 B·@B9 B·@B10 B-R1@B11 B·@B12 B·@B13 B·@B14 B·@B15 B-R1@B16 B·@B17 B·@B18 B·@B19 B·@B20 B·@B21 B·@B22 B·@B23 B·@B24 B·@B25 B·@B26 B·@B27 B·@B28 B·@B29 B·@B30 B·@B31 B·@B32 B·@B33 B·@B34 B·@B35 B·@B36 B·@B37 B·@B38 B·@B39 B·@B40 B·@B41 B·@B42 B·@B43 F·@F43 FvL@F42
+    course 125: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 248 X  这一行开始时 87针 · 前44[0…43] · 后43[1…43]
+    B←@B43 B←@B42 B←@B41 B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12
+    course 125: 实验：整课织完后，第 1 次从 B12 套到 B11（carried:73）。
+  row 249 Flip  这一行开始时 F44[0…43] / B42[1…42]
+    ⬆@F43
+    实验：项 144 减针之后平衡。course 125: right-fold flip F43→B43 (same index).
+  row 250 X  这一行开始时 F43[0…42] / B43[1…43]
+    B←@B43 B←@B42 B←@B41 B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 144 减针之后平衡。course 125: counts match and the beds are one needle apart. Rack B -1 (F43[0…42] / B43[1…43] → F43[0…42] / B43[0…42]).
+  row 251 X  这一行开始时 86针 · 前43[0…42] · 后43[0…42]
+    B←@B42 B←@B41 B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15
+    course 125: 实验：整课织完后，第 1 次从 B15 套到 B14（carried:68）。
+  row 252 X  这一行开始时 F43[0…42] / B42[0…41]
+    B→@B41 B→@B40 B→@B39 B→@B38 B→@B37 B→@B36 B→@B35 B→@B34 B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 148 减针之后平衡。course 125: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F43[0…42] / B42[1…42]).
+  row 253 R  这一行开始时 85针 · 前43[0…42] · 后42[1…42]
+    F^L@F42 B·@B42 B·@B41 B·@B40 B·@B39 B·@B38 B-L1@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 BvR@B22
+    course 126: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 254 X  这一行开始时 85针 · 前43[0…42] · 后42[1…42]
+    B→@B36 B→@B35 B→@B34 B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1
+    course 126: 实验：整课织完后，第 1 次从 B36 套到 B37（carried:49）。
+  row 255 X  这一行开始时 F43[0…42] / B41[2…42]
+    B←@B42 B←@B41 B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2
+    实验：项 183 减针之后平衡。course 126: clear B42 with a −1 rack before the same-index flip (F43[0…42] / B41[2…42] → F43[0…42] / B41[1…41]).
+  row 256 Flip  这一行开始时 F43[0…42] / B41[1…41]
+    ⬆@F42
+    实验：项 183 减针之后平衡。course 126: right-fold flip F42→B42 (same index).
+  row 257 X  这一行开始时 F42[0…41] / B42[1…42]
+    B←@B42 B←@B41 B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 183 减针之后平衡。course 126: counts match and the beds are one needle apart. Rack B -1 (F42[0…41] / B42[1…42] → F42[0…41] / B42[0…41]).
+  row 258 L  这一行开始时 84针 · 前42[0…41] · 后42[0…41]
+    B^R@B21 B·@B22 B·@B23 B-R1@B24 B·@B25 B·@B26 B·@B27 B·@B28 B·@B29 B·@B30 B·@B31 B·@B32 B·@B33 B·@B34 B·@B35 B·@B36 B·@B37 B·@B38 B·@B39 B·@B40 B·@B41 F·@F41 F·@F40 F·@F39 F·@F38 F·@F37 F·@F36 F·@F35 F·@F34 F·@F33 FvL@F32
+    course 127: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 259 X  这一行开始时 84针 · 前42[0…41] · 后42[0…41]
+    B←@B41 B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25
+    course 127: 实验：整课织完后，第 1 次从 B25 套到 B24（hole:c7:t73:g1）。
+  row 260 X  这一行开始时 F42[0…41] / B41[0…40]
+    B→@B40 B→@B39 B→@B38 B→@B37 B→@B36 B→@B35 B→@B34 B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 201 减针之后平衡。course 127: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F42[0…41] / B41[1…41]).
+  row 261 R  这一行开始时 83针 · 前42[0…41] · 后41[1…41]
+    F^L@F32 F·@F33 F·@F34 F·@F35 F·@F36 F·@F37 F-R1@F38 F·@F39 F·@F40 F·@F41 B·@B41 B·@B40 B·@B39 B·@B38 B·@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 B·@B22 B·@B21 B·@B20 B·@B19 B·@B18 BvR@B17
+    course 128: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 262 X  这一行开始时 83针 · 前42[0…41] · 后41[1…41]
+    F←@F39 F←@F40 F←@F41
+    course 128: 实验：整课织完后，第 1 次从 F39 套到 F38（hole:c7:t57:g1）。
+  row 263 X  这一行开始时 F41[0…40] / B41[1…41]
+    B←@B41 B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 234 减针之后平衡。course 128: counts match and the beds are one needle apart. Rack B -1 (F41[0…40] / B41[1…41] → F41[0…40] / B41[0…40]).
+  row 264 L  这一行开始时 82针 · 前41[0…40] · 后41[0…40]
+    B^R@B16 BvL@B17
+    course 129: 实验课。这一课没有加减针，整课织一次。
+  row 265 R  这一行开始时 82针 · 前41[0…40] · 后41[0…40]
+    B^L@B17 B·@B16 B·@B15 B·@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 B·@B7 B·@B6 B·@B5 B·@B4 B·@B3 B·@B2 B·@B1 B·@B0
+    course 130: 实验课。这一课没有加减针，整课织一次。
+  row 266 X+  这一行开始时 82针 · 前41[0…40] · 后41[0…40]
+    F→@F2 F→@F3 F→@F4 F→@F5 F→@F6 F→@F7 F→@F8 F→@F9 F→@F10 F→@F11 F→@F12 F→@F13 F→@F14 F→@F15 F→@F16 F→@F17 F→@F18 F→@F19 F→@F20 F→@F21 F→@F22 F→@F23 F→@F24 F→@F25 F→@F26 F→@F27 F→@F28 F→@F29 F→@F30 F→@F31 F→@F32 F→@F33 F→@F34 F→@F35 F→@F36 F→@F37 F→@F38 F→@F39 F→@F40
+    course 131: 实验：织这一课之前，在 hole:c112:t0:g1 所在的 F1 开口。空针先记下，这一课里只织一次。
+  row 267 X  这一行开始时 F42[0…41] / B41[0…40]
+    B→@B40 B→@B39 B→@B38 B→@B37 B→@B36 B→@B35 B→@B34 B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 1 加针开口之后平衡。course 131: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F42[0…41] / B41[1…41]).
+  row 268 R  这一行开始时 83针 · 前42[0…41] · 后41[1…41]
+    F^R@F0 F+R1@F1 FvR@F2
+    course 131: 实验课。先做完全部加针开口，每完成一处就平衡；然后整课织一次，包括开口空针。
+  row 269 L  这一行开始时 83针 · 前42[0…41] · 后41[1…41]
+    F^L@F2 F-L1@F1 F·@F0 BvL@B1
+    course 132: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 270 X  这一行开始时 83针 · 前42[0…41] · 后41[1…41]
+    F→@F0
+    course 132: 实验：整课织完后，第 1 次从 F0 套到 F1（hole:c112:t0:g1）。
+  row 271 X  这一行开始时 F41[1…41] / B41[1…41]
+    F←@F1 F←@F2 F←@F3 F←@F4 F←@F5 F←@F6 F←@F7 F←@F8 F←@F9 F←@F10 F←@F11 F←@F12 F←@F13 F←@F14 F←@F15 F←@F16 F←@F17 F←@F18 F←@F19 F←@F20 F←@F21 F←@F22 F←@F23 F←@F24 F←@F25 F←@F26 F←@F27 F←@F28 F←@F29 F←@F30 F←@F31 F←@F32 F←@F33 F←@F34 F←@F35 F←@F36 F←@F37 F←@F38 F←@F39 F←@F40 F←@F41
+    实验：项 2 减针之后平衡。course 132: front seats toward F0 by −1 (F41[1…41] / B41[1…41] → F41[0…40] / B41[1…41]).
+  row 272 X  这一行开始时 F41[0…40] / B41[1…41]
+    B←@B41 B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 2 减针之后平衡。course 132: counts match and the beds are one needle apart. Rack B -1 (F41[0…40] / B41[1…41] → F41[0…40] / B41[0…40]).
+  row 273 R  这一行开始时 82针 · 前41[0…40] · 后41[0…40]
+    B^L@B0 F·@F0 F·@F1 F·@F2 F·@F3 F·@F4 F·@F5 FvR@F6
+    course 133: 实验课。这一课没有加减针，整课织一次。
+  row 274 L  这一行开始时 82针 · 前41[0…40] · 后41[0…40]
+    F^R@F6 F·@F5 F·@F4 FvL@F3
+    course 134: 实验课。这一课没有加减针，整课织一次。
+  row 275 R  这一行开始时 82针 · 前41[0…40] · 后41[0…40]
+    F^L@F3 F·@F4 F·@F5 F·@F6 F·@F7 F·@F8 F·@F9 FvR@F10
+    course 135: 实验课。这一课没有加减针，整课织一次。
+  row 276 L  这一行开始时 82针 · 前41[0…40] · 后41[0…40]
+    F^R@F10 F·@F9 FvL@F8
+    course 136: 实验课。这一课没有加减针，整课织一次。
+  row 277 R  这一行开始时 82针 · 前41[0…40] · 后41[0…40]
+    F^L@F8 F·@F9 F·@F10 F·@F11 F·@F12 F·@F13 F·@F14 F·@F15 F·@F16 F·@F17 F·@F18 F·@F19 F·@F20 FvR@F21
+    course 137: 实验课。这一课没有加减针，整课织一次。
+  row 278 L  这一行开始时 82针 · 前41[0…40] · 后41[0…40]
+    F^R@F21 F·@F20 F·@F19 F·@F18 F·@F17 F·@F16 F·@F15 FvL@F14
+    course 138: 实验课。这一课没有加减针，整课织一次。
+  row 279 R  这一行开始时 82针 · 前41[0…40] · 后41[0…40]
+    F^L@F14 F·@F15 F·@F16 F·@F17 F·@F18 F·@F19 F·@F20 F·@F21 F·@F22 F·@F23 F·@F24 F·@F25 F·@F26 F·@F27 FvR@F28
+    course 139: 实验课。这一课没有加减针，整课织一次。
+  row 280 L  这一行开始时 82针 · 前41[0…40] · 后41[0…40]
+    F^R@F28 FvL@F27
+    course 140: 实验课。这一课没有加减针，整课织一次。
+  row 281 R  这一行开始时 82针 · 前41[0…40] · 后41[0…40]
+    F^L@F27 F·@F28 F·@F29 F·@F30 F·@F31 F·@F32 F·@F33 F-R1@F34 FvR@F35
+    course 141: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 282 X  这一行开始时 82针 · 前41[0…40] · 后41[0…40]
+    F←@F35 F←@F36 F←@F37 F←@F38 F←@F39 F←@F40
+    course 141: 实验：整课织完后，第 1 次从 F35 套到 F34（carried:35）。
+  row 283 Flip  这一行开始时 F40[0…39] / B41[0…40]
+    ⬇@B40
+    实验：项 73 减针之后平衡。course 141: right-fold flip B40→F40 (same index).
+  row 284 X  这一行开始时 F41[0…40] / B40[0…39]
+    B→@B39 B→@B38 B→@B37 B→@B36 B→@B35 B→@B34 B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 73 减针之后平衡。course 141: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F41[0…40] / B40[1…40]).
+  row 285 L  这一行开始时 81针 · 前41[0…40] · 后40[1…40]
+    F^R@F34 F·@F33 F·@F32 F·@F31 F·@F30 FvL@F29
+    course 142: 实验课。这一课没有加减针，整课织一次。
+  row 286 R  这一行开始时 81针 · 前41[0…40] · 后40[1…40]
+    F^L@F29 F·@F30 F·@F31 F·@F32 F·@F33 F·@F34 F·@F35 F·@F36 FvR@F37
+    course 143: 实验课。这一课没有加减针，整课织一次。
+  row 287 L  这一行开始时 81针 · 前41[0…40] · 后40[1…40]
+    F^R@F37 F·@F36 FvL@F35
+    course 144: 实验课。这一课没有加减针，整课织一次。
+  row 288 R  这一行开始时 81针 · 前41[0…40] · 后40[1…40]
+    F^L@F35 F·@F36 F·@F37 F·@F38 F·@F39 F·@F40 B·@B40 B·@B39 B·@B38 B·@B37 B·@B36 B·@B35 B-L1@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 BvR@B26
+    course 145: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 289 X  这一行开始时 81针 · 前41[0…40] · 后40[1…40]
+    B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1
+    course 145: 实验：整课织完后，第 1 次从 B33 套到 B34（hole:c8:t99:g1）。
+  row 290 X  这一行开始时 F41[0…40] / B39[2…40]
+    B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2
+    实验：项 104 减针之后平衡。course 145: clear B40 with a −1 rack before the same-index flip (F41[0…40] / B39[2…40] → F41[0…40] / B39[1…39]).
+  row 291 Flip  这一行开始时 F41[0…40] / B39[1…39]
+    ⬆@F40
+    实验：项 104 减针之后平衡。course 145: right-fold flip F40→B40 (same index).
+  row 292 X  这一行开始时 F40[0…39] / B40[1…40]
+    B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 104 减针之后平衡。course 145: counts match and the beds are one needle apart. Rack B -1 (F40[0…39] / B40[1…40] → F40[0…39] / B40[0…39]).
+  row 293 L  这一行开始时 80针 · 前40[0…39] · 后40[0…39]
+    B^R@B25 B·@B26 B·@B27 B·@B28 B·@B29 B·@B30 B·@B31 BvL@B32
+    course 146: 实验课。这一课没有加减针，整课织一次。
+  row 294 R  这一行开始时 80针 · 前40[0…39] · 后40[0…39]
+    B^L@B32 BvR@B31
+    course 147: 实验课。这一课没有加减针，整课织一次。
+  row 295 L  这一行开始时 80针 · 前40[0…39] · 后40[0…39]
+    B^R@B31 B·@B32 B·@B33 B·@B34 B·@B35 B·@B36 B·@B37 B·@B38 B·@B39 F·@F39 FvL@F38
+    course 148: 实验课。这一课没有加减针，整课织一次。
+  row 296 R  这一行开始时 80针 · 前40[0…39] · 后40[0…39]
+    F^L@F38 F·@F39 B·@B39 B·@B38 B·@B37 B·@B36 B·@B35 B·@B34 B-L1@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B-L1@B26 B·@B25 B·@B24 B·@B23 B·@B22 B·@B21 B·@B20 B·@B19 B·@B18 B·@B17 B·@B16 BvR@B15
+    course 149: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 297 X  这一行开始时 80针 · 前40[0…39] · 后40[0…39]
+    B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    course 149: 实验：整课织完后，第 1 次从 B32 套到 B33（carried:49）。
+  row 298 X  这一行开始时 79针 · 前40[0…39] · 后39[1…39]
+    B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1
+    course 149: 实验：整课织完后，第 1 次从 B26 套到 B27（carried:54）。
+  row 299 X  这一行开始时 F40[0…39] / B38[2…39]
+    B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2
+    实验：项 147 减针之后平衡。course 149: clear B39 with a −1 rack before the same-index flip (F40[0…39] / B38[2…39] → F40[0…39] / B38[1…38]).
+  row 300 Flip  这一行开始时 F40[0…39] / B38[1…38]
+    ⬆@F39
+    实验：项 147 减针之后平衡。course 149: right-fold flip F39→B39 (same index).
+  row 301 X  这一行开始时 F39[0…38] / B39[1…39]
+    B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 147 减针之后平衡。course 149: counts match and the beds are one needle apart. Rack B -1 (F39[0…38] / B39[1…39] → F39[0…38] / B39[0…38]).
+  row 302 L  这一行开始时 78针 · 前39[0…38] · 后39[0…38]
+    B^R@B15 B·@B16 B·@B17 B·@B18 B·@B19 B·@B20 B·@B21 B·@B22 B·@B23 B·@B24 B·@B25 B·@B26 B·@B27 BvL@B28
+    course 150: 实验课。这一课没有加减针，整课织一次。
+  row 303 R  这一行开始时 78针 · 前39[0…38] · 后39[0…38]
+    B^L@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 BvR@B22
+    course 151: 实验课。这一课没有加减针，整课织一次。
+  row 304 L  这一行开始时 78针 · 前39[0…38] · 后39[0…38]
+    B^R@B22 BvL@B23
+    course 152: 实验课。这一课没有加减针，整课织一次。
+  row 305 R  这一行开始时 78针 · 前39[0…38] · 后39[0…38]
+    B^L@B23 B·@B22 B·@B21 B·@B20 B-L1@B19 B·@B18 B·@B17 B·@B16 B·@B15 B·@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 BvR@B8
+    course 153: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 306 X  这一行开始时 78针 · 前39[0…38] · 后39[0…38]
+    B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    course 153: 实验：整课织完后，第 1 次从 B18 套到 B19（carried:61）。
+  row 307 L  这一行开始时 77针 · 前39[0…38] · 后38[1…38]
+    B-R1@B9 B^R@B10 B·@B11 B·@B12 B·@B13 B·@B14 BvL@B15
+    course 154: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 308 X  这一行开始时 77针 · 前39[0…38] · 后38[1…38]
+    B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10
+    course 154: 实验：整课织完后，第 1 次从 B10 套到 B9（hole:c46:t180:g1）。
+  row 309 Flip  这一行开始时 F39[0…38] / B37[1…37]
+    ⬆@F38
+    实验：项 196 减针之后平衡。course 154: right-fold flip F38→B38 (same index).
+  row 310 X  这一行开始时 F38[0…37] / B38[1…38]
+    B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 196 减针之后平衡。course 154: counts match and the beds are one needle apart. Rack B -1 (F38[0…37] / B38[1…38] → F38[0…37] / B38[0…37]).
+  row 311 R  这一行开始时 76针 · 前38[0…37] · 后38[0…37]
+    B^L@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 B·@B7 B·@B6 BvR@B5
+    course 155: 实验课。这一课没有加减针，整课织一次。
+  row 312 L  这一行开始时 76针 · 前38[0…37] · 后38[0…37]
+    B^R@B5 B·@B6 BvL@B7
+    course 156: 实验课。这一课没有加减针，整课织一次。
+  row 313 R  这一行开始时 76针 · 前38[0…37] · 后38[0…37]
+    B^L@B7 B·@B6 B·@B5 B·@B4 B·@B3 B·@B2 B·@B1 B·@B0 F·@F0
+    course 157: 实验课。这一课没有加减针，整课织一次。
+  row 314 X  这一行开始时 76针 · 前38[0…37] · 后38[0…37]
+    B→@B37 B→@B36 B→@B35 B→@B34 B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    第 8 环结束之后: 第 1 次转筒，后床右移一针，B0 空出。
+  row 315 Flip  这一行开始时 76针 · 前38[0…37] · 后38[1…38]
+    ⬆@F0
+    第 8 环结束之后: 第 1 次转筒，F0 翻到 B0。
+  row 316 Flip  这一行开始时 76针 · 前37[1…37] · 后39[0…38]
+    ⬇@B38
+    第 8 环结束之后: 第 1 次转筒，后床最后一针 B38 翻到前床。
+  row 317 X  这一行开始时 76针 · 前38[1…38] · 后38[0…37]
+    F←@F1 F←@F2 F←@F3 F←@F4 F←@F5 F←@F6 F←@F7 F←@F8 F←@F9 F←@F10 F←@F11 F←@F12 F←@F13 F←@F14 F←@F15 F←@F16 F←@F17 F←@F18 F←@F19 F←@F20 F←@F21 F←@F22 F←@F23 F←@F24 F←@F25 F←@F26 F←@F27 F←@F28 F←@F29 F←@F30 F←@F31 F←@F32 F←@F33 F←@F34 F←@F35 F←@F36 F←@F37 F←@F38
+    第 8 环结束之后: 第 1 次转筒，前床左移一针。
+  row 318 R  这一行开始时 76针 · 前38[0…37] · 后38[0…37]
+    F·@F0 F·@F1 FvR@F2
+    course 158: 实验课。这一课没有加减针，整课织一次。
+  row 319 L  这一行开始时 76针 · 前38[0…37] · 后38[0…37]
+    F^R@F2 FvL@F1
+    course 159: 实验课。这一课没有加减针，整课织一次。
+  row 320 R  这一行开始时 76针 · 前38[0…37] · 后38[0…37]
+    F^L@F1 F·@F2 F·@F3 F·@F4 F·@F5 F·@F6 FvR@F7
+    course 160: 实验课。这一课没有加减针，整课织一次。
+  row 321 L  这一行开始时 76针 · 前38[0…37] · 后38[0…37]
+    F^R@F7 F·@F6 FvL@F5
+    course 161: 实验课。这一课没有加减针，整课织一次。
+  row 322 R  这一行开始时 76针 · 前38[0…37] · 后38[0…37]
+    F^L@F5 F·@F6 F·@F7 F·@F8 F·@F9 F·@F10 F·@F11 F·@F12 FvR@F13
+    course 162: 实验课。这一课没有加减针，整课织一次。
+  row 323 L  这一行开始时 76针 · 前38[0…37] · 后38[0…37]
+    F^R@F13 F·@F12 F·@F11 F·@F10 FvL@F9
+    course 163: 实验课。这一课没有加减针，整课织一次。
+  row 324 R  这一行开始时 76针 · 前38[0…37] · 后38[0…37]
+    F^L@F9 F·@F10 F·@F11 F·@F12 F·@F13 F·@F14 F·@F15 F·@F16 F·@F17 F·@F18 F·@F19 F·@F20 F·@F21 F·@F22 F·@F23 F·@F24 F·@F25 FvR@F26
+    course 164: 实验课。这一课没有加减针，整课织一次。
+  row 325 L  这一行开始时 76针 · 前38[0…37] · 后38[0…37]
+    F^R@F26 F·@F25 F·@F24 F·@F23 F·@F22 F·@F21 F·@F20 FvL@F19
+    course 165: 实验课。这一课没有加减针，整课织一次。
+  row 326 R  这一行开始时 76针 · 前38[0…37] · 后38[0…37]
+    F^L@F19 F·@F20 F·@F21 F·@F22 F·@F23 F·@F24 F·@F25 F·@F26 F·@F27 FvR@F28
+    course 166: 实验课。这一课没有加减针，整课织一次。
+  row 327 L  这一行开始时 76针 · 前38[0…37] · 后38[0…37]
+    F^R@F28 FvL@F27
+    course 167: 实验课。这一课没有加减针，整课织一次。
+  row 328 R  这一行开始时 76针 · 前38[0…37] · 后38[0…37]
+    F^L@F27 F·@F28 F·@F29 F·@F30 F·@F31 F·@F32 F·@F33 FvR@F34
+    course 168: 实验课。这一课没有加减针，整课织一次。
+  row 329 L  这一行开始时 76针 · 前38[0…37] · 后38[0…37]
+    F^R@F34 FvL@F33
+    course 169: 实验课。这一课没有加减针，整课织一次。
+  row 330 R  这一行开始时 76针 · 前38[0…37] · 后38[0…37]
+    F^L@F33 F·@F34 F·@F35 F·@F36 F-R1@F37 BvR@B37
+    course 170: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 331 Flip  这一行开始时 76针 · 前38[0…37] · 后38[0…37]
+    ⬇@B37
+    实验：整课织完后，按线圈身份套项 81。course 170: B37 翻到前床，套到 F37。
+  row 332 X  这一行开始时 F38[0…37] / B37[0…36]
+    B→@B36 B→@B35 B→@B34 B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 81 减针之后平衡。course 170: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F38[0…37] / B37[1…37]).
+  row 333 L  这一行开始时 75针 · 前38[0…37] · 后37[1…37]
+    F^R@F37 F·@F36 FvL@F35
+    course 171: 实验课。这一课没有加减针，整课织一次。
+  row 334 R  这一行开始时 75针 · 前38[0…37] · 后37[1…37]
+    F^L@F35 F·@F36 F·@F37 B·@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 BvR@B31
+    course 172: 实验课。这一课没有加减针，整课织一次。
+  row 335 L  这一行开始时 75针 · 前38[0…37] · 后37[1…37]
+    B^R@B31 B·@B32 B·@B33 B·@B34 B·@B35 B·@B36 BvL@B37
+    course 173: 实验课。这一课没有加减针，整课织一次。
+  row 336 R  这一行开始时 75针 · 前38[0…37] · 后37[1…37]
+    B^L@B37 B·@B36 B·@B35 B·@B34 B-L1@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B-L1@B24 BvR@B23
+    course 174: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 337 X  这一行开始时 75针 · 前38[0…37] · 后37[1…37]
+    B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1
+    course 174: 实验：整课织完后，第 1 次从 B32 套到 B33（hole:c9:t128:g1）。
+  row 338 X  这一行开始时 F38[0…37] / B36[2…37]
+    B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2
+    实验：项 106 减针之后平衡。course 174: clear B37 with a −1 rack before the same-index flip (F38[0…37] / B36[2…37] → F38[0…37] / B36[1…36]).
+  row 339 Flip  这一行开始时 F38[0…37] / B36[1…36]
+    ⬆@F37
+    实验：项 106 减针之后平衡。course 174: right-fold flip F37→B37 (same index).
+  row 340 X  这一行开始时 F37[0…36] / B37[1…37]
+    B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 106 减针之后平衡。course 174: counts match and the beds are one needle apart. Rack B -1 (F37[0…36] / B37[1…37] → F37[0…36] / B37[0…36]).
+  row 341 X  这一行开始时 74针 · 前37[0…36] · 后37[0…36]
+    B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    course 174: 实验：整课织完后，第 1 次从 B22 套到 B23（hole:c7:t73:g1）。
+  row 342 L  这一行开始时 73针 · 前37[0…36] · 后36[1…36]
+    B^R@B23 B·@B24 B·@B25 B·@B26 B·@B27 B·@B28 BvL@B29
+    course 175: 实验课。这一课没有加减针，整课织一次。
+  row 343 R  这一行开始时 73针 · 前37[0…36] · 后36[1…36]
+    B^L@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 B·@B22 B·@B21 B·@B20 B·@B19 BvR@B18
+    course 176: 实验课。这一课没有加减针，整课织一次。
+  row 344 L  这一行开始时 73针 · 前37[0…36] · 后36[1…36]
+    B^R@B18 B·@B19 B·@B20 B·@B21 BvL@B22
+    course 177: 实验课。这一课没有加减针，整课织一次。
+  row 345 R  这一行开始时 73针 · 前37[0…36] · 后36[1…36]
+    B^L@B22 B·@B21 B-L1@B20 B·@B19 B·@B18 B·@B17 B-L1@B16 B·@B15 BvR@B14
+    course 178: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 346 X  这一行开始时 73针 · 前37[0…36] · 后36[1…36]
+    B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1
+    course 178: 实验：整课织完后，第 1 次从 B19 套到 B20（carried:60）。
+  row 347 X  这一行开始时 F37[0…36] / B35[2…36]
+    B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2
+    实验：项 141 减针之后平衡。course 178: clear B36 with a −1 rack before the same-index flip (F37[0…36] / B35[2…36] → F37[0…36] / B35[1…35]).
+  row 348 Flip  这一行开始时 F37[0…36] / B35[1…35]
+    ⬆@F36
+    实验：项 141 减针之后平衡。course 178: right-fold flip F36→B36 (same index).
+  row 349 X  这一行开始时 F36[0…35] / B36[1…36]
+    B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 141 减针之后平衡。course 178: counts match and the beds are one needle apart. Rack B -1 (F36[0…35] / B36[1…36] → F36[0…35] / B36[0…35]).
+  row 350 X  这一行开始时 72针 · 前36[0…35] · 后36[0…35]
+    B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    course 178: 实验：整课织完后，第 1 次从 B14 套到 B15（carried:65）。
+  row 351 L  这一行开始时 71针 · 前36[0…35] · 后35[1…35]
+    B^R@B14 B·@B15 BvL@B16
+    course 179: 实验课。这一课没有加减针，整课织一次。
+  row 352 R  这一行开始时 71针 · 前36[0…35] · 后35[1…35]
+    B^L@B16 B·@B15 B·@B14 B·@B13 B·@B12 BvR@B11
+    course 180: 实验课。这一课没有加减针，整课织一次。
+  row 353 L  这一行开始时 71针 · 前36[0…35] · 后35[1…35]
+    B-R1@B11 B^R@B12 BvL@B13
+    course 181: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 354 X  这一行开始时 71针 · 前36[0…35] · 后35[1…35]
+    B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12
+    course 181: 实验：整课织完后，第 1 次从 B12 套到 B11（carried:73）。
+  row 355 Flip  这一行开始时 F36[0…35] / B34[1…34]
+    ⬆@F35
+    实验：项 155 减针之后平衡。course 181: right-fold flip F35→B35 (same index).
+  row 356 X  这一行开始时 F35[0…34] / B35[1…35]
+    B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 155 减针之后平衡。course 181: counts match and the beds are one needle apart. Rack B -1 (F35[0…34] / B35[1…35] → F35[0…34] / B35[0…34]).
+  row 357 R  这一行开始时 70针 · 前35[0…34] · 后35[0…34]
+    B^L@B11 B·@B10 B·@B9 BvR@B8
+    course 182: 实验课。这一课没有加减针，整课织一次。
+  row 358 L  这一行开始时 70针 · 前35[0…34] · 后35[0…34]
+    B^R@B8 BvL@B9
+    course 183: 实验课。这一课没有加减针，整课织一次。
+  row 359 R  这一行开始时 70针 · 前35[0…34] · 后35[0…34]
+    B^L@B9 B·@B8 B·@B7 B·@B6 BvR@B5
+    course 184: 实验课。这一课没有加减针，整课织一次。
+  row 360 L  这一行开始时 70针 · 前35[0…34] · 后35[0…34]
+    B^R@B5 BvL@B6
+    course 185: 实验课。这一课没有加减针，整课织一次。
+  row 361 R  这一行开始时 70针 · 前35[0…34] · 后35[0…34]
+    B^L@B6 B·@B5 B·@B4 B·@B3 B-L1@B2 BvR@B1
+    course 186: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 362 X  这一行开始时 70针 · 前35[0…34] · 后35[0…34]
+    B→@B1 B→@B0
+    course 186: 实验：整课织完后，第 1 次从 B1 套到 B2（carried:84）。
+  row 363 L  这一行开始时 69针 · 前35[0…34] · 后34[1…34]
+    B^R@B2 B·@B3 BvL@B4
+    course 187: 实验课。这一课没有加减针，整课织一次。
+  row 364 R  这一行开始时 69针 · 前35[0…34] · 后34[1…34]
+    B^L@B4 B-L1@B3 B·@B2 B·@B1
+    course 188: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 365 X  这一行开始时 69针 · 前35[0…34] · 后34[1…34]
+    B→@B2 B→@B1
+    course 188: 实验：整课织完后，第 1 次从 B2 套到 B3（carried:82）。
+  row 366 X  这一行开始时 F35[0…34] / B33[2…34]
+    B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2
+    实验：项 179 减针之后平衡。course 188: clear B34 with a −1 rack before the same-index flip (F35[0…34] / B33[2…34] → F35[0…34] / B33[1…33]).
+  row 367 Flip  这一行开始时 F35[0…34] / B33[1…33]
+    ⬆@F34
+    实验：项 179 减针之后平衡。course 188: right-fold flip F34→B34 (same index).
+  row 368 X  这一行开始时 F34[0…33] / B34[1…34]
+    B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 179 减针之后平衡。course 188: counts match and the beds are one needle apart. Rack B -1 (F34[0…33] / B34[1…34] → F34[0…33] / B34[0…33]).
+  row 369 R  这一行开始时 68针 · 前34[0…33] · 后34[0…33]
+    F·@F0 FvR@F1
+    course 189: 实验课。这一课没有加减针，整课织一次。
+  row 370 L  这一行开始时 68针 · 前34[0…33] · 后34[0…33]
+    F^R@F1 F·@F0 B·@B0 BvL@B1
+    course 190: 实验课。这一课没有加减针，整课织一次。
+  row 371 R  这一行开始时 68针 · 前34[0…33] · 后34[0…33]
+    B^L@B1 B·@B0 F·@F0 F·@F1 F·@F2 F·@F3 F·@F4 F·@F5 FvR@F6
+    course 191: 实验课。这一课没有加减针，整课织一次。
+  row 372 L  这一行开始时 68针 · 前34[0…33] · 后34[0…33]
+    F^R@F6 F·@F5 F·@F4 F·@F3 FvL@F2
+    course 192: 实验课。这一课没有加减针，整课织一次。
+  row 373 R  这一行开始时 68针 · 前34[0…33] · 后34[0…33]
+    F^L@F2 F·@F3 F·@F4 F·@F5 F·@F6 F·@F7 F·@F8 F·@F9 F·@F10 FvR@F11
+    course 193: 实验课。这一课没有加减针，整课织一次。
+  row 374 L  这一行开始时 68针 · 前34[0…33] · 后34[0…33]
+    F^R@F11 F·@F10 F·@F9 F·@F8 FvL@F7
+    course 194: 实验课。这一课没有加减针，整课织一次。
+  row 375 R  这一行开始时 68针 · 前34[0…33] · 后34[0…33]
+    F^L@F7 F·@F8 F·@F9 F·@F10 F·@F11 F·@F12 F·@F13 F·@F14 F·@F15 F·@F16 F·@F17 F·@F18 FvR@F19
+    course 195: 实验课。这一课没有加减针，整课织一次。
+  row 376 L  这一行开始时 68针 · 前34[0…33] · 后34[0…33]
+    F^R@F19 F·@F18 F·@F17 F·@F16 F·@F15 F·@F14 F·@F13 FvL@F12
+    course 196: 实验课。这一课没有加减针，整课织一次。
+  row 377 R  这一行开始时 68针 · 前34[0…33] · 后34[0…33]
+    F^L@F12 F·@F13 F·@F14 F·@F15 F·@F16 F·@F17 F·@F18 F·@F19 F·@F20 FvR@F21
+    course 197: 实验课。这一课没有加减针，整课织一次。
+  row 378 L  这一行开始时 68针 · 前34[0…33] · 后34[0…33]
+    F^R@F21 FvL@F20
+    course 198: 实验课。这一课没有加减针，整课织一次。
+  row 379 R  这一行开始时 68针 · 前34[0…33] · 后34[0…33]
+    F^L@F20 F·@F21 F·@F22 FvR@F23
+    course 199: 实验课。这一课没有加减针，整课织一次。
+  row 380 L  这一行开始时 68针 · 前34[0…33] · 后34[0…33]
+    F^R@F23 FvL@F22
+    course 200: 实验课。这一课没有加减针，整课织一次。
+  row 381 R  这一行开始时 68针 · 前34[0…33] · 后34[0…33]
+    F^L@F22 F·@F23 F·@F24 F·@F25 F·@F26 FvR@F27
+    course 201: 实验课。这一课没有加减针，整课织一次。
+  row 382 L  这一行开始时 68针 · 前34[0…33] · 后34[0…33]
+    F^R@F27 F·@F26 FvL@F25
+    course 202: 实验课。这一课没有加减针，整课织一次。
+  row 383 R  这一行开始时 68针 · 前34[0…33] · 后34[0…33]
+    F^L@F25 F·@F26 F·@F27 F·@F28 F·@F29 F·@F30 F·@F31 F·@F32 FvR@F33
+    course 203: 实验课。这一课没有加减针，整课织一次。
+  row 384 L  这一行开始时 68针 · 前34[0…33] · 后34[0…33]
+    F^R@F33 F·@F32 F·@F31 F·@F30 F·@F29 FvL@F28
+    course 204: 实验课。这一课没有加减针，整课织一次。
+  row 385 R  这一行开始时 68针 · 前34[0…33] · 后34[0…33]
+    F^L@F28 F·@F29 F·@F30 F·@F31 F·@F32 F·@F33 B·@B33 BvR@B32
+    course 205: 实验课。这一课没有加减针，整课织一次。
+  row 386 L  这一行开始时 68针 · 前34[0…33] · 后34[0…33]
+    B^R@B32 BvL@B33
+    course 206: 实验课。这一课没有加减针，整课织一次。
+  row 387 R  这一行开始时 68针 · 前34[0…33] · 后34[0…33]
+    B^L@B33 B·@B32 B·@B31 B·@B30 BvR@B29
+    course 207: 实验课。这一课没有加减针，整课织一次。
+  row 388 L  这一行开始时 68针 · 前34[0…33] · 后34[0…33]
+    B-R1@B29 B^R@B30 BvL@B31
+    course 208: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 389 X  这一行开始时 68针 · 前34[0…33] · 后34[0…33]
+    B←@B33 B←@B32 B←@B31 B←@B30
+    course 208: 实验：整课织完后，第 1 次从 B30 套到 B29（carried:43）。
+  row 390 X  这一行开始时 F34[0…33] / B33[0…32]
+    B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 113 减针之后平衡。course 208: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F34[0…33] / B33[1…33]).
+  row 391 R  这一行开始时 67针 · 前34[0…33] · 后33[1…33]
+    B^L@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 B·@B22 B-L1@B21 B·@B20 B-L1@B19 B·@B18 B-L1@B17 B·@B16 B·@B15 B·@B14 B-L1@B13 BvR@B12
+    course 209: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 392 X  这一行开始时 67针 · 前34[0…33] · 后33[1…33]
+    B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1
+    course 209: 实验：整课织完后，第 1 次从 B20 套到 B21（hole:c8:t96:g2）。
+  row 393 X  这一行开始时 F34[0…33] / B32[2…33]
+    B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2
+    实验：项 125 减针之后平衡。course 209: clear B33 with a −1 rack before the same-index flip (F34[0…33] / B32[2…33] → F34[0…33] / B32[1…32]).
+  row 394 Flip  这一行开始时 F34[0…33] / B32[1…32]
+    ⬆@F33
+    实验：项 125 减针之后平衡。course 209: right-fold flip F33→B33 (same index).
+  row 395 X  这一行开始时 F33[0…32] / B33[1…33]
+    B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 125 减针之后平衡。course 209: counts match and the beds are one needle apart. Rack B -1 (F33[0…32] / B33[1…33] → F33[0…32] / B33[0…32]).
+  row 396 X  这一行开始时 66针 · 前33[0…32] · 后33[0…32]
+    B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    course 209: 实验：整课织完后，第 1 次从 B17 套到 B18（carried:54）。
+  row 397 X  这一行开始时 65针 · 前33[0…32] · 后32[1…32]
+    B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1
+    course 209: 实验：整课织完后，第 1 次从 B16 套到 B17（carried:58）。
+  row 398 X  这一行开始时 F33[0…32] / B31[2…32]
+    B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2
+    实验：项 127 减针之后平衡。course 209: clear B32 with a −1 rack before the same-index flip (F33[0…32] / B31[2…32] → F33[0…32] / B31[1…31]).
+  row 399 Flip  这一行开始时 F33[0…32] / B31[1…31]
+    ⬆@F32
+    实验：项 127 减针之后平衡。course 209: right-fold flip F32→B32 (same index).
+  row 400 X  这一行开始时 F32[0…31] / B32[1…32]
+    B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 127 减针之后平衡。course 209: counts match and the beds are one needle apart. Rack B -1 (F32[0…31] / B32[1…32] → F32[0…31] / B32[0…31]).
+  row 401 X  这一行开始时 64针 · 前32[0…31] · 后32[0…31]
+    B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    course 209: 实验：整课织完后，第 1 次从 B11 套到 B12（carried:64）。
+  row 402 L  这一行开始时 63针 · 前32[0…31] · 后31[1…31]
+    B^R@B12 B·@B13 B·@B14 B·@B15 B·@B16 B·@B17 B-R1@B18 B·@B19 B-R1@B20 B·@B21 B·@B22 BvL@B23
+    course 210: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 403 X  这一行开始时 63针 · 前32[0…31] · 后31[1…31]
+    B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19
+    course 210: 实验：整课织完后，第 1 次从 B19 套到 B18（hole:c24:t147:g1）。
+  row 404 Flip  这一行开始时 F32[0…31] / B30[1…30]
+    ⬆@F31
+    实验：项 137 减针之后平衡。course 210: right-fold flip F31→B31 (same index).
+  row 405 X  这一行开始时 F31[0…30] / B31[1…31]
+    B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 137 减针之后平衡。course 210: counts match and the beds are one needle apart. Rack B -1 (F31[0…30] / B31[1…31] → F31[0…30] / B31[0…30]).
+  row 406 X  这一行开始时 62针 · 前31[0…30] · 后31[0…30]
+    B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19
+    course 210: 实验：整课织完后，第 1 次从 B19 套到 B18（hole:c8:t98:g1）。
+  row 407 X  这一行开始时 F31[0…30] / B30[0…29]
+    B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 138 减针之后平衡。course 210: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F31[0…30] / B30[1…30]).
+  row 408 R  这一行开始时 61针 · 前31[0…30] · 后30[1…30]
+    B^L@B21 B·@B20 B·@B19 B·@B18 B-L1@B17 B·@B16 B·@B15 B·@B14 B·@B13 B·@B12 B·@B11 BvR@B10
+    course 211: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 409 X  这一行开始时 61针 · 前31[0…30] · 后30[1…30]
+    B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1
+    course 211: 实验：整课织完后，第 1 次从 B16 套到 B17（hole:c8:t96:g2）。
+  row 410 X  这一行开始时 F31[0…30] / B29[2…30]
+    B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2
+    实验：项 145 减针之后平衡。course 211: clear B30 with a −1 rack before the same-index flip (F31[0…30] / B29[2…30] → F31[0…30] / B29[1…29]).
+  row 411 Flip  这一行开始时 F31[0…30] / B29[1…29]
+    ⬆@F30
+    实验：项 145 减针之后平衡。course 211: right-fold flip F30→B30 (same index).
+  row 412 X  这一行开始时 F30[0…29] / B30[1…30]
+    B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 145 减针之后平衡。course 211: counts match and the beds are one needle apart. Rack B -1 (F30[0…29] / B30[1…30] → F30[0…29] / B30[0…29]).
+  row 413 L  这一行开始时 60针 · 前30[0…29] · 后30[0…29]
+    B^R@B9 BvL@B10
+    course 212: 实验课。这一课没有加减针，整课织一次。
+  row 414 R  这一行开始时 60针 · 前30[0…29] · 后30[0…29]
+    B^L@B10 B·@B9 B·@B8 BvR@B7
+    course 213: 实验课。这一课没有加减针，整课织一次。
+  row 415 L  这一行开始时 60针 · 前30[0…29] · 后30[0…29]
+    B^R@B7 BvL@B8
+    course 214: 实验课。这一课没有加减针，整课织一次。
+  row 416 R  这一行开始时 60针 · 前30[0…29] · 后30[0…29]
+    B^L@B8 B·@B7 B·@B6 B·@B5 BvR@B4
+    course 215: 实验课。这一课没有加减针，整课织一次。
+  row 417 L  这一行开始时 60针 · 前30[0…29] · 后30[0…29]
+    B^R@B4 B·@B5 BvL@B6
+    course 216: 实验课。这一课没有加减针，整课织一次。
+  row 418 R  这一行开始时 60针 · 前30[0…29] · 后30[0…29]
+    B^L@B6 B·@B5 B·@B4 B·@B3 BvR@B2
+    course 217: 实验课。这一课没有加减针，整课织一次。
+  row 419 L  这一行开始时 60针 · 前30[0…29] · 后30[0…29]
+    B^R@B2 BvL@B3
+    course 218: 实验课。这一课没有加减针，整课织一次。
+  row 420 R  这一行开始时 60针 · 前30[0…29] · 后30[0…29]
+    B^L@B3 B·@B2 B·@B1 B·@B0
+    course 219: 实验课。这一课没有加减针，整课织一次。
+  row 421 R  这一行开始时 60针 · 前30[0…29] · 后30[0…29]
+    F·@F0 F·@F1 FvR@F2
+    course 220: 实验课。这一课没有加减针，整课织一次。
+  row 422 L  这一行开始时 60针 · 前30[0…29] · 后30[0…29]
+    F^R@F2 FvL@F1
+    course 221: 实验课。这一课没有加减针，整课织一次。
+  row 423 R  这一行开始时 60针 · 前30[0…29] · 后30[0…29]
+    F^L@F1 F·@F2 F·@F3 F·@F4 FvR@F5
+    course 222: 实验课。这一课没有加减针，整课织一次。
+  row 424 L  这一行开始时 60针 · 前30[0…29] · 后30[0…29]
+    F^R@F5 F·@F4 FvL@F3
+    course 223: 实验课。这一课没有加减针，整课织一次。
+  row 425 R  这一行开始时 60针 · 前30[0…29] · 后30[0…29]
+    F^L@F3 F·@F4 F·@F5 F·@F6 F·@F7 F·@F8 FvR@F9
+    course 224: 实验课。这一课没有加减针，整课织一次。
+  row 426 L  这一行开始时 60针 · 前30[0…29] · 后30[0…29]
+    F^R@F9 F·@F8 F·@F7 FvL@F6
+    course 225: 实验课。这一课没有加减针，整课织一次。
+  row 427 R  这一行开始时 60针 · 前30[0…29] · 后30[0…29]
+    F^L@F6 F·@F7 F·@F8 F·@F9 F·@F10 F·@F11 F·@F12 F·@F13 F·@F14 F·@F15 F·@F16 F·@F17 F·@F18 F·@F19 FvR@F20
+    course 226: 实验课。这一课没有加减针，整课织一次。
+  row 428 L  这一行开始时 60针 · 前30[0…29] · 后30[0…29]
+    F^R@F20 F·@F19 F·@F18 F·@F17 F·@F16 F·@F15 F·@F14 F·@F13 F·@F12 FvL@F11
+    course 227: 实验课。这一课没有加减针，整课织一次。
+  row 429 R  这一行开始时 60针 · 前30[0…29] · 后30[0…29]
+    F^L@F11 F·@F12 F·@F13 F·@F14 F·@F15 F·@F16 F·@F17 F·@F18 F·@F19 F·@F20 F·@F21 FvR@F22
+    course 228: 实验课。这一课没有加减针，整课织一次。
+  row 430 L  这一行开始时 60针 · 前30[0…29] · 后30[0…29]
+    F^R@F22 FvL@F21
+    course 229: 实验课。这一课没有加减针，整课织一次。
+  row 431 R  这一行开始时 60针 · 前30[0…29] · 后30[0…29]
+    F^L@F21 F·@F22 F·@F23 F·@F24 FvR@F25
+    course 230: 实验课。这一课没有加减针，整课织一次。
+  row 432 L  这一行开始时 60针 · 前30[0…29] · 后30[0…29]
+    F^R@F25 F·@F24 FvL@F23
+    course 231: 实验课。这一课没有加减针，整课织一次。
+  row 433 R  这一行开始时 60针 · 前30[0…29] · 后30[0…29]
+    F^L@F23 F·@F24 F·@F25 F·@F26 F·@F27 FvR@F28
+    course 232: 实验课。这一课没有加减针，整课织一次。
+  row 434 L  这一行开始时 60针 · 前30[0…29] · 后30[0…29]
+    F^R@F28 F·@F27 FvL@F26
+    course 233: 实验课。这一课没有加减针，整课织一次。
+  row 435 R  这一行开始时 60针 · 前30[0…29] · 后30[0…29]
+    F^L@F26 F·@F27 F·@F28 F·@F29 B·@B29 B·@B28 B·@B27 B·@B26 BvR@B25
+    course 234: 实验课。这一课没有加减针，整课织一次。
+  row 436 L  这一行开始时 60针 · 前30[0…29] · 后30[0…29]
+    B^R@B25 BvL@B26
+    course 235: 实验课。这一课没有加减针，整课织一次。
+  row 437 R  这一行开始时 60针 · 前30[0…29] · 后30[0…29]
+    B^L@B26 B·@B25 B·@B24 BvR@B23
+    course 236: 实验课。这一课没有加减针，整课织一次。
+  row 438 L  这一行开始时 60针 · 前30[0…29] · 后30[0…29]
+    B^R@B23 BvL@B24
+    course 237: 实验课。这一课没有加减针，整课织一次。
+  row 439 R  这一行开始时 60针 · 前30[0…29] · 后30[0…29]
+    B^L@B24 B·@B23 B·@B22 B-L1@B21 B·@B20 BvR@B19
+    course 238: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 440 X  这一行开始时 60针 · 前30[0…29] · 后30[0…29]
+    B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    course 238: 实验：整课织完后，第 1 次从 B20 套到 B21（carried:44）。
+  row 441 L  这一行开始时 59针 · 前30[0…29] · 后29[1…29]
+    B^R@B20 B·@B21 BvL@B22
+    course 239: 实验课。这一课没有加减针，整课织一次。
+  row 442 R  这一行开始时 59针 · 前30[0…29] · 后29[1…29]
+    B^L@B22 B-L1@B21 B·@B20 B-L1@B19 B·@B18 B·@B17 B·@B16 B-L1@B15 BvR@B14
+    course 240: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 443 X  这一行开始时 59针 · 前30[0…29] · 后29[1…29]
+    B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1
+    course 240: 实验：整课织完后，第 1 次从 B20 套到 B21（carried:44）。
+  row 444 X  这一行开始时 F30[0…29] / B28[2…29]
+    B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2
+    实验：项 106 减针之后平衡。course 240: clear B29 with a −1 rack before the same-index flip (F30[0…29] / B28[2…29] → F30[0…29] / B28[1…28]).
+  row 445 Flip  这一行开始时 F30[0…29] / B28[1…28]
+    ⬆@F29
+    实验：项 106 减针之后平衡。course 240: right-fold flip F29→B29 (same index).
+  row 446 X  这一行开始时 F29[0…28] / B29[1…29]
+    B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 106 减针之后平衡。course 240: counts match and the beds are one needle apart. Rack B -1 (F29[0…28] / B29[1…29] → F29[0…28] / B29[0…28]).
+  row 447 X  这一行开始时 58针 · 前29[0…28] · 后29[0…28]
+    B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    course 240: 实验：整课织完后，第 1 次从 B17 套到 B18（hole:c9:t128:g1）。
+  row 448 X  这一行开始时 57针 · 前29[0…28] · 后28[1…28]
+    B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1
+    course 240: 实验：整课织完后，第 1 次从 B14 套到 B15（carried:58）。
+  row 449 X  这一行开始时 F29[0…28] / B27[2…28]
+    B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2
+    实验：项 110 减针之后平衡。course 240: clear B28 with a −1 rack before the same-index flip (F29[0…28] / B27[2…28] → F29[0…28] / B27[1…27]).
+  row 450 Flip  这一行开始时 F29[0…28] / B27[1…27]
+    ⬆@F28
+    实验：项 110 减针之后平衡。course 240: right-fold flip F28→B28 (same index).
+  row 451 X  这一行开始时 F28[0…27] / B28[1…28]
+    B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 110 减针之后平衡。course 240: counts match and the beds are one needle apart. Rack B -1 (F28[0…27] / B28[1…28] → F28[0…27] / B28[0…27]).
+  row 452 L  这一行开始时 56针 · 前28[0…27] · 后28[0…27]
+    B^R@B13 BvL@B14
+    course 241: 实验课。这一课没有加减针，整课织一次。
+  row 453 R  这一行开始时 56针 · 前28[0…27] · 后28[0…27]
+    B^L@B14 B·@B13 B·@B12 B-L1@B11 B·@B10 B·@B9 BvR@B8
+    course 242: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 454 X  这一行开始时 56针 · 前28[0…27] · 后28[0…27]
+    B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    course 242: 实验：整课织完后，第 1 次从 B10 套到 B11（carried:64）。
+  row 455 L  这一行开始时 55针 · 前28[0…27] · 后27[1…27]
+    B^R@B9 B·@B10 B·@B11 BvL@B12
+    course 243: 实验课。这一课没有加减针，整课织一次。
+  row 456 R  这一行开始时 55针 · 前28[0…27] · 后27[1…27]
+    B^L@B12 B·@B11 B·@B10 B·@B9 B-L1@B8 B·@B7 B·@B6 B·@B5 B-L1@B4 B·@B3 B-L1@B2 BvR@B1
+    course 244: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 457 X  这一行开始时 55针 · 前28[0…27] · 后27[1…27]
+    B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1
+    course 244: 实验：整课织完后，第 1 次从 B7 套到 B8（hole:c46:t180:g1）。
+  row 458 X  这一行开始时 F28[0…27] / B26[2…27]
+    B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2
+    实验：项 127 减针之后平衡。course 244: clear B27 with a −1 rack before the same-index flip (F28[0…27] / B26[2…27] → F28[0…27] / B26[1…26]).
+  row 459 Flip  这一行开始时 F28[0…27] / B26[1…26]
+    ⬆@F27
+    实验：项 127 减针之后平衡。course 244: right-fold flip F27→B27 (same index).
+  row 460 X  这一行开始时 F27[0…26] / B27[1…27]
+    B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 127 减针之后平衡。course 244: counts match and the beds are one needle apart. Rack B -1 (F27[0…26] / B27[1…27] → F27[0…26] / B27[0…26]).
+  row 461 X  这一行开始时 54针 · 前27[0…26] · 后27[0…26]
+    B→@B2 B→@B1 B→@B0
+    course 244: 实验：整课织完后，第 1 次从 B2 套到 B3（carried:80）。
+  row 462 X  这一行开始时 53针 · 前27[0…26] · 后26[1…26]
+    B→@B1
+    course 244: 实验：整课织完后，第 1 次从 B1 套到 B2（carried:82）。
+  row 463 X  这一行开始时 F27[0…26] / B25[2…26]
+    B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2
+    实验：项 131 减针之后平衡。course 244: clear B26 with a −1 rack before the same-index flip (F27[0…26] / B25[2…26] → F27[0…26] / B25[1…25]).
+  row 464 Flip  这一行开始时 F27[0…26] / B25[1…25]
+    ⬆@F26
+    实验：项 131 减针之后平衡。course 244: right-fold flip F26→B26 (same index).
+  row 465 X  这一行开始时 F26[0…25] / B26[1…26]
+    B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 131 减针之后平衡。course 244: counts match and the beds are one needle apart. Rack B -1 (F26[0…25] / B26[1…26] → F26[0…25] / B26[0…25]).
+  row 466 L  这一行开始时 52针 · 前26[0…25] · 后26[0…25]
+    B^R@B0 B·@B1 BvL@B2
+    course 245: 实验课。这一课没有加减针，整课织一次。
+  row 467 R  这一行开始时 52针 · 前26[0…25] · 后26[0…25]
+    B^L@B2 B·@B1 B·@B0
+    course 246: 实验课。这一课没有加减针，整课织一次。
+  row 468 R  这一行开始时 52针 · 前26[0…25] · 后26[0…25]
+    F·@F0 F·@F1 F·@F2 FvR@F3
+    course 247: 实验课。这一课没有加减针，整课织一次。
+  row 469 L  这一行开始时 52针 · 前26[0…25] · 后26[0…25]
+    F^R@F3 F·@F2 F·@F1 F·@F0 BvL@B0
+    course 248: 实验课。这一课没有加减针，整课织一次。
+  row 470 R  这一行开始时 52针 · 前26[0…25] · 后26[0…25]
+    B^L@B0 F·@F0 F·@F1 F·@F2 F·@F3 F·@F4 F·@F5 F·@F6 F·@F7 F·@F8 F·@F9 F·@F10 F·@F11 F·@F12 F·@F13 F·@F14 F·@F15 F·@F16 F·@F17 F·@F18 F·@F19 F·@F20 F-R1@F21 F·@F22 F·@F23 F·@F24 F·@F25 B·@B25 B·@B24 B·@B23 B·@B22 B·@B21 B·@B20 B-L1@B19 BvR@B18
+    course 249: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 471 X  这一行开始时 52针 · 前26[0…25] · 后26[0…25]
+    F←@F22 F←@F23 F←@F24 F←@F25
+    course 249: 实验：整课织完后，第 1 次从 F22 套到 F21（carried:22）。
+  row 472 Flip  这一行开始时 F25[0…24] / B26[0…25]
+    ⬇@B25
+    实验：项 31 减针之后平衡。course 249: right-fold flip B25→F25 (same index).
+  row 473 X  这一行开始时 F26[0…25] / B25[0…24]
+    B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 31 减针之后平衡。course 249: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F26[0…25] / B25[1…25]).
+  row 474 X  这一行开始时 51针 · 前26[0…25] · 后25[1…25]
+    B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1
+    course 249: 实验：整课织完后，第 1 次从 B19 套到 B20（carried:34）。
+  row 475 X  这一行开始时 F26[0…25] / B24[2…25]
+    B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2
+    实验：项 41 减针之后平衡。course 249: clear B25 with a −1 rack before the same-index flip (F26[0…25] / B24[2…25] → F26[0…25] / B24[1…24]).
+  row 476 Flip  这一行开始时 F26[0…25] / B24[1…24]
+    ⬆@F25
+    实验：项 41 减针之后平衡。course 249: right-fold flip F25→B25 (same index).
+  row 477 X  这一行开始时 F25[0…24] / B25[1…25]
+    B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 41 减针之后平衡。course 249: counts match and the beds are one needle apart. Rack B -1 (F25[0…24] / B25[1…25] → F25[0…24] / B25[0…24]).
+  row 478 X+  这一行开始时 50针 · 前25[0…24] · 后25[0…24]
+    F←@F0 F←@F1 F←@F2 F←@F3 F←@F4 F←@F5 F←@F6 F←@F7 F←@F8 F←@F9 F←@F10 F←@F11 F←@F12 F←@F13 F←@F14 F←@F15 F←@F16 F←@F17 F←@F18 F←@F19 F←@F20 F←@F21 F←@F22
+    course 250: 实验：织这一课之前，在 carried:25 所在的 F23 开口。空针先记下，这一课里只织一次。
+  row 479 X+  这一行开始时 50针 · 前25[-1…24] · 后25[0…24]
+    F←@F-1 F←@F0 F←@F1 F←@F2 F←@F3 F←@F4 F←@F5 F←@F6 F←@F7 F←@F8 F←@F9 F←@F10 F←@F11 F←@F12 F←@F13 F←@F14 F←@F15 F←@F16 F←@F17 F←@F18 F←@F19 F←@F20 F←@F21
+    course 250: 实验：织这一课之前，在 carried:25 所在的 F23 开口。空针先记下，这一课里只织一次。
+  row 480 X  这一行开始时 F27[-2…24] / B25[0…24]
+    F→@F-2 F→@F-1 F→@F0 F→@F1 F→@F2 F→@F3 F→@F4 F→@F5 F→@F6 F→@F7 F→@F8 F→@F9 F→@F10 F→@F11 F→@F12 F→@F13 F→@F14 F→@F15 F→@F16 F→@F17 F→@F18 F→@F19 F→@F20 F→@F21 F→@F22 F→@F23 F→@F24
+    实验：项 50 加针开口之后平衡。course 250: front seats toward F0 by +1 (F27[-2…24] / B25[0…24] → F27[-1…25] / B25[0…24]).
+  row 481 X  这一行开始时 F27[-1…25] / B25[0…24]
+    F→@F-1 F→@F0 F→@F1 F→@F2 F→@F3 F→@F4 F→@F5 F→@F6 F→@F7 F→@F8 F→@F9 F→@F10 F→@F11 F→@F12 F→@F13 F→@F14 F→@F15 F→@F16 F→@F17 F→@F18 F→@F19 F→@F20 F→@F21 F→@F22 F→@F23 F→@F24 F→@F25
+    实验：项 50 加针开口之后平衡。course 250: front seats toward F0 by +1 (F27[-1…25] / B25[0…24] → F27[0…26] / B25[0…24]).
+  row 482 Flip  这一行开始时 F27[0…26] / B25[0…24]
+    ⬆@F26
+    实验：项 50 加针开口之后平衡。course 250: right-fold flip F26→B26 (same index).
+  row 483 X  这一行开始时 F27[0…26] / B25[0…24]
+    B←@B26
+    实验：项 50 加针开口之后平衡。course 250: only B26 steps to B25.
+  row 484 L  这一行开始时 52针 · 前26[0…25] · 后26[0…25]
+    B^R@B18 B·@B19 B·@B20 B·@B21 B·@B22 B·@B23 B·@B24 B·@B25 F+L2@F25 F·@F24 F·@F23 F·@F22 F·@F21 F·@F20 F·@F19 F·@F18 F·@F17 F·@F16 F-L1@F15 F·@F14 F·@F13 F·@F12 F·@F11 F·@F10 F·@F9 F·@F8 F·@F7 FvL@F6
+    course 250: 实验课。先做完全部加针开口，每完成一处就平衡；然后整课织一次，包括开口空针和将要减掉的针；再按走向逐个减针，每减完一处就平衡。
+  row 485 X  这一行开始时 52针 · 前26[0…25] · 后26[0…25]
+    F→@F0 F→@F1 F→@F2 F→@F3 F→@F4 F→@F5 F→@F6 F→@F7 F→@F8 F→@F9 F→@F10 F→@F11 F→@F12 F→@F13 F→@F14
+    course 250: 实验：整课织完后，第 1 次从 F14 套到 F15（carried:13）。
+  row 486 X  这一行开始时 F25[1…25] / B26[0…25]
+    F←@F1 F←@F2 F←@F3 F←@F4 F←@F5 F←@F6 F←@F7 F←@F8 F←@F9 F←@F10 F←@F11 F←@F12 F←@F13 F←@F14 F←@F15 F←@F16 F←@F17 F←@F18 F←@F19 F←@F20 F←@F21 F←@F22 F←@F23 F←@F24 F←@F25
+    实验：项 58 减针之后平衡。course 250: front seats toward F0 by −1 (F25[1…25] / B26[0…25] → F25[0…24] / B26[0…25]).
+  row 487 Flip  这一行开始时 F25[0…24] / B26[0…25]
+    ⬇@B25
+    实验：项 58 减针之后平衡。course 250: right-fold flip B25→F25 (same index).
+  row 488 X  这一行开始时 F26[0…25] / B25[0…24]
+    B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 58 减针之后平衡。course 250: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F26[0…25] / B25[1…25]).
+  row 489 R  这一行开始时 51针 · 前26[0…25] · 后25[1…25]
+    F^L@F6 F·@F7 F·@F8 F-R1@F9 F·@F10 F·@F11 F·@F12 F·@F13 F·@F14 F·@F15 F·@F16 F·@F17 F·@F18 F·@F19 F·@F20 FvR@F21
+    course 251: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 490 X  这一行开始时 51针 · 前26[0…25] · 后25[1…25]
+    F←@F10 F←@F11 F←@F12 F←@F13 F←@F14 F←@F15 F←@F16 F←@F17 F←@F18 F←@F19 F←@F20 F←@F21 F←@F22 F←@F23 F←@F24 F←@F25
+    course 251: 实验：整课织完后，第 1 次从 F10 套到 F9（carried:9）。
+  row 491 X  这一行开始时 F25[0…24] / B25[1…25]
+    B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 70 减针之后平衡。course 251: counts match and the beds are one needle apart. Rack B -1 (F25[0…24] / B25[1…25] → F25[0…24] / B25[0…24]).
+  row 492 L  这一行开始时 50针 · 前25[0…24] · 后25[0…24]
+    F^R@F20 FvL@F19
+    course 252: 实验课。这一课没有加减针，整课织一次。
+  row 493 X+  这一行开始时 50针 · 前25[0…24] · 后25[0…24]
+    B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1 B←@B0
+    course 253: 实验：织这一课之前，在 carried:29 所在的 B22 开口。空针先记下，这一课里只织一次。
+  row 494 X  这一行开始时 F25[0…24] / B26[-1…24]
+    B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0 B→@B-1
+    实验：项 92 加针开口之后平衡。course 253: rack B +1 so the right fold can flip one stitch (F25[0…24] / B26[-1…24] → F25[0…24] / B26[0…25]).
+  row 495 Flip  这一行开始时 F25[0…24] / B26[0…25]
+    ⬇@B25
+    实验：项 92 加针开口之后平衡。course 253: right-fold flip B25→F25 (same index).
+  row 496 X  这一行开始时 F26[0…25] / B25[0…24]
+    B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 92 加针开口之后平衡。course 253: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F26[0…25] / B25[1…25]).
+  row 497 X+  这一行开始时 51针 · 前26[0…25] · 后25[1…25]
+    F→@F25
+    course 253: 实验：织这一课之前，在 carried:26 所在的 F24 开口。空针先记下，这一课里只织一次。
+  row 498 Flip  这一行开始时 F27[0…26] / B25[1…25]
+    ⬆@F26
+    实验：项 89 加针开口之后平衡。course 253: right-fold flip F26→B26 (same index).
+  row 499 X  这一行开始时 F26[0…25] / B26[1…26]
+    B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 89 加针开口之后平衡。course 253: counts match and the beds are one needle apart. Rack B -1 (F26[0…25] / B26[1…26] → F26[0…25] / B26[0…25]).
+  row 500 X+  这一行开始时 52针 · 前26[0…25] · 后26[0…25]
+    F→@F21 F→@F22 F→@F23 F→@F24 F→@F25
+    course 253: 实验：织这一课之前，在 carried:24 所在的 F20 开口。空针先记下，这一课里只织一次。
+  row 501 X  这一行开始时 F27[0…26] / B26[0…25]
+    B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 85 加针开口之后平衡。course 253: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F27[0…26] / B26[1…26]).
+  row 502 R  这一行开始时 53针 · 前27[0…26] · 后26[1…26]
+    F^L@F19 F+R1@F20 F·@F21 F·@F22 F·@F23 F·@F24 F+R1@F25 F·@F26 B·@B26 B·@B25 B+R1@B24 B·@B23 B·@B22 B·@B21 B·@B20 B·@B19 B·@B18 BvR@B17
+    course 253: 实验课。先做完全部加针开口，每完成一处就平衡；然后整课织一次，包括开口空针。
+  row 503 L  这一行开始时 53针 · 前27[0…26] · 后26[1…26]
+    B^R@B17 BvL@B18
+    course 254: 实验课。这一课没有加减针，整课织一次。
+  row 504 R  这一行开始时 53针 · 前27[0…26] · 后26[1…26]
+    B^L@B18 B·@B17 B·@B16 B·@B15 B·@B14 B·@B13 B·@B12 BvR@B11
+    course 255: 实验课。这一课没有加减针，整课织一次。
+  row 505 L  这一行开始时 53针 · 前27[0…26] · 后26[1…26]
+    B^R@B11 B·@B12 B·@B13 B·@B14 B·@B15 BvL@B16
+    course 256: 实验课。这一课没有加减针，整课织一次。
+  row 506 R  这一行开始时 53针 · 前27[0…26] · 后26[1…26]
+    B^L@B16 B-L1@B15 B·@B14 B·@B13 B·@B12 B·@B11 B·@B10 BvR@B9
+    course 257: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 507 X  这一行开始时 53针 · 前27[0…26] · 后26[1…26]
+    B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1
+    course 257: 实验：整课织完后，第 1 次从 B14 套到 B15（carried:43）。
+  row 508 X  这一行开始时 F27[0…26] / B25[2…26]
+    B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2
+    实验：项 116 减针之后平衡。course 257: clear B26 with a −1 rack before the same-index flip (F27[0…26] / B25[2…26] → F27[0…26] / B25[1…25]).
+  row 509 Flip  这一行开始时 F27[0…26] / B25[1…25]
+    ⬆@F26
+    实验：项 116 减针之后平衡。course 257: right-fold flip F26→B26 (same index).
+  row 510 X  这一行开始时 F26[0…25] / B26[1…26]
+    B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 116 减针之后平衡。course 257: counts match and the beds are one needle apart. Rack B -1 (F26[0…25] / B26[1…26] → F26[0…25] / B26[0…25]).
+  row 511 L  这一行开始时 52针 · 前26[0…25] · 后26[0…25]
+    B^R@B8 BvL@B9
+    course 258: 实验课。这一课没有加减针，整课织一次。
+  row 512 R  这一行开始时 52针 · 前26[0…25] · 后26[0…25]
+    B^L@B9 B·@B8 B·@B7 B·@B6 B·@B5 B·@B4 B·@B3 B·@B2 BvR@B1
+    course 259: 实验课。这一课没有加减针，整课织一次。
+  row 513 L  这一行开始时 52针 · 前26[0…25] · 后26[0…25]
+    B-R1@B1 B^R@B2 B·@B3 B·@B4 BvL@B5
+    course 260: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 514 X  这一行开始时 52针 · 前26[0…25] · 后26[0…25]
+    B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2
+    course 260: 实验：整课织完后，第 1 次从 B2 套到 B1（carried:80）。
+  row 515 X  这一行开始时 F26[0…25] / B25[0…24]
+    B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 133 减针之后平衡。course 260: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F26[0…25] / B25[1…25]).
+  row 516 R  这一行开始时 51针 · 前26[0…25] · 后25[1…25]
+    B^L@B5 B·@B4 B·@B3 B·@B2 B·@B1
+    course 261: 实验课。这一课没有加减针，整课织一次。
+  row 517 R  这一行开始时 51针 · 前26[0…25] · 后25[1…25]
+    F·@F0 FvR@F1
+    course 262: 实验课。这一课没有加减针，整课织一次。
+  row 518 L  这一行开始时 51针 · 前26[0…25] · 后25[1…25]
+    F^R@F1 FvL@F0
+    course 263: 实验课。这一课没有加减针，整课织一次。
+  row 519 R  这一行开始时 51针 · 前26[0…25] · 后25[1…25]
+    F^L@F0 F·@F1 F-R1@F2 F·@F3 F·@F4 F-R1@F5 F·@F6 F·@F7 F·@F8 F·@F9 F·@F10 F·@F11 F·@F12 F·@F13 F·@F14 FvR@F15
+    course 264: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 520 X  这一行开始时 51针 · 前26[0…25] · 后25[1…25]
+    F←@F3 F←@F4 F←@F5 F←@F6 F←@F7 F←@F8 F←@F9 F←@F10 F←@F11 F←@F12 F←@F13 F←@F14 F←@F15 F←@F16 F←@F17 F←@F18 F←@F19 F←@F20 F←@F21 F←@F22 F←@F23 F←@F24 F←@F25
+    course 264: 实验：整课织完后，第 1 次从 F3 套到 F2（hole:c85:t0:g1）。
+  row 521 X  这一行开始时 F25[0…24] / B25[1…25]
+    B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 6 减针之后平衡。course 264: counts match and the beds are one needle apart. Rack B -1 (F25[0…24] / B25[1…25] → F25[0…24] / B25[0…24]).
+  row 522 X  这一行开始时 50针 · 前25[0…24] · 后25[0…24]
+    F←@F5 F←@F6 F←@F7 F←@F8 F←@F9 F←@F10 F←@F11 F←@F12 F←@F13 F←@F14 F←@F15 F←@F16 F←@F17 F←@F18 F←@F19 F←@F20 F←@F21 F←@F22 F←@F23 F←@F24
+    course 264: 实验：整课织完后，第 1 次从 F5 套到 F4（hole:c58:t2:g1）。
+  row 523 Flip  这一行开始时 F24[0…23] / B25[0…24]
+    ⬇@B24
+    实验：项 8 减针之后平衡。course 264: right-fold flip B24→F24 (same index).
+  row 524 X  这一行开始时 F25[0…24] / B24[0…23]
+    B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 8 减针之后平衡。course 264: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F25[0…24] / B24[1…24]).
+  row 525 X+  这一行开始时 49针 · 前25[0…24] · 后24[1…24]
+    F←@F0 F←@F1 F←@F2 F←@F3 F←@F4 F←@F5 F←@F6 F←@F7 F←@F8 F←@F9 F←@F10 F←@F11 F←@F12
+    course 265: 实验：织这一课之前，在 carried:15 所在的 F13 开口。空针先记下，这一课里只织一次。
+  row 526 X  这一行开始时 F26[-1…24] / B24[1…24]
+    F→@F-1 F→@F0 F→@F1 F→@F2 F→@F3 F→@F4 F→@F5 F→@F6 F→@F7 F→@F8 F→@F9 F→@F10 F→@F11 F→@F12 F→@F13 F→@F14 F→@F15 F→@F16 F→@F17 F→@F18 F→@F19 F→@F20 F→@F21 F→@F22 F→@F23 F→@F24
+    实验：项 18 加针开口之后平衡。course 265: front seats toward F0 by +1 (F26[-1…24] / B24[1…24] → F26[0…25] / B24[1…24]).
+  row 527 Flip  这一行开始时 F26[0…25] / B24[1…24]
+    ⬆@F25
+    实验：项 18 加针开口之后平衡。course 265: right-fold flip F25→B25 (same index).
+  row 528 X  这一行开始时 F25[0…24] / B25[1…25]
+    B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 18 加针开口之后平衡。course 265: counts match and the beds are one needle apart. Rack B -1 (F25[0…24] / B25[1…25] → F25[0…24] / B25[0…24]).
+  row 529 L  这一行开始时 50针 · 前25[0…24] · 后25[0…24]
+    F+R1@F14 F^R@F13 F·@F12 F·@F11 F·@F10 F·@F9 F·@F8 F·@F7 F·@F6 F·@F5 F·@F4 F·@F3 FvL@F2
+    course 265: 实验课。先做完全部加针开口，每完成一处就平衡；然后整课织一次，包括开口空针。
+  row 530 R  这一行开始时 50针 · 前25[0…24] · 后25[0…24]
+    F^L@F2 F·@F3 F·@F4 F·@F5 F·@F6 F·@F7 F·@F8 F·@F9 F·@F10 F·@F11 F·@F12 F·@F13 F·@F14 F·@F15 F·@F16 F·@F17 FvR@F18
+    course 266: 实验课。这一课没有加减针，整课织一次。
+  row 531 L  这一行开始时 50针 · 前25[0…24] · 后25[0…24]
+    F^R@F18 F·@F17 F·@F16 F·@F15 F·@F14 F·@F13 FvL@F12
+    course 267: 实验课。这一课没有加减针，整课织一次。
+  row 532 X+  这一行开始时 50针 · 前25[0…24] · 后25[0…24]
+    F→@F23 F→@F24
+    course 268: 实验：织这一课之前，在 hole:c250:t50:g1 所在的 F22 开口。空针先记下，这一课里只织一次。
+  row 533 X  这一行开始时 F26[0…25] / B25[0…24]
+    B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 64 加针开口之后平衡。course 268: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F26[0…25] / B25[1…25]).
+  row 534 R  这一行开始时 51针 · 前26[0…25] · 后25[1…25]
+    F^L@F12 F·@F13 F·@F14 F·@F15 F·@F16 F·@F17 F·@F18 F·@F19 F·@F20 F·@F21 F+R1@F22 F·@F23 F·@F24 F·@F25 B·@B25 BvR@B24
+    course 268: 实验课。先做完全部加针开口，每完成一处就平衡；然后整课织一次，包括开口空针。
+  row 535 L  这一行开始时 51针 · 前26[0…25] · 后25[1…25]
+    B^R@B24 B·@B25 F·@F25 F·@F24 F·@F23 F·@F22 F·@F21 F·@F20 F·@F19 F·@F18 F·@F17 F·@F16 FvL@F15
+    course 269: 实验课。这一课没有加减针，整课织一次。
+  row 536 R  这一行开始时 51针 · 前26[0…25] · 后25[1…25]
+    F^L@F15 F·@F16 F·@F17 F·@F18 F·@F19 F·@F20 F·@F21 F·@F22 F·@F23 F·@F24 F·@F25 B·@B25 B·@B24 B·@B23 B·@B22 B·@B21 B·@B20 B·@B19 B·@B18 B·@B17 BvR@B16
+    course 270: 实验课。这一课没有加减针，整课织一次。
+  row 537 L  这一行开始时 51针 · 前26[0…25] · 后25[1…25]
+    B^R@B16 B·@B17 B·@B18 B·@B19 B·@B20 B·@B21 B·@B22 B·@B23 B·@B24 B·@B25 F·@F25 F·@F24 F·@F23 F·@F22 F·@F21 F·@F20 F·@F19 F·@F18 FvL@F17
+    course 271: 实验课。这一课没有加减针，整课织一次。
+  row 538 R  这一行开始时 51针 · 前26[0…25] · 后25[1…25]
+    F^L@F17 F·@F18 F·@F19 F·@F20 F·@F21 F·@F22 F·@F23 F·@F24 F·@F25 B·@B25 B·@B24 B·@B23 BvR@B22
+    course 272: 实验课。这一课没有加减针，整课织一次。
+  row 539 L  这一行开始时 51针 · 前26[0…25] · 后25[1…25]
+    B^R@B22 B·@B23 B·@B24 B·@B25 F·@F25 F·@F24 F·@F23 F·@F22 F·@F21 F·@F20 FvL@F19
+    course 273: 实验课。这一课没有加减针，整课织一次。
+  row 540 R  这一行开始时 51针 · 前26[0…25] · 后25[1…25]
+    F^L@F19 F-R1@F20 F·@F21 F·@F22 F·@F23 F·@F24 F·@F25 B·@B25 B·@B24 B·@B23 B·@B22 B·@B21 B·@B20 B·@B19 B·@B18 B·@B17 B·@B16 B·@B15 BvR@B14
+    course 274: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 541 X  这一行开始时 51针 · 前26[0…25] · 后25[1…25]
+    F←@F21 F←@F22 F←@F23 F←@F24 F←@F25
+    course 274: 实验：整课织完后，第 1 次从 F21 套到 F20（hole:c253:t85:g1）。
+  row 542 X  这一行开始时 F25[0…24] / B25[1…25]
+    B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 147 减针之后平衡。course 274: counts match and the beds are one needle apart. Rack B -1 (F25[0…24] / B25[1…25] → F25[0…24] / B25[0…24]).
+  row 543 L  这一行开始时 50针 · 前25[0…24] · 后25[0…24]
+    B^R@B13 BvL@B14
+    course 275: 实验课。这一课没有加减针，整课织一次。
+  row 544 R  这一行开始时 50针 · 前25[0…24] · 后25[0…24]
+    B^L@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B-L1@B8 B·@B7 B·@B6 B·@B5 B·@B4 BvR@B3
+    course 276: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 545 X  这一行开始时 50针 · 前25[0…24] · 后25[0…24]
+    B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    course 276: 实验：整课织完后，第 1 次从 B7 套到 B8（carried:58）。
+  row 546 L  这一行开始时 49针 · 前25[0…24] · 后24[1…24]
+    B-R1@B4 B^R@B5 B·@B6 B·@B7 B·@B8 BvL@B9
+    course 277: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 547 X  这一行开始时 49针 · 前25[0…24] · 后24[1…24]
+    B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5
+    course 277: 实验：整课织完后，第 1 次从 B5 套到 B4（hole:c46:t180:g1）。
+  row 548 Flip  这一行开始时 F25[0…24] / B23[1…23]
+    ⬆@F24
+    实验：项 177 减针之后平衡。course 277: right-fold flip F24→B24 (same index).
+  row 549 X  这一行开始时 F24[0…23] / B24[1…24]
+    B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 177 减针之后平衡。course 277: counts match and the beds are one needle apart. Rack B -1 (F24[0…23] / B24[1…24] → F24[0…23] / B24[0…23]).
+  row 550 R  这一行开始时 48针 · 前24[0…23] · 后24[0…23]
+    B^L@B7 B·@B6 B·@B5 B·@B4 B·@B3 B-L1@B2 B·@B1 BvR@B0
+    course 278: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 551 X  这一行开始时 48针 · 前24[0…23] · 后24[0…23]
+    B→@B1 B→@B0
+    course 278: 实验：整课织完后，第 1 次从 B1 套到 B2（carried:78）。
+  row 552 L  这一行开始时 47针 · 前24[0…23] · 后23[1…23]
+    B^R@B1 BvL@B2
+    course 279: 实验课。这一课没有加减针，整课织一次。
+  row 553 R  这一行开始时 47针 · 前24[0…23] · 后23[1…23]
+    B^L@B2 B·@B1
+    course 280: 实验课。这一课没有加减针，整课织一次。
+  row 554 R  这一行开始时 47针 · 前24[0…23] · 后23[1…23]
+    F^R@F0 FvR@F1
+    course 281: 实验课。这一课没有加减针，整课织一次。
+  row 555 L  这一行开始时 47针 · 前24[0…23] · 后23[1…23]
+    F^L@F1 FvL@F0
+    course 282: 实验课。这一课没有加减针，整课织一次。
+  row 556 R  这一行开始时 47针 · 前24[0…23] · 后23[1…23]
+    F^R@F0 F·@F1 F·@F2 F·@F3 F·@F4 F·@F5 F·@F6 F·@F7 F·@F8 F·@F9 F·@F10 F·@F11 F·@F12 FvR@F13
+    course 283: 实验课。这一课没有加减针，整课织一次。
+  row 557 L  这一行开始时 47针 · 前24[0…23] · 后23[1…23]
+    F^R@F13 F·@F12 F·@F11 F·@F10 F·@F9 FvL@F8
+    course 284: 实验课。这一课没有加减针，整课织一次。
+  row 558 R  这一行开始时 47针 · 前24[0…23] · 后23[1…23]
+    F^L@F8 F·@F9 F·@F10 F·@F11 F·@F12 F·@F13 F·@F14 F·@F15 F·@F16 F·@F17 FvR@F18
+    course 285: 实验课。这一课没有加减针，整课织一次。
+  row 559 L  这一行开始时 47针 · 前24[0…23] · 后23[1…23]
+    F^R@F18 FvL@F17
+    course 286: 实验课。这一课没有加减针，整课织一次。
+  row 560 R  这一行开始时 47针 · 前24[0…23] · 后23[1…23]
+    F^L@F17 F·@F18 F·@F19 FvR@F20
+    course 287: 实验课。这一课没有加减针，整课织一次。
+  row 561 L  这一行开始时 47针 · 前24[0…23] · 后23[1…23]
+    F^R@F20 FvL@F19
+    course 288: 实验课。这一课没有加减针，整课织一次。
+  row 562 R  这一行开始时 47针 · 前24[0…23] · 后23[1…23]
+    F^L@F19 F·@F20 F·@F21 F·@F22 F·@F23 B-L1@B23 B·@B22 B·@B21 B·@B20 B·@B19 B·@B18 B·@B17 BvR@B16
+    course 289: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 563 X  这一行开始时 47针 · 前24[0…23] · 后23[1…23]
+    B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1
+    course 289: 实验：整课织完后，第 1 次从 B22 套到 B23（carried:26）。
+  row 564 X  这一行开始时 F24[0…23] / B22[2…23]
+    B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2
+    实验：项 47 减针之后平衡。course 289: clear B23 with a −1 rack before the same-index flip (F24[0…23] / B22[2…23] → F24[0…23] / B22[1…22]).
+  row 565 Flip  这一行开始时 F24[0…23] / B22[1…22]
+    ⬆@F23
+    实验：项 47 减针之后平衡。course 289: right-fold flip F23→B23 (same index).
+  row 566 X  这一行开始时 F23[0…22] / B23[1…23]
+    B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 47 减针之后平衡。course 289: counts match and the beds are one needle apart. Rack B -1 (F23[0…22] / B23[1…23] → F23[0…22] / B23[0…22]).
+  row 567 L  这一行开始时 46针 · 前23[0…22] · 后23[0…22]
+    B^R@B15 B·@B16 B·@B17 B·@B18 B·@B19 B·@B20 B·@B21 B·@B22 F·@F22 F·@F21 F·@F20 F·@F19 F·@F18 F·@F17 F·@F16 F·@F15 FvL@F14
+    course 290: 实验课。这一课没有加减针，整课织一次。
+  row 568 R  这一行开始时 46针 · 前23[0…22] · 后23[0…22]
+    F^L@F14 F·@F15 F·@F16 F·@F17 F·@F18 F·@F19 F·@F20 F·@F21 F-R1@F22 B·@B22 BvR@B21
+    course 291: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 569 Flip  这一行开始时 46针 · 前23[0…22] · 后23[0…22]
+    ⬇@B22
+    实验：整课织完后，按线圈身份套项 79。course 291: B22 翻到前床，套到 F22。
+  row 570 X  这一行开始时 F23[0…22] / B22[0…21]
+    B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 79 减针之后平衡。course 291: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F23[0…22] / B22[1…22]).
+  row 571 L  这一行开始时 45针 · 前23[0…22] · 后22[1…22]
+    B^R@B22 F·@F22 F·@F21 F·@F20 F·@F19 F·@F18 F·@F17 F·@F16 F·@F15 F·@F14 F·@F13 F·@F12 F·@F11 F·@F10 F·@F9 F·@F8 F·@F7 F·@F6 F·@F5 F·@F4 F·@F3 FvL@F2
+    course 292: 实验课。这一课没有加减针，整课织一次。
+  row 572 R  这一行开始时 45针 · 前23[0…22] · 后22[1…22]
+    F^L@F2 F·@F3 F·@F4 F·@F5 F·@F6 F·@F7 F·@F8 F·@F9 F·@F10 F·@F11 F·@F12 F·@F13 F·@F14 F·@F15 F·@F16 F·@F17 F·@F18 F·@F19 F·@F20 F·@F21 F·@F22 B-L1@B22 B·@B21 B·@B20 B·@B19 B·@B18 B·@B17 B·@B16 B·@B15 B·@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 B·@B7 B-L1@B6 BvR@B5
+    course 293: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 573 X  这一行开始时 45针 · 前23[0…22] · 后22[1…22]
+    B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1
+    course 293: 实验：整课织完后，第 1 次从 B21 套到 B22（carried:26）。
+  row 574 X  这一行开始时 F23[0…22] / B21[2…22]
+    B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2
+    实验：项 124 减针之后平衡。course 293: clear B22 with a −1 rack before the same-index flip (F23[0…22] / B21[2…22] → F23[0…22] / B21[1…21]).
+  row 575 Flip  这一行开始时 F23[0…22] / B21[1…21]
+    ⬆@F22
+    实验：项 124 减针之后平衡。course 293: right-fold flip F22→B22 (same index).
+  row 576 X  这一行开始时 F22[0…21] / B22[1…22]
+    B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 124 减针之后平衡。course 293: counts match and the beds are one needle apart. Rack B -1 (F22[0…21] / B22[1…22] → F22[0…21] / B22[0…21]).
+  row 577 X  这一行开始时 44针 · 前22[0…21] · 后22[0…21]
+    B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    course 293: 实验：整课织完后，第 1 次从 B4 套到 B5（carried:58）。
+  row 578 L  这一行开始时 43针 · 前22[0…21] · 后21[1…21]
+    B-R1@B5 B^R@B6 B·@B7 B·@B8 B·@B9 B·@B10 B·@B11 B·@B12 B·@B13 B·@B14 B·@B15 B·@B16 B·@B17 B·@B18 B·@B19 BvL@B20
+    course 294: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 579 X  这一行开始时 43针 · 前22[0…21] · 后21[1…21]
+    B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6
+    course 294: 实验：整课织完后，第 1 次从 B6 套到 B5（carried:58）。
+  row 580 Flip  这一行开始时 F22[0…21] / B20[1…20]
+    ⬆@F21
+    实验：项 140 减针之后平衡。course 294: right-fold flip F21→B21 (same index).
+  row 581 X  这一行开始时 F21[0…20] / B21[1…21]
+    B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 140 减针之后平衡。course 294: counts match and the beds are one needle apart. Rack B -1 (F21[0…20] / B21[1…21] → F21[0…20] / B21[0…20]).
+  row 582 R  这一行开始时 42针 · 前21[0…20] · 后21[0…20]
+    B^L@B18 B·@B17 BvR@B16
+    course 295: 实验课。这一课没有加减针，整课织一次。
+  row 583 L  这一行开始时 42针 · 前21[0…20] · 后21[0…20]
+    B^R@B16 B·@B17 B-R1@B18 B·@B19 B·@B20 F·@F20 F·@F19 F·@F18 F·@F17 F·@F16 F·@F15 F·@F14 F·@F13 FvL@F12
+    course 296: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 584 X  这一行开始时 42针 · 前21[0…20] · 后21[0…20]
+    B←@B20 B←@B19
+    course 296: 实验：整课织完后，第 1 次从 B19 套到 B18（carried:26）。
+  row 585 X  这一行开始时 F21[0…20] / B20[0…19]
+    B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 160 减针之后平衡。course 296: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F21[0…20] / B20[1…20]).
+  row 586 R  这一行开始时 41针 · 前21[0…20] · 后20[1…20]
+    F^L@F12 F·@F13 F·@F14 F·@F15 F·@F16 F·@F17 F·@F18 F·@F19 F·@F20 B·@B20 B-L1@B19 B·@B18 B·@B17 B·@B16 B·@B15 B·@B14 B·@B13 BvR@B12
+    course 297: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 587 X  这一行开始时 41针 · 前21[0…20] · 后20[1…20]
+    B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1
+    course 297: 实验：整课织完后，第 1 次从 B18 套到 B19（carried:26）。
+  row 588 X  这一行开始时 F21[0…20] / B19[2…20]
+    B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2
+    实验：项 181 减针之后平衡。course 297: clear B20 with a −1 rack before the same-index flip (F21[0…20] / B19[2…20] → F21[0…20] / B19[1…19]).
+  row 589 Flip  这一行开始时 F21[0…20] / B19[1…19]
+    ⬆@F20
+    实验：项 181 减针之后平衡。course 297: right-fold flip F20→B20 (same index).
+  row 590 X  这一行开始时 F20[0…19] / B20[1…20]
+    B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 181 减针之后平衡。course 297: counts match and the beds are one needle apart. Rack B -1 (F20[0…19] / B20[1…20] → F20[0…19] / B20[0…19]).
+  row 591 L  这一行开始时 40针 · 前20[0…19] · 后20[0…19]
+    B^R@B11 B·@B12 B·@B13 BvL@B14
+    course 298: 实验课。这一课没有加减针，整课织一次。
+  row 592 R  这一行开始时 40针 · 前20[0…19] · 后20[0…19]
+    B^L@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 B·@B7 B·@B6 B·@B5 B·@B4 B·@B3 B·@B2 B·@B1 B·@B0 F·@F0
+    course 299: 实验课。这一课没有加减针，整课织一次。
+  row 593 X  这一行开始时 40针 · 前20[0…19] · 后20[0…19]
+    B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    第 14 环结束之后: 第 1 次转筒，后床右移一针，B0 空出。
+  row 594 Flip  这一行开始时 40针 · 前20[0…19] · 后20[1…20]
+    ⬆@F0
+    第 14 环结束之后: 第 1 次转筒，F0 翻到 B0。
+  row 595 Flip  这一行开始时 40针 · 前19[1…19] · 后21[0…20]
+    ⬇@B20
+    第 14 环结束之后: 第 1 次转筒，后床最后一针 B20 翻到前床。
+  row 596 X  这一行开始时 40针 · 前20[1…20] · 后20[0…19]
+    F←@F1 F←@F2 F←@F3 F←@F4 F←@F5 F←@F6 F←@F7 F←@F8 F←@F9 F←@F10 F←@F11 F←@F12 F←@F13 F←@F14 F←@F15 F←@F16 F←@F17 F←@F18 F←@F19 F←@F20
+    第 14 环结束之后: 第 1 次转筒，前床左移一针。
+  row 597 R  这一行开始时 40针 · 前20[0…19] · 后20[0…19]
+    F·@F0 FvR@F1
+    course 300: 实验课。这一课没有加减针，整课织一次。
+  row 598 L  这一行开始时 40针 · 前20[0…19] · 后20[0…19]
+    F^R@F1 FvL@F0
+    course 301: 实验课。这一课没有加减针，整课织一次。
+  row 599 R  这一行开始时 40针 · 前20[0…19] · 后20[0…19]
+    F^L@F0 F·@F1 F·@F2 F·@F3 F-R1@F4 F·@F5 F·@F6 F·@F7 F·@F8 F-R1@F9 F·@F10 FvR@F11
+    course 302: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 600 X  这一行开始时 40针 · 前20[0…19] · 后20[0…19]
+    F←@F5 F←@F6 F←@F7 F←@F8 F←@F9 F←@F10 F←@F11 F←@F12 F←@F13 F←@F14 F←@F15 F←@F16 F←@F17 F←@F18 F←@F19
+    course 302: 实验：整课织完后，第 1 次从 F5 套到 F4（hole:c89:t21:g1）。
+  row 601 Flip  这一行开始时 F19[0…18] / B20[0…19]
+    ⬇@B19
+    实验：项 8 减针之后平衡。course 302: right-fold flip B19→F19 (same index).
+  row 602 X  这一行开始时 F20[0…19] / B19[0…18]
+    B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 8 减针之后平衡。course 302: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F20[0…19] / B19[1…19]).
+  row 603 X  这一行开始时 39针 · 前20[0…19] · 后19[1…19]
+    F←@F9 F←@F10 F←@F11 F←@F12 F←@F13 F←@F14 F←@F15 F←@F16 F←@F17 F←@F18 F←@F19
+    course 302: 实验：整课织完后，第 1 次从 F9 套到 F8（carried:11）。
+  row 604 X  这一行开始时 F19[0…18] / B19[1…19]
+    B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 12 减针之后平衡。course 302: counts match and the beds are one needle apart. Rack B -1 (F19[0…18] / B19[1…19] → F19[0…18] / B19[0…18]).
+  row 605 L  这一行开始时 38针 · 前19[0…18] · 后19[0…18]
+    F^R@F9 FvL@F8
+    course 303: 实验课。这一课没有加减针，整课织一次。
+  row 606 R  这一行开始时 38针 · 前19[0…18] · 后19[0…18]
+    F^L@F8 F·@F9 F·@F10 F·@F11 F·@F12 FvR@F13
+    course 304: 实验课。这一课没有加减针，整课织一次。
+  row 607 L  这一行开始时 38针 · 前19[0…18] · 后19[0…18]
+    F^R@F13 FvL@F12
+    course 305: 实验课。这一课没有加减针，整课织一次。
+  row 608 R  这一行开始时 38针 · 前19[0…18] · 后19[0…18]
+    F^L@F12 F·@F13 F·@F14 F·@F15 F·@F16 F·@F17 F·@F18 BvR@B18
+    course 306: 实验课。这一课没有加减针，整课织一次。
+  row 609 L  这一行开始时 38针 · 前19[0…18] · 后19[0…18]
+    B^R@B18 F·@F18 F·@F17 F·@F16 F·@F15 F·@F14 F-L1@F13 F·@F12 F·@F11 FvL@F10
+    course 307: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 610 X  这一行开始时 38针 · 前19[0…18] · 后19[0…18]
+    F→@F0 F→@F1 F→@F2 F→@F3 F→@F4 F→@F5 F→@F6 F→@F7 F→@F8 F→@F9 F→@F10 F→@F11 F→@F12
+    course 307: 实验：整课织完后，第 1 次从 F12 套到 F13（hole:c116:t43:g1）。
+  row 611 X  这一行开始时 F18[1…18] / B19[0…18]
+    F←@F1 F←@F2 F←@F3 F←@F4 F←@F5 F←@F6 F←@F7 F←@F8 F←@F9 F←@F10 F←@F11 F←@F12 F←@F13 F←@F14 F←@F15 F←@F16 F←@F17 F←@F18
+    实验：项 38 减针之后平衡。course 307: front seats toward F0 by −1 (F18[1…18] / B19[0…18] → F18[0…17] / B19[0…18]).
+  row 612 Flip  这一行开始时 F18[0…17] / B19[0…18]
+    ⬇@B18
+    实验：项 38 减针之后平衡。course 307: right-fold flip B18→F18 (same index).
+  row 613 X  这一行开始时 F19[0…18] / B18[0…17]
+    B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 38 减针之后平衡。course 307: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F19[0…18] / B18[1…18]).
+  row 614 R  这一行开始时 37针 · 前19[0…18] · 后18[1…18]
+    F^L@F10 F·@F11 F·@F12 F·@F13 F-R1@F14 F·@F15 F·@F16 F·@F17 F·@F18 B·@B18 B·@B17 BvR@B16
+    course 308: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 615 X  这一行开始时 37针 · 前19[0…18] · 后18[1…18]
+    F←@F15 F←@F16 F←@F17 F←@F18
+    course 308: 实验：整课织完后，第 1 次从 F15 套到 F14（carried:22）。
+  row 616 X  这一行开始时 F18[0…17] / B18[1…18]
+    B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 45 减针之后平衡。course 308: counts match and the beds are one needle apart. Rack B -1 (F18[0…17] / B18[1…18] → F18[0…17] / B18[0…17]).
+  row 617 L  这一行开始时 36针 · 前18[0…17] · 后18[0…17]
+    B-R1@B15 B^R@B16 BvL@B17
+    course 309: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 618 X  这一行开始时 36针 · 前18[0…17] · 后18[0…17]
+    B←@B17 B←@B16
+    course 309: 实验：整课织完后，第 1 次从 B16 套到 B15（carried:31）。
+  row 619 X  这一行开始时 F18[0…17] / B17[0…16]
+    B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 52 减针之后平衡。course 309: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F18[0…17] / B17[1…17]).
+  row 620 R  这一行开始时 35针 · 前18[0…17] · 后17[1…17]
+    B^L@B17 B·@B16 B·@B15 B·@B14 B·@B13 B·@B12 B·@B11 BvR@B10
+    course 310: 实验课。这一课没有加减针，整课织一次。
+  row 621 L  这一行开始时 35针 · 前18[0…17] · 后17[1…17]
+    B^R@B10 B·@B11 B·@B12 B-R1@B13 B·@B14 B·@B15 B·@B16 B-R1@B17 F·@F17 F·@F16 F·@F15 F·@F14 F·@F13 F·@F12 F·@F11 F·@F10 F·@F9 F·@F8 F·@F7 F-L1@F6 F·@F5 F·@F4 FvL@F3
+    course 311: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 622 X  这一行开始时 35针 · 前18[0…17] · 后17[1…17]
+    B←@B17 B←@B16 B←@B15 B←@B14
+    course 311: 实验：整课织完后，第 1 次从 B14 套到 B13（carried:34）。
+  row 623 Flip  这一行开始时 F18[0…17] / B16[1…16]
+    ⬆@F17
+    实验：项 65 减针之后平衡。course 311: right-fold flip F17→B17 (same index).
+  row 624 X  这一行开始时 F17[0…16] / B17[1…17]
+    B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 65 减针之后平衡。course 311: counts match and the beds are one needle apart. Rack B -1 (F17[0…16] / B17[1…17] → F17[0…16] / B17[0…16]).
+  row 625 X  这一行开始时 34针 · 前17[0…16] · 后17[0…16]
+    B←@B16
+    course 311: 实验：织的时候跨床，现在都在后床，按当前床做减针。整课织完后，第 1 次从 B16 套到 B15（carried:29）。
+  row 626 X  这一行开始时 F17[0…16] / B16[0…15]
+    B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 68 减针之后平衡。course 311: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F17[0…16] / B16[1…16]).
+  row 627 X  这一行开始时 33针 · 前17[0…16] · 后16[1…16]
+    F→@F0 F→@F1 F→@F2 F→@F3 F→@F4 F→@F5
+    course 311: 实验：整课织完后，第 1 次从 F5 套到 F6（carried:10）。
+  row 628 X  这一行开始时 F16[1…16] / B16[1…16]
+    F←@F1 F←@F2 F←@F3 F←@F4 F←@F5 F←@F6 F←@F7 F←@F8 F←@F9 F←@F10 F←@F11 F←@F12 F←@F13 F←@F14 F←@F15 F←@F16
+    实验：项 79 减针之后平衡。course 311: front seats toward F0 by −1 (F16[1…16] / B16[1…16] → F16[0…15] / B16[1…16]).
+  row 629 X  这一行开始时 F16[0…15] / B16[1…16]
+    B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 79 减针之后平衡。course 311: counts match and the beds are one needle apart. Rack B -1 (F16[0…15] / B16[1…16] → F16[0…15] / B16[0…15]).
+  row 630 R  这一行开始时 32针 · 前16[0…15] · 后16[0…15]
+    F^L@F3 F·@F4 F·@F5 F·@F6 F·@F7 F-R1@F8 F·@F9 F·@F10 F·@F11 F·@F12 F·@F13 F·@F14 F·@F15 B·@B15 B-L1@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 B·@B7 B·@B6 B·@B5 B·@B4 B·@B3 B-L2@B2 B·@B1 B·@B0
+    course 312: 实验课。先把整课织完，包括将要减掉的针，减针移圈不插在织的过程中；再按走向逐个减针，每减完一处就平衡。
+  row 631 X  这一行开始时 32针 · 前16[0…15] · 后16[0…15]
+    F←@F9 F←@F10 F←@F11 F←@F12 F←@F13 F←@F14 F←@F15
+    course 312: 实验：整课织完后，第 1 次从 F9 套到 F8（carried:14）。
+  row 632 Flip  这一行开始时 F15[0…14] / B16[0…15]
+    ⬇@B15
+    实验：项 87 减针之后平衡。course 312: right-fold flip B15→F15 (same index).
+  row 633 X  这一行开始时 F16[0…15] / B15[0…14]
+    B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
+    实验：项 87 减针之后平衡。course 312: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F16[0…15] / B15[1…15]).
+  row 634 X  这一行开始时 31针 · 前16[0…15] · 后15[1…15]
+    B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1
+    course 312: 实验：整课织完后，第 1 次从 B14 套到 B15（carried:31）。
+  row 635 X  这一行开始时 F16[0…15] / B14[2…15]
+    B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2
+    实验：项 95 减针之后平衡。course 312: clear B15 with a −1 rack before the same-index flip (F16[0…15] / B14[2…15] → F16[0…15] / B14[1…14]).
+  row 636 Flip  这一行开始时 F16[0…15] / B14[1…14]
+    ⬆@F15
+    实验：项 95 减针之后平衡。course 312: right-fold flip F15→B15 (same index).
+  row 637 X  这一行开始时 F15[0…14] / B15[1…15]
+    B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 95 减针之后平衡。course 312: counts match and the beds are one needle apart. Rack B -1 (F15[0…14] / B15[1…15] → F15[0…14] / B15[0…14]).
+  row 638 X  这一行开始时 30针 · 前15[0…14] · 后15[0…14]
+    B→@B1 B→@B0
+    course 312: 实验：整课织完后，第 1 次从 B1 套到 B2（carried:78）。
+  row 639 X  这一行开始时 29针 · 前15[0…14] · 后14[1…14]
+    B→@B1
+    course 312: 实验：整课织完后，第 2 次从 B1 套到 B2（carried:78）。
+  row 640 X  这一行开始时 F15[0…14] / B13[2…14]
+    B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2
+    实验：项 106 减针之后平衡。course 312: clear B14 with a −1 rack before the same-index flip (F15[0…14] / B13[2…14] → F15[0…14] / B13[1…13]).
+  row 641 Flip  这一行开始时 F15[0…14] / B13[1…13]
+    ⬆@F14
+    实验：项 106 减针之后平衡。course 312: right-fold flip F14→B14 (same index).
+  row 642 X  这一行开始时 F14[0…13] / B14[1…14]
+    B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
+    实验：项 106 减针之后平衡。course 312: counts match and the beds are one needle apart. Rack B -1 (F14[0…13] / B14[1…14] → F14[0…13] / B14[0…13]).
+
+每一环的第一针都在 F0。后一环不重新落座，第一针是前一环结束之后沿本行方向的下一针。一行相对上一行反向才是折返。每一次折返短行单独成课。
+第一环 加减针 hang（n_extra）：term 42 Type 4 hang 1，term 51 Type 4 hang 1，term 63 Type 4 hang 1。
+第一环里没有 hang 不是 1 的项。
+第二环 加减针 hang（n_extra）：term 87 Type 3 hang 1，term 110 Type 3 hang 1，term 115 Type 3 hang 1，term 116 Type 3 hang 1，term 126 Type 5 hang 1，term 141 Type 4 hang 1，term 157 Type 4 hang 1，term 180 Type 4 hang 2，term 182 Type 4 hang 1，term 183 Type 4 hang 1，term 212 Type 4 hang 1，term 220 Type 4 hang 1。
+其中 hang 不是 1 的：term 180 hang 2。
+第三环 加减针 hang（n_extra）：term 260 Type 3 hang 1，term 261 Type 3 hang 2，term 278 Type 5 hang 1，term 287 Type 3 hang 1，term 312 Type 4 hang 1，term 348 Type 4 hang 1，term 355 Type 6 hang 1，term 404 Type 4 hang 1。
+其中 hang 不是 1 的：term 261 hang 2。
+第四环 加减针 hang（n_extra）：term 683 Type 6 hang 1，term 741 Type 3 hang 1，term 742 Type 3 hang 1，term 745 Type 3 hang 1，term 766 Type 3 hang 1，term 789 Type 4 hang 1。
+第四环里没有 hang 不是 1 的项。
+第五环 加减针 hang（n_extra）：term 842 Type 4 hang 1，term 1185 Type 5 hang 1。
+第五环里没有 hang 不是 1 的项。
+第六环 加减针 hang（n_extra）：term 1199 Type 4 hang 1，term 1203 Type 4 hang 1，term 1204 Type 3 hang 1，term 1220 Type 4 hang 1，term 1223 Type 4 hang 1，term 1230 Type 6 hang 1，term 1274 Type 3 hang 1，term 1433 Type 5 hang 1，term 1512 Type 3 hang 1，term 1550 Type 5 hang 1。
+第六环里没有 hang 不是 1 的项。
+第七环 加减针 hang（n_extra）：term 1561 Type 4 hang 1，term 1596 Type 4 hang 1，term 1604 Type 4 hang 1，term 1638 Type 3 hang 1，term 1667 Type 3 hang 1，term 1691 Type 3 hang 1，term 1705 Type 3 hang 1，term 1709 Type 3 hang 1，term 1744 Type 3 hang 1，term 1762 Type 3 hang 1，term 1795 Type 3 hang 1。
+第七环里没有 hang 不是 1 的项。
+第8环 加减针 hang（n_extra）：term 1844 Type 6 hang 1，term 1845 Type 3 hang 1，term 1916 Type 5 hang 1，term 1947 Type 3 hang 1，term 1984 Type 3 hang 1，term 1990 Type 3 hang 1，term 2028 Type 3 hang 1，term 2039 Type 5 hang 1。
+第8环里没有 hang 不是 1 的项。
+第9环 加减针 hang（n_extra）：term 2147 Type 5 hang 1，term 2172 Type 3 hang 1，term 2180 Type 5 hang 1，term 2207 Type 3 hang 1，term 2210 Type 3 hang 1，term 2221 Type 5 hang 1，term 2240 Type 5 hang 1，term 2245 Type 3 hang 1。
+第9环里没有 hang 不是 1 的项。
+第10环 加减针 hang（n_extra）：term 2360 Type 5 hang 1，term 2372 Type 3 hang 1，term 2373 Type 3 hang 1，term 2374 Type 3 hang 1，term 2377 Type 5 hang 1，term 2384 Type 3 hang 1，term 2385 Type 3 hang 1，term 2392 Type 3 hang 1。
+第10环里没有 hang 不是 1 的项。
+第11环 加减针 hang（n_extra）：term 2526 Type 3 hang 1，term 2532 Type 3 hang 1，term 2533 Type 3 hang 1，term 2536 Type 5 hang 1，term 2542 Type 3 hang 1，term 2553 Type 3 hang 1，term 2556 Type 3 hang 1，term 2557 Type 5 hang 1。
+第11环里没有 hang 不是 1 的项。
+第12环 加减针 hang（n_extra）：term 2595 Type 3 hang 1，term 2605 Type 5 hang 1，term 2614 Type 4 hang 2，term 2622 Type 3 hang 1，term 2634 Type 3 hang 1，term 2649 Type 4 hang 1，term 2653 Type 4 hang 1，term 2656 Type 4 hang 1，term 2680 Type 3 hang 1，term 2697 Type 5 hang 1。
+其中 hang 不是 1 的：term 2614 hang 2。
+第13环 加减针 hang（n_extra）：term 2712 Type 3 hang 1，term 2714 Type 3 hang 1，term 2724 Type 6 hang 1，term 2770 Type 4 hang 1，term 2853 Type 3 hang 1，term 2878 Type 3 hang 1，term 2883 Type 5 hang 1，term 2893 Type 3 hang 1。
+第13环里没有 hang 不是 1 的项。
+第14环 加减针 hang（n_extra）：term 2946 Type 3 hang 1，term 2978 Type 3 hang 1，term 3023 Type 3 hang 1，term 3038 Type 5 hang 1，term 3039 Type 5 hang 1，term 3059 Type 3 hang 1，term 3080 Type 3 hang 1。
+第14环里没有 hang 不是 1 的项。
+第15环 加减针 hang（n_extra）：term 3115 Type 3 hang 1，term 3119 Type 3 hang 1，term 3145 Type 3 hang 1，term 3152 Type 3 hang 1，term 3159 Type 5 hang 1，term 3172 Type 3 hang 1，term 3175 Type 3 hang 1，term 3186 Type 3 hang 1，term 3194 Type 3 hang 1，term 3202 Type 3 hang 1，term 3213 Type 3 hang 2。
+其中 hang 不是 1 的：term 3213 hang 2。
+其余 3094 项不是加减针，hang 为 0。

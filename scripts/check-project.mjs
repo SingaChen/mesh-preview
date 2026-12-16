@@ -69,6 +69,7 @@ import {
   tokenKind,
 } from "../src/readable-map.js";
 import { buildCircleStitchMesh, circleOffsetsFromHeader, loadStepReadableMap, pathSequenceFromRings, polylineFromVertexIds, weldCutMeshText } from "../src/bunny-step-pages.js";
+import { SHARED_STEP_PAGES_SHEET, defaultModelId, modelFromCatalog, page0Marks, pagesForSharedModel } from "../src/shared-step-pages.js";
 import {
   BUNNY_FLIP_NOTE,
   KNIT_CODE_CAPTION,
@@ -8063,5 +8064,59 @@ function assertDenseThinStepPages() {
 }
 
 assertDenseThinStepPages();
+
+function assertSharedStepPages() {
+  const app = readFileSync(join(root, "src/main.js"), "utf8");
+  const page = readFileSync(join(root, "index.html"), "utf8");
+  const catalog = JSON.parse(readFileSync(join(root, "experiments/shared-step-pages/catalog.json"), "utf8"));
+  assert(SHARED_STEP_PAGES_SHEET === "shared-step-pages" && catalog.sheet === SHARED_STEP_PAGES_SHEET, "shared sheet id is the query name");
+  assert(defaultModelId(catalog) === "bunny" && modelFromCatalog(catalog, "dense-thin")?.label === "Dense Thin", "catalog lists bunny and dense-thin");
+  assert(pagesForSharedModel("bunny").length === 8 && pagesForSharedModel("dense-thin").length === 8, "shared sheet reuses pages 0 through 7");
+  assert(pagesForSharedModel("bunny")[0].label.includes("上下边缘"), "shared page 0 is the boundary page");
+  assert(page.includes('id="load-shared-step-pages"') && page.includes('id="step-model-select"'), "shared sheet has a menu entry and a model dropdown");
+  assert(page.includes('id="load-bunny-step-pages"') && page.includes('id="load-dense-thin-step-pages"'), "existing step-page menus stay");
+  assert(app.includes("loadSharedStepPages") && app.includes('"?sheet=shared-step-pages"') === false, "the query opens the shared loader");
+  assert(app.includes("loadBunnyStepPages") && app.includes("loadDenseThinStepPages"), "existing step-page loaders stay");
+  const sharedStart = app.indexOf("async function buildSharedStepBundle");
+  const sharedEnd = app.indexOf("function sharedModelInQuery", sharedStart);
+  const sharedBody = app.slice(sharedStart, sharedEnd);
+  assert(sharedStart > app.indexOf("function applyBunnyStepPage"), "shared loader stays outside the dense-thin builder slice");
+  assert(sharedBody.includes("page0Marks") && sharedBody.includes('throw new Error("第 0 页不画母线")'), "shared page 0 refuses a generatrix");
+  assert(!sharedBody.includes('id: "generatrix"') && !sharedBody.includes("polylinePositions(bundle.generatrix)"), "shared bundle does not build a generatrix line");
+  assert(sharedBody.includes("pieceCount: pieces.length") && sharedBody.includes('seamOverlay(left, "left")') && sharedBody.includes("hidesColumn0"), "shared columns keep column 0 separate from the seam");
+  assert(app.includes('lines.some((line) => line.id === "generatrix")'), "shared page 0 does not send a generatrix to the viewer");
+  assert(app.includes('add("generatrix", "母线"'), "bunny and dense-thin page 0 still have the generatrix toggle");
+  for (const id of ["bunny", "dense-thin"]) {
+    const dir = join(root, "experiments/shared-step-pages", id);
+    const page0 = JSON.parse(readFileSync(join(dir, "page0.json"), "utf8"));
+    const marks = page0Marks(page0);
+    assert(page0.draw_generatrix === false && marks.drawGeneratrix === false, `${id} page 0 does not draw the generatrix`);
+    assert(marks.lines.map((line) => line.id).join(",") === "lower,upper", `${id} page 0 marks only the two edges`);
+    assert(marks.points.map((point) => point.id).join(",") === "lower-point,upper-point", `${id} page 0 marks the two endpoints`);
+    assert(marks.note.includes("unitW") && marks.note.includes("unitH") && marks.note.includes(String(page0.unitW)) && marks.note.includes(String(page0.unitH)), `${id} page 0 writes unitW and unitH`);
+    assert(marks.lines[0].positions.length === page0.lower_edge_xyz.length * 6, `${id} lower edge is a closed loop`);
+    const dat = datForKnitSheet("shared-step-pages", id);
+    const file = join(root, "public/knitcode-dat", dat.filename);
+    assert(dat?.path === `knitcode-dat/shared-step-pages-${id}.dat` && existsSync(file), `${id} dat is the selected model's file`);
+    assert(dat.source === `experiments/shared-step-pages/${id}/stage7/exp-knitcode-v3.json`, `${id} dat points at that model's 3.0 table`);
+    const existing = id === "bunny" ? "bunny-step-pages" : "dense-thin-step-pages";
+    const existingCut = createHash("sha256").update(readFileSync(join(root, "experiments", existing, "run/cut.obj"))).digest("hex");
+    const sharedCut = createHash("sha256").update(readFileSync(join(dir, "run/cut.obj"))).digest("hex");
+    assert(existingCut === sharedCut, `${id} shared run matches the existing step run`);
+    assert(existsSync(join(dir, "run/pieces")), `${id} page 2 cylinders are in the shared model directory`);
+  }
+  assert(datForKnitSheet("shared-step-pages") == null, "shared dat needs the selected model");
+  assert(datForKnitSheet("bunny-step-pages")?.filename === "bunny-step-pages.dat", "bunny step dat is unchanged");
+  assert(datForKnitSheet("dense-thin-step-pages")?.filename === "dense-thin-step-pages.dat", "dense thin step dat is unchanged");
+  let threw = false;
+  try {
+    page0Marks({ ...JSON.parse(readFileSync(join(root, "experiments/shared-step-pages/bunny/page0.json"), "utf8")), draw_generatrix: true });
+  } catch {
+    threw = true;
+  }
+  assert(threw, "draw_generatrix true is refused");
+}
+
+assertSharedStepPages();
 
 console.log("project checks ok");

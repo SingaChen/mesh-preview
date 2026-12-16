@@ -1,0 +1,51 @@
+{
+  "sheet": "dense-thin-step-pages",
+  "unitW": 2.5,
+  "unitH": 2.5,
+  "pages": {
+    "0": [
+      "experiments/dense-thin-step-pages/run/uncut.obj",
+      "experiments/dense-thin-step-pages/run/centerline.json"
+    ],
+    "1": [
+      "experiments/dense-thin-step-pages/run/cut.obj",
+      "experiments/dense-thin-step-pages/run/cut_boundaries.json"
+    ],
+    "2": [
+      "experiments/dense-thin-step-pages/run/pieces/C0",
+      "experiments/dense-thin-step-pages/run/stripe-isolines.obj",
+      "experiments/dense-thin-step-pages/run/turns.json",
+      "experiments/dense-thin-step-pages/run/welded-columns.obj"
+    ],
+    "3": [
+      "experiments/dense-thin-step-pages/run/band-columns.obj",
+      "experiments/dense-thin-step-pages/run/rows_smoothed.json",
+      "experiments/dense-thin-step-pages/run/first_row_solid.obj",
+      "experiments/dense-thin-step-pages/run/first_row_dash.obj"
+    ],
+    "4": [
+      "experiments/dense-thin-step-pages/run/stitchmesh_circles.json",
+      "experiments/dense-thin-step-pages/run/points_final.json"
+    ],
+    "5": [
+      "experiments/dense-thin-step-pages/run/KnittingStitches-paired.obj",
+      "experiments/dense-thin-step-pages/run/path_rings_endpoint_adjusted.json"
+    ],
+    "6": [
+      "experiments/dense-thin-step-pages/readable-map-step4.txt",
+      "experiments/dense-thin-step-pages/readable-map-step4.xls"
+    ],
+    "7": [
+      "experiments/dense-thin-step-pages/knitcode.json",
+      "public/knitcode-dat/dense-thin-step-pages.dat"
+    ]
+  },
+  "cutSha256": "3a72e7456f8f9937e85b9db0beb4ddf1b2a8f3b1498b20a60553b9b2f105dcf0",
+  "preliminaryFaces": 1216,
+  "pairedFaces": 1217,
+  "nColumns": 72,
+  "column0Type": "LEFT",
+  "heightBuckets": 1,
+  "firstRowRows": 31,
+  "pathRings": 30
+}

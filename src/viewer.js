@@ -2679,10 +2679,12 @@ export class MeshViewer {
 
   /**
    * One unrotated mesh plus named screen-space polylines.
-   * Page 0 draws the welded mesh and the generatrix. Page 1 draws the cut
-   * mesh and the two seam banks. Neither page has column 0.
+   * Bunny and dense-thin page 0 draw the mesh and the generatrix.
+   * The shared sheet's page 0 draws the mesh, the two boundary loops, and
+   * the two endpoints. It does not draw the generatrix.
+   * Page 1 draws the cut mesh and the two seam banks. Neither page has column 0.
    */
-  setStepSurface({ mesh, lines, seamCenter }) {
+  setStepSurface({ mesh, lines, points, seamCenter }) {
     this.clearMeshes();
     const group = new THREE.Group();
     group.name = "bunny-step-surface";
@@ -2690,6 +2692,7 @@ export class MeshViewer {
     this.stepSurfaceGroup = group;
     this._stepMesh = null;
     this._stepLines = [];
+    this._stepPoints = [];
     this._stepLineMaterials = [];
     this._stepSeamCenter = seamCenter || null;
     this.root.add(group);
@@ -2735,6 +2738,25 @@ export class MeshViewer {
         group.add(stroke);
         this._stepLines.push(stroke);
       }
+      for (const point of points || []) {
+        if (!Array.isArray(point?.position) || point.position.length < 3) throw new Error("步骤端点不完整");
+        const geom = new THREE.BufferGeometry();
+        geom.setAttribute("position", new THREE.Float32BufferAttribute(point.position.slice(0, 3), 3));
+        const dots = new THREE.Points(geom, new THREE.PointsMaterial({
+          color: point.color ?? 0xffffff,
+          size: point.size || 14,
+          sizeAttenuation: false,
+          depthTest: false,
+          depthWrite: false,
+        }));
+        dots.name = `step-point-${point.id}`;
+        dots.userData.id = point.id;
+        dots.userData.role = "point";
+        dots.renderOrder = point.order || 20;
+        dots.visible = point.visible !== false;
+        group.add(dots);
+        this._stepPoints.push(dots);
+      }
       this._syncStitchEdgeResolution();
     } catch (err) {
       this._disposeStepSurface();
@@ -2766,6 +2788,16 @@ export class MeshViewer {
     return line ? line.visible !== false : false;
   }
 
+  setStepPointsVisible(on) {
+    const visible = Boolean(on);
+    for (const dots of this._stepPoints || []) dots.visible = visible;
+  }
+
+  stepPointsVisible() {
+    const marks = this._stepPoints || [];
+    return marks.length > 0 && marks.every((dots) => dots.visible !== false);
+  }
+
   frameStepSurface() {
     if (!this._stepMesh) return;
     this._frameOpenSeam([this._stepMesh], this._stepSeamCenter);
@@ -2776,6 +2808,7 @@ export class MeshViewer {
     this.stepSurfaceGroup = null;
     this._stepMesh = null;
     this._stepLines = [];
+    this._stepPoints = [];
     this._stepLineMaterials = [];
     this._stepSeamCenter = null;
     if (!group) return;

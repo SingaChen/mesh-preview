@@ -1,0 +1,18 @@
+{
+  "sheet": "bunny-step-pages",
+  "unitW": 2,
+  "unitH": 2,
+  "pages": {
+    "0": ["experiments/bunny-step-pages/run/uncut.obj", "experiments/bunny-step-pages/run/centerline.json"],
+    "1": ["experiments/bunny-step-pages/run/cut.obj", "experiments/bunny-step-pages/run/cut_boundaries.json"],
+    "2": ["experiments/bunny-step-pages/run/pieces/C0-C4", "experiments/bunny-step-pages/run/stripe-isolines.obj", "experiments/bunny-step-pages/run/turns.json", "experiments/bunny-step-pages/run/welded-columns.obj"],
+    "3": ["experiments/bunny-step-pages/run/band-columns.obj", "experiments/bunny-step-pages/run/rows_smoothed.json", "experiments/bunny-step-pages/run/first_row_solid.obj", "experiments/bunny-step-pages/run/first_row_dash.obj"],
+    "4": ["experiments/bunny-step-pages/run/stitchmesh_circles.json", "experiments/bunny-step-pages/run/points_final.json"],
+    "5": ["experiments/bunny-step-pages/run/KnittingStitches-paired.obj", "experiments/bunny-step-pages/run/path_rings_endpoint_adjusted.json"],
+    "6": ["experiments/bunny-step-pages/readable-map-step4.txt", "experiments/bunny-step-pages/readable-map-step4.xls"],
+    "7": ["experiments/bunny-step-pages/knitcode.json", "public/knitcode-dat/bunny-step-pages.dat"]
+  },
+  "cutSha256": "1a00127aee3d7bb19a04ef6bba3d1ea872592379bf66b5cef38e3cc44a7db683",
+  "preliminaryFaces": 3217,
+  "pairedFaces": 3214
+}
