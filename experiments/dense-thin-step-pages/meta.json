@@ -1,0 +1,64 @@
+{
+  "sheet": "dense-thin-step-pages",
+  "model": "dense_thin_cylinder",
+  "sourceObj": "SingaLab input/Dense Thin Cylinder/mainBranch.obj",
+  "meshSourceCommit": "c1f62a663f58b984bb2c6b8ee3bb89c5c762e491",
+  "generatrix": "angle0",
+  "generatrixN": 65,
+  "generatrixStart": [
+    20.0,
+    0.0,
+    -0.0
+  ],
+  "generatrixEnd": [
+    20.0,
+    80.0,
+    -0.0
+  ],
+  "unitW": 2.5,
+  "unitH": 2.5,
+  "unitSource": "SingaLab knittingCase for Dense Thin Cylinder, also public/sample/dense-thin/dense_thin_cylinder_faces_ring_layout.json unit_w/unit_h, and input/Dense Thin Cylinder/NOTE.txt knittingMapGenerate_Auto(unit_w=2.5, unit_h=2.5). Not the bunny values.",
+  "pipeline": "diagnostics/rerun_preview_stitchmesh.py PREVIEW_MODELS=dense-thin on current SingaLab master. Heat cut along the angle-0 generatrix, then stripe columns, resample, first_rows, and path_generate.",
+  "pipelineStatus": "stalled",
+  "completedPages": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "stoppedBeforePage": 5,
+  "stop": "SingaLab knittingMapGenerate_Auto path_generate stopped after ring 23 (131 terms) with: ERROR: No valid parity adjustment for left range. [extractRows] path_generate failed. RuntimeError: Row/path generation failed for iteration_0_cut. Special short-column endpoint pairing, the readable map, and knitting code 3.0 were not run.",
+  "ringsCompleted": [
+    49,
+    49,
+    49,
+    49,
+    49,
+    138,
+    78,
+    28,
+    27,
+    26,
+    26,
+    24,
+    24,
+    24,
+    24,
+    24,
+    26,
+    26,
+    28,
+    33,
+    122,
+    99,
+    131
+  ],
+  "termTotal": 1153,
+  "columns": 73,
+  "columnTypes": {
+    "SHORT_BEGIN": 24,
+    "SHORT_END": 24,
+    "FULL": 25
+  }
+}
