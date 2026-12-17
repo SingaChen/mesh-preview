@@ -4443,18 +4443,23 @@ async function buildSharedStepBundle(model) {
     ? { stitches: [] }
     : indexPathSequence(preliminary.path, preliminary.mesh.faceCount);
   if (!earlyPartial) assertPathFollowsCircles(prelimPath.stitches, preliminary.offsets);
-  const hasFinal = Boolean(pairedText && rings && readableMeta && excelUrl);
+  const hasPage5 = Boolean(pairedText && rings);
+  const hasReadable = Boolean(readableMeta && excelUrl);
+  const hasFinal = hasPage5;
   let orderedFinal = null;
   let finalIndex = { stitches: [] };
   let pairedOffsets = [];
   let excelMap = null;
-  if (hasFinal) {
+  if (hasPage5) {
     const paired = parseStitchObj(pairedText);
     pairedOffsets = circleOffsetsFromHeader(pairedText);
     const finalPath = pathSequenceFromRings(rings, pairedOffsets);
     finalIndex = indexPathSequence(finalPath, paired.faceCount);
     assertPathFollowsCircles(finalIndex.stitches, pairedOffsets);
     orderedFinal = reorderStitchMesh(paired, finalIndex.faces);
+  }
+  if (hasPage5 && hasReadable) {
+    const paired = parseStitchObj(pairedText);
     const excelRes = await fetch(excelUrl);
     if (!excelRes.ok) throw new Error("步骤分页床图 xls 读不到");
     excelMap = parseExcelReadableMap(await excelRes.arrayBuffer());
@@ -4472,7 +4477,7 @@ async function buildSharedStepBundle(model) {
     if (!excelMap.cells.some((cell) => cell.fill === EXCEL_LEGEND_FILLS.wrap)) {
       console.warn("步骤分页床图没有折返的 Excel 颜色");
     }
-  } else if (!partial) {
+  } else if (!partial && !hasPage5) {
     throw new Error(`缺少 ${id}/run/KnittingStitches-paired.obj 或床图`);
   }
   const knit = knitJson ? parseKnitCode(knitJson) : null;
