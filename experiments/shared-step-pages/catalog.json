@@ -275,13 +275,22 @@
     },
     {
       "id": "dense-thin-mesh2x-unit1-no-row-cap",
-      "label": "Dense Thin 网格两倍 1.0 不加密 去掉40行上限后重跑",
+      "label": "Dense Thin 网格两倍 1.0 不加密 去掉40行上限后重跑（第5页 path 串针失败）",
       "unitW": 1.0,
       "unitH": 1.0,
       "dir": "dense-thin-mesh2x-unit1-no-row-cap",
       "page0": "dense-thin-mesh2x-unit1-no-row-cap/page0.json",
       "dat": "dense-thin-mesh2x-unit1-no-row-cap/dat/dense-thin-mesh2x-unit1-no-row-cap.dat",
-      "source": "full-generate"
+      "source": "partial-failed-run",
+      "partial": true,
+      "failed_step": "stage5-path",
+      "available_pages": [
+        "page0",
+        "page1",
+        "page2",
+        "page3",
+        "page4"
+      ]
     }
   ]
 }
