@@ -262,6 +262,16 @@
         "page1",
         "page2"
       ]
+    },
+    {
+      "id": "dense-thin-mesh2x-unit1-units-sync",
+      "label": "Dense Thin 网格两倍 1.0 不加密 单位参数同步后重跑",
+      "unitW": 1.0,
+      "unitH": 1.0,
+      "dir": "dense-thin-mesh2x-unit1-units-sync",
+      "page0": "dense-thin-mesh2x-unit1-units-sync/page0.json",
+      "dat": "dense-thin-mesh2x-unit1-units-sync/dat/dense-thin-mesh2x-unit1-units-sync.dat",
+      "source": "full-generate"
     }
   ]
 }

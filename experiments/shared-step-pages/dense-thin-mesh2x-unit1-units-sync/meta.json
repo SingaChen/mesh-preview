@@ -1,0 +1,11 @@
+{
+  "id": "dense-thin-mesh2x-unit1-units-sync",
+  "label": "Dense Thin 网格两倍 1.0 不加密 单位参数同步后重跑",
+  "unitW": 1.0,
+  "unitH": 1.0,
+  "source": "full-generate",
+  "page0": "page0.json",
+  "dat": "dat/dense-thin-mesh2x-unit1-units-sync.dat",
+  "draw_generatrix": false,
+  "page0_note": "只标上边缘、下边缘和两个端点，并用文字写出 unitW 和 unitH。"
+}
