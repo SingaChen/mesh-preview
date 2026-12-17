@@ -1,0 +1,21 @@
+{
+    "id":  "bunny-no-densify-one-point-readable-map",
+    "label":  "Bunny 不加密 极短列保留单点 第5页通过后重跑（第6页可读图失败）",
+    "unitW":  2.0,
+    "unitH":  2.0,
+    "source":  "partial-failed-run",
+    "page0":  "page0.json",
+    "dat":  null,
+    "draw_generatrix":  false,
+    "page0_note":  "只标上边缘、下边缘和两个端点，并用文字写出 unitW 和 unitH。",
+    "partial":  true,
+    "failed_step":  "stage6-readable-map",
+    "available_pages":  [
+                            "page0",
+                            "page1",
+                            "page2",
+                            "page3",
+                            "page4",
+                            "page5"
+                        ]
+}

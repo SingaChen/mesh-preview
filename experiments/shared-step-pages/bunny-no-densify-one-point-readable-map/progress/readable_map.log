@@ -1,0 +1,743 @@
+layout rings=15 terms=3136
+{
+  "rings": 15,
+  "terms": 1577,
+  "termTotal": 3136,
+  "courses": 102,
+  "sheetRows": 236,
+  "partialStop": {
+    "ring": 6,
+    "course": 102,
+    "dir": "R",
+    "message": "course 102: 开口之前，这一环的第一针在 B40，不是 F0",
+    "sentence": "实验停在第 7 环 course 102 R（course 102: 开口之前，这一环的第一针在 B40，不是 F0）。 环内项 0，全表项 1577。",
+    "detail": {
+      "phase": "ring-start",
+      "error": "course 102: 开口之前，这一环的第一针在 B40，不是 F0",
+      "course": 102,
+      "dir": "R",
+      "index": 0,
+      "term": 0,
+      "label": "+R1",
+      "before": {
+        "n": 89,
+        "text": "F45[0…44] / B44[1…44]",
+        "live": "89针 · 前45[0…44] · 后44[1…44]",
+        "front": [
+          {
+            "id": 107,
+            "origin": "hole:c78:t11:g1",
+            "bed": "F",
+            "phys": 0,
+            "wale": 0
+          },
+          {
+            "id": 0,
+            "origin": "carried:0",
+            "bed": "F",
+            "phys": 1,
+            "wale": 1
+          },
+          {
+            "id": 105,
+            "origin": "hole:c77:t0:g1",
+            "bed": "F",
+            "phys": 2,
+            "wale": 2
+          },
+          {
+            "id": 2,
+            "origin": "carried:2",
+            "bed": "F",
+            "phys": 3,
+            "wale": 4
+          },
+          {
+            "id": 3,
+            "origin": "carried:3",
+            "bed": "F",
+            "phys": 4,
+            "wale": 5
+          },
+          {
+            "id": 4,
+            "origin": "carried:4",
+            "bed": "F",
+            "phys": 5,
+            "wale": 6
+          },
+          {
+            "id": 8,
+            "origin": "carried:8",
+            "bed": "F",
+            "phys": 6,
+            "wale": 7
+          },
+          {
+            "id": 103,
+            "origin": "hole:c60:t4:g1",
+            "bed": "F",
+            "phys": 7,
+            "wale": 8
+          },
+          {
+            "id": 10,
+            "origin": "carried:10",
+            "bed": "F",
+            "phys": 8,
+            "wale": 9
+          },
+          {
+            "id": 11,
+            "origin": "carried:11",
+            "bed": "F",
+            "phys": 9,
+            "wale": 10
+          },
+          {
+            "id": 12,
+            "origin": "carried:12",
+            "bed": "F",
+            "phys": 10,
+            "wale": 11
+          },
+          {
+            "id": 13,
+            "origin": "carried:13",
+            "bed": "F",
+            "phys": 11,
+            "wale": 12
+          },
+          {
+            "id": 14,
+            "origin": "carried:14",
+            "bed": "F",
+            "phys": 12,
+            "wale": 13
+          },
+          {
+            "id": 15,
+            "origin": "carried:15",
+            "bed": "F",
+            "phys": 13,
+            "wale": 14
+          },
+          {
+            "id": 17,
+            "origin": "carried:17",
+            "bed": "F",
+            "phys": 14,
+            "wale": 15
+          },
+          {
+            "id": 21,
+            "origin": "carried:21",
+            "bed": "F",
+            "phys": 15,
+            "wale": 16
+          },
+          {
+            "id": 22,
+            "origin": "carried:22",
+            "bed": "F",
+            "phys": 16,
+            "wale": 17
+          },
+          {
+            "id": 23,
+            "origin": "carried:23",
+            "bed": "F",
+            "phys": 17,
+            "wale": 18
+          },
+          {
+            "id": 24,
+            "origin": "carried:24",
+            "bed": "F",
+            "phys": 18,
+            "wale": 19
+          },
+          {
+            "id": 25,
+            "origin": "carried:25",
+            "bed": "F",
+            "phys": 19,
+            "wale": 20
+          },
+          {
+            "id": 26,
+            "origin": "carried:26",
+            "bed": "F",
+            "phys": 20,
+            "wale": 21
+          },
+          {
+            "id": 27,
+            "origin": "carried:27",
+            "bed": "F",
+            "phys": 21,
+            "wale": 22
+          },
+          {
+            "id": 28,
+            "origin": "carried:28",
+            "bed": "F",
+            "phys": 22,
+            "wale": 23
+          },
+          {
+            "id": 29,
+            "origin": "carried:29",
+            "bed": "F",
+            "phys": 23,
+            "wale": 24
+          },
+          {
+            "id": 31,
+            "origin": "carried:31",
+            "bed": "F",
+            "phys": 24,
+            "wale": 25
+          },
+          {
+            "id": 33,
+            "origin": "carried:33",
+            "bed": "F",
+            "phys": 25,
+            "wale": 26
+          },
+          {
+            "id": 34,
+            "origin": "carried:34",
+            "bed": "F",
+            "phys": 26,
+            "wale": 27
+          },
+          {
+            "id": 35,
+            "origin": "carried:35",
+            "bed": "F",
+            "phys": 27,
+            "wale": 28
+          },
+          {
+            "id": 36,
+            "origin": "carried:36",
+            "bed": "F",
+            "phys": 28,
+            "wale": 29
+          },
+          {
+            "id": 37,
+            "origin": "carried:37",
+            "bed": "F",
+            "phys": 29,
+            "wale": 30
+          },
+          {
+            "id": 94,
+            "origin": "hole:c11:t149:g1",
+            "bed": "F",
+            "phys": 30,
+            "wale": 31
+          },
+          {
+            "id": 38,
+            "origin": "carried:38",
+            "bed": "F",
+            "phys": 31,
+            "wale": 32
+          },
+          {
+            "id": 99,
+            "origin": "hole:c43:t51:g1",
+            "bed": "F",
+            "phys": 32,
+            "wale": 33
+          },
+          {
+            "id": 39,
+            "origin": "carried:39",
+            "bed": "F",
+            "phys": 33,
+            "wale": 34
+          },
+          {
+            "id": 85,
+            "origin": "hole:c7:t66:g1",
+            "bed": "F",
+            "phys": 34,
+            "wale": 35
+          },
+          {
+            "id": 40,
+            "origin": "carried:40",
+            "bed": "F",
+            "phys": 35,
+            "wale": 36
+          },
+          {
+            "id": 41,
+            "origin": "carried:41",
+            "bed": "F",
+            "phys": 36,
+            "wale": 37
+          },
+          {
+            "id": 42,
+            "origin": "carried:42",
+            "bed": "F",
+            "phys": 37,
+            "wale": 38
+          },
+          {
+            "id": 43,
+            "origin": "carried:43",
+            "bed": "F",
+            "phys": 38,
+            "wale": 39
+          },
+          {
+            "id": 44,
+            "origin": "carried:44",
+            "bed": "F",
+            "phys": 39,
+            "wale": 40
+          },
+          {
+            "id": 95,
+            "origin": "hole:c25:t95:g1",
+            "bed": "F",
+            "phys": 40,
+            "wale": 41
+          },
+          {
+            "id": 45,
+            "origin": "carried:45",
+            "bed": "F",
+            "phys": 41,
+            "wale": 42
+          },
+          {
+            "id": 47,
+            "origin": "carried:47",
+            "bed": "F",
+            "phys": 42,
+            "wale": 44
+          },
+          {
+            "id": 101,
+            "origin": "hole:c53:t240:g1",
+            "bed": "F",
+            "phys": 43,
+            "wale": 45
+          },
+          {
+            "id": 88,
+            "origin": "hole:c10:t128:g1",
+            "bed": "F",
+            "phys": 44,
+            "wale": 46
+          }
+        ],
+        "back": [
+          {
+            "id": 84,
+            "origin": "carried:84",
+            "bed": "B",
+            "phys": 1,
+            "wale": -1
+          },
+          {
+            "id": 82,
+            "origin": "carried:82",
+            "bed": "B",
+            "phys": 2,
+            "wale": -2
+          },
+          {
+            "id": 80,
+            "origin": "carried:80",
+            "bed": "B",
+            "phys": 3,
+            "wale": -3
+          },
+          {
+            "id": 79,
+            "origin": "carried:79",
+            "bed": "B",
+            "phys": 4,
+            "wale": -5
+          },
+          {
+            "id": 78,
+            "origin": "carried:78",
+            "bed": "B",
+            "phys": 5,
+            "wale": -6
+          },
+          {
+            "id": 102,
+            "origin": "hole:c57:t309:g1",
+            "bed": "B",
+            "phys": 6,
+            "wale": -7
+          },
+          {
+            "id": 77,
+            "origin": "carried:77",
+            "bed": "B",
+            "phys": 7,
+            "wale": -8
+          },
+          {
+            "id": 76,
+            "origin": "carried:76",
+            "bed": "B",
+            "phys": 8,
+            "wale": -9
+          },
+          {
+            "id": 74,
+            "origin": "carried:74",
+            "bed": "B",
+            "phys": 9,
+            "wale": -10
+          },
+          {
+            "id": 73,
+            "origin": "carried:73",
+            "bed": "B",
+            "phys": 10,
+            "wale": -11
+          },
+          {
+            "id": 109,
+            "origin": "hole:c79:t21:g1",
+            "bed": "B",
+            "phys": 11,
+            "wale": -12
+          },
+          {
+            "id": 72,
+            "origin": "carried:72",
+            "bed": "B",
+            "phys": 12,
+            "wale": -13
+          },
+          {
+            "id": 89,
+            "origin": "hole:c10:t103:g1",
+            "bed": "B",
+            "phys": 13,
+            "wale": -14
+          },
+          {
+            "id": 70,
+            "origin": "carried:70",
+            "bed": "B",
+            "phys": 14,
+            "wale": -15
+          },
+          {
+            "id": 100,
+            "origin": "hole:c48:t113:g1",
+            "bed": "B",
+            "phys": 15,
+            "wale": -16
+          },
+          {
+            "id": 90,
+            "origin": "hole:c11:t185:g1",
+            "bed": "B",
+            "phys": 16,
+            "wale": -17
+          },
+          {
+            "id": 69,
+            "origin": "carried:69",
+            "bed": "B",
+            "phys": 17,
+            "wale": -18
+          },
+          {
+            "id": 108,
+            "origin": "hole:c79:t28:g1",
+            "bed": "B",
+            "phys": 18,
+            "wale": -19
+          },
+          {
+            "id": 68,
+            "origin": "carried:68",
+            "bed": "B",
+            "phys": 19,
+            "wale": -20
+          },
+          {
+            "id": 67,
+            "origin": "carried:67",
+            "bed": "B",
+            "phys": 20,
+            "wale": -21
+          },
+          {
+            "id": 66,
+            "origin": "carried:66",
+            "bed": "B",
+            "phys": 21,
+            "wale": -22
+          },
+          {
+            "id": 65,
+            "origin": "carried:65",
+            "bed": "B",
+            "phys": 22,
+            "wale": -23
+          },
+          {
+            "id": 110,
+            "origin": "hole:c80:t32:g1",
+            "bed": "B",
+            "phys": 23,
+            "wale": -24
+          },
+          {
+            "id": 64,
+            "origin": "carried:64",
+            "bed": "B",
+            "phys": 24,
+            "wale": -25
+          },
+          {
+            "id": 63,
+            "origin": "carried:63",
+            "bed": "B",
+            "phys": 25,
+            "wale": -26
+          },
+          {
+            "id": 62,
+            "origin": "carried:62",
+            "bed": "B",
+            "phys": 26,
+            "wale": -27
+          },
+          {
+            "id": 61,
+            "origin": "carried:61",
+            "bed": "B",
+            "phys": 27,
+            "wale": -28
+          },
+          {
+            "id": 60,
+            "origin": "carried:60",
+            "bed": "B",
+            "phys": 28,
+            "wale": -29
+          },
+          {
+            "id": 91,
+            "origin": "hole:c11:t175:g1",
+            "bed": "B",
+            "phys": 29,
+            "wale": -30
+          },
+          {
+            "id": 59,
+            "origin": "carried:59",
+            "bed": "B",
+            "phys": 30,
+            "wale": 58
+          },
+          {
+            "id": 58,
+            "origin": "carried:58",
+            "bed": "B",
+            "phys": 31,
+            "wale": 57
+          },
+          {
+            "id": 57,
+            "origin": "carried:57",
+            "bed": "B",
+            "phys": 32,
+            "wale": 56
+          },
+          {
+            "id": 86,
+            "origin": "hole:c9:t87:g1",
+            "bed": "B",
+            "phys": 33,
+            "wale": 55
+          },
+          {
+            "id": 56,
+            "origin": "carried:56",
+            "bed": "B",
+            "phys": 34,
+            "wale": 54
+          },
+          {
+            "id": 55,
+            "origin": "carried:55",
+            "bed": "B",
+            "phys": 35,
+            "wale": 53
+          },
+          {
+            "id": 97,
+            "origin": "hole:c30:t170:g1",
+            "bed": "B",
+            "phys": 36,
+            "wale": 52
+          },
+          {
+            "id": 104,
+            "origin": "hole:c64:t115:g1",
+            "bed": "B",
+            "phys": 37,
+            "wale": 51
+          },
+          {
+            "id": 54,
+            "origin": "carried:54",
+            "bed": "B",
+            "phys": 38,
+            "wale": null
+          },
+          {
+            "id": 87,
+            "origin": "hole:c9:t84:g1",
+            "bed": "B",
+            "phys": 39,
+            "wale": null
+          },
+          {
+            "id": 52,
+            "origin": "carried:52",
+            "bed": "B",
+            "phys": 40,
+            "wale": null
+          },
+          {
+            "id": 111,
+            "origin": "hole:c101:t320:g1",
+            "bed": "B",
+            "phys": 41,
+            "wale": 50
+          },
+          {
+            "id": 51,
+            "origin": "carried:51",
+            "bed": "B",
+            "phys": 42,
+            "wale": 49
+          },
+          {
+            "id": 50,
+            "origin": "carried:50",
+            "bed": "B",
+            "phys": 43,
+            "wale": 48
+          },
+          {
+            "id": 48,
+            "origin": "carried:48",
+            "bed": "B",
+            "phys": 44,
+            "wale": 47
+          }
+        ]
+      },
+      "after": null,
+      "aborted": null,
+      "atKnit": null,
+      "atNow": null,
+      "needle": null,
+      "marker": null,
+      "holes": null,
+      "collision": null,
+      "postponed": null
+    },
+    "localTerm": 0,
+    "globalTerm": 1577
+  },
+  "rotations": [
+    {
+      "afterRing": 1,
+      "course": 0,
+      "target": "B1",
+      "repetitions": 0,
+      "endId": 84,
+      "endBefore": "B1",
+      "endAfter": "B1",
+      "bedsBefore": "85针 · 前43[0…42] · 后42[1…42]",
+      "bedsAfter": "85针 · 前43[0…42] · 后42[1…42]",
+      "skipped": null
+    },
+    {
+      "afterRing": 2,
+      "course": 11,
+      "target": "B0",
+      "repetitions": 0,
+      "endId": 84,
+      "endBefore": "B0",
+      "endAfter": "B0",
+      "bedsBefore": "88针 · 前44[0…43] · 后44[0…43]",
+      "bedsAfter": "88针 · 前44[0…43] · 后44[0…43]",
+      "skipped": null
+    },
+    {
+      "afterRing": 3,
+      "course": 34,
+      "target": "B1",
+      "repetitions": 0,
+      "endId": 84,
+      "endBefore": "B1",
+      "endAfter": "B1",
+      "bedsBefore": "89针 · 前45[0…44] · 后44[1…44]",
+      "bedsAfter": "89针 · 前45[0…44] · 后44[1…44]",
+      "skipped": null
+    },
+    {
+      "afterRing": 4,
+      "course": 59,
+      "target": "B1",
+      "repetitions": 0,
+      "endId": 84,
+      "endBefore": "B1",
+      "endAfter": "B1",
+      "bedsBefore": "85针 · 前43[0…42] · 后42[1…42]",
+      "bedsAfter": "85针 · 前43[0…42] · 后42[1…42]",
+      "skipped": null
+    },
+    {
+      "afterRing": 5,
+      "course": 76,
+      "target": "B1",
+      "repetitions": 0,
+      "endId": 84,
+      "endBefore": "B1",
+      "endAfter": "B1",
+      "bedsBefore": "87针 · 前44[0…43] · 后43[1…43]",
+      "bedsAfter": "87针 · 前44[0…43] · 后43[1…43]",
+      "skipped": null
+    },
+    {
+      "afterRing": 6,
+      "course": 101,
+      "target": "B1",
+      "repetitions": 0,
+      "endId": 111,
+      "endBefore": "B41",
+      "endAfter": "B41",
+      "bedsBefore": "89针 · 前45[0…44] · 后44[1…44]",
+      "bedsAfter": "89针 · 前45[0…44] · 后44[1…44]",
+      "skipped": "终点在 B41，不是前床，也不是 B1，这两种转筒都不做"
+    }
+  ],
+  "ring8": null
+}
+实验停在第 7 环 course 102 R（course 102: 开口之前，这一环的第一针在 B40，不是 F0）。 环内项 0，全表项 1577。

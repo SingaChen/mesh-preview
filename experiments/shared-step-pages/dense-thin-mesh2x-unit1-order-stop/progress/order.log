@@ -1,0 +1,6 @@
+skip bunny source 116 preview framing check None
+order self-test ok
+slit shared [0, 16384, 16512, 16640] left 127 right 127
+removed 10 opening jumps
+right-bank vertices reached from the left seam 127/127
+unjoined column is still within 0.5*unitW of a bank: [[19], [34]]

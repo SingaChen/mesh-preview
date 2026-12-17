@@ -1,0 +1,734 @@
+{
+  "entry": "python3 scripts/rejoin-trimmed-columns.py",
+  "input": "experiments/bunny-height-cylinder-split/column-side-drop",
+  "heightField": "experiments/bunny-exp-open-boundary-stripes/height_field_uncut.txt",
+  "mesh": "experiments/bunny-height-cylinder-split/root_mesh.obj",
+  "decision": "\u8d34\u5de6\u53f3\u5cb8\u526a\u5b8c\u4e4b\u540e\uff0c\u53ea\u5728\u88ab\u526a\u8fc7\u7684\u5217\u4e0a\u518d\u505a\u4e00\u6b21\u9996\u5c3e\u8fde\u63a5\u3002\u6ca1\u88ab\u526a\u7684\u5217\u4e0d\u53c2\u4e0e\uff0c\u51e0\u4f55\u4fdd\u6301\u526a\u5b8c\u65f6\u7684\u6837\u5b50\u3002\u4e00\u6bb5\u88ab\u526a\u5217\u53ea\u80fd\u63a5\u5230\u53e6\u4e00\u6bb5\u88ab\u526a\u5217\uff0c\u4e0d\u80fd\u63a5\u5230\u6ca1\u88ab\u526a\u7684\u5217\u3002\u9ad8\u7aef\u63a5\u4f4e\u7aef\u3002\u4e92\u4e3a\u6700\u8fd1\u53ea\u5728\u8fd9\u4e9b\u53ef\u63a5\u7684\u7aef\u70b9\u91cc\u8ba1\u7b97\u3002\u8868\u9762\u8ddd\u79bb\u662f\u5207\u5f00\u7f51\u683c\u4e0a\u7684\u6d4b\u5730\u7ebf\uff0c\u5fc5\u987b\u4e25\u683c\u5c0f\u4e8e 2\uff0c\u4e5f\u5c31\u662f 2\u00b7unitH\uff0cunitH = 1\u3002\u7f1d\u4e0a\u7684\u70b9\u7559\u5728\u8fd9\u4e00\u6bb5\u81ea\u5df1\u7684\u5cb8\u4e0a\uff0c\u4e0d\u53e6\u52a0\u8de8\u7f1d\u89c4\u5219\uff1b\u8de8\u7f1d\u7684\u8868\u9762\u8ddd\u79bb\u672c\u8eab\u5c31\u4f1a\u8fdc\u5927\u4e8e 4\u3002\u6865\u662f\u6536\u5c3e\u8fde\u63a5\u539f\u6765\u7528\u7684\u6d4b\u5730\u7ebf\u6865\uff0c\u4e0d\u628a\u526a\u6389\u7684\u91c7\u6837\u70b9\u653e\u56de\u53bb\u3002\u5e95\u7f18\u4e0a\u7684\u8d77\u70b9\u548c\u9876\u7f18\u4e0a\u7684\u7ec8\u70b9\u4e0d\u53c2\u4e0e\u3002\u63a5\u5b8c\u7684\u672a\u5207\u5f00\u9ad8\u5ea6\u8981\u4fdd\u6301\u5355\u8c03\uff0c\u7a81\u51fa\u5ea6 0.02\u3002",
+  "unitH": 1.0,
+  "joinFactor": 2.0,
+  "joinTolerance": 2.0,
+  "joinToleranceExpression": "2 * unitH",
+  "pool": "pieces whose sources are in column-side-drop trimmedColumns; untouched columns are not candidates",
+  "before": 199,
+  "after": 183,
+  "eligibleSources": [
+    [
+      71
+    ],
+    [
+      98
+    ],
+    [
+      123
+    ],
+    [
+      143
+    ]
+  ],
+  "eligiblePieces": 20,
+  "untouched": 179,
+  "untouchedUnchanged": true,
+  "joins": 16,
+  "joinsRefused": 0,
+  "bridgesWithinTrim": 16,
+  "trimLimit": 1.6,
+  "joinRows": [
+    {
+      "from": [
+        71
+      ],
+      "to": [
+        71
+      ],
+      "fromPiece": 0,
+      "toPiece": 1,
+      "fromId": 71,
+      "toId": 72,
+      "distance": 0.009002805043885198,
+      "chord": 0.009002805043884867,
+      "bridgePoints": 0,
+      "sameColumn": true,
+      "adjacentFragments": true,
+      "height": [
+        0.1012388561,
+        0.1013228408
+      ],
+      "minClearance": 0.7984161119215827,
+      "endpointClearance": [
+        0.7992453604390037,
+        0.7976114057722662
+      ],
+      "passesWithinTrim": true
+    },
+    {
+      "from": [
+        71
+      ],
+      "to": [
+        71
+      ],
+      "fromPiece": 1,
+      "toPiece": 2,
+      "fromId": 72,
+      "toId": 73,
+      "distance": 0.13730079954996055,
+      "chord": 0.13730079954995983,
+      "bridgePoints": 0,
+      "sameColumn": true,
+      "adjacentFragments": true,
+      "height": [
+        0.1068862968,
+        0.1081865464
+      ],
+      "minClearance": 0.7756177949169545,
+      "endpointClearance": [
+        0.7905090551869678,
+        0.766607537159409
+      ],
+      "passesWithinTrim": true
+    },
+    {
+      "from": [
+        71
+      ],
+      "to": [
+        71
+      ],
+      "fromPiece": 2,
+      "toPiece": 3,
+      "fromId": 73,
+      "toId": 74,
+      "distance": 0.2643063466723797,
+      "chord": 0.2643054553009638,
+      "bridgePoints": 1,
+      "sameColumn": true,
+      "adjacentFragments": true,
+      "height": [
+        0.1126391377,
+        0.1151811933
+      ],
+      "minClearance": 0.7422406839325063,
+      "endpointClearance": [
+        0.7856190944986371,
+        0.7420310190265879
+      ],
+      "passesWithinTrim": true
+    },
+    {
+      "from": [
+        71
+      ],
+      "to": [
+        71
+      ],
+      "fromPiece": 3,
+      "toPiece": 4,
+      "fromId": 74,
+      "toId": 75,
+      "distance": 0.38964834528963394,
+      "chord": 0.3896459560163821,
+      "bridgePoints": 1,
+      "sameColumn": true,
+      "adjacentFragments": true,
+      "height": [
+        0.1185018907,
+        0.1223096908
+      ],
+      "minClearance": 0.7203888213653087,
+      "endpointClearance": [
+        0.7844884784245066,
+        0.7244313355675178
+      ],
+      "passesWithinTrim": true
+    },
+    {
+      "from": [
+        71
+      ],
+      "to": [
+        71
+      ],
+      "fromPiece": 4,
+      "toPiece": 5,
+      "fromId": 75,
+      "toId": 76,
+      "distance": 0.5131260244406656,
+      "chord": 0.5131230060181249,
+      "bridgePoints": 2,
+      "sameColumn": true,
+      "adjacentFragments": true,
+      "height": [
+        0.1244785354,
+        0.1295755629
+      ],
+      "minClearance": 0.6983997501456534,
+      "endpointClearance": [
+        0.7869455880560087,
+        0.8490333885867133
+      ],
+      "passesWithinTrim": true
+    },
+    {
+      "from": [
+        98
+      ],
+      "to": [
+        98
+      ],
+      "fromPiece": 0,
+      "toPiece": 1,
+      "fromId": 103,
+      "toId": 104,
+      "distance": 0.5798481618474981,
+      "chord": 0.5798470858088965,
+      "bridgePoints": 2,
+      "sameColumn": true,
+      "adjacentFragments": true,
+      "height": [
+        0.8425788537,
+        0.8487412589
+      ],
+      "minClearance": 0.67889588436583,
+      "endpointClearance": [
+        0.8204563620333398,
+        0.7896002957714539
+      ],
+      "passesWithinTrim": true
+    },
+    {
+      "from": [
+        98
+      ],
+      "to": [
+        98
+      ],
+      "fromPiece": 1,
+      "toPiece": 2,
+      "fromId": 104,
+      "toId": 105,
+      "distance": 0.46143961476811474,
+      "chord": 0.4614385200849506,
+      "bridgePoints": 2,
+      "sameColumn": true,
+      "adjacentFragments": true,
+      "height": [
+        0.8503913026,
+        0.8552103203
+      ],
+      "minClearance": 0.7013814545289252,
+      "endpointClearance": [
+        0.8800746832995536,
+        0.785383425097321
+      ],
+      "passesWithinTrim": true
+    },
+    {
+      "from": [
+        98
+      ],
+      "to": [
+        98
+      ],
+      "fromPiece": 2,
+      "toPiece": 3,
+      "fromId": 105,
+      "toId": 106,
+      "distance": 0.34112554132323547,
+      "chord": 0.34112477633885474,
+      "bridgePoints": 1,
+      "sameColumn": true,
+      "adjacentFragments": true,
+      "height": [
+        0.8580523721,
+        0.8615539872
+      ],
+      "minClearance": 0.7237414769347326,
+      "endpointClearance": [
+        0.7245200705617163,
+        0.7843999715043459
+      ],
+      "passesWithinTrim": true
+    },
+    {
+      "from": [
+        98
+      ],
+      "to": [
+        98
+      ],
+      "fromPiece": 3,
+      "toPiece": 4,
+      "fromId": 106,
+      "toId": 107,
+      "distance": 0.21880248052914056,
+      "chord": 0.21880248052913212,
+      "bridgePoints": 0,
+      "sameColumn": true,
+      "adjacentFragments": true,
+      "height": [
+        0.8655661142,
+        0.8677743318
+      ],
+      "minClearance": 0.7676932418991792,
+      "endpointClearance": [
+        0.7464446507472184,
+        0.7868700134158733
+      ],
+      "passesWithinTrim": true
+    },
+    {
+      "from": [
+        98
+      ],
+      "to": [
+        98
+      ],
+      "fromPiece": 4,
+      "toPiece": 5,
+      "fromId": 107,
+      "toId": 108,
+      "distance": 0.09441303324530285,
+      "chord": 0.09441303324530688,
+      "bridgePoints": 0,
+      "sameColumn": true,
+      "adjacentFragments": true,
+      "height": [
+        0.872936719,
+        0.8738738278
+      ],
+      "minClearance": 0.782525461800733,
+      "endpointClearance": [
+        0.7748156020669795,
+        0.7929753400640998
+      ],
+      "passesWithinTrim": true
+    },
+    {
+      "from": [
+        123
+      ],
+      "to": [
+        123
+      ],
+      "fromPiece": 0,
+      "toPiece": 1,
+      "fromId": 133,
+      "toId": 134,
+      "distance": 0.06359624267097687,
+      "chord": 0.06359624267097688,
+      "bridgePoints": 0,
+      "sameColumn": true,
+      "adjacentFragments": true,
+      "height": [
+        0.1289777974,
+        0.1296134913
+      ],
+      "minClearance": 0.7886246294088115,
+      "endpointClearance": [
+        0.7844042173949892,
+        0.7940968939583246
+      ],
+      "passesWithinTrim": true
+    },
+    {
+      "from": [
+        143
+      ],
+      "to": [
+        143
+      ],
+      "fromPiece": 0,
+      "toPiece": 1,
+      "fromId": 153,
+      "toId": 154,
+      "distance": 0.5157093727706461,
+      "chord": 0.5157055113033839,
+      "bridgePoints": 2,
+      "sameColumn": true,
+      "adjacentFragments": true,
+      "height": [
+        0.8813300803,
+        0.8863171675
+      ],
+      "minClearance": 0.7023618084309506,
+      "endpointClearance": [
+        0.7922565514543446,
+        0.885293298724
+      ],
+      "passesWithinTrim": true
+    },
+    {
+      "from": [
+        143
+      ],
+      "to": [
+        143
+      ],
+      "fromPiece": 1,
+      "toPiece": 2,
+      "fromId": 154,
+      "toId": 155,
+      "distance": 0.3967537202635924,
+      "chord": 0.3967509502879965,
+      "bridgePoints": 1,
+      "sameColumn": true,
+      "adjacentFragments": true,
+      "height": [
+        0.8882695423,
+        0.8920475621
+      ],
+      "minClearance": 0.7241598184497795,
+      "endpointClearance": [
+        0.7859836419380813,
+        0.7298521539032177
+      ],
+      "passesWithinTrim": true
+    },
+    {
+      "from": [
+        143
+      ],
+      "to": [
+        143
+      ],
+      "fromPiece": 2,
+      "toPiece": 3,
+      "fromId": 155,
+      "toId": 156,
+      "distance": 0.27538393474170836,
+      "chord": 0.2753832378454849,
+      "bridgePoints": 1,
+      "sameColumn": true,
+      "adjacentFragments": true,
+      "height": [
+        0.8950898971,
+        0.8976731719
+      ],
+      "minClearance": 0.7463056606810395,
+      "endpointClearance": [
+        0.7844976719482135,
+        0.746775678642607
+      ],
+      "passesWithinTrim": true
+    },
+    {
+      "from": [
+        143
+      ],
+      "to": [
+        143
+      ],
+      "fromPiece": 3,
+      "toPiece": 4,
+      "fromId": 156,
+      "toId": 157,
+      "distance": 0.1518582237111329,
+      "chord": 0.1518582237111385,
+      "bridgePoints": 0,
+      "sameColumn": true,
+      "adjacentFragments": true,
+      "height": [
+        0.901794291,
+        0.9031983375
+      ],
+      "minClearance": 0.7683446901257399,
+      "endpointClearance": [
+        0.7882088306165932,
+        0.7682790590215873
+      ],
+      "passesWithinTrim": true
+    },
+    {
+      "from": [
+        143
+      ],
+      "to": [
+        143
+      ],
+      "fromPiece": 4,
+      "toPiece": 5,
+      "fromId": 157,
+      "toId": 158,
+      "distance": 0.026637819979768097,
+      "chord": 0.026637819979768947,
+      "bridgePoints": 0,
+      "sameColumn": true,
+      "adjacentFragments": true,
+      "height": [
+        0.9083851872,
+        0.9086280503
+      ],
+      "minClearance": 0.7955934795706755,
+      "endpointClearance": [
+        0.7973618293951045,
+        0.7940446267188529
+      ],
+      "passesWithinTrim": true
+    }
+  ],
+  "refused": [],
+  "fragmentPairs": [
+    {
+      "sources": [
+        71
+      ],
+      "fromPiece": 0,
+      "toPiece": 1,
+      "fromId": 71,
+      "toId": 72,
+      "distance": 0.009002805043885198,
+      "distanceAtLeast": null,
+      "chord": 0.009002805043885198,
+      "fromFace": 4609,
+      "toFace": 4609,
+      "joined": true,
+      "reason": "\u63a5\u4e0a"
+    },
+    {
+      "sources": [
+        71
+      ],
+      "fromPiece": 1,
+      "toPiece": 2,
+      "fromId": 72,
+      "toId": 73,
+      "distance": 0.13730079954996055,
+      "distanceAtLeast": null,
+      "chord": 0.13730079954996055,
+      "fromFace": 4865,
+      "toFace": 4865,
+      "joined": true,
+      "reason": "\u63a5\u4e0a"
+    },
+    {
+      "sources": [
+        71
+      ],
+      "fromPiece": 2,
+      "toPiece": 3,
+      "fromId": 73,
+      "toId": 74,
+      "distance": 0.2643063466723797,
+      "distanceAtLeast": null,
+      "chord": 0.2643054552605453,
+      "fromFace": 5121,
+      "toFace": 5376,
+      "joined": true,
+      "reason": "\u63a5\u4e0a"
+    },
+    {
+      "sources": [
+        71
+      ],
+      "fromPiece": 3,
+      "toPiece": 4,
+      "fromId": 74,
+      "toId": 75,
+      "distance": 0.38964834528963394,
+      "distanceAtLeast": null,
+      "chord": 0.38964595600173335,
+      "fromFace": 5377,
+      "toFace": 5632,
+      "joined": true,
+      "reason": "\u63a5\u4e0a"
+    },
+    {
+      "sources": [
+        71
+      ],
+      "fromPiece": 4,
+      "toPiece": 5,
+      "fromId": 75,
+      "toId": 76,
+      "distance": 0.5131260244406656,
+      "distanceAtLeast": null,
+      "chord": 0.5131230059949752,
+      "fromFace": 5633,
+      "toFace": 5889,
+      "joined": true,
+      "reason": "\u63a5\u4e0a"
+    },
+    {
+      "sources": [
+        98
+      ],
+      "fromPiece": 0,
+      "toPiece": 1,
+      "fromId": 103,
+      "toId": 104,
+      "distance": 0.5798481618474981,
+      "distanceAtLeast": null,
+      "chord": 0.579847085803883,
+      "fromFace": 25854,
+      "toFace": 26110,
+      "joined": true,
+      "reason": "\u63a5\u4e0a"
+    },
+    {
+      "sources": [
+        98
+      ],
+      "fromPiece": 1,
+      "toPiece": 2,
+      "fromId": 104,
+      "toId": 105,
+      "distance": 0.46143961476811474,
+      "distanceAtLeast": null,
+      "chord": 0.46143852007185776,
+      "fromFace": 26110,
+      "toFace": 26366,
+      "joined": true,
+      "reason": "\u63a5\u4e0a"
+    },
+    {
+      "sources": [
+        98
+      ],
+      "fromPiece": 2,
+      "toPiece": 3,
+      "fromId": 105,
+      "toId": 106,
+      "distance": 0.34112554132323547,
+      "distanceAtLeast": null,
+      "chord": 0.34112477632895777,
+      "fromFace": 26367,
+      "toFace": 26622,
+      "joined": true,
+      "reason": "\u63a5\u4e0a"
+    },
+    {
+      "sources": [
+        98
+      ],
+      "fromPiece": 3,
+      "toPiece": 4,
+      "fromId": 106,
+      "toId": 107,
+      "distance": 0.21880248052914056,
+      "distanceAtLeast": null,
+      "chord": 0.21880248052914056,
+      "fromFace": 26878,
+      "toFace": 26878,
+      "joined": true,
+      "reason": "\u63a5\u4e0a"
+    },
+    {
+      "sources": [
+        98
+      ],
+      "fromPiece": 4,
+      "toPiece": 5,
+      "fromId": 107,
+      "toId": 108,
+      "distance": 0.09441303324530285,
+      "distanceAtLeast": null,
+      "chord": 0.09441303324530285,
+      "fromFace": 27134,
+      "toFace": 27134,
+      "joined": true,
+      "reason": "\u63a5\u4e0a"
+    },
+    {
+      "sources": [
+        123
+      ],
+      "fromPiece": 0,
+      "toPiece": 1,
+      "fromId": 133,
+      "toId": 134,
+      "distance": 0.06359624267097687,
+      "distanceAtLeast": null,
+      "chord": 0.06359624267097687,
+      "fromFace": 6142,
+      "toFace": 6142,
+      "joined": true,
+      "reason": "\u63a5\u4e0a"
+    },
+    {
+      "sources": [
+        143
+      ],
+      "fromPiece": 0,
+      "toPiece": 1,
+      "fromId": 153,
+      "toId": 154,
+      "distance": 0.5157093727706461,
+      "distanceAtLeast": null,
+      "chord": 0.5157055112886004,
+      "fromFace": 27137,
+      "toFace": 27393,
+      "joined": true,
+      "reason": "\u63a5\u4e0a"
+    },
+    {
+      "sources": [
+        143
+      ],
+      "fromPiece": 1,
+      "toPiece": 2,
+      "fromId": 154,
+      "toId": 155,
+      "distance": 0.3967537202635924,
+      "distanceAtLeast": null,
+      "chord": 0.39675095030530855,
+      "fromFace": 27393,
+      "toFace": 27648,
+      "joined": true,
+      "reason": "\u63a5\u4e0a"
+    },
+    {
+      "sources": [
+        143
+      ],
+      "fromPiece": 2,
+      "toPiece": 3,
+      "fromId": 155,
+      "toId": 156,
+      "distance": 0.27538393474170836,
+      "distanceAtLeast": null,
+      "chord": 0.27538323786519886,
+      "fromFace": 27649,
+      "toFace": 27904,
+      "joined": true,
+      "reason": "\u63a5\u4e0a"
+    },
+    {
+      "sources": [
+        143
+      ],
+      "fromPiece": 3,
+      "toPiece": 4,
+      "fromId": 156,
+      "toId": 157,
+      "distance": 0.1518582237111329,
+      "distanceAtLeast": null,
+      "chord": 0.1518582237111329,
+      "fromFace": 27905,
+      "toFace": 27905,
+      "joined": true,
+      "reason": "\u63a5\u4e0a"
+    },
+    {
+      "sources": [
+        143
+      ],
+      "fromPiece": 4,
+      "toPiece": 5,
+      "fromId": 157,
+      "toId": 158,
+      "distance": 0.026637819979768097,
+      "distanceAtLeast": null,
+      "chord": 0.026637819979768097,
+      "fromFace": 28161,
+      "toFace": 28161,
+      "joined": true,
+      "reason": "\u63a5\u4e0a"
+    }
+  ],
+  "embed": {
+    "maxGap": 0.0018134797125516533,
+    "segments": 220999,
+    "chopLimit": 24970
+  },
+  "inputsRewritten": false
+}

@@ -1,0 +1,4521 @@
+{
+  "rule": "decrease-order v1: cyclic rotation so inserted special END is first vertex (fan apex), like existing type-3 decreases",
+  "source_obj_sha256": "79a1aafa160cfe912fdfc157e80b7495a69cdd25bb97bf1e50dd1efc555ce1ae",
+  "sha256": "582e11bd03a3babc2066aa21d1237dc879a834313071de1339c7198337dbed64",
+  "vertex_count": 12195,
+  "face_count": 3136,
+  "circleFaceOffsets": [
+    0,
+    83,
+    284,
+    528,
+    859,
+    1256,
+    1577,
+    1850,
+    2053,
+    2206,
+    2348,
+    2499,
+    2607,
+    2772,
+    2950,
+    3136
+  ],
+  "n_rotated": 46,
+  "n_start_faces_untouched": 5,
+  "n_not_decrease_untouched": 1,
+  "overlap_method": "fan from first vertex, projected to best-fit plane, 199x199 interior grid samples strictly inside >=2 fan triangles",
+  "verification_errors": [],
+  "unchanged_faces": 3090,
+  "obj_faces_changed": [
+    90,
+    112,
+    274,
+    284,
+    291,
+    316,
+    538,
+    1562,
+    1574,
+    1633,
+    1841,
+    1847,
+    1958,
+    2011,
+    2017,
+    2032,
+    2050,
+    2135,
+    2190,
+    2297,
+    2305,
+    2318,
+    2327,
+    2400,
+    2444,
+    2456,
+    2481,
+    2495,
+    2577,
+    2590,
+    2604,
+    2616,
+    2627,
+    2740,
+    2752,
+    2769,
+    2777,
+    2931,
+    2936,
+    2943,
+    2947,
+    2953,
+    3056,
+    3107,
+    3129,
+    3133
+  ],
+  "obj_faces_changed_count": 46,
+  "column30": null,
+  "still_overlap_or_crossing": [
+    {
+      "face": {
+        "circle": 3,
+        "rec_i": 0,
+        "term_i": 0
+      },
+      "inserted": [
+        [
+          4,
+          2
+        ]
+      ],
+      "after": [
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "overlap_after": 5829,
+      "self_crossing": true,
+      "crossings": [
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "face": {
+        "circle": 9,
+        "rec_i": 64,
+        "term_i": 0
+      },
+      "inserted": [
+        [
+          112,
+          18
+        ]
+      ],
+      "after": [
+        [
+          112,
+          18
+        ],
+        [
+          111,
+          18
+        ],
+        [
+          111,
+          19
+        ],
+        [
+          114,
+          17
+        ],
+        [
+          114,
+          16
+        ]
+      ],
+      "overlap_after": 3129,
+      "self_crossing": true,
+      "crossings": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "face": {
+        "circle": 11,
+        "rec_i": 35,
+        "term_i": 0
+      },
+      "inserted": [
+        [
+          63,
+          28
+        ]
+      ],
+      "after": [
+        [
+          63,
+          28
+        ],
+        [
+          62,
+          28
+        ],
+        [
+          62,
+          29
+        ],
+        [
+          64,
+          31
+        ],
+        [
+          64,
+          30
+        ]
+      ],
+      "overlap_after": 62,
+      "self_crossing": true,
+      "crossings": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "face": {
+        "circle": 12,
+        "rec_i": 46,
+        "term_i": 0
+      },
+      "inserted": [
+        [
+          100,
+          31
+        ]
+      ],
+      "after": [
+        [
+          100,
+          31
+        ],
+        [
+          95,
+          35
+        ],
+        [
+          95,
+          36
+        ],
+        [
+          102,
+          30
+        ],
+        [
+          102,
+          29
+        ]
+      ],
+      "overlap_after": 1272,
+      "self_crossing": true,
+      "crossings": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "face": {
+        "circle": 15,
+        "rec_i": 28,
+        "term_i": 0
+      },
+      "inserted": [
+        [
+          56,
+          34
+        ]
+      ],
+      "after": [
+        [
+          56,
+          34
+        ],
+        [
+          51,
+          30
+        ],
+        [
+          51,
+          31
+        ],
+        [
+          57,
+          33
+        ],
+        [
+          57,
+          32
+        ]
+      ],
+      "overlap_after": 3391,
+      "self_crossing": true,
+      "crossings": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    }
+  ],
+  "start_faces_untouched": [
+    {
+      "face": {
+        "circle": 1,
+        "rec_i": 51,
+        "term_i": 0
+      },
+      "points": [
+        [
+          78,
+          0
+        ],
+        [
+          78,
+          1
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          81,
+          1
+        ],
+        [
+          81,
+          0
+        ]
+      ],
+      "inserted_starts": [
+        [
+          80,
+          0
+        ]
+      ]
+    },
+    {
+      "face": {
+        "circle": 1,
+        "rec_i": 52,
+        "term_i": 0
+      },
+      "points": [
+        [
+          81,
+          0
+        ],
+        [
+          81,
+          1
+        ],
+        [
+          85,
+          0
+        ],
+        [
+          88,
+          1
+        ],
+        [
+          88,
+          0
+        ]
+      ],
+      "inserted_starts": [
+        [
+          85,
+          0
+        ]
+      ]
+    },
+    {
+      "face": {
+        "circle": 2,
+        "rec_i": 35,
+        "term_i": 2
+      },
+      "points": [
+        [
+          58,
+          3
+        ],
+        [
+          58,
+          4
+        ],
+        [
+          59,
+          0
+        ],
+        [
+          60,
+          4
+        ],
+        [
+          60,
+          3
+        ]
+      ],
+      "inserted_starts": [
+        [
+          59,
+          0
+        ]
+      ]
+    },
+    {
+      "face": {
+        "circle": 10,
+        "rec_i": 60,
+        "term_i": 1
+      },
+      "points": [
+        [
+          123,
+          17
+        ],
+        [
+          119,
+          0
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          0,
+          15
+        ]
+      ],
+      "inserted_starts": [
+        [
+          119,
+          0
+        ]
+      ]
+    },
+    {
+      "face": {
+        "circle": 12,
+        "rec_i": 19,
+        "term_i": 2
+      },
+      "points": [
+        [
+          30,
+          25
+        ],
+        [
+          30,
+          26
+        ],
+        [
+          31,
+          0
+        ],
+        [
+          34,
+          13
+        ],
+        [
+          34,
+          12
+        ]
+      ],
+      "inserted_starts": [
+        [
+          31,
+          0
+        ]
+      ]
+    }
+  ],
+  "not_decrease_untouched": [
+    {
+      "face": {
+        "circle": 10,
+        "rec_i": 60,
+        "term_i": 0
+      },
+      "Type": 0,
+      "points": [
+        [
+          118,
+          19
+        ],
+        [
+          118,
+          20
+        ],
+        [
+          119,
+          0
+        ],
+        [
+          123,
+          17
+        ]
+      ],
+      "inserted_ends": [
+        [
+          123,
+          17
+        ]
+      ],
+      "reason": "plain quadrilateral, not a decrease"
+    }
+  ],
+  "rotated_faces": [
+    {
+      "face": {
+        "circle": 2,
+        "rec_i": 5,
+        "term_i": 0
+      },
+      "face_column": 15,
+      "Type": 0,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            14,
+            1
+          ],
+          "endpoint_circle": 1,
+          "column": 14
+        }
+      ],
+      "before": [
+        [
+          13,
+          1
+        ],
+        [
+          13,
+          2
+        ],
+        [
+          15,
+          2
+        ],
+        [
+          15,
+          1
+        ],
+        [
+          14,
+          1
+        ]
+      ],
+      "after": [
+        [
+          14,
+          1
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          13,
+          2
+        ],
+        [
+          15,
+          2
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "rotation_start": [
+        14,
+        1
+      ],
+      "fan_overlap_samples_before": 0,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 25564,
+        "fan_area": 5.2881,
+        "outline_signed_area": 5.2881,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0278
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 25564,
+        "fan_area": 5.2881,
+        "outline_signed_area": 5.2881,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0278
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 2,
+        "rec_i": 17,
+        "term_i": 0
+      },
+      "face_column": 36,
+      "Type": 0,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            35,
+            1
+          ],
+          "endpoint_circle": 1,
+          "column": 35
+        }
+      ],
+      "before": [
+        [
+          33,
+          1
+        ],
+        [
+          33,
+          2
+        ],
+        [
+          36,
+          2
+        ],
+        [
+          36,
+          1
+        ],
+        [
+          35,
+          1
+        ]
+      ],
+      "after": [
+        [
+          35,
+          1
+        ],
+        [
+          33,
+          1
+        ],
+        [
+          33,
+          2
+        ],
+        [
+          36,
+          2
+        ],
+        [
+          36,
+          1
+        ]
+      ],
+      "rotation_start": [
+        35,
+        1
+      ],
+      "fan_overlap_samples_before": 10550,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 10550,
+        "covered_samples": 31786,
+        "fan_area": 10.2701,
+        "outline_signed_area": 5.1522,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0902
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 21236,
+        "fan_area": 5.1522,
+        "outline_signed_area": 5.1522,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0902
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 2,
+        "rec_i": 81,
+        "term_i": 0
+      },
+      "face_column": 114,
+      "Type": 0,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            113,
+            1
+          ],
+          "endpoint_circle": 1,
+          "column": 113
+        }
+      ],
+      "before": [
+        [
+          112,
+          1
+        ],
+        [
+          112,
+          2
+        ],
+        [
+          114,
+          2
+        ],
+        [
+          114,
+          1
+        ],
+        [
+          113,
+          1
+        ]
+      ],
+      "after": [
+        [
+          113,
+          1
+        ],
+        [
+          112,
+          1
+        ],
+        [
+          112,
+          2
+        ],
+        [
+          114,
+          2
+        ],
+        [
+          114,
+          1
+        ]
+      ],
+      "rotation_start": [
+        113,
+        1
+      ],
+      "fan_overlap_samples_before": 15666,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 15666,
+        "covered_samples": 32699,
+        "fan_area": 8.945,
+        "outline_signed_area": 3.1518,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.083
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 17033,
+        "fan_area": 3.1518,
+        "outline_signed_area": 3.1518,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.083
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 3,
+        "rec_i": 0,
+        "term_i": 0
+      },
+      "face_column": 9,
+      "Type": 0,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            4,
+            2
+          ],
+          "endpoint_circle": 2,
+          "column": 4
+        }
+      ],
+      "before": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "after": [
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "rotation_start": [
+        4,
+        2
+      ],
+      "fan_overlap_samples_before": 1499,
+      "fan_overlap_samples_after": 5829,
+      "before_metrics": {
+        "overlap_samples": 1499,
+        "covered_samples": 19549,
+        "fan_area": 4.1709,
+        "outline_signed_area": 3.0452,
+        "self_crossing_edge_pairs": [
+          [
+            2,
+            4
+          ]
+        ],
+        "planarity_ratio": 0.0391
+      },
+      "after_metrics": {
+        "overlap_samples": 5829,
+        "covered_samples": 23879,
+        "fan_area": 5.8885,
+        "outline_signed_area": 3.0452,
+        "self_crossing_edge_pairs": [
+          [
+            0,
+            3
+          ]
+        ],
+        "planarity_ratio": 0.0391
+      },
+      "still_overlap_after": true,
+      "self_crossing_outline": true
+    },
+    {
+      "face": {
+        "circle": 3,
+        "rec_i": 3,
+        "term_i": 0
+      },
+      "face_column": 16,
+      "Type": 2,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            13,
+            4
+          ],
+          "endpoint_circle": 2,
+          "column": 13
+        }
+      ],
+      "before": [
+        [
+          12,
+          2
+        ],
+        [
+          12,
+          3
+        ],
+        [
+          16,
+          4
+        ],
+        [
+          13,
+          4
+        ]
+      ],
+      "after": [
+        [
+          13,
+          4
+        ],
+        [
+          12,
+          2
+        ],
+        [
+          12,
+          3
+        ],
+        [
+          16,
+          4
+        ]
+      ],
+      "rotation_start": [
+        13,
+        4
+      ],
+      "fan_overlap_samples_before": 0,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 21716,
+        "fan_area": 3.2806,
+        "outline_signed_area": 3.2806,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0721
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 21716,
+        "fan_area": 3.2806,
+        "outline_signed_area": 3.2806,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0721
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 3,
+        "rec_i": 12,
+        "term_i": 0
+      },
+      "face_column": 38,
+      "Type": 0,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            33,
+            4
+          ],
+          "endpoint_circle": 2,
+          "column": 33
+        }
+      ],
+      "before": [
+        [
+          30,
+          4
+        ],
+        [
+          30,
+          5
+        ],
+        [
+          38,
+          5
+        ],
+        [
+          38,
+          4
+        ],
+        [
+          33,
+          4
+        ]
+      ],
+      "after": [
+        [
+          33,
+          4
+        ],
+        [
+          30,
+          4
+        ],
+        [
+          30,
+          5
+        ],
+        [
+          38,
+          5
+        ],
+        [
+          38,
+          4
+        ]
+      ],
+      "rotation_start": [
+        33,
+        4
+      ],
+      "fan_overlap_samples_before": 7836,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 7836,
+        "covered_samples": 28578,
+        "fan_area": 7.2511,
+        "outline_signed_area": 4.1307,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0637
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 20742,
+        "fan_area": 4.1307,
+        "outline_signed_area": 4.1307,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0637
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 4,
+        "rec_i": 4,
+        "term_i": 0
+      },
+      "face_column": 20,
+      "Type": 2,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            18,
+            5
+          ],
+          "endpoint_circle": 3,
+          "column": 18
+        }
+      ],
+      "before": [
+        [
+          16,
+          5
+        ],
+        [
+          16,
+          6
+        ],
+        [
+          20,
+          5
+        ],
+        [
+          18,
+          5
+        ]
+      ],
+      "after": [
+        [
+          18,
+          5
+        ],
+        [
+          16,
+          5
+        ],
+        [
+          16,
+          6
+        ],
+        [
+          20,
+          5
+        ]
+      ],
+      "rotation_start": [
+        18,
+        5
+      ],
+      "fan_overlap_samples_before": 2627,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 2627,
+        "covered_samples": 18438,
+        "fan_area": 2.9166,
+        "outline_signed_area": 2.1901,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0268
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 15811,
+        "fan_area": 2.1901,
+        "outline_signed_area": 2.1901,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0268
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 6,
+        "rec_i": 84,
+        "term_i": 0
+      },
+      "face_column": 116,
+      "Type": 0,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            115,
+            11
+          ],
+          "endpoint_circle": 5,
+          "column": 115
+        }
+      ],
+      "before": [
+        [
+          114,
+          11
+        ],
+        [
+          114,
+          12
+        ],
+        [
+          116,
+          6
+        ],
+        [
+          116,
+          5
+        ],
+        [
+          115,
+          11
+        ]
+      ],
+      "after": [
+        [
+          115,
+          11
+        ],
+        [
+          114,
+          11
+        ],
+        [
+          114,
+          12
+        ],
+        [
+          116,
+          6
+        ],
+        [
+          116,
+          5
+        ]
+      ],
+      "rotation_start": [
+        115,
+        11
+      ],
+      "fan_overlap_samples_before": 3633,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 3633,
+        "covered_samples": 33733,
+        "fan_area": 5.8165,
+        "outline_signed_area": 4.6853,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0544
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 30100,
+        "fan_area": 4.6853,
+        "outline_signed_area": 4.6853,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0544
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 6,
+        "rec_i": 91,
+        "term_i": 0
+      },
+      "face_column": 0,
+      "Type": 1,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            126,
+            7
+          ],
+          "endpoint_circle": 5,
+          "column": 126
+        }
+      ],
+      "before": [
+        [
+          124,
+          9
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          126,
+          7
+        ]
+      ],
+      "after": [
+        [
+          126,
+          7
+        ],
+        [
+          124,
+          9
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          7
+        ]
+      ],
+      "rotation_start": [
+        126,
+        7
+      ],
+      "fan_overlap_samples_before": 0,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 20373,
+        "fan_area": 4.1764,
+        "outline_signed_area": 4.1764,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0581
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 20373,
+        "fan_area": 4.1764,
+        "outline_signed_area": 4.1764,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0581
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 7,
+        "rec_i": 31,
+        "term_i": 0
+      },
+      "face_column": 55,
+      "Type": 2,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            54,
+            14
+          ],
+          "endpoint_circle": 6,
+          "column": 54
+        }
+      ],
+      "before": [
+        [
+          51,
+          14
+        ],
+        [
+          51,
+          15
+        ],
+        [
+          55,
+          16
+        ],
+        [
+          54,
+          14
+        ]
+      ],
+      "after": [
+        [
+          54,
+          14
+        ],
+        [
+          51,
+          14
+        ],
+        [
+          51,
+          15
+        ],
+        [
+          55,
+          16
+        ]
+      ],
+      "rotation_start": [
+        54,
+        14
+      ],
+      "fan_overlap_samples_before": 0,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 20923,
+        "fan_area": 3.2813,
+        "outline_signed_area": 3.2813,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.1298
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 20923,
+        "fan_area": 3.2813,
+        "outline_signed_area": 3.2813,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.1298
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 7,
+        "rec_i": 86,
+        "term_i": 0
+      },
+      "face_column": 123,
+      "Type": 2,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            120,
+            14
+          ],
+          "endpoint_circle": 6,
+          "column": 120
+        }
+      ],
+      "before": [
+        [
+          118,
+          12
+        ],
+        [
+          118,
+          13
+        ],
+        [
+          123,
+          12
+        ],
+        [
+          120,
+          14
+        ]
+      ],
+      "after": [
+        [
+          120,
+          14
+        ],
+        [
+          118,
+          12
+        ],
+        [
+          118,
+          13
+        ],
+        [
+          123,
+          12
+        ]
+      ],
+      "rotation_start": [
+        120,
+        14
+      ],
+      "fan_overlap_samples_before": 681,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 681,
+        "covered_samples": 18537,
+        "fan_area": 2.6706,
+        "outline_signed_area": 2.4798,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0276
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 17856,
+        "fan_area": 2.4798,
+        "outline_signed_area": 2.4798,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0276
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 7,
+        "rec_i": 88,
+        "term_i": 0
+      },
+      "face_column": 0,
+      "Type": 2,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            125,
+            0
+          ],
+          "endpoint_circle": 6,
+          "column": 125
+        }
+      ],
+      "before": [
+        [
+          124,
+          10
+        ],
+        [
+          124,
+          11
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          125,
+          0
+        ]
+      ],
+      "after": [
+        [
+          125,
+          0
+        ],
+        [
+          124,
+          10
+        ],
+        [
+          124,
+          11
+        ],
+        [
+          0,
+          10
+        ]
+      ],
+      "rotation_start": [
+        125,
+        0
+      ],
+      "fan_overlap_samples_before": 0,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 20940,
+        "fan_area": 3.121,
+        "outline_signed_area": 3.121,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0469
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 20940,
+        "fan_area": 3.121,
+        "outline_signed_area": 3.121,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0469
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 8,
+        "rec_i": 44,
+        "term_i": 0
+      },
+      "face_column": 73,
+      "Type": 0,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            72,
+            29
+          ],
+          "endpoint_circle": 7,
+          "column": 72
+        }
+      ],
+      "before": [
+        [
+          71,
+          29
+        ],
+        [
+          71,
+          30
+        ],
+        [
+          73,
+          20
+        ],
+        [
+          73,
+          19
+        ],
+        [
+          72,
+          29
+        ]
+      ],
+      "after": [
+        [
+          72,
+          29
+        ],
+        [
+          71,
+          29
+        ],
+        [
+          71,
+          30
+        ],
+        [
+          73,
+          20
+        ],
+        [
+          73,
+          19
+        ]
+      ],
+      "rotation_start": [
+        72,
+        29
+      ],
+      "fan_overlap_samples_before": 0,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 23680,
+        "fan_area": 5.8352,
+        "outline_signed_area": 5.8352,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0038
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 23680,
+        "fan_area": 5.8352,
+        "outline_signed_area": 5.8352,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0038
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 8,
+        "rec_i": 61,
+        "term_i": 0
+      },
+      "face_column": 98,
+      "Type": 0,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            97,
+            25
+          ],
+          "endpoint_circle": 7,
+          "column": 97
+        }
+      ],
+      "before": [
+        [
+          95,
+          27
+        ],
+        [
+          95,
+          28
+        ],
+        [
+          98,
+          24
+        ],
+        [
+          98,
+          23
+        ],
+        [
+          97,
+          25
+        ]
+      ],
+      "after": [
+        [
+          97,
+          25
+        ],
+        [
+          95,
+          27
+        ],
+        [
+          95,
+          28
+        ],
+        [
+          98,
+          24
+        ],
+        [
+          98,
+          23
+        ]
+      ],
+      "rotation_start": [
+        97,
+        25
+      ],
+      "fan_overlap_samples_before": 5969,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 5969,
+        "covered_samples": 27595,
+        "fan_area": 8.2367,
+        "outline_signed_area": 5.307,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0354
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 21626,
+        "fan_area": 5.307,
+        "outline_signed_area": 5.307,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0354
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 8,
+        "rec_i": 63,
+        "term_i": 0
+      },
+      "face_column": 102,
+      "Type": 0,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            101,
+            21
+          ],
+          "endpoint_circle": 7,
+          "column": 101
+        }
+      ],
+      "before": [
+        [
+          100,
+          21
+        ],
+        [
+          100,
+          22
+        ],
+        [
+          102,
+          22
+        ],
+        [
+          102,
+          21
+        ],
+        [
+          101,
+          21
+        ]
+      ],
+      "after": [
+        [
+          101,
+          21
+        ],
+        [
+          100,
+          21
+        ],
+        [
+          100,
+          22
+        ],
+        [
+          102,
+          22
+        ],
+        [
+          102,
+          21
+        ]
+      ],
+      "rotation_start": [
+        101,
+        21
+      ],
+      "fan_overlap_samples_before": 5716,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 5716,
+        "covered_samples": 23955,
+        "fan_area": 7.3253,
+        "outline_signed_area": 4.5029,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0544
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 18239,
+        "fan_area": 4.5029,
+        "outline_signed_area": 4.5029,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0544
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 8,
+        "rec_i": 68,
+        "term_i": 0
+      },
+      "face_column": 110,
+      "Type": 0,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            108,
+            19
+          ],
+          "endpoint_circle": 7,
+          "column": 108
+        }
+      ],
+      "before": [
+        [
+          106,
+          19
+        ],
+        [
+          106,
+          20
+        ],
+        [
+          110,
+          18
+        ],
+        [
+          110,
+          17
+        ],
+        [
+          108,
+          19
+        ]
+      ],
+      "after": [
+        [
+          108,
+          19
+        ],
+        [
+          106,
+          19
+        ],
+        [
+          106,
+          20
+        ],
+        [
+          110,
+          18
+        ],
+        [
+          110,
+          17
+        ]
+      ],
+      "rotation_start": [
+        108,
+        19
+      ],
+      "fan_overlap_samples_before": 9380,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 9380,
+        "covered_samples": 32417,
+        "fan_area": 7.7096,
+        "outline_signed_area": 4.2487,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0724
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 23037,
+        "fan_area": 4.2487,
+        "outline_signed_area": 4.2487,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0724
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 8,
+        "rec_i": 76,
+        "term_i": 0
+      },
+      "face_column": 0,
+      "Type": 0,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            124,
+            13
+          ],
+          "endpoint_circle": 7,
+          "column": 124
+        }
+      ],
+      "before": [
+        [
+          123,
+          13
+        ],
+        [
+          123,
+          14
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          124,
+          13
+        ]
+      ],
+      "after": [
+        [
+          124,
+          13
+        ],
+        [
+          123,
+          13
+        ],
+        [
+          123,
+          14
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          11
+        ]
+      ],
+      "rotation_start": [
+        124,
+        13
+      ],
+      "fan_overlap_samples_before": 13651,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 13651,
+        "covered_samples": 33639,
+        "fan_area": 10.0195,
+        "outline_signed_area": 4.2357,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0415
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 19988,
+        "fan_area": 4.2357,
+        "outline_signed_area": 4.2357,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0415
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 9,
+        "rec_i": 40,
+        "term_i": 0
+      },
+      "face_column": 67,
+      "Type": 0,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            66,
+            26
+          ],
+          "endpoint_circle": 8,
+          "column": 66
+        }
+      ],
+      "before": [
+        [
+          65,
+          26
+        ],
+        [
+          65,
+          27
+        ],
+        [
+          67,
+          29
+        ],
+        [
+          67,
+          28
+        ],
+        [
+          66,
+          26
+        ]
+      ],
+      "after": [
+        [
+          66,
+          26
+        ],
+        [
+          65,
+          26
+        ],
+        [
+          65,
+          27
+        ],
+        [
+          67,
+          29
+        ],
+        [
+          67,
+          28
+        ]
+      ],
+      "rotation_start": [
+        66,
+        26
+      ],
+      "fan_overlap_samples_before": 0,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 26920,
+        "fan_area": 7.1507,
+        "outline_signed_area": 7.1507,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0492
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 26920,
+        "fan_area": 7.1507,
+        "outline_signed_area": 7.1507,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0492
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 9,
+        "rec_i": 64,
+        "term_i": 0
+      },
+      "face_column": 114,
+      "Type": 0,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            112,
+            18
+          ],
+          "endpoint_circle": 8,
+          "column": 112
+        }
+      ],
+      "before": [
+        [
+          111,
+          18
+        ],
+        [
+          111,
+          19
+        ],
+        [
+          114,
+          17
+        ],
+        [
+          114,
+          16
+        ],
+        [
+          112,
+          18
+        ]
+      ],
+      "after": [
+        [
+          112,
+          18
+        ],
+        [
+          111,
+          18
+        ],
+        [
+          111,
+          19
+        ],
+        [
+          114,
+          17
+        ],
+        [
+          114,
+          16
+        ]
+      ],
+      "rotation_start": [
+        112,
+        18
+      ],
+      "fan_overlap_samples_before": 15207,
+      "fan_overlap_samples_after": 3129,
+      "before_metrics": {
+        "overlap_samples": 15207,
+        "covered_samples": 23353,
+        "fan_area": 12.8407,
+        "outline_signed_area": 1.4418,
+        "self_crossing_edge_pairs": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "planarity_ratio": 0.0301
+      },
+      "after_metrics": {
+        "overlap_samples": 3129,
+        "covered_samples": 11275,
+        "fan_area": 4.7945,
+        "outline_signed_area": 1.4418,
+        "self_crossing_edge_pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "planarity_ratio": 0.0301
+      },
+      "still_overlap_after": true,
+      "self_crossing_outline": true
+    },
+    {
+      "face": {
+        "circle": 10,
+        "rec_i": 34,
+        "term_i": 0
+      },
+      "face_column": 59,
+      "Type": 0,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            58,
+            23
+          ],
+          "endpoint_circle": 9,
+          "column": 58
+        }
+      ],
+      "before": [
+        [
+          57,
+          23
+        ],
+        [
+          57,
+          24
+        ],
+        [
+          59,
+          22
+        ],
+        [
+          59,
+          21
+        ],
+        [
+          58,
+          23
+        ]
+      ],
+      "after": [
+        [
+          58,
+          23
+        ],
+        [
+          57,
+          23
+        ],
+        [
+          57,
+          24
+        ],
+        [
+          59,
+          22
+        ],
+        [
+          59,
+          21
+        ]
+      ],
+      "rotation_start": [
+        58,
+        23
+      ],
+      "fan_overlap_samples_before": 0,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 26118,
+        "fan_area": 7.0651,
+        "outline_signed_area": 7.0651,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.02
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 26118,
+        "fan_area": 7.0651,
+        "outline_signed_area": 7.0651,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.02
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 10,
+        "rec_i": 38,
+        "term_i": 0
+      },
+      "face_column": 67,
+      "Type": 0,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            65,
+            29
+          ],
+          "endpoint_circle": 9,
+          "column": 65
+        }
+      ],
+      "before": [
+        [
+          64,
+          29
+        ],
+        [
+          64,
+          30
+        ],
+        [
+          67,
+          32
+        ],
+        [
+          67,
+          31
+        ],
+        [
+          65,
+          29
+        ]
+      ],
+      "after": [
+        [
+          65,
+          29
+        ],
+        [
+          64,
+          29
+        ],
+        [
+          64,
+          30
+        ],
+        [
+          67,
+          32
+        ],
+        [
+          67,
+          31
+        ]
+      ],
+      "rotation_start": [
+        65,
+        29
+      ],
+      "fan_overlap_samples_before": 0,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 24789,
+        "fan_area": 6.037,
+        "outline_signed_area": 6.037,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0295
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 24789,
+        "fan_area": 6.037,
+        "outline_signed_area": 6.037,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0295
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 10,
+        "rec_i": 49,
+        "term_i": 0
+      },
+      "face_column": 100,
+      "Type": 2,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            98,
+            27
+          ],
+          "endpoint_circle": 9,
+          "column": 98
+        }
+      ],
+      "before": [
+        [
+          95,
+          31
+        ],
+        [
+          95,
+          32
+        ],
+        [
+          100,
+          27
+        ],
+        [
+          98,
+          27
+        ]
+      ],
+      "after": [
+        [
+          98,
+          27
+        ],
+        [
+          95,
+          31
+        ],
+        [
+          95,
+          32
+        ],
+        [
+          100,
+          27
+        ]
+      ],
+      "rotation_start": [
+        98,
+        27
+      ],
+      "fan_overlap_samples_before": 0,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 26814,
+        "fan_area": 5.2391,
+        "outline_signed_area": 5.2391,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0054
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 26814,
+        "fan_area": 5.2391,
+        "outline_signed_area": 5.2391,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0054
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 10,
+        "rec_i": 52,
+        "term_i": 0
+      },
+      "face_column": 105,
+      "Type": 0,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            104,
+            23
+          ],
+          "endpoint_circle": 9,
+          "column": 104
+        }
+      ],
+      "before": [
+        [
+          103,
+          25
+        ],
+        [
+          103,
+          26
+        ],
+        [
+          105,
+          20
+        ],
+        [
+          105,
+          19
+        ],
+        [
+          104,
+          23
+        ]
+      ],
+      "after": [
+        [
+          104,
+          23
+        ],
+        [
+          103,
+          25
+        ],
+        [
+          103,
+          26
+        ],
+        [
+          105,
+          20
+        ],
+        [
+          105,
+          19
+        ]
+      ],
+      "rotation_start": [
+        104,
+        23
+      ],
+      "fan_overlap_samples_before": 0,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 26768,
+        "fan_area": 6.6755,
+        "outline_signed_area": 6.6755,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0482
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 26768,
+        "fan_area": 6.6755,
+        "outline_signed_area": 6.6755,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0482
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 11,
+        "rec_i": 19,
+        "term_i": 0
+      },
+      "face_column": 30,
+      "Type": 0,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            29,
+            10
+          ],
+          "endpoint_circle": 10,
+          "column": 29
+        }
+      ],
+      "before": [
+        [
+          28,
+          7
+        ],
+        [
+          28,
+          8
+        ],
+        [
+          30,
+          21
+        ],
+        [
+          30,
+          20
+        ],
+        [
+          29,
+          10
+        ]
+      ],
+      "after": [
+        [
+          29,
+          10
+        ],
+        [
+          28,
+          7
+        ],
+        [
+          28,
+          8
+        ],
+        [
+          30,
+          21
+        ],
+        [
+          30,
+          20
+        ]
+      ],
+      "rotation_start": [
+        29,
+        10
+      ],
+      "fan_overlap_samples_before": 1251,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 1251,
+        "covered_samples": 25294,
+        "fan_area": 5.3841,
+        "outline_signed_area": 4.8781,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0192
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 24043,
+        "fan_area": 4.8781,
+        "outline_signed_area": 4.8781,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0192
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 11,
+        "rec_i": 35,
+        "term_i": 0
+      },
+      "face_column": 64,
+      "Type": 0,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            63,
+            28
+          ],
+          "endpoint_circle": 10,
+          "column": 63
+        }
+      ],
+      "before": [
+        [
+          62,
+          28
+        ],
+        [
+          62,
+          29
+        ],
+        [
+          64,
+          31
+        ],
+        [
+          64,
+          30
+        ],
+        [
+          63,
+          28
+        ]
+      ],
+      "after": [
+        [
+          63,
+          28
+        ],
+        [
+          62,
+          28
+        ],
+        [
+          62,
+          29
+        ],
+        [
+          64,
+          31
+        ],
+        [
+          64,
+          30
+        ]
+      ],
+      "rotation_start": [
+        63,
+        28
+      ],
+      "fan_overlap_samples_before": 17754,
+      "fan_overlap_samples_after": 62,
+      "before_metrics": {
+        "overlap_samples": 17754,
+        "covered_samples": 31897,
+        "fan_area": 10.6978,
+        "outline_signed_area": 3.0476,
+        "self_crossing_edge_pairs": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "planarity_ratio": 0.0593
+      },
+      "after_metrics": {
+        "overlap_samples": 62,
+        "covered_samples": 14205,
+        "fan_area": 3.0762,
+        "outline_signed_area": 3.0476,
+        "self_crossing_edge_pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "planarity_ratio": 0.0593
+      },
+      "still_overlap_after": true,
+      "self_crossing_outline": true
+    },
+    {
+      "face": {
+        "circle": 11,
+        "rec_i": 39,
+        "term_i": 0
+      },
+      "face_column": 78,
+      "Type": 0,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            74,
+            38
+          ],
+          "endpoint_circle": 10,
+          "column": 74
+        }
+      ],
+      "before": [
+        [
+          71,
+          36
+        ],
+        [
+          71,
+          37
+        ],
+        [
+          78,
+          41
+        ],
+        [
+          78,
+          40
+        ],
+        [
+          74,
+          38
+        ]
+      ],
+      "after": [
+        [
+          74,
+          38
+        ],
+        [
+          71,
+          36
+        ],
+        [
+          71,
+          37
+        ],
+        [
+          78,
+          41
+        ],
+        [
+          78,
+          40
+        ]
+      ],
+      "rotation_start": [
+        74,
+        38
+      ],
+      "fan_overlap_samples_before": 11524,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 11524,
+        "covered_samples": 25844,
+        "fan_area": 9.0242,
+        "outline_signed_area": 3.4589,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0147
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 14320,
+        "fan_area": 3.4589,
+        "outline_signed_area": 3.4589,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0147
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 11,
+        "rec_i": 48,
+        "term_i": 0
+      },
+      "face_column": 106,
+      "Type": 0,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            103,
+            28
+          ],
+          "endpoint_circle": 10,
+          "column": 103
+        }
+      ],
+      "before": [
+        [
+          102,
+          28
+        ],
+        [
+          102,
+          29
+        ],
+        [
+          106,
+          27
+        ],
+        [
+          106,
+          26
+        ],
+        [
+          103,
+          28
+        ]
+      ],
+      "after": [
+        [
+          103,
+          28
+        ],
+        [
+          102,
+          28
+        ],
+        [
+          102,
+          29
+        ],
+        [
+          106,
+          27
+        ],
+        [
+          106,
+          26
+        ]
+      ],
+      "rotation_start": [
+        103,
+        28
+      ],
+      "fan_overlap_samples_before": 3039,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 3039,
+        "covered_samples": 31278,
+        "fan_area": 6.2858,
+        "outline_signed_area": 5.1722,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0312
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 28239,
+        "fan_area": 5.1722,
+        "outline_signed_area": 5.1722,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0312
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 11,
+        "rec_i": 54,
+        "term_i": 0
+      },
+      "face_column": 119,
+      "Type": 0,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            118,
+            20
+          ],
+          "endpoint_circle": 10,
+          "column": 118
+        }
+      ],
+      "before": [
+        [
+          117,
+          20
+        ],
+        [
+          117,
+          21
+        ],
+        [
+          119,
+          1
+        ],
+        [
+          119,
+          0
+        ],
+        [
+          118,
+          20
+        ]
+      ],
+      "after": [
+        [
+          118,
+          20
+        ],
+        [
+          117,
+          20
+        ],
+        [
+          117,
+          21
+        ],
+        [
+          119,
+          1
+        ],
+        [
+          119,
+          0
+        ]
+      ],
+      "rotation_start": [
+        118,
+        20
+      ],
+      "fan_overlap_samples_before": 0,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 24050,
+        "fan_area": 6.774,
+        "outline_signed_area": 6.774,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.03
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 24050,
+        "fan_area": 6.774,
+        "outline_signed_area": 6.774,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.03
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 12,
+        "rec_i": 39,
+        "term_i": 0
+      },
+      "face_column": 71,
+      "Type": 0,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            69,
+            37
+          ],
+          "endpoint_circle": 11,
+          "column": 69
+        }
+      ],
+      "before": [
+        [
+          67,
+          35
+        ],
+        [
+          67,
+          36
+        ],
+        [
+          71,
+          40
+        ],
+        [
+          71,
+          39
+        ],
+        [
+          69,
+          37
+        ]
+      ],
+      "after": [
+        [
+          69,
+          37
+        ],
+        [
+          67,
+          35
+        ],
+        [
+          67,
+          36
+        ],
+        [
+          71,
+          40
+        ],
+        [
+          71,
+          39
+        ]
+      ],
+      "rotation_start": [
+        69,
+        37
+      ],
+      "fan_overlap_samples_before": 2350,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 2350,
+        "covered_samples": 24984,
+        "fan_area": 4.8168,
+        "outline_signed_area": 3.9882,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.005
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 22634,
+        "fan_area": 3.9882,
+        "outline_signed_area": 3.9882,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.005
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 12,
+        "rec_i": 46,
+        "term_i": 0
+      },
+      "face_column": 102,
+      "Type": 0,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            100,
+            31
+          ],
+          "endpoint_circle": 11,
+          "column": 100
+        }
+      ],
+      "before": [
+        [
+          95,
+          35
+        ],
+        [
+          95,
+          36
+        ],
+        [
+          102,
+          30
+        ],
+        [
+          102,
+          29
+        ],
+        [
+          100,
+          31
+        ]
+      ],
+      "after": [
+        [
+          100,
+          31
+        ],
+        [
+          95,
+          35
+        ],
+        [
+          95,
+          36
+        ],
+        [
+          102,
+          30
+        ],
+        [
+          102,
+          29
+        ]
+      ],
+      "rotation_start": [
+        100,
+        31
+      ],
+      "fan_overlap_samples_before": 17307,
+      "fan_overlap_samples_after": 1272,
+      "before_metrics": {
+        "overlap_samples": 17307,
+        "covered_samples": 28025,
+        "fan_area": 10.7173,
+        "outline_signed_area": 2.4364,
+        "self_crossing_edge_pairs": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "planarity_ratio": 0.0382
+      },
+      "after_metrics": {
+        "overlap_samples": 1272,
+        "covered_samples": 11990,
+        "fan_area": 3.1352,
+        "outline_signed_area": 2.4364,
+        "self_crossing_edge_pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "planarity_ratio": 0.0382
+      },
+      "still_overlap_after": true,
+      "self_crossing_outline": true
+    },
+    {
+      "face": {
+        "circle": 12,
+        "rec_i": 53,
+        "term_i": 0
+      },
+      "face_column": 0,
+      "Type": 2,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            119,
+            1
+          ],
+          "endpoint_circle": 11,
+          "column": 119
+        }
+      ],
+      "before": [
+        [
+          117,
+          21
+        ],
+        [
+          117,
+          22
+        ],
+        [
+          0,
+          19
+        ],
+        [
+          119,
+          1
+        ]
+      ],
+      "after": [
+        [
+          119,
+          1
+        ],
+        [
+          117,
+          21
+        ],
+        [
+          117,
+          22
+        ],
+        [
+          0,
+          19
+        ]
+      ],
+      "rotation_start": [
+        119,
+        1
+      ],
+      "fan_overlap_samples_before": 0,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 27538,
+        "fan_area": 3.6421,
+        "outline_signed_area": 3.6421,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0095
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 27538,
+        "fan_area": 3.6421,
+        "outline_signed_area": 3.6421,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0095
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 13,
+        "rec_i": 5,
+        "term_i": 0
+      },
+      "face_column": 9,
+      "Type": 0,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            8,
+            14
+          ],
+          "endpoint_circle": 12,
+          "column": 8
+        }
+      ],
+      "before": [
+        [
+          7,
+          14
+        ],
+        [
+          7,
+          15
+        ],
+        [
+          9,
+          23
+        ],
+        [
+          9,
+          22
+        ],
+        [
+          8,
+          14
+        ]
+      ],
+      "after": [
+        [
+          8,
+          14
+        ],
+        [
+          7,
+          14
+        ],
+        [
+          7,
+          15
+        ],
+        [
+          9,
+          23
+        ],
+        [
+          9,
+          22
+        ]
+      ],
+      "rotation_start": [
+        8,
+        14
+      ],
+      "fan_overlap_samples_before": 0,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 29483,
+        "fan_area": 5.9054,
+        "outline_signed_area": 5.9054,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0758
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 29483,
+        "fan_area": 5.9054,
+        "outline_signed_area": 5.9054,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0758
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 13,
+        "rec_i": 9,
+        "term_i": 0
+      },
+      "face_column": 19,
+      "Type": 0,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            17,
+            12
+          ],
+          "endpoint_circle": 12,
+          "column": 17
+        }
+      ],
+      "before": [
+        [
+          16,
+          24
+        ],
+        [
+          16,
+          25
+        ],
+        [
+          19,
+          16
+        ],
+        [
+          19,
+          15
+        ],
+        [
+          17,
+          12
+        ]
+      ],
+      "after": [
+        [
+          17,
+          12
+        ],
+        [
+          16,
+          24
+        ],
+        [
+          16,
+          25
+        ],
+        [
+          19,
+          16
+        ],
+        [
+          19,
+          15
+        ]
+      ],
+      "rotation_start": [
+        17,
+        12
+      ],
+      "fan_overlap_samples_before": 0,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 25531,
+        "fan_area": 5.7342,
+        "outline_signed_area": 5.7342,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0661
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 25531,
+        "fan_area": 5.7342,
+        "outline_signed_area": 5.7342,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0661
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 13,
+        "rec_i": 40,
+        "term_i": 0
+      },
+      "face_column": 71,
+      "Type": 0,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            67,
+            36
+          ],
+          "endpoint_circle": 12,
+          "column": 67
+        }
+      ],
+      "before": [
+        [
+          64,
+          34
+        ],
+        [
+          64,
+          35
+        ],
+        [
+          71,
+          41
+        ],
+        [
+          71,
+          40
+        ],
+        [
+          67,
+          36
+        ]
+      ],
+      "after": [
+        [
+          67,
+          36
+        ],
+        [
+          64,
+          34
+        ],
+        [
+          64,
+          35
+        ],
+        [
+          71,
+          41
+        ],
+        [
+          71,
+          40
+        ]
+      ],
+      "rotation_start": [
+        67,
+        36
+      ],
+      "fan_overlap_samples_before": 857,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 857,
+        "covered_samples": 28591,
+        "fan_area": 4.713,
+        "outline_signed_area": 4.4387,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0369
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 27734,
+        "fan_area": 4.4387,
+        "outline_signed_area": 4.4387,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0369
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 13,
+        "rec_i": 44,
+        "term_i": 0
+      },
+      "face_column": 94,
+      "Type": 0,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            91,
+            40
+          ],
+          "endpoint_circle": 12,
+          "column": 91
+        }
+      ],
+      "before": [
+        [
+          87,
+          37
+        ],
+        [
+          87,
+          38
+        ],
+        [
+          94,
+          35
+        ],
+        [
+          94,
+          34
+        ],
+        [
+          91,
+          40
+        ]
+      ],
+      "after": [
+        [
+          91,
+          40
+        ],
+        [
+          87,
+          37
+        ],
+        [
+          87,
+          38
+        ],
+        [
+          94,
+          35
+        ],
+        [
+          94,
+          34
+        ]
+      ],
+      "rotation_start": [
+        91,
+        40
+      ],
+      "fan_overlap_samples_before": 4324,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 4324,
+        "covered_samples": 25980,
+        "fan_area": 6.8822,
+        "outline_signed_area": 4.9179,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0187
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 21656,
+        "fan_area": 4.9179,
+        "outline_signed_area": 4.9179,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0187
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 13,
+        "rec_i": 51,
+        "term_i": 0
+      },
+      "face_column": 0,
+      "Type": 1,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            117,
+            24
+          ],
+          "endpoint_circle": 12,
+          "column": 117
+        }
+      ],
+      "before": [
+        [
+          116,
+          18
+        ],
+        [
+          0,
+          21
+        ],
+        [
+          0,
+          20
+        ],
+        [
+          117,
+          24
+        ]
+      ],
+      "after": [
+        [
+          117,
+          24
+        ],
+        [
+          116,
+          18
+        ],
+        [
+          0,
+          21
+        ],
+        [
+          0,
+          20
+        ]
+      ],
+      "rotation_start": [
+        117,
+        24
+      ],
+      "fan_overlap_samples_before": 818,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 818,
+        "covered_samples": 18796,
+        "fan_area": 2.9469,
+        "outline_signed_area": 2.7012,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0377
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 17978,
+        "fan_area": 2.7012,
+        "outline_signed_area": 2.7012,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0377
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 14,
+        "rec_i": 3,
+        "term_i": 0
+      },
+      "face_column": 10,
+      "Type": 0,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            7,
+            17
+          ],
+          "endpoint_circle": 13,
+          "column": 7
+        }
+      ],
+      "before": [
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          10,
+          26
+        ],
+        [
+          10,
+          25
+        ],
+        [
+          7,
+          17
+        ]
+      ],
+      "after": [
+        [
+          7,
+          17
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          10,
+          26
+        ],
+        [
+          10,
+          25
+        ]
+      ],
+      "rotation_start": [
+        7,
+        17
+      ],
+      "fan_overlap_samples_before": 16305,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 16305,
+        "covered_samples": 30271,
+        "fan_area": 9.344,
+        "outline_signed_area": 2.8018,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0257
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 13966,
+        "fan_area": 2.8018,
+        "outline_signed_area": 2.8018,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0257
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 14,
+        "rec_i": 37,
+        "term_i": 0
+      },
+      "face_column": 71,
+      "Type": 2,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            64,
+            37
+          ],
+          "endpoint_circle": 13,
+          "column": 64
+        }
+      ],
+      "before": [
+        [
+          62,
+          33
+        ],
+        [
+          62,
+          34
+        ],
+        [
+          71,
+          43
+        ],
+        [
+          64,
+          37
+        ]
+      ],
+      "after": [
+        [
+          64,
+          37
+        ],
+        [
+          62,
+          33
+        ],
+        [
+          62,
+          34
+        ],
+        [
+          71,
+          43
+        ]
+      ],
+      "rotation_start": [
+        64,
+        37
+      ],
+      "fan_overlap_samples_before": 0,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 20273,
+        "fan_area": 2.31,
+        "outline_signed_area": 2.31,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.086
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 20273,
+        "fan_area": 2.31,
+        "outline_signed_area": 2.31,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.086
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 14,
+        "rec_i": 40,
+        "term_i": 0
+      },
+      "face_column": 94,
+      "Type": 0,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            87,
+            40
+          ],
+          "endpoint_circle": 13,
+          "column": 87
+        }
+      ],
+      "before": [
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          49
+        ],
+        [
+          94,
+          38
+        ],
+        [
+          94,
+          37
+        ],
+        [
+          87,
+          40
+        ]
+      ],
+      "after": [
+        [
+          87,
+          40
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          49
+        ],
+        [
+          94,
+          38
+        ],
+        [
+          94,
+          37
+        ]
+      ],
+      "rotation_start": [
+        87,
+        40
+      ],
+      "fan_overlap_samples_before": 0,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 26885,
+        "fan_area": 5.4102,
+        "outline_signed_area": 5.4102,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.08
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 26885,
+        "fan_area": 5.4102,
+        "outline_signed_area": 5.4102,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.08
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 14,
+        "rec_i": 43,
+        "term_i": 0
+      },
+      "face_column": 111,
+      "Type": 0,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            110,
+            29
+          ],
+          "endpoint_circle": 13,
+          "column": 110
+        }
+      ],
+      "before": [
+        [
+          106,
+          31
+        ],
+        [
+          106,
+          32
+        ],
+        [
+          111,
+          30
+        ],
+        [
+          111,
+          29
+        ],
+        [
+          110,
+          29
+        ]
+      ],
+      "after": [
+        [
+          110,
+          29
+        ],
+        [
+          106,
+          31
+        ],
+        [
+          106,
+          32
+        ],
+        [
+          111,
+          30
+        ],
+        [
+          111,
+          29
+        ]
+      ],
+      "rotation_start": [
+        110,
+        29
+      ],
+      "fan_overlap_samples_before": 467,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 467,
+        "covered_samples": 23655,
+        "fan_area": 4.7205,
+        "outline_signed_area": 4.5387,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.1256
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 23188,
+        "fan_area": 4.5387,
+        "outline_signed_area": 4.5387,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.1256
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 14,
+        "rec_i": 45,
+        "term_i": 0
+      },
+      "face_column": 0,
+      "Type": 2,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            116,
+            19
+          ],
+          "endpoint_circle": 13,
+          "column": 116
+        }
+      ],
+      "before": [
+        [
+          114,
+          25
+        ],
+        [
+          114,
+          26
+        ],
+        [
+          0,
+          23
+        ],
+        [
+          116,
+          19
+        ]
+      ],
+      "after": [
+        [
+          116,
+          19
+        ],
+        [
+          114,
+          25
+        ],
+        [
+          114,
+          26
+        ],
+        [
+          0,
+          23
+        ]
+      ],
+      "rotation_start": [
+        116,
+        19
+      ],
+      "fan_overlap_samples_before": 0,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 21209,
+        "fan_area": 3.7865,
+        "outline_signed_area": 3.7865,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0493
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 21209,
+        "fan_area": 3.7865,
+        "outline_signed_area": 3.7865,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0493
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 15,
+        "rec_i": 1,
+        "term_i": 0
+      },
+      "face_column": 6,
+      "Type": 0,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            5,
+            1
+          ],
+          "endpoint_circle": 14,
+          "column": 5
+        }
+      ],
+      "before": [
+        [
+          3,
+          13
+        ],
+        [
+          3,
+          14
+        ],
+        [
+          6,
+          18
+        ],
+        [
+          6,
+          17
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "after": [
+        [
+          5,
+          1
+        ],
+        [
+          3,
+          13
+        ],
+        [
+          3,
+          14
+        ],
+        [
+          6,
+          18
+        ],
+        [
+          6,
+          17
+        ]
+      ],
+      "rotation_start": [
+        5,
+        1
+      ],
+      "fan_overlap_samples_before": 5262,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 5262,
+        "covered_samples": 26043,
+        "fan_area": 5.6482,
+        "outline_signed_area": 3.7507,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0231
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 20781,
+        "fan_area": 3.7507,
+        "outline_signed_area": 3.7507,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0231
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 15,
+        "rec_i": 20,
+        "term_i": 0
+      },
+      "face_column": 43,
+      "Type": 0,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            42,
+            36
+          ],
+          "endpoint_circle": 14,
+          "column": 42
+        }
+      ],
+      "before": [
+        [
+          41,
+          12
+        ],
+        [
+          41,
+          13
+        ],
+        [
+          43,
+          35
+        ],
+        [
+          43,
+          34
+        ],
+        [
+          42,
+          36
+        ]
+      ],
+      "after": [
+        [
+          42,
+          36
+        ],
+        [
+          41,
+          12
+        ],
+        [
+          41,
+          13
+        ],
+        [
+          43,
+          35
+        ],
+        [
+          43,
+          34
+        ]
+      ],
+      "rotation_start": [
+        42,
+        36
+      ],
+      "fan_overlap_samples_before": 2194,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 2194,
+        "covered_samples": 24620,
+        "fan_area": 6.3559,
+        "outline_signed_area": 5.3168,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0386
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 22426,
+        "fan_area": 5.3168,
+        "outline_signed_area": 5.3168,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0386
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 15,
+        "rec_i": 28,
+        "term_i": 0
+      },
+      "face_column": 57,
+      "Type": 0,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            56,
+            34
+          ],
+          "endpoint_circle": 14,
+          "column": 56
+        }
+      ],
+      "before": [
+        [
+          51,
+          30
+        ],
+        [
+          51,
+          31
+        ],
+        [
+          57,
+          33
+        ],
+        [
+          57,
+          32
+        ],
+        [
+          56,
+          34
+        ]
+      ],
+      "after": [
+        [
+          56,
+          34
+        ],
+        [
+          51,
+          30
+        ],
+        [
+          51,
+          31
+        ],
+        [
+          57,
+          33
+        ],
+        [
+          57,
+          32
+        ]
+      ],
+      "rotation_start": [
+        56,
+        34
+      ],
+      "fan_overlap_samples_before": 15043,
+      "fan_overlap_samples_after": 3391,
+      "before_metrics": {
+        "overlap_samples": 15043,
+        "covered_samples": 23314,
+        "fan_area": 14.5581,
+        "outline_signed_area": 1.4545,
+        "self_crossing_edge_pairs": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "planarity_ratio": 0.0745
+      },
+      "after_metrics": {
+        "overlap_samples": 3391,
+        "covered_samples": 11662,
+        "fan_area": 5.7109,
+        "outline_signed_area": 1.4545,
+        "self_crossing_edge_pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "planarity_ratio": 0.0745
+      },
+      "still_overlap_after": true,
+      "self_crossing_outline": true
+    },
+    {
+      "face": {
+        "circle": 15,
+        "rec_i": 35,
+        "term_i": 0
+      },
+      "face_column": 106,
+      "Type": 0,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            95,
+            42
+          ],
+          "endpoint_circle": 14,
+          "column": 95
+        }
+      ],
+      "before": [
+        [
+          94,
+          38
+        ],
+        [
+          94,
+          39
+        ],
+        [
+          106,
+          33
+        ],
+        [
+          106,
+          32
+        ],
+        [
+          95,
+          42
+        ]
+      ],
+      "after": [
+        [
+          95,
+          42
+        ],
+        [
+          94,
+          38
+        ],
+        [
+          94,
+          39
+        ],
+        [
+          106,
+          33
+        ],
+        [
+          106,
+          32
+        ]
+      ],
+      "rotation_start": [
+        95,
+        42
+      ],
+      "fan_overlap_samples_before": 10236,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 10236,
+        "covered_samples": 21366,
+        "fan_area": 16.3311,
+        "outline_signed_area": 5.7584,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0966
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 11130,
+        "fan_area": 5.7584,
+        "outline_signed_area": 5.7584,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0966
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    },
+    {
+      "face": {
+        "circle": 15,
+        "rec_i": 37,
+        "term_i": 0
+      },
+      "face_column": 0,
+      "Type": 0,
+      "inserted_endpoints": [
+        {
+          "endpoint": [
+            114,
+            28
+          ],
+          "endpoint_circle": 14,
+          "column": 114
+        }
+      ],
+      "before": [
+        [
+          111,
+          30
+        ],
+        [
+          111,
+          31
+        ],
+        [
+          0,
+          25
+        ],
+        [
+          0,
+          24
+        ],
+        [
+          114,
+          28
+        ]
+      ],
+      "after": [
+        [
+          114,
+          28
+        ],
+        [
+          111,
+          30
+        ],
+        [
+          111,
+          31
+        ],
+        [
+          0,
+          25
+        ],
+        [
+          0,
+          24
+        ]
+      ],
+      "rotation_start": [
+        114,
+        28
+      ],
+      "fan_overlap_samples_before": 9280,
+      "fan_overlap_samples_after": 0,
+      "before_metrics": {
+        "overlap_samples": 9280,
+        "covered_samples": 27424,
+        "fan_area": 6.4048,
+        "outline_signed_area": 3.1665,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0241
+      },
+      "after_metrics": {
+        "overlap_samples": 0,
+        "covered_samples": 18144,
+        "fan_area": 3.1665,
+        "outline_signed_area": 3.1665,
+        "self_crossing_edge_pairs": [],
+        "planarity_ratio": 0.0241
+      },
+      "still_overlap_after": false,
+      "self_crossing_outline": false
+    }
+  ],
+  "published": false
+}

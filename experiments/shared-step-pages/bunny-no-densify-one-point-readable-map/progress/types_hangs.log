@@ -1,0 +1,9 @@
+insertions=52 corrected_terms=52 failures=0
+target lookup: {'face_key_points': 52} hang sources: {'stored_in_stitchmesh': 2950, 'derived_zero': 175, 'derived_gap_n_extra': 11}
+types: {'0': 2520, '1': 244, '2': 230, '3': 84, '4': 40, '5': 14, '6': 2, '7': 2}
+hangs: {'0': 2994, '1': 139, '2': 3}
+  transition (0, 3, 'dec1', 'hang 0->1') 36
+  transition (0, 4, 'inc1', 'hang 0->1') 5
+  transition (1, 7, 'dec1', 'hang 0->1') 2
+  transition (2, 5, 'dec1', 'hang 0->1') 9
+RESULT OK

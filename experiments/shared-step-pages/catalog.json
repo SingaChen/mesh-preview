@@ -225,6 +225,43 @@
         "page1",
         "page2"
       ]
+    },
+    {
+      "id": "bunny-no-densify-one-point-readable-map",
+      "label": "Bunny 不加密 极短列保留单点 第5页通过后重跑（第6页可读图失败）",
+      "unitW": 2.0,
+      "unitH": 2.0,
+      "dir": "bunny-no-densify-one-point-readable-map",
+      "page0": "bunny-no-densify-one-point-readable-map/page0.json",
+      "dat": null,
+      "source": "partial-failed-run",
+      "partial": true,
+      "failed_step": "stage6-readable-map",
+      "available_pages": [
+        "page0",
+        "page1",
+        "page2",
+        "page3",
+        "page4",
+        "page5"
+      ]
+    },
+    {
+      "id": "dense-thin-mesh2x-unit1-order-stop",
+      "label": "Dense Thin 网格两倍 1.0 不加密 去掉重接自检后重跑（第2页柱排序失败）",
+      "unitW": 1.0,
+      "unitH": 1.0,
+      "dir": "dense-thin-mesh2x-unit1-order-stop",
+      "page0": "dense-thin-mesh2x-unit1-order-stop/page0.json",
+      "dat": null,
+      "source": "partial-failed-run",
+      "partial": true,
+      "failed_step": "columns-order",
+      "available_pages": [
+        "page0",
+        "page1",
+        "page2"
+      ]
     }
   ]
 }

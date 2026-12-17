@@ -1,0 +1,2507 @@
+{
+ "summary": {
+  "rule": "a = extra points on upper edge, b = extra points on lower edge, m = min(a, b); split only if m >= 1 into m plain stitches + one increase/decrease",
+  "a_b_source": "computed from stitch boundary and left/right edges (stored m / gap_meta not used)",
+  "n_terms": 3136,
+  "n_stitches_with_extra_points": 124,
+  "m_hist_extra_stitches": {
+   "0": 124
+  },
+  "n_needing_split": 0,
+  "n_special_insertion_stitches": 45,
+  "special_one_side_only": 45,
+  "n_failures": 0,
+  "stitches_needing_split": []
+ },
+ "stitches_with_extra_points": [
+  {
+   "circle": 1,
+   "record": 51,
+   "term": 0,
+   "column": 81,
+   "Type": 0,
+   "source": "plain",
+   "a_upper": 1,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     80,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 1,
+   "record": 52,
+   "term": 0,
+   "column": 88,
+   "Type": 0,
+   "source": "plain",
+   "a_upper": 1,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     85,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 2,
+   "record": 5,
+   "term": 0,
+   "column": 15,
+   "Type": 0,
+   "source": "plain",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     14,
+     1
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 2,
+   "record": 6,
+   "term": 1,
+   "column": 16,
+   "Type": 3,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     15,
+     2
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 2,
+   "record": 16,
+   "term": 1,
+   "column": 33,
+   "Type": 3,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     32,
+     2
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 2,
+   "record": 17,
+   "term": 0,
+   "column": 36,
+   "Type": 0,
+   "source": "plain",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     35,
+     1
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 2,
+   "record": 18,
+   "term": 2,
+   "column": 38,
+   "Type": 3,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     36,
+     3
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 2,
+   "record": 29,
+   "term": 1,
+   "column": 53,
+   "Type": 3,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     52,
+     2
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 2,
+   "record": 35,
+   "term": 2,
+   "column": 60,
+   "Type": 0,
+   "source": "plain",
+   "a_upper": 1,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     59,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 2,
+   "record": 38,
+   "term": 0,
+   "column": 64,
+   "Type": 4,
+   "source": "gap",
+   "a_upper": 1,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     63,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 2,
+   "record": 48,
+   "term": 1,
+   "column": 76,
+   "Type": 4,
+   "source": "gap",
+   "a_upper": 1,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     75,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 2,
+   "record": 52,
+   "term": 2,
+   "column": 80,
+   "Type": 4,
+   "source": "gap",
+   "a_upper": 1,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     79,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 2,
+   "record": 56,
+   "term": 2,
+   "column": 85,
+   "Type": 4,
+   "source": "gap",
+   "a_upper": 1,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     82,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 2,
+   "record": 56,
+   "term": 4,
+   "column": 85,
+   "Type": 4,
+   "source": "gap",
+   "a_upper": 1,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     83,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 2,
+   "record": 60,
+   "term": 0,
+   "column": 91,
+   "Type": 4,
+   "source": "gap",
+   "a_upper": 1,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     90,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 2,
+   "record": 64,
+   "term": 2,
+   "column": 95,
+   "Type": 4,
+   "source": "gap",
+   "a_upper": 1,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     94,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 2,
+   "record": 75,
+   "term": 2,
+   "column": 106,
+   "Type": 4,
+   "source": "gap",
+   "a_upper": 1,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     105,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 2,
+   "record": 78,
+   "term": 1,
+   "column": 110,
+   "Type": 6,
+   "source": "gap",
+   "a_upper": 1,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     109,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 2,
+   "record": 81,
+   "term": 0,
+   "column": 114,
+   "Type": 0,
+   "source": "plain",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     113,
+     1
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 3,
+   "record": 0,
+   "term": 0,
+   "column": 9,
+   "Type": 0,
+   "source": "plain",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     4,
+     2
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 3,
+   "record": 3,
+   "term": 0,
+   "column": 16,
+   "Type": 2,
+   "source": "right_apex",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     13,
+     4
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 3,
+   "record": 12,
+   "term": 0,
+   "column": 38,
+   "Type": 0,
+   "source": "plain",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     33,
+     4
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 3,
+   "record": 39,
+   "term": 1,
+   "column": 71,
+   "Type": 4,
+   "source": "gap",
+   "a_upper": 1,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     70,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 3,
+   "record": 54,
+   "term": 0,
+   "column": 88,
+   "Type": 4,
+   "source": "gap",
+   "a_upper": 1,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     86,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 3,
+   "record": 54,
+   "term": 2,
+   "column": 88,
+   "Type": 4,
+   "source": "gap",
+   "a_upper": 1,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     87,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 3,
+   "record": 85,
+   "term": 2,
+   "column": 123,
+   "Type": 4,
+   "source": "gap",
+   "a_upper": 1,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     122,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 4,
+   "record": 4,
+   "term": 0,
+   "column": 20,
+   "Type": 2,
+   "source": "right_apex",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     18,
+     5
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 4,
+   "record": 30,
+   "term": 0,
+   "column": 62,
+   "Type": 4,
+   "source": "gap",
+   "a_upper": 1,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     61,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 4,
+   "record": 42,
+   "term": 2,
+   "column": 74,
+   "Type": 4,
+   "source": "gap",
+   "a_upper": 1,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     73,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 4,
+   "record": 46,
+   "term": 3,
+   "column": 78,
+   "Type": 3,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     77,
+     10
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 4,
+   "record": 48,
+   "term": 4,
+   "column": 80,
+   "Type": 3,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     79,
+     7
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 4,
+   "record": 50,
+   "term": 4,
+   "column": 82,
+   "Type": 3,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     81,
+     13
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 4,
+   "record": 54,
+   "term": 2,
+   "column": 87,
+   "Type": 3,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     86,
+     6
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 4,
+   "record": 54,
+   "term": 3,
+   "column": 87,
+   "Type": 3,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     85,
+     11
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 4,
+   "record": 75,
+   "term": 1,
+   "column": 108,
+   "Type": 4,
+   "source": "gap",
+   "a_upper": 1,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     107,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 4,
+   "record": 83,
+   "term": 0,
+   "column": 117,
+   "Type": 4,
+   "source": "gap",
+   "a_upper": 1,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     116,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 4,
+   "record": 88,
+   "term": 1,
+   "column": 123,
+   "Type": 5,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     122,
+     1
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 4,
+   "record": 88,
+   "term": 2,
+   "column": 123,
+   "Type": 3,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     121,
+     7
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 5,
+   "record": 5,
+   "term": 0,
+   "column": 20,
+   "Type": 4,
+   "source": "gap",
+   "a_upper": 1,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     19,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 5,
+   "record": 51,
+   "term": 0,
+   "column": 87,
+   "Type": 4,
+   "source": "gap",
+   "a_upper": 1,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     84,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 6,
+   "record": 1,
+   "term": 0,
+   "column": 7,
+   "Type": 4,
+   "source": "gap",
+   "a_upper": 1,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     6,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 6,
+   "record": 3,
+   "term": 0,
+   "column": 9,
+   "Type": 4,
+   "source": "gap",
+   "a_upper": 2,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     7,
+     0
+    ],
+    [
+     8,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 6,
+   "record": 8,
+   "term": 2,
+   "column": 19,
+   "Type": 4,
+   "source": "gap",
+   "a_upper": 1,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     17,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 6,
+   "record": 16,
+   "term": 0,
+   "column": 30,
+   "Type": 4,
+   "source": "gap",
+   "a_upper": 1,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     29,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 6,
+   "record": 18,
+   "term": 1,
+   "column": 38,
+   "Type": 4,
+   "source": "gap",
+   "a_upper": 1,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     34,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 6,
+   "record": 29,
+   "term": 1,
+   "column": 54,
+   "Type": 3,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     53,
+     12
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 6,
+   "record": 44,
+   "term": 4,
+   "column": 69,
+   "Type": 3,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     68,
+     19
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 6,
+   "record": 67,
+   "term": 2,
+   "column": 97,
+   "Type": 5,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     96,
+     19
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 6,
+   "record": 84,
+   "term": 0,
+   "column": 116,
+   "Type": 0,
+   "source": "plain",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     115,
+     11
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 6,
+   "record": 91,
+   "term": 0,
+   "column": 0,
+   "Type": 1,
+   "source": "left_apex",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     126,
+     7
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 6,
+   "record": 91,
+   "term": 2,
+   "column": 0,
+   "Type": 4,
+   "source": "gap",
+   "a_upper": 1,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     125,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 7,
+   "record": 1,
+   "term": 0,
+   "column": 6,
+   "Type": 4,
+   "source": "gap",
+   "a_upper": 1,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     3,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 7,
+   "record": 7,
+   "term": 0,
+   "column": 12,
+   "Type": 4,
+   "source": "gap",
+   "a_upper": 1,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     11,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 7,
+   "record": 18,
+   "term": 0,
+   "column": 29,
+   "Type": 4,
+   "source": "gap",
+   "a_upper": 1,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     28,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 7,
+   "record": 31,
+   "term": 0,
+   "column": 55,
+   "Type": 2,
+   "source": "right_apex",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     54,
+     14
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 7,
+   "record": 37,
+   "term": 3,
+   "column": 61,
+   "Type": 3,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     60,
+     19
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 7,
+   "record": 38,
+   "term": 4,
+   "column": 62,
+   "Type": 3,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     61,
+     14
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 7,
+   "record": 46,
+   "term": 1,
+   "column": 71,
+   "Type": 3,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     70,
+     17
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 7,
+   "record": 57,
+   "term": 1,
+   "column": 87,
+   "Type": 3,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     84,
+     12
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 7,
+   "record": 69,
+   "term": 1,
+   "column": 100,
+   "Type": 3,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     99,
+     19
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 7,
+   "record": 77,
+   "term": 1,
+   "column": 108,
+   "Type": 3,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     107,
+     10
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 7,
+   "record": 79,
+   "term": 1,
+   "column": 110,
+   "Type": 3,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     109,
+     14
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 7,
+   "record": 86,
+   "term": 0,
+   "column": 123,
+   "Type": 2,
+   "source": "right_apex",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     120,
+     14
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 7,
+   "record": 88,
+   "term": 0,
+   "column": 0,
+   "Type": 2,
+   "source": "right_apex",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     125,
+     0
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 8,
+   "record": 44,
+   "term": 0,
+   "column": 73,
+   "Type": 0,
+   "source": "plain",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     72,
+     29
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 8,
+   "record": 47,
+   "term": 3,
+   "column": 76,
+   "Type": 3,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     75,
+     31
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 8,
+   "record": 51,
+   "term": 1,
+   "column": 83,
+   "Type": 3,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     82,
+     32
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 8,
+   "record": 52,
+   "term": 2,
+   "column": 87,
+   "Type": 5,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     83,
+     31
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 8,
+   "record": 55,
+   "term": 2,
+   "column": 90,
+   "Type": 3,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     89,
+     33
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 8,
+   "record": 58,
+   "term": 1,
+   "column": 93,
+   "Type": 3,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     92,
+     28
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 8,
+   "record": 61,
+   "term": 0,
+   "column": 98,
+   "Type": 0,
+   "source": "plain",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     97,
+     25
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 8,
+   "record": 63,
+   "term": 0,
+   "column": 102,
+   "Type": 0,
+   "source": "plain",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     101,
+     21
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 8,
+   "record": 68,
+   "term": 0,
+   "column": 110,
+   "Type": 0,
+   "source": "plain",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     108,
+     19
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 8,
+   "record": 76,
+   "term": 0,
+   "column": 0,
+   "Type": 0,
+   "source": "plain",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     124,
+     13
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 9,
+   "record": 40,
+   "term": 0,
+   "column": 67,
+   "Type": 0,
+   "source": "plain",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     66,
+     26
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 9,
+   "record": 44,
+   "term": 2,
+   "column": 74,
+   "Type": 3,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     73,
+     24
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 9,
+   "record": 46,
+   "term": 1,
+   "column": 78,
+   "Type": 3,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     76,
+     37
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 9,
+   "record": 50,
+   "term": 2,
+   "column": 90,
+   "Type": 3,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     88,
+     38
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 9,
+   "record": 53,
+   "term": 2,
+   "column": 94,
+   "Type": 3,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     93,
+     32
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 9,
+   "record": 64,
+   "term": 0,
+   "column": 114,
+   "Type": 0,
+   "source": "plain",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     112,
+     18
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 10,
+   "record": 32,
+   "term": 2,
+   "column": 56,
+   "Type": 3,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     55,
+     23
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 10,
+   "record": 34,
+   "term": 0,
+   "column": 59,
+   "Type": 0,
+   "source": "plain",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     58,
+     23
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 10,
+   "record": 38,
+   "term": 0,
+   "column": 67,
+   "Type": 0,
+   "source": "plain",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     65,
+     29
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 10,
+   "record": 49,
+   "term": 0,
+   "column": 100,
+   "Type": 2,
+   "source": "right_apex",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     98,
+     27
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 10,
+   "record": 52,
+   "term": 0,
+   "column": 105,
+   "Type": 0,
+   "source": "plain",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     104,
+     23
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 10,
+   "record": 53,
+   "term": 2,
+   "column": 106,
+   "Type": 3,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     105,
+     21
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 11,
+   "record": 1,
+   "term": 0,
+   "column": 3,
+   "Type": 4,
+   "source": "gap",
+   "a_upper": 1,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     1,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 11,
+   "record": 1,
+   "term": 1,
+   "column": 3,
+   "Type": 3,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     1,
+     0
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 11,
+   "record": 9,
+   "term": 1,
+   "column": 16,
+   "Type": 3,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     12,
+     19
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 11,
+   "record": 19,
+   "term": 0,
+   "column": 30,
+   "Type": 0,
+   "source": "plain",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     29,
+     10
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 11,
+   "record": 22,
+   "term": 1,
+   "column": 39,
+   "Type": 3,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     38,
+     21
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 11,
+   "record": 35,
+   "term": 0,
+   "column": 64,
+   "Type": 0,
+   "source": "plain",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     63,
+     28
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 11,
+   "record": 39,
+   "term": 0,
+   "column": 78,
+   "Type": 0,
+   "source": "plain",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     74,
+     38
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 11,
+   "record": 43,
+   "term": 1,
+   "column": 91,
+   "Type": 3,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     90,
+     37
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 11,
+   "record": 48,
+   "term": 0,
+   "column": 106,
+   "Type": 0,
+   "source": "plain",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     103,
+     28
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 11,
+   "record": 54,
+   "term": 0,
+   "column": 119,
+   "Type": 0,
+   "source": "plain",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     118,
+     20
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 12,
+   "record": 16,
+   "term": 2,
+   "column": 27,
+   "Type": 4,
+   "source": "gap",
+   "a_upper": 1,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     26,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 12,
+   "record": 19,
+   "term": 2,
+   "column": 34,
+   "Type": 0,
+   "source": "plain",
+   "a_upper": 1,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     31,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 12,
+   "record": 23,
+   "term": 0,
+   "column": 42,
+   "Type": 4,
+   "source": "gap",
+   "a_upper": 2,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     40,
+     0
+    ],
+    [
+     41,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 12,
+   "record": 26,
+   "term": 2,
+   "column": 45,
+   "Type": 4,
+   "source": "gap",
+   "a_upper": 1,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     44,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 12,
+   "record": 29,
+   "term": 0,
+   "column": 48,
+   "Type": 4,
+   "source": "gap",
+   "a_upper": 1,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     47,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 12,
+   "record": 39,
+   "term": 0,
+   "column": 71,
+   "Type": 0,
+   "source": "plain",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     69,
+     37
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 12,
+   "record": 46,
+   "term": 0,
+   "column": 102,
+   "Type": 0,
+   "source": "plain",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     100,
+     31
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 12,
+   "record": 47,
+   "term": 2,
+   "column": 106,
+   "Type": 3,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     102,
+     31
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 12,
+   "record": 53,
+   "term": 0,
+   "column": 0,
+   "Type": 2,
+   "source": "right_apex",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     119,
+     1
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 13,
+   "record": 1,
+   "term": 0,
+   "column": 3,
+   "Type": 4,
+   "source": "gap",
+   "a_upper": 1,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     2,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 13,
+   "record": 1,
+   "term": 1,
+   "column": 3,
+   "Type": 3,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     2,
+     0
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 13,
+   "record": 3,
+   "term": 2,
+   "column": 6,
+   "Type": 4,
+   "source": "gap",
+   "a_upper": 1,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     5,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 13,
+   "record": 5,
+   "term": 0,
+   "column": 9,
+   "Type": 0,
+   "source": "plain",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     8,
+     14
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 13,
+   "record": 6,
+   "term": 2,
+   "column": 10,
+   "Type": 3,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     9,
+     24
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 13,
+   "record": 9,
+   "term": 0,
+   "column": 19,
+   "Type": 0,
+   "source": "plain",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     17,
+     12
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 13,
+   "record": 22,
+   "term": 1,
+   "column": 39,
+   "Type": 4,
+   "source": "gap",
+   "a_upper": 1,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     37,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 13,
+   "record": 40,
+   "term": 0,
+   "column": 71,
+   "Type": 0,
+   "source": "plain",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     67,
+     36
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 13,
+   "record": 44,
+   "term": 0,
+   "column": 94,
+   "Type": 0,
+   "source": "plain",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     91,
+     40
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 13,
+   "record": 51,
+   "term": 0,
+   "column": 0,
+   "Type": 1,
+   "source": "left_apex",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     117,
+     24
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 14,
+   "record": 3,
+   "term": 0,
+   "column": 10,
+   "Type": 0,
+   "source": "plain",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     7,
+     17
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 14,
+   "record": 10,
+   "term": 1,
+   "column": 23,
+   "Type": 6,
+   "source": "gap",
+   "a_upper": 1,
+   "b_lower": 0,
+   "m": 0,
+   "upper_extra_points": [
+    [
+     22,
+     0
+    ]
+   ],
+   "lower_extra_points": [],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 14,
+   "record": 15,
+   "term": 3,
+   "column": 28,
+   "Type": 3,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     27,
+     32
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 14,
+   "record": 18,
+   "term": 2,
+   "column": 34,
+   "Type": 3,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     31,
+     5
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 14,
+   "record": 28,
+   "term": 2,
+   "column": 47,
+   "Type": 3,
+   "source": "gap",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     46,
+     31
+    ]
+   ],
+   "special_insertion": false,
+   "split": false
+  },
+  {
+   "circle": 14,
+   "record": 37,
+   "term": 0,
+   "column": 71,
+   "Type": 2,
+   "source": "right_apex",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     64,
+     37
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 14,
+   "record": 40,
+   "term": 0,
+   "column": 94,
+   "Type": 0,
+   "source": "plain",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     87,
+     40
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 14,
+   "record": 43,
+   "term": 0,
+   "column": 111,
+   "Type": 0,
+   "source": "plain",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     110,
+     29
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  },
+  {
+   "circle": 14,
+   "record": 45,
+   "term": 0,
+   "column": 0,
+   "Type": 2,
+   "source": "right_apex",
+   "a_upper": 0,
+   "b_lower": 1,
+   "m": 0,
+   "upper_extra_points": [],
+   "lower_extra_points": [
+    [
+     116,
+     19
+    ]
+   ],
+   "special_insertion": true,
+   "split": false
+  }
+ ],
+ "failures": []
+}

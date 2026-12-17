@@ -1,0 +1,419 @@
+{
+  "partial": true,
+  "model_id": "dense-thin-mesh2x-unit1-no-densify",
+  "label": "Dense Thin 网格两倍 1.0 不加密",
+  "run_returncode": 1,
+  "reason": "run_end_to_end failed (1)",
+  "failed_step": "columns-order",
+  "failed_step_label": "第2页 柱排序",
+  "failed_step_log": "intermediates/chain/logs/order.log",
+  "error_excerpt": "order self-test ok\nslit shared [0, 16384, 16512, 16640] left 127 right 127\nremoved 10 opening jumps\nright-bank vertices reached from the left seam 127/127\nunjoined column is still within 0.5*unitW of a bank: [[19], [34]]",
+  "completed_steps": [
+    "stage0-cut",
+    "stripes",
+    "uncut-height",
+    "turns-uncut",
+    "height-split",
+    "height-split-package",
+    "columns-connect",
+    "columns-finish",
+    "columns-smooth",
+    "columns-scale",
+    "columns-drop",
+    "columns-rejoin"
+  ],
+  "steps": [
+    {
+      "step": "stage0-cut",
+      "label": "第1页 切开",
+      "log": "intermediates/chain/logs/stage0_cut.log",
+      "started": true,
+      "required_outputs": [
+        "stage0-cut/cut_iteration_0.obj",
+        "stage0-cut/cut_boundaries.json"
+      ],
+      "missing_outputs": [],
+      "status": "completed"
+    },
+    {
+      "step": "stripes",
+      "label": "第1页 条纹",
+      "log": "intermediates/chain/logs/stripe_generate.log",
+      "started": true,
+      "required_outputs": [
+        "stripe-run/output/cut_iteration_0_isolines.obj",
+        "stripe-run/output/cut_iteration_0_seams.json",
+        "stripe-run/output/cut_iteration_0_turns.json"
+      ],
+      "missing_outputs": [],
+      "status": "completed"
+    },
+    {
+      "step": "uncut-height",
+      "label": "高度场",
+      "log": "intermediates/chain/logs/uncut_height.log",
+      "started": true,
+      "required_outputs": [
+        "uncut_height_field.txt"
+      ],
+      "missing_outputs": [],
+      "status": "completed"
+    },
+    {
+      "step": "turns-uncut",
+      "label": "未切开高度上的转向点",
+      "log": "intermediates/chain/logs/turns_uncut.log",
+      "started": true,
+      "required_outputs": [
+        "turns_uncut_height.json"
+      ],
+      "missing_outputs": [],
+      "status": "completed"
+    },
+    {
+      "step": "height-split",
+      "label": "第2页 高度分片",
+      "log": "intermediates/chain/logs/height_split.log",
+      "started": true,
+      "required_outputs": [
+        "stage0-2-columns/output/pieces/root/mesh.obj"
+      ],
+      "missing_outputs": [],
+      "status": "completed"
+    },
+    {
+      "step": "height-split-package",
+      "label": "第2页 高度分片整理",
+      "log": "intermediates/chain/logs/package.log",
+      "started": true,
+      "required_outputs": [
+        "stage0-2-columns/output/pieces/root/mesh.obj"
+      ],
+      "missing_outputs": [],
+      "status": "completed"
+    },
+    {
+      "step": "columns-connect",
+      "label": "第2页 柱连接",
+      "log": "intermediates/chain/logs/connect.log",
+      "started": true,
+      "required_outputs": [],
+      "missing_outputs": [],
+      "status": "completed"
+    },
+    {
+      "step": "columns-finish",
+      "label": "第2页 柱收尾",
+      "log": "intermediates/chain/logs/finish.log",
+      "started": true,
+      "required_outputs": [],
+      "missing_outputs": [],
+      "status": "completed"
+    },
+    {
+      "step": "columns-smooth",
+      "label": "第2页 柱平滑",
+      "log": "intermediates/chain/logs/smooth.log",
+      "started": true,
+      "required_outputs": [],
+      "missing_outputs": [],
+      "status": "completed"
+    },
+    {
+      "step": "columns-scale",
+      "label": "第2页 柱尺度",
+      "log": "intermediates/chain/logs/scale.log",
+      "started": true,
+      "required_outputs": [],
+      "missing_outputs": [],
+      "status": "completed"
+    },
+    {
+      "step": "columns-drop",
+      "label": "第2页 去侧柱",
+      "log": "intermediates/chain/logs/drop.log",
+      "started": true,
+      "required_outputs": [],
+      "missing_outputs": [],
+      "status": "completed"
+    },
+    {
+      "step": "columns-rejoin",
+      "label": "第2页 柱重接",
+      "log": "intermediates/chain/logs/rejoin.log",
+      "started": true,
+      "required_outputs": [],
+      "missing_outputs": [],
+      "status": "completed"
+    },
+    {
+      "step": "columns-order",
+      "label": "第2页 柱排序",
+      "log": "intermediates/chain/logs/order.log",
+      "started": true,
+      "required_outputs": [
+        "stage0-2-columns/experiments/bunny-height-cylinder-split/column-order/columns.obj"
+      ],
+      "missing_outputs": [
+        "stage0-2-columns/experiments/bunny-height-cylinder-split/column-order/columns.obj"
+      ],
+      "status": "failed"
+    },
+    {
+      "step": "stage3-stitches",
+      "label": "第3页 首行针目",
+      "log": "intermediates/chain/logs/stitches.log",
+      "started": false,
+      "required_outputs": [
+        "band-smooth/first-rows.json",
+        "band-smooth/resampled-points.json"
+      ],
+      "missing_outputs": [
+        "band-smooth/first-rows.json",
+        "band-smooth/resampled-points.json"
+      ],
+      "status": "not_reached"
+    },
+    {
+      "step": "stage3-scales",
+      "label": "第3页 尺度",
+      "log": "intermediates/chain/logs/scales.log",
+      "started": false,
+      "required_outputs": [],
+      "missing_outputs": [],
+      "status": "not_reached"
+    },
+    {
+      "step": "stage3-geo-cache",
+      "label": "第3页 测地缓存",
+      "log": "intermediates/chain/logs/geo_cache.log",
+      "started": false,
+      "required_outputs": [],
+      "missing_outputs": [],
+      "status": "not_reached"
+    },
+    {
+      "step": "stage3-curve-fit",
+      "label": "第3页 首行平滑",
+      "log": "intermediates/chain/logs/curve_fit_scale.log",
+      "started": false,
+      "required_outputs": [
+        "band-smooth/out/curve-fit-scale/rows_smoothed.json"
+      ],
+      "missing_outputs": [
+        "band-smooth/out/curve-fit-scale/rows_smoothed.json"
+      ],
+      "status": "not_reached"
+    },
+    {
+      "step": "stage4-right-insert",
+      "label": "第4页 stitchmesh 右插入",
+      "log": "intermediates/chain/logs/right_insert.log",
+      "started": false,
+      "required_outputs": [
+        "path-generate-stitchmesh-right-insert/stitchmesh_circles.json"
+      ],
+      "missing_outputs": [
+        "path-generate-stitchmesh-right-insert/stitchmesh_circles.json"
+      ],
+      "status": "not_reached"
+    },
+    {
+      "step": "stage4-odd-reduce",
+      "label": "第4页 奇数削减",
+      "log": "intermediates/chain/logs/odd_reduce.log",
+      "started": false,
+      "required_outputs": [
+        "path-generate-stitchmesh-c15-odd-reduce/stitchmesh_circles.json"
+      ],
+      "missing_outputs": [
+        "path-generate-stitchmesh-c15-odd-reduce/stitchmesh_circles.json"
+      ],
+      "status": "not_reached"
+    },
+    {
+      "step": "stage4-endpoint-pair",
+      "label": "第5页 端点配对",
+      "log": "intermediates/chain/logs/endpoint_pair.log",
+      "started": false,
+      "required_outputs": [
+        "path-generate-stitchmesh-endpoint-pair/stitchmesh_circles_paired.json"
+      ],
+      "missing_outputs": [
+        "path-generate-stitchmesh-endpoint-pair/stitchmesh_circles_paired.json"
+      ],
+      "status": "not_reached"
+    },
+    {
+      "step": "stage5-post-insertion-split",
+      "label": "第5页 配对后拆针",
+      "log": "intermediates/chain/logs/post_insertion_split.log",
+      "started": false,
+      "required_outputs": [
+        "path-generate-stitchmesh-post-split/stitchmesh_circles_paired.json"
+      ],
+      "missing_outputs": [
+        "path-generate-stitchmesh-post-split/stitchmesh_circles_paired.json"
+      ],
+      "status": "not_reached"
+    },
+    {
+      "step": "stage4-decrease-order",
+      "label": "第5页 减针顺序",
+      "log": "intermediates/chain/logs/decrease_order.log",
+      "started": false,
+      "required_outputs": [
+        "path-generate-stitchmesh-decrease-order/KnittingStitches.obj"
+      ],
+      "missing_outputs": [
+        "path-generate-stitchmesh-decrease-order/KnittingStitches.obj"
+      ],
+      "status": "not_reached"
+    },
+    {
+      "step": "stage5-chain-path",
+      "label": "第5页 路径串联",
+      "log": "intermediates/chain/logs/chain_path.log",
+      "started": false,
+      "required_outputs": [
+        "path-generate-stitchmesh-decrease-order/path_rings.json"
+      ],
+      "missing_outputs": [
+        "path-generate-stitchmesh-decrease-order/path_rings.json"
+      ],
+      "status": "not_reached"
+    },
+    {
+      "step": "stage5-types-hangs",
+      "label": "第5页 端点类型",
+      "log": "intermediates/chain/logs/types_hangs.log",
+      "started": false,
+      "required_outputs": [
+        "bunny-path-dat/endpoint-types-hangs/path_rings_endpoint_adjusted.json"
+      ],
+      "missing_outputs": [
+        "bunny-path-dat/endpoint-types-hangs/path_rings_endpoint_adjusted.json"
+      ],
+      "status": "not_reached"
+    },
+    {
+      "step": "stage5-split-check",
+      "label": "第5页 拆分检查",
+      "log": "intermediates/chain/logs/split_check.log",
+      "started": false,
+      "required_outputs": [
+        "bunny-path-dat/endpoint-types-hangs/split_check.json"
+      ],
+      "missing_outputs": [
+        "bunny-path-dat/endpoint-types-hangs/split_check.json"
+      ],
+      "status": "not_reached"
+    },
+    {
+      "step": "stage6-readable-map",
+      "label": "第6页 可读图",
+      "log": "intermediates/chain/logs/readable_map.log",
+      "started": false,
+      "required_outputs": [
+        "stage6-readable-map/exp-readable-map.txt"
+      ],
+      "missing_outputs": [
+        "stage6-readable-map/exp-readable-map.txt"
+      ],
+      "status": "not_reached"
+    },
+    {
+      "step": "stage7-knitcode",
+      "label": "第7页 编织码 / DAT",
+      "log": "intermediates/chain/logs/knitcode.log",
+      "started": false,
+      "required_outputs": [
+        "stage7-knitcode-dat/knitcode-v3.dat"
+      ],
+      "missing_outputs": [
+        "stage7-knitcode-dat/knitcode-v3.dat"
+      ],
+      "status": "not_reached"
+    }
+  ],
+  "web_dir": "web/dense-thin-mesh2x-unit1-no-densify/",
+  "packaged_files": [
+    "web/dense-thin-mesh2x-unit1-no-densify/heat_centerline.json",
+    "web/dense-thin-mesh2x-unit1-no-densify/meta.json",
+    "web/dense-thin-mesh2x-unit1-no-densify/page0.json",
+    "web/dense-thin-mesh2x-unit1-no-densify/run/centerline.json",
+    "web/dense-thin-mesh2x-unit1-no-densify/run/cut.obj",
+    "web/dense-thin-mesh2x-unit1-no-densify/run/cut_boundaries.json",
+    "web/dense-thin-mesh2x-unit1-no-densify/run/cut_iteration_0.obj",
+    "web/dense-thin-mesh2x-unit1-no-densify/run/pieces/C0/isolines.obj",
+    "web/dense-thin-mesh2x-unit1-no-densify/run/pieces/C0/mesh.obj",
+    "web/dense-thin-mesh2x-unit1-no-densify/run/pieces/C0/stats.json",
+    "web/dense-thin-mesh2x-unit1-no-densify/run/pieces/root/mesh.obj",
+    "web/dense-thin-mesh2x-unit1-no-densify/run/seams.json",
+    "web/dense-thin-mesh2x-unit1-no-densify/run/stripe-isolines.obj",
+    "web/dense-thin-mesh2x-unit1-no-densify/run/turns.json",
+    "web/dense-thin-mesh2x-unit1-no-densify/run/uncut.obj"
+  ],
+  "pages": [
+    {
+      "page": "page0",
+      "label": "第0页 输入：上下边缘、两个端点、unitW/unitH",
+      "available": true,
+      "files": [
+        "page0.json"
+      ]
+    },
+    {
+      "page": "page1",
+      "label": "第1页 切开与条纹",
+      "available": true,
+      "files": [
+        "run/cut.obj",
+        "run/seams.json",
+        "run/turns.json"
+      ]
+    },
+    {
+      "page": "page2",
+      "label": "第2页 柱",
+      "available": true,
+      "files": [
+        "run/pieces/root/mesh.obj"
+      ]
+    },
+    {
+      "page": "page3",
+      "label": "第3页 首行",
+      "available": false,
+      "files": []
+    },
+    {
+      "page": "page4",
+      "label": "第4页 stitchmesh",
+      "available": false,
+      "files": []
+    },
+    {
+      "page": "page5",
+      "label": "第5页 路径与端点类型",
+      "available": false,
+      "files": []
+    },
+    {
+      "page": "page6",
+      "label": "第6页 可读图",
+      "available": false,
+      "files": []
+    },
+    {
+      "page": "page7",
+      "label": "第7页 编织码 / DAT",
+      "available": false,
+      "files": []
+    }
+  ],
+  "dat_present": false,
+  "removed_unfinished_files": [],
+  "failed_step_leftovers": [],
+  "note": "运行中途失败。web/ 里只放本次运行已完成步骤的结果，没有用已采纳/已发布结果补齐后面的页。失败步骤自己留下的文件不打包，只在 failed_step_leftovers 列出。"
+}

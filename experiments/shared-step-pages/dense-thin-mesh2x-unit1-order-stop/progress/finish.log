@@ -1,0 +1,10 @@
+embedded 188 columns, max snap gap 2.46216e-08, segments 223934
+seam tip 90 high face 32537 -> 112 low face 23720: 63.1413
+seam tip 96 high face 9288 -> 53 low face 23616: 36.1647
+seam tip 108 high face 32697 -> 96 low face 72: 91.3223
+seam tip 102 high face 9582 -> 103 low face 23357: 38.0972
+seam tip 105 high face 9390 -> 64 low face 246: 38.7887
+finishing joins 1, refused 0
+retreat on 187 columns
+closeness on 187 columns
+chains 188 -> 187  joins 1  refused 0  retreated 16  retreat-deleted 0  close-deleted 0

@@ -1,0 +1,18 @@
+{
+  "id": "dense-thin-mesh2x-unit1-order-stop",
+  "label": "Dense Thin 网格两倍 1.0 不加密 去掉重接自检后重跑（第2页柱排序失败）",
+  "unitW": 1.0,
+  "unitH": 1.0,
+  "source": "partial-failed-run",
+  "page0": "page0.json",
+  "dat": null,
+  "draw_generatrix": false,
+  "page0_note": "只标上边缘、下边缘和两个端点，并用文字写出 unitW 和 unitH。",
+  "partial": true,
+  "failed_step": "columns-order",
+  "available_pages": [
+    "page0",
+    "page1",
+    "page2"
+  ]
+}

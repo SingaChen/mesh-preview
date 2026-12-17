@@ -1,0 +1,478 @@
+{
+  "partial": true,
+  "model_id": "bunny-no-densify-one-point",
+  "label": "Bunny 不加密 极短列保留单点",
+  "run_returncode": 1,
+  "reason": "run_end_to_end failed (1)",
+  "failed_step": "stage6-readable-map",
+  "failed_step_label": "第6页 可读图",
+  "failed_step_log": "intermediates/chain/logs/readable_map.log",
+  "error_excerpt": "    }\n  ],\n  \"ring8\": null\n}\n实验停在第 7 环 course 102 R（course 102: 开口之前，这一环的第一针在 B40，不是 F0）。 环内项 0，全表项 1577。",
+  "completed_steps": [
+    "stage0-cut",
+    "stripes",
+    "uncut-height",
+    "turns-uncut",
+    "height-split",
+    "height-split-package",
+    "columns-connect",
+    "columns-finish",
+    "columns-smooth",
+    "columns-scale",
+    "columns-drop",
+    "columns-rejoin",
+    "columns-order",
+    "stage3-stitches",
+    "stage3-scales",
+    "stage3-geo-cache",
+    "stage3-curve-fit",
+    "stage4-right-insert",
+    "stage4-odd-reduce",
+    "stage4-endpoint-pair",
+    "stage5-post-insertion-split",
+    "stage4-decrease-order",
+    "stage5-chain-path",
+    "stage5-types-hangs",
+    "stage5-split-check"
+  ],
+  "steps": [
+    {
+      "step": "stage0-cut",
+      "label": "第1页 切开",
+      "log": "intermediates/chain/logs/stage0_cut.log",
+      "started": true,
+      "required_outputs": [
+        "stage0-cut/cut_iteration_0.obj",
+        "stage0-cut/cut_boundaries.json"
+      ],
+      "missing_outputs": [],
+      "status": "completed"
+    },
+    {
+      "step": "stripes",
+      "label": "第1页 条纹",
+      "log": "intermediates/chain/logs/stripe_generate.log",
+      "started": true,
+      "required_outputs": [
+        "stripe-run/output/cut_iteration_0_isolines.obj",
+        "stripe-run/output/cut_iteration_0_seams.json",
+        "stripe-run/output/cut_iteration_0_turns.json"
+      ],
+      "missing_outputs": [],
+      "status": "completed"
+    },
+    {
+      "step": "uncut-height",
+      "label": "高度场",
+      "log": "intermediates/chain/logs/uncut_height.log",
+      "started": true,
+      "required_outputs": [
+        "uncut_height_field.txt"
+      ],
+      "missing_outputs": [],
+      "status": "completed"
+    },
+    {
+      "step": "turns-uncut",
+      "label": "未切开高度上的转向点",
+      "log": "intermediates/chain/logs/turns_uncut.log",
+      "started": true,
+      "required_outputs": [
+        "turns_uncut_height.json"
+      ],
+      "missing_outputs": [],
+      "status": "completed"
+    },
+    {
+      "step": "height-split",
+      "label": "第2页 高度分片",
+      "log": "intermediates/chain/logs/height_split.log",
+      "started": true,
+      "required_outputs": [
+        "stage0-2-columns/output/pieces/root/mesh.obj"
+      ],
+      "missing_outputs": [],
+      "status": "completed"
+    },
+    {
+      "step": "height-split-package",
+      "label": "第2页 高度分片整理",
+      "log": "intermediates/chain/logs/package.log",
+      "started": true,
+      "required_outputs": [
+        "stage0-2-columns/output/pieces/root/mesh.obj"
+      ],
+      "missing_outputs": [],
+      "status": "completed"
+    },
+    {
+      "step": "columns-connect",
+      "label": "第2页 柱连接",
+      "log": "intermediates/chain/logs/connect.log",
+      "started": true,
+      "required_outputs": [],
+      "missing_outputs": [],
+      "status": "completed"
+    },
+    {
+      "step": "columns-finish",
+      "label": "第2页 柱收尾",
+      "log": "intermediates/chain/logs/finish.log",
+      "started": true,
+      "required_outputs": [],
+      "missing_outputs": [],
+      "status": "completed"
+    },
+    {
+      "step": "columns-smooth",
+      "label": "第2页 柱平滑",
+      "log": "intermediates/chain/logs/smooth.log",
+      "started": true,
+      "required_outputs": [],
+      "missing_outputs": [],
+      "status": "completed"
+    },
+    {
+      "step": "columns-scale",
+      "label": "第2页 柱尺度",
+      "log": "intermediates/chain/logs/scale.log",
+      "started": true,
+      "required_outputs": [],
+      "missing_outputs": [],
+      "status": "completed"
+    },
+    {
+      "step": "columns-drop",
+      "label": "第2页 去侧柱",
+      "log": "intermediates/chain/logs/drop.log",
+      "started": true,
+      "required_outputs": [],
+      "missing_outputs": [],
+      "status": "completed"
+    },
+    {
+      "step": "columns-rejoin",
+      "label": "第2页 柱重接",
+      "log": "intermediates/chain/logs/rejoin.log",
+      "started": true,
+      "required_outputs": [],
+      "missing_outputs": [],
+      "status": "completed"
+    },
+    {
+      "step": "columns-order",
+      "label": "第2页 柱排序",
+      "log": "intermediates/chain/logs/order.log",
+      "started": true,
+      "required_outputs": [
+        "stage0-2-columns/experiments/bunny-height-cylinder-split/column-order/columns.obj"
+      ],
+      "missing_outputs": [],
+      "status": "completed"
+    },
+    {
+      "step": "stage3-stitches",
+      "label": "第3页 首行针目",
+      "log": "intermediates/chain/logs/stitches.log",
+      "started": true,
+      "required_outputs": [
+        "band-smooth/first-rows.json",
+        "band-smooth/resampled-points.json"
+      ],
+      "missing_outputs": [],
+      "status": "completed"
+    },
+    {
+      "step": "stage3-scales",
+      "label": "第3页 尺度",
+      "log": "intermediates/chain/logs/scales.log",
+      "started": true,
+      "required_outputs": [],
+      "missing_outputs": [],
+      "status": "completed"
+    },
+    {
+      "step": "stage3-geo-cache",
+      "label": "第3页 测地缓存",
+      "log": "intermediates/chain/logs/geo_cache.log",
+      "started": true,
+      "required_outputs": [],
+      "missing_outputs": [],
+      "status": "completed"
+    },
+    {
+      "step": "stage3-curve-fit",
+      "label": "第3页 首行平滑",
+      "log": "intermediates/chain/logs/curve_fit_scale.log",
+      "started": true,
+      "required_outputs": [
+        "band-smooth/out/curve-fit-scale/rows_smoothed.json"
+      ],
+      "missing_outputs": [],
+      "status": "completed"
+    },
+    {
+      "step": "stage4-right-insert",
+      "label": "第4页 stitchmesh 右插入",
+      "log": "intermediates/chain/logs/right_insert.log",
+      "started": true,
+      "required_outputs": [
+        "path-generate-stitchmesh-right-insert/stitchmesh_circles.json"
+      ],
+      "missing_outputs": [],
+      "status": "completed"
+    },
+    {
+      "step": "stage4-odd-reduce",
+      "label": "第4页 奇数削减",
+      "log": "intermediates/chain/logs/odd_reduce.log",
+      "started": true,
+      "required_outputs": [
+        "path-generate-stitchmesh-c15-odd-reduce/stitchmesh_circles.json"
+      ],
+      "missing_outputs": [],
+      "status": "completed"
+    },
+    {
+      "step": "stage4-endpoint-pair",
+      "label": "第5页 端点配对",
+      "log": "intermediates/chain/logs/endpoint_pair.log",
+      "started": true,
+      "required_outputs": [
+        "path-generate-stitchmesh-endpoint-pair/stitchmesh_circles_paired.json"
+      ],
+      "missing_outputs": [],
+      "status": "completed"
+    },
+    {
+      "step": "stage5-post-insertion-split",
+      "label": "第5页 配对后拆针",
+      "log": "intermediates/chain/logs/post_insertion_split.log",
+      "started": true,
+      "required_outputs": [
+        "path-generate-stitchmesh-post-split/stitchmesh_circles_paired.json"
+      ],
+      "missing_outputs": [],
+      "status": "completed"
+    },
+    {
+      "step": "stage4-decrease-order",
+      "label": "第5页 减针顺序",
+      "log": "intermediates/chain/logs/decrease_order.log",
+      "started": true,
+      "required_outputs": [
+        "path-generate-stitchmesh-decrease-order/KnittingStitches.obj"
+      ],
+      "missing_outputs": [],
+      "status": "completed"
+    },
+    {
+      "step": "stage5-chain-path",
+      "label": "第5页 路径串联",
+      "log": "intermediates/chain/logs/chain_path.log",
+      "started": true,
+      "required_outputs": [
+        "path-generate-stitchmesh-decrease-order/path_rings.json"
+      ],
+      "missing_outputs": [],
+      "status": "completed"
+    },
+    {
+      "step": "stage5-types-hangs",
+      "label": "第5页 端点类型",
+      "log": "intermediates/chain/logs/types_hangs.log",
+      "started": true,
+      "required_outputs": [
+        "bunny-path-dat/endpoint-types-hangs/path_rings_endpoint_adjusted.json"
+      ],
+      "missing_outputs": [],
+      "status": "completed"
+    },
+    {
+      "step": "stage5-split-check",
+      "label": "第5页 拆分检查",
+      "log": "intermediates/chain/logs/split_check.log",
+      "started": true,
+      "required_outputs": [
+        "bunny-path-dat/endpoint-types-hangs/split_check.json"
+      ],
+      "missing_outputs": [],
+      "status": "completed"
+    },
+    {
+      "step": "stage6-readable-map",
+      "label": "第6页 可读图",
+      "log": "intermediates/chain/logs/readable_map.log",
+      "started": true,
+      "required_outputs": [
+        "stage6-readable-map/exp-readable-map.txt"
+      ],
+      "missing_outputs": [
+        "stage6-readable-map/exp-readable-map.txt"
+      ],
+      "status": "failed"
+    },
+    {
+      "step": "stage7-knitcode",
+      "label": "第7页 编织码 / DAT",
+      "log": "intermediates/chain/logs/knitcode.log",
+      "started": false,
+      "required_outputs": [
+        "stage7-knitcode-dat/knitcode-v3.dat"
+      ],
+      "missing_outputs": [
+        "stage7-knitcode-dat/knitcode-v3.dat"
+      ],
+      "status": "not_reached"
+    }
+  ],
+  "web_dir": "web/bunny-no-densify-one-point/",
+  "packaged_files": [
+    "web/bunny-no-densify-one-point/heat_centerline.json",
+    "web/bunny-no-densify-one-point/meta.json",
+    "web/bunny-no-densify-one-point/page0.json",
+    "web/bunny-no-densify-one-point/run/KnittingStitches-paired.obj",
+    "web/bunny-no-densify-one-point/run/band-columns.json",
+    "web/bunny-no-densify-one-point/run/band-columns.obj",
+    "web/bunny-no-densify-one-point/run/centerline.json",
+    "web/bunny-no-densify-one-point/run/cut.obj",
+    "web/bunny-no-densify-one-point/run/cut_boundaries.json",
+    "web/bunny-no-densify-one-point/run/cut_iteration_0.obj",
+    "web/bunny-no-densify-one-point/run/first-rows.json",
+    "web/bunny-no-densify-one-point/run/first_row_dash.obj",
+    "web/bunny-no-densify-one-point/run/first_row_solid.obj",
+    "web/bunny-no-densify-one-point/run/path_rings_endpoint_adjusted.json",
+    "web/bunny-no-densify-one-point/run/pieces/C0/isolines.obj",
+    "web/bunny-no-densify-one-point/run/pieces/C0/mesh.obj",
+    "web/bunny-no-densify-one-point/run/pieces/C0/stats.json",
+    "web/bunny-no-densify-one-point/run/pieces/C1/isolines.obj",
+    "web/bunny-no-densify-one-point/run/pieces/C1/mesh.obj",
+    "web/bunny-no-densify-one-point/run/pieces/C1/stats.json",
+    "web/bunny-no-densify-one-point/run/pieces/C10/isolines.obj",
+    "web/bunny-no-densify-one-point/run/pieces/C10/mesh.obj",
+    "web/bunny-no-densify-one-point/run/pieces/C10/stats.json",
+    "web/bunny-no-densify-one-point/run/pieces/C11/isolines.obj",
+    "web/bunny-no-densify-one-point/run/pieces/C11/mesh.obj",
+    "web/bunny-no-densify-one-point/run/pieces/C11/stats.json",
+    "web/bunny-no-densify-one-point/run/pieces/C12/isolines.obj",
+    "web/bunny-no-densify-one-point/run/pieces/C12/mesh.obj",
+    "web/bunny-no-densify-one-point/run/pieces/C12/stats.json",
+    "web/bunny-no-densify-one-point/run/pieces/C13/isolines.obj",
+    "web/bunny-no-densify-one-point/run/pieces/C13/mesh.obj",
+    "web/bunny-no-densify-one-point/run/pieces/C13/stats.json",
+    "web/bunny-no-densify-one-point/run/pieces/C14/isolines.obj",
+    "web/bunny-no-densify-one-point/run/pieces/C14/mesh.obj",
+    "web/bunny-no-densify-one-point/run/pieces/C14/stats.json",
+    "web/bunny-no-densify-one-point/run/pieces/C15/isolines.obj",
+    "web/bunny-no-densify-one-point/run/pieces/C15/mesh.obj",
+    "web/bunny-no-densify-one-point/run/pieces/C15/stats.json",
+    "web/bunny-no-densify-one-point/run/pieces/C2/isolines.obj",
+    "web/bunny-no-densify-one-point/run/pieces/C2/mesh.obj",
+    "web/bunny-no-densify-one-point/run/pieces/C2/stats.json",
+    "web/bunny-no-densify-one-point/run/pieces/C3/isolines.obj",
+    "web/bunny-no-densify-one-point/run/pieces/C3/mesh.obj",
+    "web/bunny-no-densify-one-point/run/pieces/C3/stats.json",
+    "web/bunny-no-densify-one-point/run/pieces/C4/isolines.obj",
+    "web/bunny-no-densify-one-point/run/pieces/C4/mesh.obj",
+    "web/bunny-no-densify-one-point/run/pieces/C4/stats.json",
+    "web/bunny-no-densify-one-point/run/pieces/C5/isolines.obj",
+    "web/bunny-no-densify-one-point/run/pieces/C5/mesh.obj",
+    "web/bunny-no-densify-one-point/run/pieces/C5/stats.json",
+    "web/bunny-no-densify-one-point/run/pieces/C6/isolines.obj",
+    "web/bunny-no-densify-one-point/run/pieces/C6/mesh.obj",
+    "web/bunny-no-densify-one-point/run/pieces/C6/stats.json",
+    "web/bunny-no-densify-one-point/run/pieces/C7/isolines.obj",
+    "web/bunny-no-densify-one-point/run/pieces/C7/mesh.obj",
+    "web/bunny-no-densify-one-point/run/pieces/C7/stats.json",
+    "web/bunny-no-densify-one-point/run/pieces/C8/isolines.obj",
+    "web/bunny-no-densify-one-point/run/pieces/C8/mesh.obj",
+    "web/bunny-no-densify-one-point/run/pieces/C8/stats.json",
+    "web/bunny-no-densify-one-point/run/pieces/C9/isolines.obj",
+    "web/bunny-no-densify-one-point/run/pieces/C9/mesh.obj",
+    "web/bunny-no-densify-one-point/run/pieces/C9/stats.json",
+    "web/bunny-no-densify-one-point/run/pieces/root/mesh.obj",
+    "web/bunny-no-densify-one-point/run/points_final.json",
+    "web/bunny-no-densify-one-point/run/resampled-points.json",
+    "web/bunny-no-densify-one-point/run/rows_smoothed.json",
+    "web/bunny-no-densify-one-point/run/seams.json",
+    "web/bunny-no-densify-one-point/run/stitchmesh_circles.json",
+    "web/bunny-no-densify-one-point/run/stripe-isolines.obj",
+    "web/bunny-no-densify-one-point/run/turns.json",
+    "web/bunny-no-densify-one-point/run/uncut.obj",
+    "web/bunny-no-densify-one-point/run/welded-columns.obj",
+    "web/bunny-no-densify-one-point/run/welded-preview.json"
+  ],
+  "pages": [
+    {
+      "page": "page0",
+      "label": "第0页 输入：上下边缘、两个端点、unitW/unitH",
+      "available": true,
+      "files": [
+        "page0.json"
+      ]
+    },
+    {
+      "page": "page1",
+      "label": "第1页 切开与条纹",
+      "available": true,
+      "files": [
+        "run/cut.obj",
+        "run/seams.json",
+        "run/turns.json"
+      ]
+    },
+    {
+      "page": "page2",
+      "label": "第2页 柱",
+      "available": true,
+      "files": [
+        "run/welded-columns.obj",
+        "run/band-columns.obj",
+        "run/pieces/root/mesh.obj"
+      ]
+    },
+    {
+      "page": "page3",
+      "label": "第3页 首行",
+      "available": true,
+      "files": [
+        "run/first-rows.json",
+        "run/first_row_solid.obj"
+      ]
+    },
+    {
+      "page": "page4",
+      "label": "第4页 stitchmesh",
+      "available": true,
+      "files": [
+        "run/stitchmesh_circles.json"
+      ]
+    },
+    {
+      "page": "page5",
+      "label": "第5页 路径与端点类型",
+      "available": true,
+      "files": [
+        "run/path_rings_endpoint_adjusted.json"
+      ]
+    },
+    {
+      "page": "page6",
+      "label": "第6页 可读图",
+      "available": false,
+      "files": []
+    },
+    {
+      "page": "page7",
+      "label": "第7页 编织码 / DAT",
+      "available": false,
+      "files": []
+    }
+  ],
+  "dat_present": false,
+  "removed_unfinished_files": [],
+  "failed_step_leftovers": [
+    "intermediates/chain/stage6-readable-map/faces-ring-layout.json"
+  ],
+  "note": "运行中途失败。web/ 里只放本次运行已完成步骤的结果，没有用已采纳/已发布结果补齐后面的页。失败步骤自己留下的文件不打包，只在 failed_step_leftovers 列出。"
+}
