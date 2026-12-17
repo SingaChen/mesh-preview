@@ -1,9 +1,9 @@
 {
   "rings": 69,
-  "terms": 7609,
-  "termTotal": 7609,
-  "courses": 137,
-  "sheetRows": 449,
+  "terms": 7912,
+  "termTotal": 7912,
+  "courses": 139,
+  "sheetRows": 451,
   "partialStop": null,
   "rotations": [
     {
@@ -716,7 +716,7 @@
     },
     {
       "afterRing": 60,
-      "course": 73,
+      "course": 75,
       "target": "B1",
       "repetitions": 0,
       "endId": 179,
@@ -728,7 +728,7 @@
     },
     {
       "afterRing": 61,
-      "course": 78,
+      "course": 80,
       "target": "B1",
       "repetitions": 0,
       "endId": 179,
@@ -740,7 +740,7 @@
     },
     {
       "afterRing": 62,
-      "course": 83,
+      "course": 85,
       "target": "B0",
       "repetitions": 0,
       "endId": 179,
@@ -752,7 +752,7 @@
     },
     {
       "afterRing": 63,
-      "course": 88,
+      "course": 90,
       "target": "B0",
       "repetitions": 0,
       "endId": 179,
@@ -764,7 +764,7 @@
     },
     {
       "afterRing": 64,
-      "course": 97,
+      "course": 99,
       "target": "B0",
       "repetitions": 0,
       "endId": 179,
@@ -776,7 +776,7 @@
     },
     {
       "afterRing": 65,
-      "course": 106,
+      "course": 108,
       "target": "B0",
       "repetitions": 0,
       "endId": 179,
@@ -788,7 +788,7 @@
     },
     {
       "afterRing": 66,
-      "course": 109,
+      "course": 111,
       "target": "B0",
       "repetitions": 0,
       "endId": 179,
@@ -800,7 +800,7 @@
     },
     {
       "afterRing": 67,
-      "course": 122,
+      "course": 124,
       "target": "B0",
       "repetitions": 1,
       "endId": 0,
@@ -812,7 +812,7 @@
     },
     {
       "afterRing": 68,
-      "course": 135,
+      "course": 137,
       "target": "B0",
       "repetitions": 0,
       "endId": 0,

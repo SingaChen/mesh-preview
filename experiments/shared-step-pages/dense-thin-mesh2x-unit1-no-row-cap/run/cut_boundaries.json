@@ -1,7 +1,7 @@
 {
   "source": "HeatCutResult from compute_heat_geodesic_cut (SingaLab PR44 / 454417eb path; model + centerline; edges oriented by orient_boundaries_by_upper_lower)",
-  "centerline": "C:\\Users\\Administrator\\Desktop\\complete-cylinder-knit-company\\runs\\mesh2x-unit1-no-row-cap\\intermediates\\chain\\heat_centerline.json",
-  "mesh": "C:\\Users\\Administrator\\Desktop\\complete-cylinder-knit-company\\runs\\mesh2x-unit1-no-row-cap\\input\\uncut.obj",
+  "centerline": "C:\\Users\\Administrator\\Desktop\\complete-cylinder-knit-company\\runs\\mesh2x-unit1-no-row-cap-seam-hi4\\intermediates\\chain\\heat_centerline.json",
+  "mesh": "C:\\Users\\Administrator\\Desktop\\complete-cylinder-knit-company\\runs\\mesh2x-unit1-no-row-cap-seam-hi4\\input\\uncut.obj",
   "unit_w": 2.5,
   "densify": false,
   "left": [

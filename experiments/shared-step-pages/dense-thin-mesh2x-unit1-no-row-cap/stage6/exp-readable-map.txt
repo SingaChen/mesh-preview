@@ -1,5 +1,5 @@
 step-pages 步骤分页床图：第一环用官方落座，之后按 2026-11-17 的课级时序，环与环之间按床平衡转筒
-实验调度，只读 C:\Users\Administrator\Desktop\complete-cylinder-knit-company\runs\mesh2x-unit1-no-row-cap\intermediates\chain\bunny-path-dat\endpoint-types-hangs\path_rings_endpoint_adjusted.json 的全部圈。types 是 Term.Type，hangs 是 Term.remain。环结束时如果终点在前床，而床平衡要求接缝针是 B0 或 B1，就按那一种转筒一次转一针，直到终点落在那枚接缝针上。游标跟着同一枚线圈。
+实验调度，只读 C:\Users\Administrator\Desktop\complete-cylinder-knit-company\runs\mesh2x-unit1-no-row-cap-seam-hi4\intermediates\chain\bunny-path-dat\endpoint-types-hangs\path_rings_endpoint_adjusted.json 的全部圈。types 是 Term.Type，hangs 是 Term.remain。环结束时如果终点在前床，而床平衡要求接缝针是 B0 或 B1，就按那一种转筒一次转一针，直到终点落在那枚接缝针上。游标跟着同一枚线圈。
 Step1、Step2、Step3 的 xls / txt / map 都不是输入，没有读取、没有拼接，也没有把它们的列号、负列或标签当成针号。
 底圈 N=124，拆成 F=62、B=62。前床低端是物理针 F0。差 1 针时多出来的那一针是折返空档。
 第一环落座之后 N=124，窗 F62[0…61] / B62[0…61]。
@@ -148,70 +148,72 @@ Step1、Step2、Step3 的 xls / txt / map 都不是输入，没有读取、没�
   course 70 R  start F11  end B0  （107 针）
   course 71 R  start F0  end F11  （12 针）
   course 72 L  start F12  end B14  （27 针）
-  course 73 R  start B16  end B1  （16 针）
-  course 74 R  start F0  end F13  （14 针）
-  course 75 L  start F13  end F12  （2 针）
-  course 76 R  start F12  end B16  （94 针）
-  course 77 L  start B16  end B18  （3 针）
-  course 78 R  start B18  end B1  （18 针）
-  course 79 R  start F0  end F14  （15 针）
-  course 80 L  start F14  end B16  （32 针）
-  course 81 R  start B16  end B18  （123 针）
-  course 82 L  start B18  end F15  （91 针）
-  course 83 R  start F15  end B0  （109 针）
-  course 84 R  start F0  end F15  （16 针）
-  course 85 L  start F15  end F14  （2 针）
-  course 86 R  start F14  end B16  （94 针）
-  course 87 L  start B16  end B18  （3 针）
-  course 88 R  start B18  end B0  （19 针）
-  course 89 R  start F0  end F14  （15 针）
-  course 90 L  start F14  end B16  （32 针）
-  course 91 R  start B16  end B45  （96 针）
-  course 92 L  start B45  end F16  （63 针）
-  course 93 R  start F16  end B22  （86 针）
-  course 94 L  start B22  end B44  （23 针）
-  course 95 R  start B44  end B18  （27 针）
-  course 96 L  start B18  end B21  （4 针）
-  course 97 R  start B21  end B0  （22 针）
-  course 98 R  start F0  end F16  （17 针）
-  course 99 L  start F16  end F15  （2 针）
-  course 100 R  start F15  end B44  （65 针）
-  course 101 L  start B44  end B45  （2 针）
-  course 102 R  start B45  end B21  （25 针）
-  course 103 L  start B21  end B22  （2 针）
-  course 104 R  start B22  end B16  （7 针）
-  course 105 L  start B16  end B18  （3 针）
-  course 106 R  start B18  end B0  （19 针）
-  course 107 R  start F0  end F15  （16 针）
-  course 108 L  start F15  end F14  （2 针）
-  course 109 R  start F14  end B0  （110 针）
-  course 110 R  start F0  end F1  （2 针）
-  course 111 L  start F1  end B15  （18 针）
-  course 112 R  start B15  end F15  （32 针）
-  course 113 L  start F15  end F2  （14 针）
-  course 114 R  start F2  end B47  （75 针）
-  course 115 L  start B47  end F17  （60 针）
-  course 116 R  start F17  end B44  （63 针）
-  course 117 L  start B44  end B46  （3 针）
-  course 118 R  start B46  end B21  （26 针）
-  course 119 L  start B21  end B43  （23 针）
-  course 120 R  start B43  end B17  （27 针）
-  course 121 L  start B17  end B20  （4 针）
-  course 122 R  start B20  end F0  （22 针）
-  course 123 R  start F0  end F1  （2 针）
-  course 124 L  start F1  end F0  （2 针）
-  course 125 R  start F0  end F16  （17 针）
-  course 126 L  start F16  end F14  （3 针）
-  course 127 R  start F14  end B47  （63 针）
-  course 128 L  start B47  end B48  （2 针）
-  course 129 R  start B48  end B44  （5 针）
-  course 130 L  start B44  end B45  （2 针）
-  course 131 R  start B45  end B21  （25 针）
-  course 132 L  start B21  end B22  （2 针）
-  course 133 R  start B22  end B16  （7 针）
-  course 134 L  start B16  end B18  （3 针）
-  course 135 R  start B18  end B0  （19 针）
-  course 136 R  start F0  end B0  （124 针）
+  course 73 R  start B16  end B18  （120 针）
+  course 74 L  start B18  end F13  （91 针）
+  course 75 R  start F13  end B1  （108 针）
+  course 76 R  start F0  end F13  （14 针）
+  course 77 L  start F13  end F12  （2 针）
+  course 78 R  start F12  end B16  （94 针）
+  course 79 L  start B16  end B18  （3 针）
+  course 80 R  start B18  end B1  （18 针）
+  course 81 R  start F0  end F14  （15 针）
+  course 82 L  start F14  end B16  （32 针）
+  course 83 R  start B16  end B18  （123 针）
+  course 84 L  start B18  end F15  （91 针）
+  course 85 R  start F15  end B0  （109 针）
+  course 86 R  start F0  end F15  （16 针）
+  course 87 L  start F15  end F14  （2 针）
+  course 88 R  start F14  end B16  （94 针）
+  course 89 L  start B16  end B18  （3 针）
+  course 90 R  start B18  end B0  （19 针）
+  course 91 R  start F0  end F14  （15 针）
+  course 92 L  start F14  end B16  （32 针）
+  course 93 R  start B16  end B45  （96 针）
+  course 94 L  start B45  end F16  （63 针）
+  course 95 R  start F16  end B22  （86 针）
+  course 96 L  start B22  end B44  （23 针）
+  course 97 R  start B44  end B18  （27 针）
+  course 98 L  start B18  end B21  （4 针）
+  course 99 R  start B21  end B0  （22 针）
+  course 100 R  start F0  end F16  （17 针）
+  course 101 L  start F16  end F15  （2 针）
+  course 102 R  start F15  end B44  （65 针）
+  course 103 L  start B44  end B45  （2 针）
+  course 104 R  start B45  end B21  （25 针）
+  course 105 L  start B21  end B22  （2 针）
+  course 106 R  start B22  end B16  （7 针）
+  course 107 L  start B16  end B18  （3 针）
+  course 108 R  start B18  end B0  （19 针）
+  course 109 R  start F0  end F15  （16 针）
+  course 110 L  start F15  end F14  （2 针）
+  course 111 R  start F14  end B0  （110 针）
+  course 112 R  start F0  end F1  （2 针）
+  course 113 L  start F1  end B15  （18 针）
+  course 114 R  start B15  end F15  （32 针）
+  course 115 L  start F15  end F2  （14 针）
+  course 116 R  start F2  end B47  （75 针）
+  course 117 L  start B47  end F17  （60 针）
+  course 118 R  start F17  end B44  （63 针）
+  course 119 L  start B44  end B46  （3 针）
+  course 120 R  start B46  end B21  （26 针）
+  course 121 L  start B21  end B43  （23 针）
+  course 122 R  start B43  end B17  （27 针）
+  course 123 L  start B17  end B20  （4 针）
+  course 124 R  start B20  end F0  （22 针）
+  course 125 R  start F0  end F1  （2 针）
+  course 126 L  start F1  end F0  （2 针）
+  course 127 R  start F0  end F16  （17 针）
+  course 128 L  start F16  end F14  （3 针）
+  course 129 R  start F14  end B47  （63 针）
+  course 130 L  start B47  end B48  （2 针）
+  course 131 R  start B48  end B44  （5 针）
+  course 132 L  start B44  end B45  （2 针）
+  course 133 R  start B45  end B21  （25 针）
+  course 134 L  start B21  end B22  （2 针）
+  course 135 R  start B22  end B16  （7 针）
+  course 136 L  start B16  end B18  （3 针）
+  course 137 R  start B18  end B0  （19 针）
+  course 138 R  start F0  end B0  （124 针）
 
 表行（格子按织的顺序，不是按表列从左到右）：
   row 0 R  这一行开始时 0针 · 前空 · 后空
@@ -1336,230 +1338,236 @@ Step1、Step2、Step3 的 xls / txt / map 都不是输入，没有读取、没�
     B→@B59 B→@B58 B→@B57 B→@B56 B→@B55 B→@B54 B→@B53 B→@B52 B→@B51 B→@B50 B→@B49 B→@B48 B→@B47 B→@B46 B→@B45 B→@B44 B→@B43 B→@B42 B→@B41 B→@B40 B→@B39 B→@B38 B→@B37 B→@B36 B→@B35 B→@B34 B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
     实验：项 40 加针开口之后平衡。course 73: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F61[0…60] / B60[1…60]).
   row 374 R  这一行开始时 121针 · 前61[0…60] · 后60[1…60]
-    B^L@B16 B·@B15 B+R1@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 B·@B7 B·@B6 B·@B5 B·@B4 B·@B3 B+R1@B2 B·@B1
+    B^L@B16 B·@B15 B+R1@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 B·@B7 B·@B6 B·@B5 B·@B4 B·@B3 B+R1@B2 B·@B1 F·@F0 F·@F1 F·@F2 F·@F3 F·@F4 F·@F5 F·@F6 F·@F7 F·@F8 F·@F9 F·@F10 F·@F11 F·@F12 F·@F13 F·@F14 F·@F15 F·@F16 F·@F17 F·@F18 F·@F19 F·@F20 F·@F21 F·@F22 F·@F23 F·@F24 F·@F25 F·@F26 F·@F27 F·@F28 F·@F29 F·@F30 F·@F31 F·@F32 F·@F33 F·@F34 F·@F35 F·@F36 F·@F37 F·@F38 F·@F39 F·@F40 F·@F41 F·@F42 F·@F43 F·@F44 F·@F45 F·@F46 F·@F47 F·@F48 F·@F49 F·@F50 F·@F51 F·@F52 F·@F53 F·@F54 F·@F55 F·@F56 F·@F57 F·@F58 F·@F59 F·@F60 B·@B60 B·@B59 B·@B58 B·@B57 B·@B56 B·@B55 B·@B54 B·@B53 B·@B52 B·@B51 B·@B50 B·@B49 B·@B48 B·@B47 B·@B46 B·@B45 B·@B44 B·@B43 B·@B42 B·@B41 B·@B40 B·@B39 B·@B38 B·@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 B·@B22 B·@B21 B·@B20 B·@B19 BvR@B18
     course 73: 实验课。先做完全部加针开口，每完成一处就平衡；然后整课织一次，包括开口空针。
-  row 375 R  这一行开始时 121针 · 前61[0…60] · 后60[1…60]
-    F·@F0 F·@F1 F·@F2 F·@F3 F·@F4 F·@F5 F·@F6 F·@F7 F·@F8 F·@F9 F·@F10 F·@F11 F·@F12 FvR@F13
+  row 375 L  这一行开始时 121针 · 前61[0…60] · 后60[1…60]
+    B^R@B18 B·@B19 B·@B20 B·@B21 B·@B22 B·@B23 B·@B24 B·@B25 B·@B26 B·@B27 B·@B28 B·@B29 B·@B30 B·@B31 B·@B32 B·@B33 B·@B34 B·@B35 B·@B36 B·@B37 B·@B38 B·@B39 B·@B40 B·@B41 B·@B42 B·@B43 B·@B44 B·@B45 B·@B46 B·@B47 B·@B48 B·@B49 B·@B50 B·@B51 B·@B52 B·@B53 B·@B54 B·@B55 B·@B56 B·@B57 B·@B58 B·@B59 B·@B60 F·@F60 F·@F59 F·@F58 F·@F57 F·@F56 F·@F55 F·@F54 F·@F53 F·@F52 F·@F51 F·@F50 F·@F49 F·@F48 F·@F47 F·@F46 F·@F45 F·@F44 F·@F43 F·@F42 F·@F41 F·@F40 F·@F39 F·@F38 F·@F37 F·@F36 F·@F35 F·@F34 F·@F33 F·@F32 F·@F31 F·@F30 F·@F29 F·@F28 F·@F27 F·@F26 F·@F25 F·@F24 F·@F23 F·@F22 F·@F21 F·@F20 F·@F19 F·@F18 F·@F17 F·@F16 F·@F15 F·@F14 FvL@F13
     course 74: 实验课。这一课没有加减针，整课织一次。
-  row 376 L  这一行开始时 121针 · 前61[0…60] · 后60[1…60]
-    F^R@F13 FvL@F12
+  row 376 R  这一行开始时 121针 · 前61[0…60] · 后60[1…60]
+    F^L@F13 F·@F14 F·@F15 F·@F16 F·@F17 F·@F18 F·@F19 F·@F20 F·@F21 F·@F22 F·@F23 F·@F24 F·@F25 F·@F26 F·@F27 F·@F28 F·@F29 F·@F30 F·@F31 F·@F32 F·@F33 F·@F34 F·@F35 F·@F36 F·@F37 F·@F38 F·@F39 F·@F40 F·@F41 F·@F42 F·@F43 F·@F44 F·@F45 F·@F46 F·@F47 F·@F48 F·@F49 F·@F50 F·@F51 F·@F52 F·@F53 F·@F54 F·@F55 F·@F56 F·@F57 F·@F58 F·@F59 F·@F60 B·@B60 B·@B59 B·@B58 B·@B57 B·@B56 B·@B55 B·@B54 B·@B53 B·@B52 B·@B51 B·@B50 B·@B49 B·@B48 B·@B47 B·@B46 B·@B45 B·@B44 B·@B43 B·@B42 B·@B41 B·@B40 B·@B39 B·@B38 B·@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 B·@B22 B·@B21 B·@B20 B·@B19 B·@B18 B·@B17 B·@B16 B·@B15 B·@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 B·@B7 B·@B6 B·@B5 B·@B4 B·@B3 B·@B2 B·@B1
     course 75: 实验课。这一课没有加减针，整课织一次。
   row 377 R  这一行开始时 121针 · 前61[0…60] · 后60[1…60]
-    F^L@F12 F·@F13 F·@F14 F·@F15 F·@F16 F·@F17 F·@F18 F·@F19 F·@F20 F·@F21 F·@F22 F·@F23 F·@F24 F·@F25 F·@F26 F·@F27 F·@F28 F·@F29 F·@F30 F·@F31 F·@F32 F·@F33 F·@F34 F·@F35 F·@F36 F·@F37 F·@F38 F·@F39 F·@F40 F·@F41 F·@F42 F·@F43 F·@F44 F·@F45 F·@F46 F·@F47 F·@F48 F·@F49 F·@F50 F·@F51 F·@F52 F·@F53 F·@F54 F·@F55 F·@F56 F·@F57 F·@F58 F·@F59 F·@F60 B·@B60 B·@B59 B·@B58 B·@B57 B·@B56 B·@B55 B·@B54 B·@B53 B·@B52 B·@B51 B·@B50 B·@B49 B·@B48 B·@B47 B·@B46 B·@B45 B·@B44 B·@B43 B·@B42 B·@B41 B·@B40 B·@B39 B·@B38 B·@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 B·@B22 B·@B21 B·@B20 B·@B19 B·@B18 B·@B17 BvR@B16
+    F·@F0 F·@F1 F·@F2 F·@F3 F·@F4 F·@F5 F·@F6 F·@F7 F·@F8 F·@F9 F·@F10 F·@F11 F·@F12 FvR@F13
     course 76: 实验课。这一课没有加减针，整课织一次。
   row 378 L  这一行开始时 121针 · 前61[0…60] · 后60[1…60]
-    B^R@B16 B·@B17 BvL@B18
+    F^R@F13 FvL@F12
     course 77: 实验课。这一课没有加减针，整课织一次。
   row 379 R  这一行开始时 121针 · 前61[0…60] · 后60[1…60]
-    B^L@B18 B·@B17 B·@B16 B·@B15 B·@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 B·@B7 B·@B6 B·@B5 B·@B4 B·@B3 B·@B2 B·@B1
+    F^L@F12 F·@F13 F·@F14 F·@F15 F·@F16 F·@F17 F·@F18 F·@F19 F·@F20 F·@F21 F·@F22 F·@F23 F·@F24 F·@F25 F·@F26 F·@F27 F·@F28 F·@F29 F·@F30 F·@F31 F·@F32 F·@F33 F·@F34 F·@F35 F·@F36 F·@F37 F·@F38 F·@F39 F·@F40 F·@F41 F·@F42 F·@F43 F·@F44 F·@F45 F·@F46 F·@F47 F·@F48 F·@F49 F·@F50 F·@F51 F·@F52 F·@F53 F·@F54 F·@F55 F·@F56 F·@F57 F·@F58 F·@F59 F·@F60 B·@B60 B·@B59 B·@B58 B·@B57 B·@B56 B·@B55 B·@B54 B·@B53 B·@B52 B·@B51 B·@B50 B·@B49 B·@B48 B·@B47 B·@B46 B·@B45 B·@B44 B·@B43 B·@B42 B·@B41 B·@B40 B·@B39 B·@B38 B·@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 B·@B22 B·@B21 B·@B20 B·@B19 B·@B18 B·@B17 BvR@B16
     course 78: 实验课。这一课没有加减针，整课织一次。
-  row 380 X+  这一行开始时 121针 · 前61[0…60] · 后60[1…60]
+  row 380 L  这一行开始时 121针 · 前61[0…60] · 后60[1…60]
+    B^R@B16 B·@B17 BvL@B18
+    course 79: 实验课。这一课没有加减针，整课织一次。
+  row 381 R  这一行开始时 121针 · 前61[0…60] · 后60[1…60]
+    B^L@B18 B·@B17 B·@B16 B·@B15 B·@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 B·@B7 B·@B6 B·@B5 B·@B4 B·@B3 B·@B2 B·@B1
+    course 80: 实验课。这一课没有加减针，整课织一次。
+  row 382 X+  这一行开始时 121针 · 前61[0…60] · 后60[1…60]
     F→@F8 F→@F9 F→@F10 F→@F11 F→@F12 F→@F13 F→@F14 F→@F15 F→@F16 F→@F17 F→@F18 F→@F19 F→@F20 F→@F21 F→@F22 F→@F23 F→@F24 F→@F25 F→@F26 F→@F27 F→@F28 F→@F29 F→@F30 F→@F31 F→@F32 F→@F33 F→@F34 F→@F35 F→@F36 F→@F37 F→@F38 F→@F39 F→@F40 F→@F41 F→@F42 F→@F43 F→@F44 F→@F45 F→@F46 F→@F47 F→@F48 F→@F49 F→@F50 F→@F51 F→@F52 F→@F53 F→@F54 F→@F55 F→@F56 F→@F57 F→@F58 F→@F59 F→@F60
-    course 79: 实验：织这一课之前，在 carried:8 所在的 F7 开口。空针先记下，这一课里只织一次。
-  row 381 Flip  这一行开始时 F62[0…61] / B60[1…60]
+    course 81: 实验：织这一课之前，在 carried:8 所在的 F7 开口。空针先记下，这一课里只织一次。
+  row 383 Flip  这一行开始时 F62[0…61] / B60[1…60]
     ⬆@F61
-    实验：项 7 加针开口之后平衡。course 79: right-fold flip F61→B61 (same index).
-  row 382 X  这一行开始时 F61[0…60] / B61[1…61]
+    实验：项 7 加针开口之后平衡。course 81: right-fold flip F61→B61 (same index).
+  row 384 X  这一行开始时 F61[0…60] / B61[1…61]
     B←@B61 B←@B60 B←@B59 B←@B58 B←@B57 B←@B56 B←@B55 B←@B54 B←@B53 B←@B52 B←@B51 B←@B50 B←@B49 B←@B48 B←@B47 B←@B46 B←@B45 B←@B44 B←@B43 B←@B42 B←@B41 B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
-    实验：项 7 加针开口之后平衡。course 79: counts match and the beds are one needle apart. Rack B -1 (F61[0…60] / B61[1…61] → F61[0…60] / B61[0…60]).
-  row 383 X+  这一行开始时 122针 · 前61[0…60] · 后61[0…60]
+    实验：项 7 加针开口之后平衡。course 81: counts match and the beds are one needle apart. Rack B -1 (F61[0…60] / B61[1…61] → F61[0…60] / B61[0…60]).
+  row 385 X+  这一行开始时 122针 · 前61[0…60] · 后61[0…60]
     F→@F1 F→@F2 F→@F3 F→@F4 F→@F5 F→@F6 F→@F7 F→@F8 F→@F9 F→@F10 F→@F11 F→@F12 F→@F13 F→@F14 F→@F15 F→@F16 F→@F17 F→@F18 F→@F19 F→@F20 F→@F21 F→@F22 F→@F23 F→@F24 F→@F25 F→@F26 F→@F27 F→@F28 F→@F29 F→@F30 F→@F31 F→@F32 F→@F33 F→@F34 F→@F35 F→@F36 F→@F37 F→@F38 F→@F39 F→@F40 F→@F41 F→@F42 F→@F43 F→@F44 F→@F45 F→@F46 F→@F47 F→@F48 F→@F49 F→@F50 F→@F51 F→@F52 F→@F53 F→@F54 F→@F55 F→@F56 F→@F57 F→@F58 F→@F59 F→@F60
-    course 79: 实验：织这一课之前，在 carried:0 所在的 F0 开口。空针先记下，这一课里只织一次。
-  row 384 X  这一行开始时 F62[0…61] / B61[0…60]
+    course 81: 实验：织这一课之前，在 carried:0 所在的 F0 开口。空针先记下，这一课里只织一次。
+  row 386 X  这一行开始时 F62[0…61] / B61[0…60]
     B→@B60 B→@B59 B→@B58 B→@B57 B→@B56 B→@B55 B→@B54 B→@B53 B→@B52 B→@B51 B→@B50 B→@B49 B→@B48 B→@B47 B→@B46 B→@B45 B→@B44 B→@B43 B→@B42 B→@B41 B→@B40 B→@B39 B→@B38 B→@B37 B→@B36 B→@B35 B→@B34 B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
-    实验：项 0 加针开口之后平衡。course 79: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F62[0…61] / B61[1…61]).
-  row 385 R  这一行开始时 123针 · 前62[0…61] · 后61[1…61]
+    实验：项 0 加针开口之后平衡。course 81: the extra stitch is the fold gap. Rack the back +1 so the empty needle is at the left junction (F62[0…61] / B61[1…61]).
+  row 387 R  这一行开始时 123针 · 前62[0…61] · 后61[1…61]
     F+R1@F0 F·@F1 F·@F2 F·@F3 F·@F4 F·@F5 F·@F6 F·@F7 F+R1@F8 F·@F9 F·@F10 F·@F11 F·@F12 F·@F13 FvR@F14
-    course 79: 实验课。先做完全部加针开口，每完成一处就平衡；然后整课织一次，包括开口空针。
-  row 386 X+  这一行开始时 123针 · 前62[0…61] · 后61[1…61]
+    course 81: 实验课。先做完全部加针开口，每完成一处就平衡；然后整课织一次，包括开口空针。
+  row 388 X+  这一行开始时 123针 · 前62[0…61] · 后61[1…61]
     B→@B61 B→@B60 B→@B59 B→@B58 B→@B57 B→@B56 B→@B55 B→@B54 B→@B53 B→@B52 B→@B51 B→@B50 B→@B49 B→@B48 B→@B47 B→@B46 B→@B45 B→@B44 B→@B43 B→@B42 B→@B41 B→@B40 B→@B39 B→@B38 B→@B37 B→@B36 B→@B35 B→@B34 B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10
-    course 80: 实验：织这一课之前，在 carried:113 所在的 B9 开口。空针先记下，这一课里只织一次。
-  row 387 X  这一行开始时 F62[0…61] / B62[1…62]
+    course 82: 实验：织这一课之前，在 carried:113 所在的 B9 开口。空针先记下，这一课里只织一次。
+  row 389 X  这一行开始时 F62[0…61] / B62[1…62]
     B←@B62 B←@B61 B←@B60 B←@B59 B←@B58 B←@B57 B←@B56 B←@B55 B←@B54 B←@B53 B←@B52 B←@B51 B←@B50 B←@B49 B←@B48 B←@B47 B←@B46 B←@B45 B←@B44 B←@B43 B←@B42 B←@B41 B←@B40 B←@B39 B←@B38 B←@B37 B←@B36 B←@B35 B←@B34 B←@B33 B←@B32 B←@B31 B←@B30 B←@B29 B←@B28 B←@B27 B←@B26 B←@B25 B←@B24 B←@B23 B←@B22 B←@B21 B←@B20 B←@B19 B←@B18 B←@B17 B←@B16 B←@B15 B←@B14 B←@B13 B←@B12 B←@B11 B←@B10 B←@B9 B←@B8 B←@B7 B←@B6 B←@B5 B←@B4 B←@B3 B←@B2 B←@B1
-    实验：项 36 加针开口之后平衡。course 80: counts match and the beds are one needle apart. Rack B -1 (F62[0…61] / B62[1…62] → F62[0…61] / B62[0…61]).
-  row 388 L  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    F^R@F14 F·@F13 F·@F12 F·@F11 F·@F10 F·@F9 F·@F8 F·@F7 F·@F6 F·@F5 F·@F4 F·@F3 F·@F2 F·@F1 F·@F0 B·@B0 B·@B1 B·@B2 B·@B3 B·@B4 B·@B5 B·@B6 B·@B7 B+L1@B8 B·@B9 B·@B10 B·@B11 B·@B12 B·@B13 B·@B14 B·@B15 BvL@B16
-    course 80: 实验课。先做完全部加针开口，每完成一处就平衡；然后整课织一次，包括开口空针。
-  row 389 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    B^L@B16 B·@B15 B·@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 B·@B7 B·@B6 B·@B5 B·@B4 B·@B3 B·@B2 B·@B1 B·@B0 F·@F0 F·@F1 F·@F2 F·@F3 F·@F4 F·@F5 F·@F6 F·@F7 F·@F8 F·@F9 F·@F10 F·@F11 F·@F12 F·@F13 F·@F14 F·@F15 F·@F16 F·@F17 F·@F18 F·@F19 F·@F20 F·@F21 F·@F22 F·@F23 F·@F24 F·@F25 F·@F26 F·@F27 F·@F28 F·@F29 F·@F30 F·@F31 F·@F32 F·@F33 F·@F34 F·@F35 F·@F36 F·@F37 F·@F38 F·@F39 F·@F40 F·@F41 F·@F42 F·@F43 F·@F44 F·@F45 F·@F46 F·@F47 F·@F48 F·@F49 F·@F50 F·@F51 F·@F52 F·@F53 F·@F54 F·@F55 F·@F56 F·@F57 F·@F58 F·@F59 F·@F60 F·@F61 B·@B61 B·@B60 B·@B59 B·@B58 B·@B57 B·@B56 B·@B55 B·@B54 B·@B53 B·@B52 B·@B51 B·@B50 B·@B49 B·@B48 B·@B47 B·@B46 B·@B45 B·@B44 B·@B43 B·@B42 B·@B41 B·@B40 B·@B39 B·@B38 B·@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 B·@B22 B·@B21 B·@B20 B·@B19 BvR@B18
-    course 81: 实验课。这一课没有加减针，整课织一次。
+    实验：项 36 加针开口之后平衡。course 82: counts match and the beds are one needle apart. Rack B -1 (F62[0…61] / B62[1…62] → F62[0…61] / B62[0…61]).
   row 390 L  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    B^R@B18 B·@B19 B·@B20 B·@B21 B·@B22 B·@B23 B·@B24 B·@B25 B·@B26 B·@B27 B·@B28 B·@B29 B·@B30 B·@B31 B·@B32 B·@B33 B·@B34 B·@B35 B·@B36 B·@B37 B·@B38 B·@B39 B·@B40 B·@B41 B·@B42 B·@B43 B·@B44 B·@B45 B·@B46 B·@B47 B·@B48 B·@B49 B·@B50 B·@B51 B·@B52 B·@B53 B·@B54 B·@B55 B·@B56 B·@B57 B·@B58 B·@B59 B·@B60 B·@B61 F·@F61 F·@F60 F·@F59 F·@F58 F·@F57 F·@F56 F·@F55 F·@F54 F·@F53 F·@F52 F·@F51 F·@F50 F·@F49 F·@F48 F·@F47 F·@F46 F·@F45 F·@F44 F·@F43 F·@F42 F·@F41 F·@F40 F·@F39 F·@F38 F·@F37 F·@F36 F·@F35 F·@F34 F·@F33 F·@F32 F·@F31 F·@F30 F·@F29 F·@F28 F·@F27 F·@F26 F·@F25 F·@F24 F·@F23 F·@F22 F·@F21 F·@F20 F·@F19 F·@F18 F·@F17 F·@F16 FvL@F15
-    course 82: 实验课。这一课没有加减针，整课织一次。
+    F^R@F14 F·@F13 F·@F12 F·@F11 F·@F10 F·@F9 F·@F8 F·@F7 F·@F6 F·@F5 F·@F4 F·@F3 F·@F2 F·@F1 F·@F0 B·@B0 B·@B1 B·@B2 B·@B3 B·@B4 B·@B5 B·@B6 B·@B7 B+L1@B8 B·@B9 B·@B10 B·@B11 B·@B12 B·@B13 B·@B14 B·@B15 BvL@B16
+    course 82: 实验课。先做完全部加针开口，每完成一处就平衡；然后整课织一次，包括开口空针。
   row 391 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    F^L@F15 F·@F16 F·@F17 F·@F18 F·@F19 F·@F20 F·@F21 F·@F22 F·@F23 F·@F24 F·@F25 F·@F26 F·@F27 F·@F28 F·@F29 F·@F30 F·@F31 F·@F32 F·@F33 F·@F34 F·@F35 F·@F36 F·@F37 F·@F38 F·@F39 F·@F40 F·@F41 F·@F42 F·@F43 F·@F44 F·@F45 F·@F46 F·@F47 F·@F48 F·@F49 F·@F50 F·@F51 F·@F52 F·@F53 F·@F54 F·@F55 F·@F56 F·@F57 F·@F58 F·@F59 F·@F60 F·@F61 B·@B61 B·@B60 B·@B59 B·@B58 B·@B57 B·@B56 B·@B55 B·@B54 B·@B53 B·@B52 B·@B51 B·@B50 B·@B49 B·@B48 B·@B47 B·@B46 B·@B45 B·@B44 B·@B43 B·@B42 B·@B41 B·@B40 B·@B39 B·@B38 B·@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 B·@B22 B·@B21 B·@B20 B·@B19 B·@B18 B·@B17 B·@B16 B·@B15 B·@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 B·@B7 B·@B6 B·@B5 B·@B4 B·@B3 B·@B2 B·@B1 B·@B0
+    B^L@B16 B·@B15 B·@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 B·@B7 B·@B6 B·@B5 B·@B4 B·@B3 B·@B2 B·@B1 B·@B0 F·@F0 F·@F1 F·@F2 F·@F3 F·@F4 F·@F5 F·@F6 F·@F7 F·@F8 F·@F9 F·@F10 F·@F11 F·@F12 F·@F13 F·@F14 F·@F15 F·@F16 F·@F17 F·@F18 F·@F19 F·@F20 F·@F21 F·@F22 F·@F23 F·@F24 F·@F25 F·@F26 F·@F27 F·@F28 F·@F29 F·@F30 F·@F31 F·@F32 F·@F33 F·@F34 F·@F35 F·@F36 F·@F37 F·@F38 F·@F39 F·@F40 F·@F41 F·@F42 F·@F43 F·@F44 F·@F45 F·@F46 F·@F47 F·@F48 F·@F49 F·@F50 F·@F51 F·@F52 F·@F53 F·@F54 F·@F55 F·@F56 F·@F57 F·@F58 F·@F59 F·@F60 F·@F61 B·@B61 B·@B60 B·@B59 B·@B58 B·@B57 B·@B56 B·@B55 B·@B54 B·@B53 B·@B52 B·@B51 B·@B50 B·@B49 B·@B48 B·@B47 B·@B46 B·@B45 B·@B44 B·@B43 B·@B42 B·@B41 B·@B40 B·@B39 B·@B38 B·@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 B·@B22 B·@B21 B·@B20 B·@B19 BvR@B18
     course 83: 实验课。这一课没有加减针，整课织一次。
-  row 392 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    F·@F0 F·@F1 F·@F2 F·@F3 F·@F4 F·@F5 F·@F6 F·@F7 F·@F8 F·@F9 F·@F10 F·@F11 F·@F12 F·@F13 F·@F14 FvR@F15
+  row 392 L  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
+    B^R@B18 B·@B19 B·@B20 B·@B21 B·@B22 B·@B23 B·@B24 B·@B25 B·@B26 B·@B27 B·@B28 B·@B29 B·@B30 B·@B31 B·@B32 B·@B33 B·@B34 B·@B35 B·@B36 B·@B37 B·@B38 B·@B39 B·@B40 B·@B41 B·@B42 B·@B43 B·@B44 B·@B45 B·@B46 B·@B47 B·@B48 B·@B49 B·@B50 B·@B51 B·@B52 B·@B53 B·@B54 B·@B55 B·@B56 B·@B57 B·@B58 B·@B59 B·@B60 B·@B61 F·@F61 F·@F60 F·@F59 F·@F58 F·@F57 F·@F56 F·@F55 F·@F54 F·@F53 F·@F52 F·@F51 F·@F50 F·@F49 F·@F48 F·@F47 F·@F46 F·@F45 F·@F44 F·@F43 F·@F42 F·@F41 F·@F40 F·@F39 F·@F38 F·@F37 F·@F36 F·@F35 F·@F34 F·@F33 F·@F32 F·@F31 F·@F30 F·@F29 F·@F28 F·@F27 F·@F26 F·@F25 F·@F24 F·@F23 F·@F22 F·@F21 F·@F20 F·@F19 F·@F18 F·@F17 F·@F16 FvL@F15
     course 84: 实验课。这一课没有加减针，整课织一次。
-  row 393 L  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    F^R@F15 FvL@F14
+  row 393 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
+    F^L@F15 F·@F16 F·@F17 F·@F18 F·@F19 F·@F20 F·@F21 F·@F22 F·@F23 F·@F24 F·@F25 F·@F26 F·@F27 F·@F28 F·@F29 F·@F30 F·@F31 F·@F32 F·@F33 F·@F34 F·@F35 F·@F36 F·@F37 F·@F38 F·@F39 F·@F40 F·@F41 F·@F42 F·@F43 F·@F44 F·@F45 F·@F46 F·@F47 F·@F48 F·@F49 F·@F50 F·@F51 F·@F52 F·@F53 F·@F54 F·@F55 F·@F56 F·@F57 F·@F58 F·@F59 F·@F60 F·@F61 B·@B61 B·@B60 B·@B59 B·@B58 B·@B57 B·@B56 B·@B55 B·@B54 B·@B53 B·@B52 B·@B51 B·@B50 B·@B49 B·@B48 B·@B47 B·@B46 B·@B45 B·@B44 B·@B43 B·@B42 B·@B41 B·@B40 B·@B39 B·@B38 B·@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 B·@B22 B·@B21 B·@B20 B·@B19 B·@B18 B·@B17 B·@B16 B·@B15 B·@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 B·@B7 B·@B6 B·@B5 B·@B4 B·@B3 B·@B2 B·@B1 B·@B0
     course 85: 实验课。这一课没有加减针，整课织一次。
   row 394 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    F^L@F14 F·@F15 F·@F16 F·@F17 F·@F18 F·@F19 F·@F20 F·@F21 F·@F22 F·@F23 F·@F24 F·@F25 F·@F26 F·@F27 F·@F28 F·@F29 F·@F30 F·@F31 F·@F32 F·@F33 F·@F34 F·@F35 F·@F36 F·@F37 F·@F38 F·@F39 F·@F40 F·@F41 F·@F42 F·@F43 F·@F44 F·@F45 F·@F46 F·@F47 F·@F48 F·@F49 F·@F50 F·@F51 F·@F52 F·@F53 F·@F54 F·@F55 F·@F56 F·@F57 F·@F58 F·@F59 F·@F60 F·@F61 B·@B61 B·@B60 B·@B59 B·@B58 B·@B57 B·@B56 B·@B55 B·@B54 B·@B53 B·@B52 B·@B51 B·@B50 B·@B49 B·@B48 B·@B47 B·@B46 B·@B45 B·@B44 B·@B43 B·@B42 B·@B41 B·@B40 B·@B39 B·@B38 B·@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 B·@B22 B·@B21 B·@B20 B·@B19 B·@B18 B·@B17 BvR@B16
+    F·@F0 F·@F1 F·@F2 F·@F3 F·@F4 F·@F5 F·@F6 F·@F7 F·@F8 F·@F9 F·@F10 F·@F11 F·@F12 F·@F13 F·@F14 FvR@F15
     course 86: 实验课。这一课没有加减针，整课织一次。
   row 395 L  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    B^R@B16 B·@B17 BvL@B18
+    F^R@F15 FvL@F14
     course 87: 实验课。这一课没有加减针，整课织一次。
   row 396 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    B^L@B18 B·@B17 B·@B16 B·@B15 B·@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 B·@B7 B·@B6 B·@B5 B·@B4 B·@B3 B·@B2 B·@B1 B·@B0
+    F^L@F14 F·@F15 F·@F16 F·@F17 F·@F18 F·@F19 F·@F20 F·@F21 F·@F22 F·@F23 F·@F24 F·@F25 F·@F26 F·@F27 F·@F28 F·@F29 F·@F30 F·@F31 F·@F32 F·@F33 F·@F34 F·@F35 F·@F36 F·@F37 F·@F38 F·@F39 F·@F40 F·@F41 F·@F42 F·@F43 F·@F44 F·@F45 F·@F46 F·@F47 F·@F48 F·@F49 F·@F50 F·@F51 F·@F52 F·@F53 F·@F54 F·@F55 F·@F56 F·@F57 F·@F58 F·@F59 F·@F60 F·@F61 B·@B61 B·@B60 B·@B59 B·@B58 B·@B57 B·@B56 B·@B55 B·@B54 B·@B53 B·@B52 B·@B51 B·@B50 B·@B49 B·@B48 B·@B47 B·@B46 B·@B45 B·@B44 B·@B43 B·@B42 B·@B41 B·@B40 B·@B39 B·@B38 B·@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 B·@B22 B·@B21 B·@B20 B·@B19 B·@B18 B·@B17 BvR@B16
     course 88: 实验课。这一课没有加减针，整课织一次。
-  row 397 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    F·@F0 F·@F1 F·@F2 F·@F3 F·@F4 F·@F5 F·@F6 F·@F7 F·@F8 F·@F9 F·@F10 F·@F11 F·@F12 F·@F13 FvR@F14
+  row 397 L  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
+    B^R@B16 B·@B17 BvL@B18
     course 89: 实验课。这一课没有加减针，整课织一次。
-  row 398 L  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    F^R@F14 F·@F13 F·@F12 F·@F11 F·@F10 F·@F9 F·@F8 F·@F7 F·@F6 F·@F5 F·@F4 F·@F3 F·@F2 F·@F1 F·@F0 B·@B0 B·@B1 B·@B2 B·@B3 B·@B4 B·@B5 B·@B6 B·@B7 B·@B8 B·@B9 B·@B10 B·@B11 B·@B12 B·@B13 B·@B14 B·@B15 BvL@B16
+  row 398 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
+    B^L@B18 B·@B17 B·@B16 B·@B15 B·@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 B·@B7 B·@B6 B·@B5 B·@B4 B·@B3 B·@B2 B·@B1 B·@B0
     course 90: 实验课。这一课没有加减针，整课织一次。
   row 399 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    B^L@B16 B·@B15 B·@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 B·@B7 B·@B6 B·@B5 B·@B4 B·@B3 B·@B2 B·@B1 B·@B0 F·@F0 F·@F1 F·@F2 F·@F3 F·@F4 F·@F5 F·@F6 F·@F7 F·@F8 F·@F9 F·@F10 F·@F11 F·@F12 F·@F13 F·@F14 F·@F15 F·@F16 F·@F17 F·@F18 F·@F19 F·@F20 F·@F21 F·@F22 F·@F23 F·@F24 F·@F25 F·@F26 F·@F27 F·@F28 F·@F29 F·@F30 F·@F31 F·@F32 F·@F33 F·@F34 F·@F35 F·@F36 F·@F37 F·@F38 F·@F39 F·@F40 F·@F41 F·@F42 F·@F43 F·@F44 F·@F45 F·@F46 F·@F47 F·@F48 F·@F49 F·@F50 F·@F51 F·@F52 F·@F53 F·@F54 F·@F55 F·@F56 F·@F57 F·@F58 F·@F59 F·@F60 F·@F61 B·@B61 B·@B60 B·@B59 B·@B58 B·@B57 B·@B56 B·@B55 B·@B54 B·@B53 B·@B52 B·@B51 B·@B50 B·@B49 B·@B48 B·@B47 B·@B46 BvR@B45
+    F·@F0 F·@F1 F·@F2 F·@F3 F·@F4 F·@F5 F·@F6 F·@F7 F·@F8 F·@F9 F·@F10 F·@F11 F·@F12 F·@F13 FvR@F14
     course 91: 实验课。这一课没有加减针，整课织一次。
   row 400 L  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    B^R@B45 B·@B46 B·@B47 B·@B48 B·@B49 B·@B50 B·@B51 B·@B52 B·@B53 B·@B54 B·@B55 B·@B56 B·@B57 B·@B58 B·@B59 B·@B60 B·@B61 F·@F61 F·@F60 F·@F59 F·@F58 F·@F57 F·@F56 F·@F55 F·@F54 F·@F53 F·@F52 F·@F51 F·@F50 F·@F49 F·@F48 F·@F47 F·@F46 F·@F45 F·@F44 F·@F43 F·@F42 F·@F41 F·@F40 F·@F39 F·@F38 F·@F37 F·@F36 F·@F35 F·@F34 F·@F33 F·@F32 F·@F31 F·@F30 F·@F29 F·@F28 F·@F27 F·@F26 F·@F25 F·@F24 F·@F23 F·@F22 F·@F21 F·@F20 F·@F19 F·@F18 F·@F17 FvL@F16
+    F^R@F14 F·@F13 F·@F12 F·@F11 F·@F10 F·@F9 F·@F8 F·@F7 F·@F6 F·@F5 F·@F4 F·@F3 F·@F2 F·@F1 F·@F0 B·@B0 B·@B1 B·@B2 B·@B3 B·@B4 B·@B5 B·@B6 B·@B7 B·@B8 B·@B9 B·@B10 B·@B11 B·@B12 B·@B13 B·@B14 B·@B15 BvL@B16
     course 92: 实验课。这一课没有加减针，整课织一次。
   row 401 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    F^L@F16 F·@F17 F·@F18 F·@F19 F·@F20 F·@F21 F·@F22 F·@F23 F·@F24 F·@F25 F·@F26 F·@F27 F·@F28 F·@F29 F·@F30 F·@F31 F·@F32 F·@F33 F·@F34 F·@F35 F·@F36 F·@F37 F·@F38 F·@F39 F·@F40 F·@F41 F·@F42 F·@F43 F·@F44 F·@F45 F·@F46 F·@F47 F·@F48 F·@F49 F·@F50 F·@F51 F·@F52 F·@F53 F·@F54 F·@F55 F·@F56 F·@F57 F·@F58 F·@F59 F·@F60 F·@F61 B·@B61 B·@B60 B·@B59 B·@B58 B·@B57 B·@B56 B·@B55 B·@B54 B·@B53 B·@B52 B·@B51 B·@B50 B·@B49 B·@B48 B·@B47 B·@B46 B·@B45 B·@B44 B·@B43 B·@B42 B·@B41 B·@B40 B·@B39 B·@B38 B·@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 BvR@B22
+    B^L@B16 B·@B15 B·@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 B·@B7 B·@B6 B·@B5 B·@B4 B·@B3 B·@B2 B·@B1 B·@B0 F·@F0 F·@F1 F·@F2 F·@F3 F·@F4 F·@F5 F·@F6 F·@F7 F·@F8 F·@F9 F·@F10 F·@F11 F·@F12 F·@F13 F·@F14 F·@F15 F·@F16 F·@F17 F·@F18 F·@F19 F·@F20 F·@F21 F·@F22 F·@F23 F·@F24 F·@F25 F·@F26 F·@F27 F·@F28 F·@F29 F·@F30 F·@F31 F·@F32 F·@F33 F·@F34 F·@F35 F·@F36 F·@F37 F·@F38 F·@F39 F·@F40 F·@F41 F·@F42 F·@F43 F·@F44 F·@F45 F·@F46 F·@F47 F·@F48 F·@F49 F·@F50 F·@F51 F·@F52 F·@F53 F·@F54 F·@F55 F·@F56 F·@F57 F·@F58 F·@F59 F·@F60 F·@F61 B·@B61 B·@B60 B·@B59 B·@B58 B·@B57 B·@B56 B·@B55 B·@B54 B·@B53 B·@B52 B·@B51 B·@B50 B·@B49 B·@B48 B·@B47 B·@B46 BvR@B45
     course 93: 实验课。这一课没有加减针，整课织一次。
   row 402 L  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    B^R@B22 B·@B23 B·@B24 B·@B25 B·@B26 B·@B27 B·@B28 B·@B29 B·@B30 B·@B31 B·@B32 B·@B33 B·@B34 B·@B35 B·@B36 B·@B37 B·@B38 B·@B39 B·@B40 B·@B41 B·@B42 B·@B43 BvL@B44
+    B^R@B45 B·@B46 B·@B47 B·@B48 B·@B49 B·@B50 B·@B51 B·@B52 B·@B53 B·@B54 B·@B55 B·@B56 B·@B57 B·@B58 B·@B59 B·@B60 B·@B61 F·@F61 F·@F60 F·@F59 F·@F58 F·@F57 F·@F56 F·@F55 F·@F54 F·@F53 F·@F52 F·@F51 F·@F50 F·@F49 F·@F48 F·@F47 F·@F46 F·@F45 F·@F44 F·@F43 F·@F42 F·@F41 F·@F40 F·@F39 F·@F38 F·@F37 F·@F36 F·@F35 F·@F34 F·@F33 F·@F32 F·@F31 F·@F30 F·@F29 F·@F28 F·@F27 F·@F26 F·@F25 F·@F24 F·@F23 F·@F22 F·@F21 F·@F20 F·@F19 F·@F18 F·@F17 FvL@F16
     course 94: 实验课。这一课没有加减针，整课织一次。
   row 403 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    B^L@B44 B·@B43 B·@B42 B·@B41 B·@B40 B·@B39 B·@B38 B·@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 B·@B22 B·@B21 B·@B20 B·@B19 BvR@B18
+    F^L@F16 F·@F17 F·@F18 F·@F19 F·@F20 F·@F21 F·@F22 F·@F23 F·@F24 F·@F25 F·@F26 F·@F27 F·@F28 F·@F29 F·@F30 F·@F31 F·@F32 F·@F33 F·@F34 F·@F35 F·@F36 F·@F37 F·@F38 F·@F39 F·@F40 F·@F41 F·@F42 F·@F43 F·@F44 F·@F45 F·@F46 F·@F47 F·@F48 F·@F49 F·@F50 F·@F51 F·@F52 F·@F53 F·@F54 F·@F55 F·@F56 F·@F57 F·@F58 F·@F59 F·@F60 F·@F61 B·@B61 B·@B60 B·@B59 B·@B58 B·@B57 B·@B56 B·@B55 B·@B54 B·@B53 B·@B52 B·@B51 B·@B50 B·@B49 B·@B48 B·@B47 B·@B46 B·@B45 B·@B44 B·@B43 B·@B42 B·@B41 B·@B40 B·@B39 B·@B38 B·@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 BvR@B22
     course 95: 实验课。这一课没有加减针，整课织一次。
   row 404 L  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    B^R@B18 B·@B19 B·@B20 BvL@B21
+    B^R@B22 B·@B23 B·@B24 B·@B25 B·@B26 B·@B27 B·@B28 B·@B29 B·@B30 B·@B31 B·@B32 B·@B33 B·@B34 B·@B35 B·@B36 B·@B37 B·@B38 B·@B39 B·@B40 B·@B41 B·@B42 B·@B43 BvL@B44
     course 96: 实验课。这一课没有加减针，整课织一次。
   row 405 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    B^L@B21 B·@B20 B·@B19 B·@B18 B·@B17 B·@B16 B·@B15 B·@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 B·@B7 B·@B6 B·@B5 B·@B4 B·@B3 B·@B2 B·@B1 B·@B0
+    B^L@B44 B·@B43 B·@B42 B·@B41 B·@B40 B·@B39 B·@B38 B·@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 B·@B22 B·@B21 B·@B20 B·@B19 BvR@B18
     course 97: 实验课。这一课没有加减针，整课织一次。
-  row 406 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    F·@F0 F·@F1 F·@F2 F·@F3 F·@F4 F·@F5 F·@F6 F·@F7 F·@F8 F·@F9 F·@F10 F·@F11 F·@F12 F·@F13 F·@F14 F·@F15 FvR@F16
+  row 406 L  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
+    B^R@B18 B·@B19 B·@B20 BvL@B21
     course 98: 实验课。这一课没有加减针，整课织一次。
-  row 407 L  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    F^R@F16 FvL@F15
+  row 407 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
+    B^L@B21 B·@B20 B·@B19 B·@B18 B·@B17 B·@B16 B·@B15 B·@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 B·@B7 B·@B6 B·@B5 B·@B4 B·@B3 B·@B2 B·@B1 B·@B0
     course 99: 实验课。这一课没有加减针，整课织一次。
   row 408 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    F^L@F15 F·@F16 F·@F17 F·@F18 F·@F19 F·@F20 F·@F21 F·@F22 F·@F23 F·@F24 F·@F25 F·@F26 F·@F27 F·@F28 F·@F29 F·@F30 F·@F31 F·@F32 F·@F33 F·@F34 F·@F35 F·@F36 F·@F37 F·@F38 F·@F39 F·@F40 F·@F41 F·@F42 F·@F43 F·@F44 F·@F45 F·@F46 F·@F47 F·@F48 F·@F49 F·@F50 F·@F51 F·@F52 F·@F53 F·@F54 F·@F55 F·@F56 F·@F57 F·@F58 F·@F59 F·@F60 F·@F61 B·@B61 B·@B60 B·@B59 B·@B58 B·@B57 B·@B56 B·@B55 B·@B54 B·@B53 B·@B52 B·@B51 B·@B50 B·@B49 B·@B48 B·@B47 B·@B46 B·@B45 BvR@B44
+    F·@F0 F·@F1 F·@F2 F·@F3 F·@F4 F·@F5 F·@F6 F·@F7 F·@F8 F·@F9 F·@F10 F·@F11 F·@F12 F·@F13 F·@F14 F·@F15 FvR@F16
     course 100: 实验课。这一课没有加减针，整课织一次。
   row 409 L  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    B^R@B44 BvL@B45
+    F^R@F16 FvL@F15
     course 101: 实验课。这一课没有加减针，整课织一次。
   row 410 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    B^L@B45 B·@B44 B·@B43 B·@B42 B·@B41 B·@B40 B·@B39 B·@B38 B·@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 B·@B22 BvR@B21
+    F^L@F15 F·@F16 F·@F17 F·@F18 F·@F19 F·@F20 F·@F21 F·@F22 F·@F23 F·@F24 F·@F25 F·@F26 F·@F27 F·@F28 F·@F29 F·@F30 F·@F31 F·@F32 F·@F33 F·@F34 F·@F35 F·@F36 F·@F37 F·@F38 F·@F39 F·@F40 F·@F41 F·@F42 F·@F43 F·@F44 F·@F45 F·@F46 F·@F47 F·@F48 F·@F49 F·@F50 F·@F51 F·@F52 F·@F53 F·@F54 F·@F55 F·@F56 F·@F57 F·@F58 F·@F59 F·@F60 F·@F61 B·@B61 B·@B60 B·@B59 B·@B58 B·@B57 B·@B56 B·@B55 B·@B54 B·@B53 B·@B52 B·@B51 B·@B50 B·@B49 B·@B48 B·@B47 B·@B46 B·@B45 BvR@B44
     course 102: 实验课。这一课没有加减针，整课织一次。
   row 411 L  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    B^R@B21 BvL@B22
+    B^R@B44 BvL@B45
     course 103: 实验课。这一课没有加减针，整课织一次。
   row 412 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    B^L@B22 B·@B21 B·@B20 B·@B19 B·@B18 B·@B17 BvR@B16
+    B^L@B45 B·@B44 B·@B43 B·@B42 B·@B41 B·@B40 B·@B39 B·@B38 B·@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 B·@B22 BvR@B21
     course 104: 实验课。这一课没有加减针，整课织一次。
   row 413 L  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    B^R@B16 B·@B17 BvL@B18
+    B^R@B21 BvL@B22
     course 105: 实验课。这一课没有加减针，整课织一次。
   row 414 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    B^L@B18 B·@B17 B·@B16 B·@B15 B·@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 B·@B7 B·@B6 B·@B5 B·@B4 B·@B3 B·@B2 B·@B1 B·@B0
+    B^L@B22 B·@B21 B·@B20 B·@B19 B·@B18 B·@B17 BvR@B16
     course 106: 实验课。这一课没有加减针，整课织一次。
-  row 415 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    F·@F0 F·@F1 F·@F2 F·@F3 F·@F4 F·@F5 F·@F6 F·@F7 F·@F8 F·@F9 F·@F10 F·@F11 F·@F12 F·@F13 F·@F14 FvR@F15
+  row 415 L  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
+    B^R@B16 B·@B17 BvL@B18
     course 107: 实验课。这一课没有加减针，整课织一次。
-  row 416 L  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    F^R@F15 FvL@F14
+  row 416 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
+    B^L@B18 B·@B17 B·@B16 B·@B15 B·@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 B·@B7 B·@B6 B·@B5 B·@B4 B·@B3 B·@B2 B·@B1 B·@B0
     course 108: 实验课。这一课没有加减针，整课织一次。
   row 417 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    F^L@F14 F·@F15 F·@F16 F·@F17 F·@F18 F·@F19 F·@F20 F·@F21 F·@F22 F·@F23 F·@F24 F·@F25 F·@F26 F·@F27 F·@F28 F·@F29 F·@F30 F·@F31 F·@F32 F·@F33 F·@F34 F·@F35 F·@F36 F·@F37 F·@F38 F·@F39 F·@F40 F·@F41 F·@F42 F·@F43 F·@F44 F·@F45 F·@F46 F·@F47 F·@F48 F·@F49 F·@F50 F·@F51 F·@F52 F·@F53 F·@F54 F·@F55 F·@F56 F·@F57 F·@F58 F·@F59 F·@F60 F·@F61 B·@B61 B·@B60 B·@B59 B·@B58 B·@B57 B·@B56 B·@B55 B·@B54 B·@B53 B·@B52 B·@B51 B·@B50 B·@B49 B·@B48 B·@B47 B·@B46 B·@B45 B·@B44 B·@B43 B·@B42 B·@B41 B·@B40 B·@B39 B·@B38 B·@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 B·@B22 B·@B21 B·@B20 B·@B19 B·@B18 B·@B17 B·@B16 B·@B15 B·@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 B·@B7 B·@B6 B·@B5 B·@B4 B·@B3 B·@B2 B·@B1 B·@B0
+    F·@F0 F·@F1 F·@F2 F·@F3 F·@F4 F·@F5 F·@F6 F·@F7 F·@F8 F·@F9 F·@F10 F·@F11 F·@F12 F·@F13 F·@F14 FvR@F15
     course 109: 实验课。这一课没有加减针，整课织一次。
-  row 418 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    F^R@F0 FvR@F1
+  row 418 L  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
+    F^R@F15 FvL@F14
     course 110: 实验课。这一课没有加减针，整课织一次。
-  row 419 L  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    F^L@F1 F·@F0 B·@B0 B·@B1 B·@B2 B·@B3 B·@B4 B·@B5 B·@B6 B·@B7 B·@B8 B·@B9 B·@B10 B·@B11 B·@B12 B·@B13 B·@B14 BvL@B15
+  row 419 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
+    F^L@F14 F·@F15 F·@F16 F·@F17 F·@F18 F·@F19 F·@F20 F·@F21 F·@F22 F·@F23 F·@F24 F·@F25 F·@F26 F·@F27 F·@F28 F·@F29 F·@F30 F·@F31 F·@F32 F·@F33 F·@F34 F·@F35 F·@F36 F·@F37 F·@F38 F·@F39 F·@F40 F·@F41 F·@F42 F·@F43 F·@F44 F·@F45 F·@F46 F·@F47 F·@F48 F·@F49 F·@F50 F·@F51 F·@F52 F·@F53 F·@F54 F·@F55 F·@F56 F·@F57 F·@F58 F·@F59 F·@F60 F·@F61 B·@B61 B·@B60 B·@B59 B·@B58 B·@B57 B·@B56 B·@B55 B·@B54 B·@B53 B·@B52 B·@B51 B·@B50 B·@B49 B·@B48 B·@B47 B·@B46 B·@B45 B·@B44 B·@B43 B·@B42 B·@B41 B·@B40 B·@B39 B·@B38 B·@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 B·@B22 B·@B21 B·@B20 B·@B19 B·@B18 B·@B17 B·@B16 B·@B15 B·@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 B·@B7 B·@B6 B·@B5 B·@B4 B·@B3 B·@B2 B·@B1 B·@B0
     course 111: 实验课。这一课没有加减针，整课织一次。
   row 420 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    B^L@B15 B·@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 B·@B7 B·@B6 B·@B5 B·@B4 B·@B3 B·@B2 B·@B1 B·@B0 F·@F0 F·@F1 F·@F2 F·@F3 F·@F4 F·@F5 F·@F6 F·@F7 F·@F8 F·@F9 F·@F10 F·@F11 F·@F12 F·@F13 F·@F14 FvR@F15
+    F^R@F0 FvR@F1
     course 112: 实验课。这一课没有加减针，整课织一次。
   row 421 L  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    F^R@F15 F·@F14 F·@F13 F·@F12 F·@F11 F·@F10 F·@F9 F·@F8 F·@F7 F·@F6 F·@F5 F·@F4 F·@F3 FvL@F2
+    F^L@F1 F·@F0 B·@B0 B·@B1 B·@B2 B·@B3 B·@B4 B·@B5 B·@B6 B·@B7 B·@B8 B·@B9 B·@B10 B·@B11 B·@B12 B·@B13 B·@B14 BvL@B15
     course 113: 实验课。这一课没有加减针，整课织一次。
   row 422 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    F^L@F2 F·@F3 F·@F4 F·@F5 F·@F6 F·@F7 F·@F8 F·@F9 F·@F10 F·@F11 F·@F12 F·@F13 F·@F14 F·@F15 F·@F16 F·@F17 F·@F18 F·@F19 F·@F20 F·@F21 F·@F22 F·@F23 F·@F24 F·@F25 F·@F26 F·@F27 F·@F28 F·@F29 F·@F30 F·@F31 F·@F32 F·@F33 F·@F34 F·@F35 F·@F36 F·@F37 F·@F38 F·@F39 F·@F40 F·@F41 F·@F42 F·@F43 F·@F44 F·@F45 F·@F46 F·@F47 F·@F48 F·@F49 F·@F50 F·@F51 F·@F52 F·@F53 F·@F54 F·@F55 F·@F56 F·@F57 F·@F58 F·@F59 F·@F60 F·@F61 B·@B61 B·@B60 B·@B59 B·@B58 B·@B57 B·@B56 B·@B55 B·@B54 B·@B53 B·@B52 B·@B51 B·@B50 B·@B49 B·@B48 BvR@B47
+    B^L@B15 B·@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 B·@B7 B·@B6 B·@B5 B·@B4 B·@B3 B·@B2 B·@B1 B·@B0 F·@F0 F·@F1 F·@F2 F·@F3 F·@F4 F·@F5 F·@F6 F·@F7 F·@F8 F·@F9 F·@F10 F·@F11 F·@F12 F·@F13 F·@F14 FvR@F15
     course 114: 实验课。这一课没有加减针，整课织一次。
   row 423 L  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    B^R@B47 B·@B48 B·@B49 B·@B50 B·@B51 B·@B52 B·@B53 B·@B54 B·@B55 B·@B56 B·@B57 B·@B58 B·@B59 B·@B60 B·@B61 F·@F61 F·@F60 F·@F59 F·@F58 F·@F57 F·@F56 F·@F55 F·@F54 F·@F53 F·@F52 F·@F51 F·@F50 F·@F49 F·@F48 F·@F47 F·@F46 F·@F45 F·@F44 F·@F43 F·@F42 F·@F41 F·@F40 F·@F39 F·@F38 F·@F37 F·@F36 F·@F35 F·@F34 F·@F33 F·@F32 F·@F31 F·@F30 F·@F29 F·@F28 F·@F27 F·@F26 F·@F25 F·@F24 F·@F23 F·@F22 F·@F21 F·@F20 F·@F19 F·@F18 FvL@F17
+    F^R@F15 F·@F14 F·@F13 F·@F12 F·@F11 F·@F10 F·@F9 F·@F8 F·@F7 F·@F6 F·@F5 F·@F4 F·@F3 FvL@F2
     course 115: 实验课。这一课没有加减针，整课织一次。
   row 424 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    F^L@F17 F·@F18 F·@F19 F·@F20 F·@F21 F·@F22 F·@F23 F·@F24 F·@F25 F·@F26 F·@F27 F·@F28 F·@F29 F·@F30 F·@F31 F·@F32 F·@F33 F·@F34 F·@F35 F·@F36 F·@F37 F·@F38 F·@F39 F·@F40 F·@F41 F·@F42 F·@F43 F·@F44 F·@F45 F·@F46 F·@F47 F·@F48 F·@F49 F·@F50 F·@F51 F·@F52 F·@F53 F·@F54 F·@F55 F·@F56 F·@F57 F·@F58 F·@F59 F·@F60 F·@F61 B·@B61 B·@B60 B·@B59 B·@B58 B·@B57 B·@B56 B·@B55 B·@B54 B·@B53 B·@B52 B·@B51 B·@B50 B·@B49 B·@B48 B·@B47 B·@B46 B·@B45 BvR@B44
+    F^L@F2 F·@F3 F·@F4 F·@F5 F·@F6 F·@F7 F·@F8 F·@F9 F·@F10 F·@F11 F·@F12 F·@F13 F·@F14 F·@F15 F·@F16 F·@F17 F·@F18 F·@F19 F·@F20 F·@F21 F·@F22 F·@F23 F·@F24 F·@F25 F·@F26 F·@F27 F·@F28 F·@F29 F·@F30 F·@F31 F·@F32 F·@F33 F·@F34 F·@F35 F·@F36 F·@F37 F·@F38 F·@F39 F·@F40 F·@F41 F·@F42 F·@F43 F·@F44 F·@F45 F·@F46 F·@F47 F·@F48 F·@F49 F·@F50 F·@F51 F·@F52 F·@F53 F·@F54 F·@F55 F·@F56 F·@F57 F·@F58 F·@F59 F·@F60 F·@F61 B·@B61 B·@B60 B·@B59 B·@B58 B·@B57 B·@B56 B·@B55 B·@B54 B·@B53 B·@B52 B·@B51 B·@B50 B·@B49 B·@B48 BvR@B47
     course 116: 实验课。这一课没有加减针，整课织一次。
   row 425 L  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    B^R@B44 B·@B45 BvL@B46
+    B^R@B47 B·@B48 B·@B49 B·@B50 B·@B51 B·@B52 B·@B53 B·@B54 B·@B55 B·@B56 B·@B57 B·@B58 B·@B59 B·@B60 B·@B61 F·@F61 F·@F60 F·@F59 F·@F58 F·@F57 F·@F56 F·@F55 F·@F54 F·@F53 F·@F52 F·@F51 F·@F50 F·@F49 F·@F48 F·@F47 F·@F46 F·@F45 F·@F44 F·@F43 F·@F42 F·@F41 F·@F40 F·@F39 F·@F38 F·@F37 F·@F36 F·@F35 F·@F34 F·@F33 F·@F32 F·@F31 F·@F30 F·@F29 F·@F28 F·@F27 F·@F26 F·@F25 F·@F24 F·@F23 F·@F22 F·@F21 F·@F20 F·@F19 F·@F18 FvL@F17
     course 117: 实验课。这一课没有加减针，整课织一次。
   row 426 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    B^L@B46 B·@B45 B·@B44 B·@B43 B·@B42 B·@B41 B·@B40 B·@B39 B·@B38 B·@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 B·@B22 BvR@B21
+    F^L@F17 F·@F18 F·@F19 F·@F20 F·@F21 F·@F22 F·@F23 F·@F24 F·@F25 F·@F26 F·@F27 F·@F28 F·@F29 F·@F30 F·@F31 F·@F32 F·@F33 F·@F34 F·@F35 F·@F36 F·@F37 F·@F38 F·@F39 F·@F40 F·@F41 F·@F42 F·@F43 F·@F44 F·@F45 F·@F46 F·@F47 F·@F48 F·@F49 F·@F50 F·@F51 F·@F52 F·@F53 F·@F54 F·@F55 F·@F56 F·@F57 F·@F58 F·@F59 F·@F60 F·@F61 B·@B61 B·@B60 B·@B59 B·@B58 B·@B57 B·@B56 B·@B55 B·@B54 B·@B53 B·@B52 B·@B51 B·@B50 B·@B49 B·@B48 B·@B47 B·@B46 B·@B45 BvR@B44
     course 118: 实验课。这一课没有加减针，整课织一次。
   row 427 L  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    B^R@B21 B·@B22 B·@B23 B·@B24 B·@B25 B·@B26 B·@B27 B·@B28 B·@B29 B·@B30 B·@B31 B·@B32 B·@B33 B·@B34 B·@B35 B·@B36 B·@B37 B·@B38 B·@B39 B·@B40 B·@B41 B·@B42 BvL@B43
+    B^R@B44 B·@B45 BvL@B46
     course 119: 实验课。这一课没有加减针，整课织一次。
   row 428 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    B^L@B43 B·@B42 B·@B41 B·@B40 B·@B39 B·@B38 B·@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 B·@B22 B·@B21 B·@B20 B·@B19 B·@B18 BvR@B17
+    B^L@B46 B·@B45 B·@B44 B·@B43 B·@B42 B·@B41 B·@B40 B·@B39 B·@B38 B·@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 B·@B22 BvR@B21
     course 120: 实验课。这一课没有加减针，整课织一次。
   row 429 L  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    B^R@B17 B·@B18 B·@B19 BvL@B20
+    B^R@B21 B·@B22 B·@B23 B·@B24 B·@B25 B·@B26 B·@B27 B·@B28 B·@B29 B·@B30 B·@B31 B·@B32 B·@B33 B·@B34 B·@B35 B·@B36 B·@B37 B·@B38 B·@B39 B·@B40 B·@B41 B·@B42 BvL@B43
     course 121: 实验课。这一课没有加减针，整课织一次。
   row 430 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    B^L@B20 B·@B19 B·@B18 B·@B17 B·@B16 B·@B15 B·@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 B·@B7 B·@B6 B·@B5 B·@B4 B·@B3 B·@B2 B·@B1 B·@B0 F·@F0
+    B^L@B43 B·@B42 B·@B41 B·@B40 B·@B39 B·@B38 B·@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 B·@B22 B·@B21 B·@B20 B·@B19 B·@B18 BvR@B17
     course 122: 实验课。这一课没有加减针，整课织一次。
-  row 431 X  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
+  row 431 L  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
+    B^R@B17 B·@B18 B·@B19 BvL@B20
+    course 123: 实验课。这一课没有加减针，整课织一次。
+  row 432 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
+    B^L@B20 B·@B19 B·@B18 B·@B17 B·@B16 B·@B15 B·@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 B·@B7 B·@B6 B·@B5 B·@B4 B·@B3 B·@B2 B·@B1 B·@B0 F·@F0
+    course 124: 实验课。这一课没有加减针，整课织一次。
+  row 433 X  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
     B→@B61 B→@B60 B→@B59 B→@B58 B→@B57 B→@B56 B→@B55 B→@B54 B→@B53 B→@B52 B→@B51 B→@B50 B→@B49 B→@B48 B→@B47 B→@B46 B→@B45 B→@B44 B→@B43 B→@B42 B→@B41 B→@B40 B→@B39 B→@B38 B→@B37 B→@B36 B→@B35 B→@B34 B→@B33 B→@B32 B→@B31 B→@B30 B→@B29 B→@B28 B→@B27 B→@B26 B→@B25 B→@B24 B→@B23 B→@B22 B→@B21 B→@B20 B→@B19 B→@B18 B→@B17 B→@B16 B→@B15 B→@B14 B→@B13 B→@B12 B→@B11 B→@B10 B→@B9 B→@B8 B→@B7 B→@B6 B→@B5 B→@B4 B→@B3 B→@B2 B→@B1 B→@B0
     第 67 环结束之后: 第 1 次转筒，后床右移一针，B0 空出。
-  row 432 Flip  这一行开始时 124针 · 前62[0…61] · 后62[1…62]
+  row 434 Flip  这一行开始时 124针 · 前62[0…61] · 后62[1…62]
     ⬆@F0
     第 67 环结束之后: 第 1 次转筒，F0 翻到 B0。
-  row 433 Flip  这一行开始时 124针 · 前61[1…61] · 后63[0…62]
+  row 435 Flip  这一行开始时 124针 · 前61[1…61] · 后63[0…62]
     ⬇@B62
     第 67 环结束之后: 第 1 次转筒，后床最后一针 B62 翻到前床。
-  row 434 X  这一行开始时 124针 · 前62[1…62] · 后62[0…61]
+  row 436 X  这一行开始时 124针 · 前62[1…62] · 后62[0…61]
     F←@F1 F←@F2 F←@F3 F←@F4 F←@F5 F←@F6 F←@F7 F←@F8 F←@F9 F←@F10 F←@F11 F←@F12 F←@F13 F←@F14 F←@F15 F←@F16 F←@F17 F←@F18 F←@F19 F←@F20 F←@F21 F←@F22 F←@F23 F←@F24 F←@F25 F←@F26 F←@F27 F←@F28 F←@F29 F←@F30 F←@F31 F←@F32 F←@F33 F←@F34 F←@F35 F←@F36 F←@F37 F←@F38 F←@F39 F←@F40 F←@F41 F←@F42 F←@F43 F←@F44 F←@F45 F←@F46 F←@F47 F←@F48 F←@F49 F←@F50 F←@F51 F←@F52 F←@F53 F←@F54 F←@F55 F←@F56 F←@F57 F←@F58 F←@F59 F←@F60 F←@F61 F←@F62
     第 67 环结束之后: 第 1 次转筒，前床左移一针。
-  row 435 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    F·@F0 FvR@F1
-    course 123: 实验课。这一课没有加减针，整课织一次。
-  row 436 L  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    F^R@F1 FvL@F0
-    course 124: 实验课。这一课没有加减针，整课织一次。
   row 437 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    F^L@F0 F·@F1 F·@F2 F·@F3 F·@F4 F·@F5 F·@F6 F·@F7 F·@F8 F·@F9 F·@F10 F·@F11 F·@F12 F·@F13 F·@F14 F·@F15 FvR@F16
+    F·@F0 FvR@F1
     course 125: 实验课。这一课没有加减针，整课织一次。
   row 438 L  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    F^R@F16 F·@F15 FvL@F14
+    F^R@F1 FvL@F0
     course 126: 实验课。这一课没有加减针，整课织一次。
   row 439 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    F^L@F14 F·@F15 F·@F16 F·@F17 F·@F18 F·@F19 F·@F20 F·@F21 F·@F22 F·@F23 F·@F24 F·@F25 F·@F26 F·@F27 F·@F28 F·@F29 F·@F30 F·@F31 F·@F32 F·@F33 F·@F34 F·@F35 F·@F36 F·@F37 F·@F38 F·@F39 F·@F40 F·@F41 F·@F42 F·@F43 F·@F44 F·@F45 F·@F46 F·@F47 F·@F48 F·@F49 F·@F50 F·@F51 F·@F52 F·@F53 F·@F54 F·@F55 F·@F56 F·@F57 F·@F58 F·@F59 F·@F60 F·@F61 B·@B61 B·@B60 B·@B59 B·@B58 B·@B57 B·@B56 B·@B55 B·@B54 B·@B53 B·@B52 B·@B51 B·@B50 B·@B49 B·@B48 BvR@B47
+    F^L@F0 F·@F1 F·@F2 F·@F3 F·@F4 F·@F5 F·@F6 F·@F7 F·@F8 F·@F9 F·@F10 F·@F11 F·@F12 F·@F13 F·@F14 F·@F15 FvR@F16
     course 127: 实验课。这一课没有加减针，整课织一次。
   row 440 L  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    B^R@B47 BvL@B48
+    F^R@F16 F·@F15 FvL@F14
     course 128: 实验课。这一课没有加减针，整课织一次。
   row 441 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    B^L@B48 B·@B47 B·@B46 B·@B45 BvR@B44
+    F^L@F14 F·@F15 F·@F16 F·@F17 F·@F18 F·@F19 F·@F20 F·@F21 F·@F22 F·@F23 F·@F24 F·@F25 F·@F26 F·@F27 F·@F28 F·@F29 F·@F30 F·@F31 F·@F32 F·@F33 F·@F34 F·@F35 F·@F36 F·@F37 F·@F38 F·@F39 F·@F40 F·@F41 F·@F42 F·@F43 F·@F44 F·@F45 F·@F46 F·@F47 F·@F48 F·@F49 F·@F50 F·@F51 F·@F52 F·@F53 F·@F54 F·@F55 F·@F56 F·@F57 F·@F58 F·@F59 F·@F60 F·@F61 B·@B61 B·@B60 B·@B59 B·@B58 B·@B57 B·@B56 B·@B55 B·@B54 B·@B53 B·@B52 B·@B51 B·@B50 B·@B49 B·@B48 BvR@B47
     course 129: 实验课。这一课没有加减针，整课织一次。
   row 442 L  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    B^R@B44 BvL@B45
+    B^R@B47 BvL@B48
     course 130: 实验课。这一课没有加减针，整课织一次。
   row 443 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    B^L@B45 B·@B44 B·@B43 B·@B42 B·@B41 B·@B40 B·@B39 B·@B38 B·@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 B·@B22 BvR@B21
+    B^L@B48 B·@B47 B·@B46 B·@B45 BvR@B44
     course 131: 实验课。这一课没有加减针，整课织一次。
   row 444 L  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    B^R@B21 BvL@B22
+    B^R@B44 BvL@B45
     course 132: 实验课。这一课没有加减针，整课织一次。
   row 445 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    B^L@B22 B·@B21 B·@B20 B·@B19 B·@B18 B·@B17 BvR@B16
+    B^L@B45 B·@B44 B·@B43 B·@B42 B·@B41 B·@B40 B·@B39 B·@B38 B·@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 B·@B22 BvR@B21
     course 133: 实验课。这一课没有加减针，整课织一次。
   row 446 L  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    B^R@B16 B·@B17 BvL@B18
+    B^R@B21 BvL@B22
     course 134: 实验课。这一课没有加减针，整课织一次。
   row 447 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    B^L@B18 B·@B17 B·@B16 B·@B15 B·@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 B·@B7 B·@B6 B·@B5 B·@B4 B·@B3 B·@B2 B·@B1 B·@B0
+    B^L@B22 B·@B21 B·@B20 B·@B19 B·@B18 B·@B17 BvR@B16
     course 135: 实验课。这一课没有加减针，整课织一次。
-  row 448 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
-    F·@F0 F·@F1 F·@F2 F·@F3 F·@F4 F·@F5 F·@F6 F·@F7 F·@F8 F·@F9 F·@F10 F·@F11 F·@F12 F·@F13 F·@F14 F·@F15 F·@F16 F·@F17 F·@F18 F·@F19 F·@F20 F·@F21 F·@F22 F·@F23 F·@F24 F·@F25 F·@F26 F·@F27 F·@F28 F·@F29 F·@F30 F·@F31 F·@F32 F·@F33 F·@F34 F·@F35 F·@F36 F·@F37 F·@F38 F·@F39 F·@F40 F·@F41 F·@F42 F·@F43 F·@F44 F·@F45 F·@F46 F·@F47 F·@F48 F·@F49 F·@F50 F·@F51 F·@F52 F·@F53 F·@F54 F·@F55 F·@F56 F·@F57 F·@F58 F·@F59 F·@F60 F·@F61 B·@B61 B·@B60 B·@B59 B·@B58 B·@B57 B·@B56 B·@B55 B·@B54 B·@B53 B·@B52 B·@B51 B·@B50 B·@B49 B·@B48 B·@B47 B·@B46 B·@B45 B·@B44 B·@B43 B·@B42 B·@B41 B·@B40 B·@B39 B·@B38 B·@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 B·@B22 B·@B21 B·@B20 B·@B19 B·@B18 B·@B17 B·@B16 B·@B15 B·@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 B·@B7 B·@B6 B·@B5 B·@B4 B·@B3 B·@B2 B·@B1 B·@B0
+  row 448 L  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
+    B^R@B16 B·@B17 BvL@B18
     course 136: 实验课。这一课没有加减针，整课织一次。
+  row 449 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
+    B^L@B18 B·@B17 B·@B16 B·@B15 B·@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 B·@B7 B·@B6 B·@B5 B·@B4 B·@B3 B·@B2 B·@B1 B·@B0
+    course 137: 实验课。这一课没有加减针，整课织一次。
+  row 450 R  这一行开始时 124针 · 前62[0…61] · 后62[0…61]
+    F·@F0 F·@F1 F·@F2 F·@F3 F·@F4 F·@F5 F·@F6 F·@F7 F·@F8 F·@F9 F·@F10 F·@F11 F·@F12 F·@F13 F·@F14 F·@F15 F·@F16 F·@F17 F·@F18 F·@F19 F·@F20 F·@F21 F·@F22 F·@F23 F·@F24 F·@F25 F·@F26 F·@F27 F·@F28 F·@F29 F·@F30 F·@F31 F·@F32 F·@F33 F·@F34 F·@F35 F·@F36 F·@F37 F·@F38 F·@F39 F·@F40 F·@F41 F·@F42 F·@F43 F·@F44 F·@F45 F·@F46 F·@F47 F·@F48 F·@F49 F·@F50 F·@F51 F·@F52 F·@F53 F·@F54 F·@F55 F·@F56 F·@F57 F·@F58 F·@F59 F·@F60 F·@F61 B·@B61 B·@B60 B·@B59 B·@B58 B·@B57 B·@B56 B·@B55 B·@B54 B·@B53 B·@B52 B·@B51 B·@B50 B·@B49 B·@B48 B·@B47 B·@B46 B·@B45 B·@B44 B·@B43 B·@B42 B·@B41 B·@B40 B·@B39 B·@B38 B·@B37 B·@B36 B·@B35 B·@B34 B·@B33 B·@B32 B·@B31 B·@B30 B·@B29 B·@B28 B·@B27 B·@B26 B·@B25 B·@B24 B·@B23 B·@B22 B·@B21 B·@B20 B·@B19 B·@B18 B·@B17 B·@B16 B·@B15 B·@B14 B·@B13 B·@B12 B·@B11 B·@B10 B·@B9 B·@B8 B·@B7 B·@B6 B·@B5 B·@B4 B·@B3 B·@B2 B·@B1 B·@B0
+    course 138: 实验课。这一课没有加减针，整课织一次。
 
 每一环的第一针都在 F0。后一环不重新落座，第一针是前一环结束之后沿本行方向的下一针。一行相对上一行反向才是折返。每一次折返短行单独成课。
 第一环 加减针 hang（n_extra）：无。
@@ -1684,7 +1692,7 @@ Step1、Step2、Step3 的 xls / txt / map 都不是输入，没有读取、没�
 第60环里没有 hang 不是 1 的项。
 第61环 加减针 hang（n_extra）：无。
 第61环里没有 hang 不是 1 的项。
-第62环 加减针 hang（n_extra）：term 5826 Type 4 hang 1，term 5833 Type 4 hang 1，term 5862 Type 4 hang 1。
+第62环 加减针 hang（n_extra）：term 6129 Type 4 hang 1，term 6136 Type 4 hang 1，term 6165 Type 4 hang 1。
 第62环里没有 hang 不是 1 的项。
 第63环 加减针 hang（n_extra）：无。
 第63环里没有 hang 不是 1 的项。
@@ -1700,4 +1708,4 @@ Step1、Step2、Step3 的 xls / txt / map 都不是输入，没有读取、没�
 第68环里没有 hang 不是 1 的项。
 第69环 加减针 hang（n_extra）：无。
 第69环里没有 hang 不是 1 的项。
-其余 7497 项不是加减针，hang 为 0。
+其余 7800 项不是加减针，hang 为 0。
