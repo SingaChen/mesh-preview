@@ -282,6 +282,16 @@
       "page0": "dense-thin-mesh2x-unit1-no-row-cap/page0.json",
       "dat": "dense-thin-mesh2x-unit1-no-row-cap/dat/dense-thin-mesh2x-unit1-no-row-cap.dat",
       "source": "full-generate"
+    },
+    {
+      "id": "dense-thin-mesh2x-unit1-no-row-cap-right-seam-row-break",
+      "label": "Dense Thin 网格两倍 1.0 不加密 去掉40行上限 只右行跨缝换行",
+      "unitW": 1.0,
+      "unitH": 1.0,
+      "dir": "dense-thin-mesh2x-unit1-no-row-cap-right-seam-row-break",
+      "page0": "dense-thin-mesh2x-unit1-no-row-cap-right-seam-row-break/page0.json",
+      "dat": "dense-thin-mesh2x-unit1-no-row-cap-right-seam-row-break/dat/dense-thin-mesh2x-unit1-no-row-cap-right-seam-row-break.dat",
+      "source": "full-generate"
     }
   ]
 }

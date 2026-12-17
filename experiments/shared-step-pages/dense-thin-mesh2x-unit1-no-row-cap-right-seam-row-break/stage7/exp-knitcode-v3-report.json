@@ -1,0 +1,71 @@
+{
+  "schedule_n_rows": 777,
+  "schedule_n_cols": 72,
+  "v1_n_rows": 577,
+  "v2_n_rows": 423,
+  "v3_n_rows": 458,
+  "v3_n_cols": 72,
+  "n_opening_rows": 34,
+  "n_ending_rows": 0,
+  "n_knit_rows": 233,
+  "n_flip_rows": 23,
+  "n_transfer_segments": 144,
+  "n_feeder_rows": 24,
+  "rotation_rows": [
+    {
+      "index": 433,
+      "label": "纱嘴移动  16 · 停针 F1 移到 F0（course 124 纱嘴，转筒，操作行，无方向）",
+      "role": "feeder",
+      "bedRow": null
+    },
+    {
+      "index": 434,
+      "label": "移针  后床右移 9 · B1…B61（course 124 纱嘴，转筒，操作行，无方向）",
+      "role": "transfer-back",
+      "bedRow": null
+    },
+    {
+      "index": 435,
+      "label": "纱嘴移动  16 · 回到停针 F1（course 124 纱嘴，转筒，操作行，无方向）",
+      "role": "feeder",
+      "bedRow": null
+    },
+    {
+      "index": 436,
+      "label": "移针  后床右移 9 · B0（course 124 纱嘴，转筒，操作行，无方向）",
+      "role": "transfer-back",
+      "bedRow": null
+    },
+    {
+      "index": 437,
+      "label": "翻针  转筒 前床翻后床 F0→B0（course 124 纱嘴，操作行，无方向）",
+      "role": "flip",
+      "bedRow": null
+    },
+    {
+      "index": 438,
+      "label": "翻针  转筒 后床翻前床 B62→F62（course 124 纱嘴，操作行，无方向）",
+      "role": "flip",
+      "bedRow": null
+    },
+    {
+      "index": 439,
+      "label": "纱嘴移动  16 · 停针 F1 移到 F0（course 124 纱嘴，转筒，操作行，无方向）",
+      "role": "feeder",
+      "bedRow": null
+    },
+    {
+      "index": 440,
+      "label": "移针  前床左移 6 · F1…F62（course 124 纱嘴，转筒，操作行，无方向）",
+      "role": "transfer-front",
+      "bedRow": null
+    },
+    {
+      "index": 441,
+      "label": "纱嘴移动  16 · 回到停针 F1（course 124 纱嘴，转筒，操作行，无方向）",
+      "role": "feeder",
+      "bedRow": null
+    }
+  ],
+  "capped": []
+}
