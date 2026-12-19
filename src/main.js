@@ -4353,7 +4353,7 @@ async function buildSharedStepBundle(model) {
     partial ? sharedJsonOptional(id, "run/path_rings_endpoint_adjusted.json") : sharedJson(id, "run/path_rings_endpoint_adjusted.json"),
     sharedJsonFirst(id, SHARED_STAGE_META, !partial),
     sharedJsonFirst(id, SHARED_STAGE_KNIT, !partial),
-    sharedUrlFirst(id, SHARED_STAGE_XLS, !partial),
+    sharedUrlFirst(id, SHARED_STAGE_XLS, false),
     Promise.all(pieceIds.map(async (pieceId) => ({
       id: pieceId,
       color: SHARED_PIECE_COLORS[pieceId] ?? 0x7eb6ff,
