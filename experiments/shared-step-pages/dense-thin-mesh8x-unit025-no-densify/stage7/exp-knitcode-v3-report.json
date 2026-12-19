@@ -1,0 +1,16 @@
+{
+  "schedule_n_rows": 6469,
+  "schedule_n_cols": 260,
+  "v1_n_rows": 4637,
+  "v2_n_rows": 4042,
+  "v3_n_rows": 4485,
+  "v3_n_cols": 260,
+  "n_opening_rows": 34,
+  "n_ending_rows": 0,
+  "n_knit_rows": 3320,
+  "n_flip_rows": 114,
+  "n_transfer_segments": 717,
+  "n_feeder_rows": 300,
+  "rotation_rows": [],
+  "capped": []
+}

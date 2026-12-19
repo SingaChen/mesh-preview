@@ -482,6 +482,134 @@ export function parseExcelReadableMap(data, { workbook } = {}) {
   };
 }
 
+function faceIndexFromJsonCell(cell) {
+  if (Number.isInteger(cell?.tIdx)) return cell.tIdx;
+  if (Array.isArray(cell?.extraIdx)) {
+    for (const term of cell.extraIdx) if (Number.isInteger(term)) return term;
+  }
+  return null;
+}
+
+/**
+ * Build the same readable-map structure parseExcelReadableMap produces, from
+ * exp-readable-map.json, for shared step pages whose run no longer writes xls.
+ * Same mapping as stage 7 parseJsonReadableMap: bed/phys from each sheet cell,
+ * faceIndex is tIdx (then extraIdx), kind from token+dir as in the xls reader.
+ * source stays "excel" so the chart is drawn with the Excel legend exactly as
+ * the xls path draws it. Columns the json does not list are left out; the Excel
+ * view paints those empty cells the same grey the xls gives them.
+ */
+export function parseJsonReadableMap(data) {
+  const sheet = data?.sheet;
+  if (!Array.isArray(sheet) || !sheet.length) {
+    throw new Error("json: missing readable_map sheet");
+  }
+  const rows = [];
+  const cells = [];
+  const physByCell = new Map();
+  const faceByCell = new Map();
+  let knitRow = 0;
+  let colMin = Infinity;
+  let colMax = -Infinity;
+  for (let index = 0; index < sheet.length; index += 1) {
+    const raw = sheet[index] || {};
+    const dir = tokenString(raw.dir);
+    if (!dir) continue;
+    const rowIndex = rows.length;
+    if (Number.isInteger(raw.index) && raw.index !== rowIndex) {
+      throw new Error("json: sheet index " + raw.index + " is not row " + rowIndex);
+    }
+    const knit = isKnitDir(dir) ? knitRow : null;
+    if (isKnitDir(dir)) knitRow += 1;
+    const rowCells = [];
+    for (const cell of raw.cells || []) {
+      const token = tokenString(cell?.token);
+      const col = Number(cell?.col);
+      if (!Number.isInteger(col)) continue;
+      colMin = Math.min(colMin, col);
+      colMax = Math.max(colMax, col);
+      const kind = excelLegendKind(token, dir);
+      const fill = cell?.fill || EXCEL_LEGEND_FILLS[kind] || null;
+      const bed = cell?.bed === "F" || cell?.bed === "B" ? cell.bed : undefined;
+      const phys = Number.isInteger(cell?.phys) ? cell.phys : undefined;
+      const faceIndex = faceIndexFromJsonCell(cell);
+      const mapped = {
+        row: rowIndex,
+        sheetRow: index + 1,
+        col,
+        token,
+        dir,
+        knitRow: knit,
+        xf: null,
+        fill,
+        kind,
+        source: "excel",
+        bed,
+        phys,
+        faceIndex,
+      };
+      rowCells.push(mapped);
+      if (token) cells.push(mapped);
+      const key = rowIndex + "," + col;
+      if ((bed === "F" || bed === "B") && Number.isInteger(phys)) {
+        physByCell.set(key, { bed, phys });
+      }
+      const faces = [];
+      if (Number.isInteger(cell?.tIdx)) faces.push(cell.tIdx);
+      if (Array.isArray(cell?.extraIdx)) {
+        for (const term of cell.extraIdx) if (Number.isInteger(term)) faces.push(term);
+      }
+      if (faces.length === 1) faceByCell.set(key, faces[0]);
+      else if (faces.length > 1) faceByCell.set(key, faces);
+    }
+    rowCells.sort((a, b) => a.col - b.col);
+    rows.push({
+      row: rowIndex,
+      sheetRow: index + 1,
+      dir,
+      knitRow: knit,
+      cells: rowCells,
+      beds: tokenString(raw.beds),
+    });
+  }
+  if (!Number.isFinite(colMin)) {
+    colMin = 0;
+    colMax = 0;
+  }
+  const needleCols = [];
+  for (let n = colMin; n <= colMax; n += 1) needleCols.push(n);
+  return {
+    source: "excel",
+    theme: "excel",
+    sheet: "json",
+    headerLabel: "dir\\col",
+    needleCols,
+    rows,
+    cells,
+    header: {
+      rows: rows.length,
+      cells: cells.filter((c) => c.token).length,
+      sheet: "json",
+      colMin,
+      colMax,
+    },
+    legend: [],
+    cellMap: new Map(),
+    bindToSheet: new Map(),
+    foldLink: new Map(),
+    physByCell,
+    faceByCell,
+    bedsHeader: "此刻活针",
+    styles: null,
+    xfers: [],
+    rowMin: 0,
+    rowMax: Math.max(0, rows.length - 1),
+    colMin,
+    colMax,
+    knitRows: knitRow,
+  };
+}
+
 /**
  * Generation-order knit-cell list. Do not use this to highlight Excel
  * cells — stitch_map_bind.json is the desktop pairing. Kept for callers

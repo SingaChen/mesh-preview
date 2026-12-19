@@ -1,0 +1,7510 @@
+{
+  "sheet": "bunny-column-finish-order",
+  "count": 749,
+  "column0": {
+    "indexColumn": 0,
+    "type": "LEFT",
+    "role": "left-seam",
+    "scaleKind": "height-field-uncut",
+    "nVerts": 513
+  },
+  "source116": {
+    "source": 116,
+    "point": [
+      -4.225823414743201,
+      67.38725619308163,
+      16.78996645199395
+    ],
+    "distance": 34.781249888
+  },
+  "columns": [
+    {
+      "indexColumn": 0,
+      "type": "LEFT",
+      "sources": [],
+      "vertices": 513,
+      "scaleKind": "height-field-uncut",
+      "dInf": null
+    },
+    {
+      "indexColumn": 1,
+      "type": "COLUMN",
+      "sources": [
+        441
+      ],
+      "vertices": 8,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.2256450143432573
+    },
+    {
+      "indexColumn": 2,
+      "type": "COLUMN",
+      "sources": [
+        426
+      ],
+      "vertices": 161,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.31164146198780673
+    },
+    {
+      "indexColumn": 3,
+      "type": "COLUMN",
+      "sources": [
+        255
+      ],
+      "vertices": 217,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3790874189872129
+    },
+    {
+      "indexColumn": 4,
+      "type": "COLUMN",
+      "sources": [
+        441
+      ],
+      "vertices": 334,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.445801319212261
+    },
+    {
+      "indexColumn": 5,
+      "type": "COLUMN",
+      "sources": [
+        534
+      ],
+      "vertices": 366,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.44781638568826837
+    },
+    {
+      "indexColumn": 6,
+      "type": "COLUMN",
+      "sources": [
+        403
+      ],
+      "vertices": 1027,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4504223470069244
+    },
+    {
+      "indexColumn": 7,
+      "type": "COLUMN",
+      "sources": [
+        64
+      ],
+      "vertices": 1025,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.31765680706922694
+    },
+    {
+      "indexColumn": 8,
+      "type": "COLUMN",
+      "sources": [
+        273
+      ],
+      "vertices": 1027,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3306341076240621
+    },
+    {
+      "indexColumn": 9,
+      "type": "COLUMN",
+      "sources": [
+        145
+      ],
+      "vertices": 1029,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3351948367375366
+    },
+    {
+      "indexColumn": 10,
+      "type": "COLUMN",
+      "sources": [
+        55
+      ],
+      "vertices": 1031,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.33286784274393294
+    },
+    {
+      "indexColumn": 11,
+      "type": "COLUMN",
+      "sources": [
+        99
+      ],
+      "vertices": 1033,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3341608296855315
+    },
+    {
+      "indexColumn": 12,
+      "type": "COLUMN",
+      "sources": [
+        144
+      ],
+      "vertices": 1035,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.33292332256352675
+    },
+    {
+      "indexColumn": 13,
+      "type": "COLUMN",
+      "sources": [
+        447
+      ],
+      "vertices": 1037,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3339851432812435
+    },
+    {
+      "indexColumn": 14,
+      "type": "COLUMN",
+      "sources": [
+        90
+      ],
+      "vertices": 1039,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3350090906165101
+    },
+    {
+      "indexColumn": 15,
+      "type": "COLUMN",
+      "sources": [
+        150
+      ],
+      "vertices": 1041,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.33780346956358903
+    },
+    {
+      "indexColumn": 16,
+      "type": "COLUMN",
+      "sources": [
+        24
+      ],
+      "vertices": 1043,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.34191040036172354
+    },
+    {
+      "indexColumn": 17,
+      "type": "COLUMN",
+      "sources": [
+        195
+      ],
+      "vertices": 1045,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.33126844055910076
+    },
+    {
+      "indexColumn": 18,
+      "type": "COLUMN",
+      "sources": [
+        312
+      ],
+      "vertices": 362,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3114008222081342
+    },
+    {
+      "indexColumn": 19,
+      "type": "COLUMN",
+      "sources": [
+        43
+      ],
+      "vertices": 1047,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3505051401345578
+    },
+    {
+      "indexColumn": 20,
+      "type": "COLUMN",
+      "sources": [
+        226
+      ],
+      "vertices": 1047,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.35157600948842943
+    },
+    {
+      "indexColumn": 21,
+      "type": "COLUMN",
+      "sources": [
+        282
+      ],
+      "vertices": 1049,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.33429097403841157
+    },
+    {
+      "indexColumn": 22,
+      "type": "COLUMN",
+      "sources": [
+        588
+      ],
+      "vertices": 1051,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3426297241182408
+    },
+    {
+      "indexColumn": 23,
+      "type": "COLUMN",
+      "sources": [
+        139
+      ],
+      "vertices": 1053,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.33911966976255514
+    },
+    {
+      "indexColumn": 24,
+      "type": "COLUMN",
+      "sources": [
+        223
+      ],
+      "vertices": 1055,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.35393514203801146
+    },
+    {
+      "indexColumn": 25,
+      "type": "COLUMN",
+      "sources": [
+        30
+      ],
+      "vertices": 1057,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.34744172989593675
+    },
+    {
+      "indexColumn": 26,
+      "type": "COLUMN",
+      "sources": [
+        749
+      ],
+      "vertices": 121,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.32447113930930693
+    },
+    {
+      "indexColumn": 27,
+      "type": "COLUMN",
+      "sources": [
+        642
+      ],
+      "vertices": 315,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3326681431256366
+    },
+    {
+      "indexColumn": 28,
+      "type": "COLUMN",
+      "sources": [
+        393
+      ],
+      "vertices": 1059,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.37389031439708953
+    },
+    {
+      "indexColumn": 29,
+      "type": "COLUMN",
+      "sources": [
+        165
+      ],
+      "vertices": 122,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5341401858186408
+    },
+    {
+      "indexColumn": 30,
+      "type": "COLUMN",
+      "sources": [
+        181
+      ],
+      "vertices": 1061,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.35630850047158896
+    },
+    {
+      "indexColumn": 31,
+      "type": "COLUMN",
+      "sources": [
+        129
+      ],
+      "vertices": 437,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3344019172960111
+    },
+    {
+      "indexColumn": 32,
+      "type": "COLUMN",
+      "sources": [
+        724
+      ],
+      "vertices": 406,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3392362262309596
+    },
+    {
+      "indexColumn": 33,
+      "type": "COLUMN",
+      "sources": [
+        380
+      ],
+      "vertices": 1063,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3831504419511962
+    },
+    {
+      "indexColumn": 34,
+      "type": "COLUMN",
+      "sources": [
+        451
+      ],
+      "vertices": 1061,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3480194629127587
+    },
+    {
+      "indexColumn": 35,
+      "type": "COLUMN",
+      "sources": [
+        130
+      ],
+      "vertices": 1063,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3441510641361389
+    },
+    {
+      "indexColumn": 36,
+      "type": "COLUMN",
+      "sources": [
+        482
+      ],
+      "vertices": 1065,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.34373574740653734
+    },
+    {
+      "indexColumn": 37,
+      "type": "COLUMN",
+      "sources": [
+        704
+      ],
+      "vertices": 153,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5340605528204528
+    },
+    {
+      "indexColumn": 38,
+      "type": "COLUMN",
+      "sources": [
+        395
+      ],
+      "vertices": 156,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3225811888376681
+    },
+    {
+      "indexColumn": 39,
+      "type": "COLUMN",
+      "sources": [
+        89
+      ],
+      "vertices": 1065,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.35174062684824414
+    },
+    {
+      "indexColumn": 40,
+      "type": "COLUMN",
+      "sources": [
+        328
+      ],
+      "vertices": 1067,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.34294026829175006
+    },
+    {
+      "indexColumn": 41,
+      "type": "COLUMN",
+      "sources": [
+        33
+      ],
+      "vertices": 1069,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.34989082397673144
+    },
+    {
+      "indexColumn": 42,
+      "type": "COLUMN",
+      "sources": [
+        141
+      ],
+      "vertices": 408,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.33101075251473666
+    },
+    {
+      "indexColumn": 43,
+      "type": "COLUMN",
+      "sources": [
+        493
+      ],
+      "vertices": 371,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3424953863703606
+    },
+    {
+      "indexColumn": 44,
+      "type": "COLUMN",
+      "sources": [
+        744
+      ],
+      "vertices": 172,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5287189563321693
+    },
+    {
+      "indexColumn": 45,
+      "type": "COLUMN",
+      "sources": [
+        115
+      ],
+      "vertices": 1069,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.39360377172812683
+    },
+    {
+      "indexColumn": 46,
+      "type": "COLUMN",
+      "sources": [
+        686
+      ],
+      "vertices": 175,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5788372188281526
+    },
+    {
+      "indexColumn": 47,
+      "type": "COLUMN",
+      "sources": [
+        177
+      ],
+      "vertices": 1069,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3512177666281603
+    },
+    {
+      "indexColumn": 48,
+      "type": "COLUMN",
+      "sources": [
+        265
+      ],
+      "vertices": 1069,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.35832630954658184
+    },
+    {
+      "indexColumn": 49,
+      "type": "COLUMN",
+      "sources": [
+        632
+      ],
+      "vertices": 183,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5404174147096856
+    },
+    {
+      "indexColumn": 50,
+      "type": "COLUMN",
+      "sources": [
+        474
+      ],
+      "vertices": 350,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.33315875901630027
+    },
+    {
+      "indexColumn": 51,
+      "type": "COLUMN",
+      "sources": [
+        522
+      ],
+      "vertices": 384,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3346470017024489
+    },
+    {
+      "indexColumn": 52,
+      "type": "COLUMN",
+      "sources": [
+        595
+      ],
+      "vertices": 186,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3260466882309454
+    },
+    {
+      "indexColumn": 53,
+      "type": "COLUMN",
+      "sources": [
+        45
+      ],
+      "vertices": 1067,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4001941007247614
+    },
+    {
+      "indexColumn": 54,
+      "type": "COLUMN",
+      "sources": [
+        5
+      ],
+      "vertices": 1069,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3550749845273781
+    },
+    {
+      "indexColumn": 55,
+      "type": "COLUMN",
+      "sources": [
+        735
+      ],
+      "vertices": 194,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5394114756165939
+    },
+    {
+      "indexColumn": 56,
+      "type": "COLUMN",
+      "sources": [
+        215
+      ],
+      "vertices": 375,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.33187463519161103
+    },
+    {
+      "indexColumn": 57,
+      "type": "COLUMN",
+      "sources": [
+        62
+      ],
+      "vertices": 197,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.2939209710121559
+    },
+    {
+      "indexColumn": 58,
+      "type": "COLUMN",
+      "sources": [
+        111
+      ],
+      "vertices": 1067,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.35673808894137404
+    },
+    {
+      "indexColumn": 59,
+      "type": "COLUMN",
+      "sources": [
+        567
+      ],
+      "vertices": 362,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3216282443714361
+    },
+    {
+      "indexColumn": 60,
+      "type": "COLUMN",
+      "sources": [
+        672
+      ],
+      "vertices": 338,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.33226673647443583
+    },
+    {
+      "indexColumn": 61,
+      "type": "COLUMN",
+      "sources": [
+        348
+      ],
+      "vertices": 1067,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3854805012048302
+    },
+    {
+      "indexColumn": 62,
+      "type": "COLUMN",
+      "sources": [
+        261
+      ],
+      "vertices": 207,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5304781139523873
+    },
+    {
+      "indexColumn": 63,
+      "type": "COLUMN",
+      "sources": [
+        47
+      ],
+      "vertices": 203,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5411480435272307
+    },
+    {
+      "indexColumn": 64,
+      "type": "COLUMN",
+      "sources": [
+        224
+      ],
+      "vertices": 1069,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.38244039441537747
+    },
+    {
+      "indexColumn": 65,
+      "type": "COLUMN",
+      "sources": [
+        334
+      ],
+      "vertices": 1071,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3676211418002203
+    },
+    {
+      "indexColumn": 66,
+      "type": "COLUMN",
+      "sources": [
+        180
+      ],
+      "vertices": 215,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.535547559919783
+    },
+    {
+      "indexColumn": 67,
+      "type": "COLUMN",
+      "sources": [
+        651
+      ],
+      "vertices": 211,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5455316650627003
+    },
+    {
+      "indexColumn": 68,
+      "type": "COLUMN",
+      "sources": [
+        98
+      ],
+      "vertices": 1073,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3868580146154339
+    },
+    {
+      "indexColumn": 69,
+      "type": "COLUMN",
+      "sources": [
+        692
+      ],
+      "vertices": 304,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5769738670507101
+    },
+    {
+      "indexColumn": 70,
+      "type": "COLUMN",
+      "sources": [
+        442
+      ],
+      "vertices": 356,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5834635395860068
+    },
+    {
+      "indexColumn": 71,
+      "type": "COLUMN",
+      "sources": [
+        523
+      ],
+      "vertices": 222,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.32498437831612265
+    },
+    {
+      "indexColumn": 72,
+      "type": "COLUMN",
+      "sources": [
+        738
+      ],
+      "vertices": 217,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.33741967233274084
+    },
+    {
+      "indexColumn": 73,
+      "type": "COLUMN",
+      "sources": [
+        639
+      ],
+      "vertices": 325,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3612763959607198
+    },
+    {
+      "indexColumn": 74,
+      "type": "COLUMN",
+      "sources": [
+        450
+      ],
+      "vertices": 1069,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4075193105967783
+    },
+    {
+      "indexColumn": 75,
+      "type": "COLUMN",
+      "sources": [
+        134
+      ],
+      "vertices": 224,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5838549103432299
+    },
+    {
+      "indexColumn": 76,
+      "type": "COLUMN",
+      "sources": [
+        152
+      ],
+      "vertices": 1071,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3819222619827449
+    },
+    {
+      "indexColumn": 77,
+      "type": "COLUMN",
+      "sources": [
+        717
+      ],
+      "vertices": 228,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5633532944804365
+    },
+    {
+      "indexColumn": 78,
+      "type": "COLUMN",
+      "sources": [
+        411
+      ],
+      "vertices": 296,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3303649135914076
+    },
+    {
+      "indexColumn": 79,
+      "type": "COLUMN",
+      "sources": [
+        583
+      ],
+      "vertices": 344,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3305654644253994
+    },
+    {
+      "indexColumn": 80,
+      "type": "COLUMN",
+      "sources": [
+        571
+      ],
+      "vertices": 231,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.32242421405160676
+    },
+    {
+      "indexColumn": 81,
+      "type": "COLUMN",
+      "sources": [
+        645
+      ],
+      "vertices": 284,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.34405829103400554
+    },
+    {
+      "indexColumn": 82,
+      "type": "COLUMN",
+      "sources": [
+        475
+      ],
+      "vertices": 242,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3227745810481873
+    },
+    {
+      "indexColumn": 83,
+      "type": "COLUMN",
+      "sources": [
+        525
+      ],
+      "vertices": 234,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.32458167201096394
+    },
+    {
+      "indexColumn": 84,
+      "type": "COLUMN",
+      "sources": [
+        0
+      ],
+      "vertices": 255,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.33235352943742436
+    },
+    {
+      "indexColumn": 85,
+      "type": "COLUMN",
+      "sources": [
+        432
+      ],
+      "vertices": 269,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.33597236503528866
+    },
+    {
+      "indexColumn": 86,
+      "type": "COLUMN",
+      "sources": [
+        425
+      ],
+      "vertices": 312,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3469043518283842
+    },
+    {
+      "indexColumn": 87,
+      "type": "COLUMN",
+      "sources": [
+        117
+      ],
+      "vertices": 1071,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.389741309409773
+    },
+    {
+      "indexColumn": 88,
+      "type": "COLUMN",
+      "sources": [
+        539
+      ],
+      "vertices": 234,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5635349812712901
+    },
+    {
+      "indexColumn": 89,
+      "type": "COLUMN",
+      "sources": [
+        574
+      ],
+      "vertices": 234,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5703938423827561
+    },
+    {
+      "indexColumn": 90,
+      "type": "COLUMN",
+      "sources": [
+        322
+      ],
+      "vertices": 266,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3233543933744143
+    },
+    {
+      "indexColumn": 91,
+      "type": "COLUMN",
+      "sources": [
+        167
+      ],
+      "vertices": 330,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.32980586097201003
+    },
+    {
+      "indexColumn": 92,
+      "type": "COLUMN",
+      "sources": [
+        621
+      ],
+      "vertices": 240,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3446949120612584
+    },
+    {
+      "indexColumn": 93,
+      "type": "COLUMN",
+      "sources": [
+        674
+      ],
+      "vertices": 283,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.33056526978966766
+    },
+    {
+      "indexColumn": 94,
+      "type": "COLUMN",
+      "sources": [
+        648
+      ],
+      "vertices": 253,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3491220555541637
+    },
+    {
+      "indexColumn": 95,
+      "type": "COLUMN",
+      "sources": [
+        290
+      ],
+      "vertices": 244,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3190104974729166
+    },
+    {
+      "indexColumn": 96,
+      "type": "COLUMN",
+      "sources": [
+        91
+      ],
+      "vertices": 264,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.34362218883957174
+    },
+    {
+      "indexColumn": 97,
+      "type": "COLUMN",
+      "sources": [
+        528
+      ],
+      "vertices": 301,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.35807760639079633
+    },
+    {
+      "indexColumn": 98,
+      "type": "COLUMN",
+      "sources": [
+        515
+      ],
+      "vertices": 285,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3259332353143124
+    },
+    {
+      "indexColumn": 99,
+      "type": "COLUMN",
+      "sources": [
+        463
+      ],
+      "vertices": 1055,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.389801091970152
+    },
+    {
+      "indexColumn": 100,
+      "type": "COLUMN",
+      "sources": [
+        733
+      ],
+      "vertices": 243,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5549883843413175
+    },
+    {
+      "indexColumn": 101,
+      "type": "COLUMN",
+      "sources": [
+        279
+      ],
+      "vertices": 305,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3235946073204158
+    },
+    {
+      "indexColumn": 102,
+      "type": "COLUMN",
+      "sources": [
+        168
+      ],
+      "vertices": 1055,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.38588669554694244
+    },
+    {
+      "indexColumn": 103,
+      "type": "COLUMN",
+      "sources": [
+        705
+      ],
+      "vertices": 240,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5354754738844567
+    },
+    {
+      "indexColumn": 104,
+      "type": "COLUMN",
+      "sources": [
+        364
+      ],
+      "vertices": 304,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5590047744903969
+    },
+    {
+      "indexColumn": 105,
+      "type": "COLUMN",
+      "sources": [
+        568
+      ],
+      "vertices": 235,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.30884281877512026
+    },
+    {
+      "indexColumn": 106,
+      "type": "COLUMN",
+      "sources": [
+        576
+      ],
+      "vertices": 321,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3211739806819936
+    },
+    {
+      "indexColumn": 107,
+      "type": "COLUMN",
+      "sources": [
+        628
+      ],
+      "vertices": 308,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3352375127833132
+    },
+    {
+      "indexColumn": 108,
+      "type": "COLUMN",
+      "sources": [
+        213
+      ],
+      "vertices": 1055,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.38757375320466375
+    },
+    {
+      "indexColumn": 109,
+      "type": "COLUMN",
+      "sources": [
+        229
+      ],
+      "vertices": 1053,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.38609794751220883
+    },
+    {
+      "indexColumn": 110,
+      "type": "COLUMN",
+      "sources": [
+        496
+      ],
+      "vertices": 243,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.34934388871060973
+    },
+    {
+      "indexColumn": 111,
+      "type": "COLUMN",
+      "sources": [
+        293
+      ],
+      "vertices": 1053,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3827465241233856
+    },
+    {
+      "indexColumn": 112,
+      "type": "COLUMN",
+      "sources": [
+        8
+      ],
+      "vertices": 324,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3450187331046142
+    },
+    {
+      "indexColumn": 113,
+      "type": "COLUMN",
+      "sources": [
+        472
+      ],
+      "vertices": 235,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5373626595439926
+    },
+    {
+      "indexColumn": 114,
+      "type": "COLUMN",
+      "sources": [
+        294
+      ],
+      "vertices": 254,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.35712800637286135
+    },
+    {
+      "indexColumn": 115,
+      "type": "COLUMN",
+      "sources": [
+        291
+      ],
+      "vertices": 1053,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.38994731318547926
+    },
+    {
+      "indexColumn": 116,
+      "type": "COLUMN",
+      "sources": [
+        478
+      ],
+      "vertices": 308,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.587941483535664
+    },
+    {
+      "indexColumn": 117,
+      "type": "COLUMN",
+      "sources": [
+        569
+      ],
+      "vertices": 299,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3242307062987281
+    },
+    {
+      "indexColumn": 118,
+      "type": "COLUMN",
+      "sources": [
+        209
+      ],
+      "vertices": 1055,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.40802297070938864
+    },
+    {
+      "indexColumn": 119,
+      "type": "COLUMN",
+      "sources": [
+        428
+      ],
+      "vertices": 236,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5381094488883652
+    },
+    {
+      "indexColumn": 120,
+      "type": "COLUMN",
+      "sources": [
+        211
+      ],
+      "vertices": 243,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5756809245389326
+    },
+    {
+      "indexColumn": 121,
+      "type": "COLUMN",
+      "sources": [
+        138
+      ],
+      "vertices": 1051,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3851521101216196
+    },
+    {
+      "indexColumn": 122,
+      "type": "COLUMN",
+      "sources": [
+        414
+      ],
+      "vertices": 290,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5456776873417823
+    },
+    {
+      "indexColumn": 123,
+      "type": "COLUMN",
+      "sources": [
+        94
+      ],
+      "vertices": 322,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3247834787887184
+    },
+    {
+      "indexColumn": 124,
+      "type": "COLUMN",
+      "sources": [
+        706
+      ],
+      "vertices": 260,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.319038177265257
+    },
+    {
+      "indexColumn": 125,
+      "type": "COLUMN",
+      "sources": [
+        594
+      ],
+      "vertices": 242,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3020409518282483
+    },
+    {
+      "indexColumn": 126,
+      "type": "COLUMN",
+      "sources": [
+        339
+      ],
+      "vertices": 1047,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4113321646306757
+    },
+    {
+      "indexColumn": 127,
+      "type": "COLUMN",
+      "sources": [
+        562
+      ],
+      "vertices": 310,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.33594774148354206
+    },
+    {
+      "indexColumn": 128,
+      "type": "COLUMN",
+      "sources": [
+        409
+      ],
+      "vertices": 233,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.32454320098504535
+    },
+    {
+      "indexColumn": 129,
+      "type": "COLUMN",
+      "sources": [
+        292
+      ],
+      "vertices": 1049,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4070865190375004
+    },
+    {
+      "indexColumn": 130,
+      "type": "COLUMN",
+      "sources": [
+        324
+      ],
+      "vertices": 1049,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.40315898886008344
+    },
+    {
+      "indexColumn": 131,
+      "type": "COLUMN",
+      "sources": [
+        194
+      ],
+      "vertices": 320,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5546876791388095
+    },
+    {
+      "indexColumn": 132,
+      "type": "COLUMN",
+      "sources": [
+        707
+      ],
+      "vertices": 241,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.31461046598564085
+    },
+    {
+      "indexColumn": 133,
+      "type": "COLUMN",
+      "sources": [
+        404
+      ],
+      "vertices": 1047,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3885958018053719
+    },
+    {
+      "indexColumn": 134,
+      "type": "COLUMN",
+      "sources": [
+        357
+      ],
+      "vertices": 311,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3343264344113302
+    },
+    {
+      "indexColumn": 135,
+      "type": "COLUMN",
+      "sources": [
+        640
+      ],
+      "vertices": 232,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3164170494143077
+    },
+    {
+      "indexColumn": 136,
+      "type": "COLUMN",
+      "sources": [
+        310
+      ],
+      "vertices": 283,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3405421628494585
+    },
+    {
+      "indexColumn": 137,
+      "type": "COLUMN",
+      "sources": [
+        365
+      ],
+      "vertices": 1051,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.38744770522108585
+    },
+    {
+      "indexColumn": 138,
+      "type": "COLUMN",
+      "sources": [
+        296
+      ],
+      "vertices": 1051,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.39901964071039314
+    },
+    {
+      "indexColumn": 139,
+      "type": "COLUMN",
+      "sources": [
+        725
+      ],
+      "vertices": 239,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5541609821069484
+    },
+    {
+      "indexColumn": 140,
+      "type": "COLUMN",
+      "sources": [
+        302
+      ],
+      "vertices": 322,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5654402731946063
+    },
+    {
+      "indexColumn": 141,
+      "type": "COLUMN",
+      "sources": [
+        169
+      ],
+      "vertices": 239,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3245869511589576
+    },
+    {
+      "indexColumn": 142,
+      "type": "COLUMN",
+      "sources": [
+        378
+      ],
+      "vertices": 1051,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4085998459975312
+    },
+    {
+      "indexColumn": 143,
+      "type": "COLUMN",
+      "sources": [
+        234
+      ],
+      "vertices": 1051,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4020774800998765
+    },
+    {
+      "indexColumn": 144,
+      "type": "COLUMN",
+      "sources": [
+        254
+      ],
+      "vertices": 233,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5574493189802306
+    },
+    {
+      "indexColumn": 145,
+      "type": "COLUMN",
+      "sources": [
+        609
+      ],
+      "vertices": 323,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5714965113054924
+    },
+    {
+      "indexColumn": 146,
+      "type": "COLUMN",
+      "sources": [
+        485
+      ],
+      "vertices": 240,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.31442592785978274
+    },
+    {
+      "indexColumn": 147,
+      "type": "COLUMN",
+      "sources": [
+        517
+      ],
+      "vertices": 306,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.32337169909372915
+    },
+    {
+      "indexColumn": 148,
+      "type": "COLUMN",
+      "sources": [
+        358
+      ],
+      "vertices": 309,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3253261861040358
+    },
+    {
+      "indexColumn": 149,
+      "type": "COLUMN",
+      "sources": [
+        375
+      ],
+      "vertices": 1049,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.39853421629568936
+    },
+    {
+      "indexColumn": 150,
+      "type": "COLUMN",
+      "sources": [
+        196
+      ],
+      "vertices": 276,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5618434618065871
+    },
+    {
+      "indexColumn": 151,
+      "type": "COLUMN",
+      "sources": [
+        584
+      ],
+      "vertices": 232,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.34756467713590183
+    },
+    {
+      "indexColumn": 152,
+      "type": "COLUMN",
+      "sources": [
+        112
+      ],
+      "vertices": 1051,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3913795049083694
+    },
+    {
+      "indexColumn": 153,
+      "type": "COLUMN",
+      "sources": [
+        513
+      ],
+      "vertices": 327,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3399097326870945
+    },
+    {
+      "indexColumn": 154,
+      "type": "COLUMN",
+      "sources": [
+        288
+      ],
+      "vertices": 1051,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.38787094168689484
+    },
+    {
+      "indexColumn": 155,
+      "type": "COLUMN",
+      "sources": [
+        369
+      ],
+      "vertices": 240,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5487387097615777
+    },
+    {
+      "indexColumn": 156,
+      "type": "COLUMN",
+      "sources": [
+        274
+      ],
+      "vertices": 309,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.580165097772659
+    },
+    {
+      "indexColumn": 157,
+      "type": "COLUMN",
+      "sources": [
+        476
+      ],
+      "vertices": 1051,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4112926305071035
+    },
+    {
+      "indexColumn": 158,
+      "type": "COLUMN",
+      "sources": [
+        151
+      ],
+      "vertices": 274,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5610027604890094
+    },
+    {
+      "indexColumn": 159,
+      "type": "COLUMN",
+      "sources": [
+        301
+      ],
+      "vertices": 300,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5789746901581206
+    },
+    {
+      "indexColumn": 160,
+      "type": "COLUMN",
+      "sources": [
+        727
+      ],
+      "vertices": 243,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3167151365090407
+    },
+    {
+      "indexColumn": 161,
+      "type": "COLUMN",
+      "sources": [
+        206
+      ],
+      "vertices": 233,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3308147237022487
+    },
+    {
+      "indexColumn": 162,
+      "type": "COLUMN",
+      "sources": [
+        297
+      ],
+      "vertices": 292,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.33379411351138505
+    },
+    {
+      "indexColumn": 163,
+      "type": "COLUMN",
+      "sources": [
+        236
+      ],
+      "vertices": 1047,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4009703735253059
+    },
+    {
+      "indexColumn": 164,
+      "type": "COLUMN",
+      "sources": [
+        720
+      ],
+      "vertices": 323,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.32421277394423714
+    },
+    {
+      "indexColumn": 165,
+      "type": "COLUMN",
+      "sources": [
+        220
+      ],
+      "vertices": 241,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.34370584431158896
+    },
+    {
+      "indexColumn": 166,
+      "type": "COLUMN",
+      "sources": [
+        31
+      ],
+      "vertices": 1045,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4131089863414952
+    },
+    {
+      "indexColumn": 167,
+      "type": "COLUMN",
+      "sources": [
+        109
+      ],
+      "vertices": 313,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5638784032317314
+    },
+    {
+      "indexColumn": 168,
+      "type": "COLUMN",
+      "sources": [
+        466
+      ],
+      "vertices": 232,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.30142967182652614
+    },
+    {
+      "indexColumn": 169,
+      "type": "COLUMN",
+      "sources": [
+        102
+      ],
+      "vertices": 1049,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.39925988712610067
+    },
+    {
+      "indexColumn": 170,
+      "type": "COLUMN",
+      "sources": [
+        53
+      ],
+      "vertices": 1049,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4171533957696042
+    },
+    {
+      "indexColumn": 171,
+      "type": "COLUMN",
+      "sources": [
+        158
+      ],
+      "vertices": 325,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5948406564365485
+    },
+    {
+      "indexColumn": 172,
+      "type": "COLUMN",
+      "sources": [
+        17
+      ],
+      "vertices": 238,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.33494332286523903
+    },
+    {
+      "indexColumn": 173,
+      "type": "COLUMN",
+      "sources": [
+        650
+      ],
+      "vertices": 235,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5314764187755532
+    },
+    {
+      "indexColumn": 174,
+      "type": "COLUMN",
+      "sources": [
+        10
+      ],
+      "vertices": 1047,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4236407561634341
+    },
+    {
+      "indexColumn": 175,
+      "type": "COLUMN",
+      "sources": [
+        262
+      ],
+      "vertices": 318,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5969807641536738
+    },
+    {
+      "indexColumn": 176,
+      "type": "COLUMN",
+      "sources": [
+        381
+      ],
+      "vertices": 251,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3216060537642551
+    },
+    {
+      "indexColumn": 177,
+      "type": "COLUMN",
+      "sources": [
+        429
+      ],
+      "vertices": 1049,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3997874413105029
+    },
+    {
+      "indexColumn": 178,
+      "type": "COLUMN",
+      "sources": [
+        407
+      ],
+      "vertices": 233,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5280406665249983
+    },
+    {
+      "indexColumn": 179,
+      "type": "COLUMN",
+      "sources": [
+        250
+      ],
+      "vertices": 1053,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4071315437184578
+    },
+    {
+      "indexColumn": 180,
+      "type": "COLUMN",
+      "sources": [
+        252
+      ],
+      "vertices": 316,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5725285190361667
+    },
+    {
+      "indexColumn": 181,
+      "type": "COLUMN",
+      "sources": [
+        2
+      ],
+      "vertices": 329,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5970753091625997
+    },
+    {
+      "indexColumn": 182,
+      "type": "COLUMN",
+      "sources": [
+        575
+      ],
+      "vertices": 240,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3443982102115464
+    },
+    {
+      "indexColumn": 183,
+      "type": "COLUMN",
+      "sources": [
+        133
+      ],
+      "vertices": 305,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3424481225737237
+    },
+    {
+      "indexColumn": 184,
+      "type": "COLUMN",
+      "sources": [
+        436
+      ],
+      "vertices": 1045,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3961282278378109
+    },
+    {
+      "indexColumn": 185,
+      "type": "COLUMN",
+      "sources": [
+        57
+      ],
+      "vertices": 1047,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.38596420131369774
+    },
+    {
+      "indexColumn": 186,
+      "type": "COLUMN",
+      "sources": [
+        222
+      ],
+      "vertices": 231,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5369602093325292
+    },
+    {
+      "indexColumn": 187,
+      "type": "COLUMN",
+      "sources": [
+        498
+      ],
+      "vertices": 261,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5432086553888356
+    },
+    {
+      "indexColumn": 188,
+      "type": "COLUMN",
+      "sources": [
+        607
+      ],
+      "vertices": 237,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3087663500798411
+    },
+    {
+      "indexColumn": 189,
+      "type": "COLUMN",
+      "sources": [
+        666
+      ],
+      "vertices": 328,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.31304186384621757
+    },
+    {
+      "indexColumn": 190,
+      "type": "COLUMN",
+      "sources": [
+        13
+      ],
+      "vertices": 1045,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4123217434996783
+    },
+    {
+      "indexColumn": 191,
+      "type": "COLUMN",
+      "sources": [
+        388
+      ],
+      "vertices": 318,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5606597894073873
+    },
+    {
+      "indexColumn": 192,
+      "type": "COLUMN",
+      "sources": [
+        618
+      ],
+      "vertices": 1045,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3963653279696614
+    },
+    {
+      "indexColumn": 193,
+      "type": "COLUMN",
+      "sources": [
+        87
+      ],
+      "vertices": 1047,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3948295677620385
+    },
+    {
+      "indexColumn": 194,
+      "type": "COLUMN",
+      "sources": [
+        455
+      ],
+      "vertices": 238,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5319717349891605
+    },
+    {
+      "indexColumn": 195,
+      "type": "COLUMN",
+      "sources": [
+        626
+      ],
+      "vertices": 231,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5414022119601541
+    },
+    {
+      "indexColumn": 196,
+      "type": "COLUMN",
+      "sources": [
+        602
+      ],
+      "vertices": 318,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3230969465668355
+    },
+    {
+      "indexColumn": 197,
+      "type": "COLUMN",
+      "sources": [
+        622
+      ],
+      "vertices": 325,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.32947783672550035
+    },
+    {
+      "indexColumn": 198,
+      "type": "COLUMN",
+      "sources": [
+        420
+      ],
+      "vertices": 1047,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3995140689292343
+    },
+    {
+      "indexColumn": 199,
+      "type": "COLUMN",
+      "sources": [
+        683
+      ],
+      "vertices": 272,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5769416303831161
+    },
+    {
+      "indexColumn": 200,
+      "type": "COLUMN",
+      "sources": [
+        95
+      ],
+      "vertices": 1047,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.41618345929756934
+    },
+    {
+      "indexColumn": 201,
+      "type": "COLUMN",
+      "sources": [
+        547
+      ],
+      "vertices": 231,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5512214589625364
+    },
+    {
+      "indexColumn": 202,
+      "type": "COLUMN",
+      "sources": [
+        521
+      ],
+      "vertices": 330,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5810071334366521
+    },
+    {
+      "indexColumn": 203,
+      "type": "COLUMN",
+      "sources": [
+        189
+      ],
+      "vertices": 239,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.29146429740859336
+    },
+    {
+      "indexColumn": 204,
+      "type": "COLUMN",
+      "sources": [
+        405
+      ],
+      "vertices": 293,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.32052057482696494
+    },
+    {
+      "indexColumn": 205,
+      "type": "COLUMN",
+      "sources": [
+        132
+      ],
+      "vertices": 1049,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4143664023387656
+    },
+    {
+      "indexColumn": 206,
+      "type": "COLUMN",
+      "sources": [
+        503
+      ],
+      "vertices": 239,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5324484158397911
+    },
+    {
+      "indexColumn": 207,
+      "type": "COLUMN",
+      "sources": [
+        164
+      ],
+      "vertices": 316,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5991125909971249
+    },
+    {
+      "indexColumn": 208,
+      "type": "COLUMN",
+      "sources": [
+        200
+      ],
+      "vertices": 1051,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4231663827199447
+    },
+    {
+      "indexColumn": 209,
+      "type": "COLUMN",
+      "sources": [
+        239
+      ],
+      "vertices": 231,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5571290959447204
+    },
+    {
+      "indexColumn": 210,
+      "type": "COLUMN",
+      "sources": [
+        379
+      ],
+      "vertices": 1049,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.41869182873952526
+    },
+    {
+      "indexColumn": 211,
+      "type": "COLUMN",
+      "sources": [
+        591
+      ],
+      "vertices": 287,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5571610029048351
+    },
+    {
+      "indexColumn": 212,
+      "type": "COLUMN",
+      "sources": [
+        741
+      ],
+      "vertices": 313,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5669762326790615
+    },
+    {
+      "indexColumn": 213,
+      "type": "COLUMN",
+      "sources": [
+        308
+      ],
+      "vertices": 328,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3388589903052122
+    },
+    {
+      "indexColumn": 214,
+      "type": "COLUMN",
+      "sources": [
+        634
+      ],
+      "vertices": 235,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5388347861302523
+    },
+    {
+      "indexColumn": 215,
+      "type": "COLUMN",
+      "sources": [
+        351
+      ],
+      "vertices": 1047,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.41398418346077925
+    },
+    {
+      "indexColumn": 216,
+      "type": "COLUMN",
+      "sources": [
+        331
+      ],
+      "vertices": 295,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5464827910015428
+    },
+    {
+      "indexColumn": 217,
+      "type": "COLUMN",
+      "sources": [
+        7
+      ],
+      "vertices": 1045,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.41458597025490845
+    },
+    {
+      "indexColumn": 218,
+      "type": "COLUMN",
+      "sources": [
+        702
+      ],
+      "vertices": 234,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5612790396622473
+    },
+    {
+      "indexColumn": 219,
+      "type": "COLUMN",
+      "sources": [
+        286
+      ],
+      "vertices": 324,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5873133980640703
+    },
+    {
+      "indexColumn": 220,
+      "type": "COLUMN",
+      "sources": [
+        623
+      ],
+      "vertices": 237,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3239620377941689
+    },
+    {
+      "indexColumn": 221,
+      "type": "COLUMN",
+      "sources": [
+        178
+      ],
+      "vertices": 318,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3412107947819922
+    },
+    {
+      "indexColumn": 222,
+      "type": "COLUMN",
+      "sources": [
+        38
+      ],
+      "vertices": 234,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.34961147499241607
+    },
+    {
+      "indexColumn": 223,
+      "type": "COLUMN",
+      "sources": [
+        15
+      ],
+      "vertices": 1043,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.41661786162898495
+    },
+    {
+      "indexColumn": 224,
+      "type": "COLUMN",
+      "sources": [
+        586
+      ],
+      "vertices": 1045,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4207643938963019
+    },
+    {
+      "indexColumn": 225,
+      "type": "COLUMN",
+      "sources": [
+        230
+      ],
+      "vertices": 1047,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4223861953274775
+    },
+    {
+      "indexColumn": 226,
+      "type": "COLUMN",
+      "sources": [
+        307
+      ],
+      "vertices": 239,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5771957790872203
+    },
+    {
+      "indexColumn": 227,
+      "type": "COLUMN",
+      "sources": [
+        656
+      ],
+      "vertices": 286,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5987130796763815
+    },
+    {
+      "indexColumn": 228,
+      "type": "COLUMN",
+      "sources": [
+        709
+      ],
+      "vertices": 328,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.31665382504836265
+    },
+    {
+      "indexColumn": 229,
+      "type": "COLUMN",
+      "sources": [
+        537
+      ],
+      "vertices": 231,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3241896523469765
+    },
+    {
+      "indexColumn": 230,
+      "type": "COLUMN",
+      "sources": [
+        739
+      ],
+      "vertices": 256,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3249343543407422
+    },
+    {
+      "indexColumn": 231,
+      "type": "COLUMN",
+      "sources": [
+        452
+      ],
+      "vertices": 321,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3259084796780559
+    },
+    {
+      "indexColumn": 232,
+      "type": "COLUMN",
+      "sources": [
+        245
+      ],
+      "vertices": 1047,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.41316828702973757
+    },
+    {
+      "indexColumn": 233,
+      "type": "COLUMN",
+      "sources": [
+        560
+      ],
+      "vertices": 238,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5712248183588187
+    },
+    {
+      "indexColumn": 234,
+      "type": "COLUMN",
+      "sources": [
+        101
+      ],
+      "vertices": 1045,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4213308099859424
+    },
+    {
+      "indexColumn": 235,
+      "type": "COLUMN",
+      "sources": [
+        341
+      ],
+      "vertices": 229,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5385265622928259
+    },
+    {
+      "indexColumn": 236,
+      "type": "COLUMN",
+      "sources": [
+        59
+      ],
+      "vertices": 314,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5718552529332022
+    },
+    {
+      "indexColumn": 237,
+      "type": "COLUMN",
+      "sources": [
+        721
+      ],
+      "vertices": 332,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3232918126181697
+    },
+    {
+      "indexColumn": 238,
+      "type": "COLUMN",
+      "sources": [
+        218
+      ],
+      "vertices": 238,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.31813936361878653
+    },
+    {
+      "indexColumn": 239,
+      "type": "COLUMN",
+      "sources": [
+        285
+      ],
+      "vertices": 1043,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4100116715367979
+    },
+    {
+      "indexColumn": 240,
+      "type": "COLUMN",
+      "sources": [
+        389
+      ],
+      "vertices": 311,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.549221278230875
+    },
+    {
+      "indexColumn": 241,
+      "type": "COLUMN",
+      "sources": [
+        298
+      ],
+      "vertices": 266,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5621701148440237
+    },
+    {
+      "indexColumn": 242,
+      "type": "COLUMN",
+      "sources": [
+        166
+      ],
+      "vertices": 322,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3302415887928132
+    },
+    {
+      "indexColumn": 243,
+      "type": "COLUMN",
+      "sources": [
+        240
+      ],
+      "vertices": 1041,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.39402035272292246
+    },
+    {
+      "indexColumn": 244,
+      "type": "COLUMN",
+      "sources": [
+        382
+      ],
+      "vertices": 1045,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.39239942324399224
+    },
+    {
+      "indexColumn": 245,
+      "type": "COLUMN",
+      "sources": [
+        344
+      ],
+      "vertices": 229,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5295780152203625
+    },
+    {
+      "indexColumn": 246,
+      "type": "COLUMN",
+      "sources": [
+        126
+      ],
+      "vertices": 236,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5673034453734835
+    },
+    {
+      "indexColumn": 247,
+      "type": "COLUMN",
+      "sources": [
+        40
+      ],
+      "vertices": 209,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.2789879885616571
+    },
+    {
+      "indexColumn": 248,
+      "type": "COLUMN",
+      "sources": [
+        671
+      ],
+      "vertices": 328,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.35599601828845356
+    },
+    {
+      "indexColumn": 249,
+      "type": "COLUMN",
+      "sources": [
+        347
+      ],
+      "vertices": 1043,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.42700686515720787
+    },
+    {
+      "indexColumn": 250,
+      "type": "COLUMN",
+      "sources": [
+        638
+      ],
+      "vertices": 326,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5825348214495354
+    },
+    {
+      "indexColumn": 251,
+      "type": "COLUMN",
+      "sources": [
+        198
+      ],
+      "vertices": 1041,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.41057427646800143
+    },
+    {
+      "indexColumn": 252,
+      "type": "COLUMN",
+      "sources": [
+        665
+      ],
+      "vertices": 233,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5264107258414066
+    },
+    {
+      "indexColumn": 253,
+      "type": "COLUMN",
+      "sources": [
+        729
+      ],
+      "vertices": 233,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5791822716141325
+    },
+    {
+      "indexColumn": 254,
+      "type": "COLUMN",
+      "sources": [
+        677
+      ],
+      "vertices": 327,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.31923757736254843
+    },
+    {
+      "indexColumn": 255,
+      "type": "COLUMN",
+      "sources": [
+        199
+      ],
+      "vertices": 1043,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.40071498255235094
+    },
+    {
+      "indexColumn": 256,
+      "type": "COLUMN",
+      "sources": [
+        596
+      ],
+      "vertices": 279,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5584572899044989
+    },
+    {
+      "indexColumn": 257,
+      "type": "COLUMN",
+      "sources": [
+        550
+      ],
+      "vertices": 324,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5749167041733867
+    },
+    {
+      "indexColumn": 258,
+      "type": "COLUMN",
+      "sources": [
+        63
+      ],
+      "vertices": 271,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.2844344799248739
+    },
+    {
+      "indexColumn": 259,
+      "type": "COLUMN",
+      "sources": [
+        241
+      ],
+      "vertices": 1041,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.42994519668489584
+    },
+    {
+      "indexColumn": 260,
+      "type": "COLUMN",
+      "sources": [
+        548
+      ],
+      "vertices": 230,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5248848370415623
+    },
+    {
+      "indexColumn": 261,
+      "type": "COLUMN",
+      "sources": [
+        687
+      ],
+      "vertices": 233,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5341434037625084
+    },
+    {
+      "indexColumn": 262,
+      "type": "COLUMN",
+      "sources": [
+        106
+      ],
+      "vertices": 1041,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.40295320126590595
+    },
+    {
+      "indexColumn": 263,
+      "type": "COLUMN",
+      "sources": [
+        488
+      ],
+      "vertices": 301,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5535581026841985
+    },
+    {
+      "indexColumn": 264,
+      "type": "COLUMN",
+      "sources": [
+        445
+      ],
+      "vertices": 327,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5540491901562437
+    },
+    {
+      "indexColumn": 265,
+      "type": "COLUMN",
+      "sources": [
+        82
+      ],
+      "vertices": 1039,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.39596601097418005
+    },
+    {
+      "indexColumn": 266,
+      "type": "COLUMN",
+      "sources": [
+        434
+      ],
+      "vertices": 236,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5297032269502315
+    },
+    {
+      "indexColumn": 267,
+      "type": "COLUMN",
+      "sources": [
+        131
+      ],
+      "vertices": 325,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.31501877367616393
+    },
+    {
+      "indexColumn": 268,
+      "type": "COLUMN",
+      "sources": [
+        695
+      ],
+      "vertices": 229,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3033445306669813
+    },
+    {
+      "indexColumn": 269,
+      "type": "COLUMN",
+      "sources": [
+        516
+      ],
+      "vertices": 248,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.31011007695229725
+    },
+    {
+      "indexColumn": 270,
+      "type": "COLUMN",
+      "sources": [
+        103
+      ],
+      "vertices": 1043,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4105316849346509
+    },
+    {
+      "indexColumn": 271,
+      "type": "COLUMN",
+      "sources": [
+        143
+      ],
+      "vertices": 1041,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3916489419062878
+    },
+    {
+      "indexColumn": 272,
+      "type": "COLUMN",
+      "sources": [
+        604
+      ],
+      "vertices": 238,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5276371096537115
+    },
+    {
+      "indexColumn": 273,
+      "type": "COLUMN",
+      "sources": [
+        372
+      ],
+      "vertices": 330,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.35270555267407244
+    },
+    {
+      "indexColumn": 274,
+      "type": "COLUMN",
+      "sources": [
+        104
+      ],
+      "vertices": 1039,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.40793706505200744
+    },
+    {
+      "indexColumn": 275,
+      "type": "COLUMN",
+      "sources": [
+        366
+      ],
+      "vertices": 323,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5677828130626148
+    },
+    {
+      "indexColumn": 276,
+      "type": "COLUMN",
+      "sources": [
+        386
+      ],
+      "vertices": 231,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3397053466215021
+    },
+    {
+      "indexColumn": 277,
+      "type": "COLUMN",
+      "sources": [
+        654
+      ],
+      "vertices": 233,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5258819944087064
+    },
+    {
+      "indexColumn": 278,
+      "type": "COLUMN",
+      "sources": [
+        321
+      ],
+      "vertices": 1041,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5266928404274436
+    },
+    {
+      "indexColumn": 279,
+      "type": "COLUMN",
+      "sources": [
+        484
+      ],
+      "vertices": 335,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.32325245010275944
+    },
+    {
+      "indexColumn": 280,
+      "type": "COLUMN",
+      "sources": [
+        423
+      ],
+      "vertices": 1041,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3979617695212886
+    },
+    {
+      "indexColumn": 281,
+      "type": "COLUMN",
+      "sources": [
+        519
+      ],
+      "vertices": 322,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5750055578288752
+    },
+    {
+      "indexColumn": 282,
+      "type": "COLUMN",
+      "sources": [
+        699
+      ],
+      "vertices": 309,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5764841248316893
+    },
+    {
+      "indexColumn": 283,
+      "type": "COLUMN",
+      "sources": [
+        524
+      ],
+      "vertices": 285,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3169847720906368
+    },
+    {
+      "indexColumn": 284,
+      "type": "COLUMN",
+      "sources": [
+        67
+      ],
+      "vertices": 233,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.2852310245001769
+    },
+    {
+      "indexColumn": 285,
+      "type": "COLUMN",
+      "sources": [
+        170
+      ],
+      "vertices": 1039,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.40101880925928884
+    },
+    {
+      "indexColumn": 286,
+      "type": "COLUMN",
+      "sources": [
+        600
+      ],
+      "vertices": 257,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.540547384982447
+    },
+    {
+      "indexColumn": 287,
+      "type": "COLUMN",
+      "sources": [
+        435
+      ],
+      "vertices": 232,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.546809687275338
+    },
+    {
+      "indexColumn": 288,
+      "type": "COLUMN",
+      "sources": [
+        204
+      ],
+      "vertices": 284,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.32242015520782485
+    },
+    {
+      "indexColumn": 289,
+      "type": "COLUMN",
+      "sources": [
+        412
+      ],
+      "vertices": 1035,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4054183972589782
+    },
+    {
+      "indexColumn": 290,
+      "type": "COLUMN",
+      "sources": [
+        315
+      ],
+      "vertices": 329,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5890887855480207
+    },
+    {
+      "indexColumn": 291,
+      "type": "COLUMN",
+      "sources": [
+        21
+      ],
+      "vertices": 233,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.32268903826988704
+    },
+    {
+      "indexColumn": 292,
+      "type": "COLUMN",
+      "sources": [
+        398
+      ],
+      "vertices": 1035,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4077837662538155
+    },
+    {
+      "indexColumn": 293,
+      "type": "COLUMN",
+      "sources": [
+        350
+      ],
+      "vertices": 318,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5810400279532969
+    },
+    {
+      "indexColumn": 294,
+      "type": "COLUMN",
+      "sources": [
+        589
+      ],
+      "vertices": 233,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3262307846443038
+    },
+    {
+      "indexColumn": 295,
+      "type": "COLUMN",
+      "sources": [
+        235
+      ],
+      "vertices": 244,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.31817713540990117
+    },
+    {
+      "indexColumn": 296,
+      "type": "COLUMN",
+      "sources": [
+        176
+      ],
+      "vertices": 322,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3462551056913775
+    },
+    {
+      "indexColumn": 297,
+      "type": "COLUMN",
+      "sources": [
+        70
+      ],
+      "vertices": 1037,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.40105454977749055
+    },
+    {
+      "indexColumn": 298,
+      "type": "COLUMN",
+      "sources": [
+        9
+      ],
+      "vertices": 1037,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.38940833281648224
+    },
+    {
+      "indexColumn": 299,
+      "type": "COLUMN",
+      "sources": [
+        454
+      ],
+      "vertices": 303,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5393042505153163
+    },
+    {
+      "indexColumn": 300,
+      "type": "COLUMN",
+      "sources": [
+        457
+      ],
+      "vertices": 231,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5694406772625246
+    },
+    {
+      "indexColumn": 301,
+      "type": "COLUMN",
+      "sources": [
+        470
+      ],
+      "vertices": 233,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3097080274250793
+    },
+    {
+      "indexColumn": 302,
+      "type": "COLUMN",
+      "sources": [
+        544
+      ],
+      "vertices": 328,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3224541109643785
+    },
+    {
+      "indexColumn": 303,
+      "type": "COLUMN",
+      "sources": [
+        27
+      ],
+      "vertices": 1035,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.39145298387862315
+    },
+    {
+      "indexColumn": 304,
+      "type": "COLUMN",
+      "sources": [
+        657
+      ],
+      "vertices": 326,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.570471845989694
+    },
+    {
+      "indexColumn": 305,
+      "type": "COLUMN",
+      "sources": [
+        58
+      ],
+      "vertices": 1035,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.39274770320618363
+    },
+    {
+      "indexColumn": 306,
+      "type": "COLUMN",
+      "sources": [
+        530
+      ],
+      "vertices": 1037,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.41411139922587425
+    },
+    {
+      "indexColumn": 307,
+      "type": "COLUMN",
+      "sources": [
+        4
+      ],
+      "vertices": 231,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5358809976694441
+    },
+    {
+      "indexColumn": 308,
+      "type": "COLUMN",
+      "sources": [
+        714
+      ],
+      "vertices": 233,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5453263356970453
+    },
+    {
+      "indexColumn": 309,
+      "type": "COLUMN",
+      "sources": [
+        504
+      ],
+      "vertices": 329,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3423945078196649
+    },
+    {
+      "indexColumn": 310,
+      "type": "COLUMN",
+      "sources": [
+        142
+      ],
+      "vertices": 1035,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4129998328609901
+    },
+    {
+      "indexColumn": 311,
+      "type": "COLUMN",
+      "sources": [
+        668
+      ],
+      "vertices": 266,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5551002538098149
+    },
+    {
+      "indexColumn": 312,
+      "type": "COLUMN",
+      "sources": [
+        338
+      ],
+      "vertices": 255,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5583390729066682
+    },
+    {
+      "indexColumn": 313,
+      "type": "COLUMN",
+      "sources": [
+        37
+      ],
+      "vertices": 326,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.31782636094247463
+    },
+    {
+      "indexColumn": 314,
+      "type": "COLUMN",
+      "sources": [
+        558
+      ],
+      "vertices": 290,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.34765164229027357
+    },
+    {
+      "indexColumn": 315,
+      "type": "COLUMN",
+      "sources": [
+        269
+      ],
+      "vertices": 233,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3278038845264311
+    },
+    {
+      "indexColumn": 316,
+      "type": "COLUMN",
+      "sources": [
+        319
+      ],
+      "vertices": 1031,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.38864966693660713
+    },
+    {
+      "indexColumn": 317,
+      "type": "COLUMN",
+      "sources": [
+        140
+      ],
+      "vertices": 328,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3095913278086919
+    },
+    {
+      "indexColumn": 318,
+      "type": "COLUMN",
+      "sources": [
+        16
+      ],
+      "vertices": 1029,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4048332850426128
+    },
+    {
+      "indexColumn": 319,
+      "type": "COLUMN",
+      "sources": [
+        712
+      ],
+      "vertices": 232,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5288042336432273
+    },
+    {
+      "indexColumn": 320,
+      "type": "COLUMN",
+      "sources": [
+        533
+      ],
+      "vertices": 1033,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3829163638495129
+    },
+    {
+      "indexColumn": 321,
+      "type": "COLUMN",
+      "sources": [
+        66
+      ],
+      "vertices": 231,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5384458499617923
+    },
+    {
+      "indexColumn": 322,
+      "type": "COLUMN",
+      "sources": [
+        376
+      ],
+      "vertices": 319,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5636530852554414
+    },
+    {
+      "indexColumn": 323,
+      "type": "COLUMN",
+      "sources": [
+        108
+      ],
+      "vertices": 325,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.33047614272995884
+    },
+    {
+      "indexColumn": 324,
+      "type": "COLUMN",
+      "sources": [
+        593
+      ],
+      "vertices": 231,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5267533187220126
+    },
+    {
+      "indexColumn": 325,
+      "type": "COLUMN",
+      "sources": [
+        374
+      ],
+      "vertices": 263,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3172071786949876
+    },
+    {
+      "indexColumn": 326,
+      "type": "COLUMN",
+      "sources": [
+        22
+      ],
+      "vertices": 1033,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4108670112753814
+    },
+    {
+      "indexColumn": 327,
+      "type": "COLUMN",
+      "sources": [
+        175
+      ],
+      "vertices": 328,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5779006121517138
+    },
+    {
+      "indexColumn": 328,
+      "type": "COLUMN",
+      "sources": [
+        61
+      ],
+      "vertices": 1035,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3937728635582309
+    },
+    {
+      "indexColumn": 329,
+      "type": "COLUMN",
+      "sources": [
+        242
+      ],
+      "vertices": 315,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5442460066986106
+    },
+    {
+      "indexColumn": 330,
+      "type": "COLUMN",
+      "sources": [
+        549
+      ],
+      "vertices": 297,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5512902941081235
+    },
+    {
+      "indexColumn": 331,
+      "type": "COLUMN",
+      "sources": [
+        570
+      ],
+      "vertices": 233,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.2739151102770928
+    },
+    {
+      "indexColumn": 332,
+      "type": "COLUMN",
+      "sources": [
+        691
+      ],
+      "vertices": 232,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.2797379752022385
+    },
+    {
+      "indexColumn": 333,
+      "type": "COLUMN",
+      "sources": [
+        214
+      ],
+      "vertices": 1031,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4078320950373681
+    },
+    {
+      "indexColumn": 334,
+      "type": "COLUMN",
+      "sources": [
+        367
+      ],
+      "vertices": 325,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5820674834672206
+    },
+    {
+      "indexColumn": 335,
+      "type": "COLUMN",
+      "sources": [
+        327
+      ],
+      "vertices": 1035,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.42790113177066635
+    },
+    {
+      "indexColumn": 336,
+      "type": "COLUMN",
+      "sources": [
+        396
+      ],
+      "vertices": 331,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5962390502641984
+    },
+    {
+      "indexColumn": 337,
+      "type": "COLUMN",
+      "sources": [
+        723
+      ],
+      "vertices": 233,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.2766575099133507
+    },
+    {
+      "indexColumn": 338,
+      "type": "COLUMN",
+      "sources": [
+        156
+      ],
+      "vertices": 1031,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4016337734670037
+    },
+    {
+      "indexColumn": 339,
+      "type": "COLUMN",
+      "sources": [
+        679
+      ],
+      "vertices": 235,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.525765782693645
+    },
+    {
+      "indexColumn": 340,
+      "type": "COLUMN",
+      "sources": [
+        509
+      ],
+      "vertices": 273,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5726947162941436
+    },
+    {
+      "indexColumn": 341,
+      "type": "COLUMN",
+      "sources": [
+        77
+      ],
+      "vertices": 1033,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.40746441352028195
+    },
+    {
+      "indexColumn": 342,
+      "type": "COLUMN",
+      "sources": [
+        212
+      ],
+      "vertices": 326,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5506826159384364
+    },
+    {
+      "indexColumn": 343,
+      "type": "COLUMN",
+      "sources": [
+        748
+      ],
+      "vertices": 236,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.27547725781032856
+    },
+    {
+      "indexColumn": 344,
+      "type": "COLUMN",
+      "sources": [
+        18
+      ],
+      "vertices": 1033,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.39600953798827343
+    },
+    {
+      "indexColumn": 345,
+      "type": "COLUMN",
+      "sources": [
+        354
+      ],
+      "vertices": 233,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5257863707204706
+    },
+    {
+      "indexColumn": 346,
+      "type": "COLUMN",
+      "sources": [
+        303
+      ],
+      "vertices": 322,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5588432331473565
+    },
+    {
+      "indexColumn": 347,
+      "type": "COLUMN",
+      "sources": [
+        655
+      ],
+      "vertices": 285,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3258331172897788
+    },
+    {
+      "indexColumn": 348,
+      "type": "COLUMN",
+      "sources": [
+        592
+      ],
+      "vertices": 326,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3233742614129063
+    },
+    {
+      "indexColumn": 349,
+      "type": "COLUMN",
+      "sources": [
+        46
+      ],
+      "vertices": 1033,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4145251196094376
+    },
+    {
+      "indexColumn": 350,
+      "type": "COLUMN",
+      "sources": [
+        283
+      ],
+      "vertices": 1031,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.37195433236654674
+    },
+    {
+      "indexColumn": 351,
+      "type": "COLUMN",
+      "sources": [
+        85
+      ],
+      "vertices": 233,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.525293775216837
+    },
+    {
+      "indexColumn": 352,
+      "type": "COLUMN",
+      "sources": [
+        590
+      ],
+      "vertices": 234,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5293694995628515
+    },
+    {
+      "indexColumn": 353,
+      "type": "COLUMN",
+      "sources": [
+        449
+      ],
+      "vertices": 321,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3134342708009558
+    },
+    {
+      "indexColumn": 354,
+      "type": "COLUMN",
+      "sources": [
+        383
+      ],
+      "vertices": 329,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.33911748704172645
+    },
+    {
+      "indexColumn": 355,
+      "type": "COLUMN",
+      "sources": [
+        232
+      ],
+      "vertices": 252,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.2811112150224699
+    },
+    {
+      "indexColumn": 356,
+      "type": "COLUMN",
+      "sources": [
+        251
+      ],
+      "vertices": 1035,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3851907024104195
+    },
+    {
+      "indexColumn": 357,
+      "type": "COLUMN",
+      "sources": [
+        557
+      ],
+      "vertices": 286,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5740519014423846
+    },
+    {
+      "indexColumn": 358,
+      "type": "COLUMN",
+      "sources": [
+        424
+      ],
+      "vertices": 235,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.28723732542546426
+    },
+    {
+      "indexColumn": 359,
+      "type": "COLUMN",
+      "sources": [
+        186
+      ],
+      "vertices": 1037,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3795862916718387
+    },
+    {
+      "indexColumn": 360,
+      "type": "COLUMN",
+      "sources": [
+        80
+      ],
+      "vertices": 236,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5261923401875163
+    },
+    {
+      "indexColumn": 361,
+      "type": "COLUMN",
+      "sources": [
+        317
+      ],
+      "vertices": 328,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3375347188571953
+    },
+    {
+      "indexColumn": 362,
+      "type": "COLUMN",
+      "sources": [
+        54
+      ],
+      "vertices": 1033,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.42764275513375033
+    },
+    {
+      "indexColumn": 363,
+      "type": "COLUMN",
+      "sources": [
+        157
+      ],
+      "vertices": 330,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5795288647877235
+    },
+    {
+      "indexColumn": 364,
+      "type": "COLUMN",
+      "sources": [
+        512
+      ],
+      "vertices": 239,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3192476772880316
+    },
+    {
+      "indexColumn": 365,
+      "type": "COLUMN",
+      "sources": [
+        11
+      ],
+      "vertices": 1033,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.40910188748875953
+    },
+    {
+      "indexColumn": 366,
+      "type": "COLUMN",
+      "sources": [
+        394
+      ],
+      "vertices": 244,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.528019936633316
+    },
+    {
+      "indexColumn": 367,
+      "type": "COLUMN",
+      "sources": [
+        736
+      ],
+      "vertices": 294,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5783488764555674
+    },
+    {
+      "indexColumn": 368,
+      "type": "COLUMN",
+      "sources": [
+        433
+      ],
+      "vertices": 237,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.27815993413718476
+    },
+    {
+      "indexColumn": 369,
+      "type": "COLUMN",
+      "sources": [
+        346
+      ],
+      "vertices": 1031,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4108005043405786
+    },
+    {
+      "indexColumn": 370,
+      "type": "COLUMN",
+      "sources": [
+        676
+      ],
+      "vertices": 234,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5387255100551722
+    },
+    {
+      "indexColumn": 371,
+      "type": "COLUMN",
+      "sources": [
+        438
+      ],
+      "vertices": 330,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3180088863569394
+    },
+    {
+      "indexColumn": 372,
+      "type": "COLUMN",
+      "sources": [
+        191
+      ],
+      "vertices": 1033,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3821980857326181
+    },
+    {
+      "indexColumn": 373,
+      "type": "COLUMN",
+      "sources": [
+        246
+      ],
+      "vertices": 290,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5506294826635241
+    },
+    {
+      "indexColumn": 374,
+      "type": "COLUMN",
+      "sources": [
+        373
+      ],
+      "vertices": 330,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5549862789262048
+    },
+    {
+      "indexColumn": 375,
+      "type": "COLUMN",
+      "sources": [
+        205
+      ],
+      "vertices": 1033,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3851891081470603
+    },
+    {
+      "indexColumn": 376,
+      "type": "COLUMN",
+      "sources": [
+        701
+      ],
+      "vertices": 234,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.53189336167932
+    },
+    {
+      "indexColumn": 377,
+      "type": "COLUMN",
+      "sources": [
+        742
+      ],
+      "vertices": 236,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5369489996697375
+    },
+    {
+      "indexColumn": 378,
+      "type": "COLUMN",
+      "sources": [
+        120
+      ],
+      "vertices": 242,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.31062937416160563
+    },
+    {
+      "indexColumn": 379,
+      "type": "COLUMN",
+      "sources": [
+        50
+      ],
+      "vertices": 1031,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.40675677721011594
+    },
+    {
+      "indexColumn": 380,
+      "type": "COLUMN",
+      "sources": [
+        243
+      ],
+      "vertices": 330,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.6003265221005889
+    },
+    {
+      "indexColumn": 381,
+      "type": "COLUMN",
+      "sources": [
+        52
+      ],
+      "vertices": 1031,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.38063496956682563
+    },
+    {
+      "indexColumn": 382,
+      "type": "COLUMN",
+      "sources": [
+        564
+      ],
+      "vertices": 328,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5376496237731228
+    },
+    {
+      "indexColumn": 383,
+      "type": "COLUMN",
+      "sources": [
+        263
+      ],
+      "vertices": 233,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.2752081494629592
+    },
+    {
+      "indexColumn": 384,
+      "type": "COLUMN",
+      "sources": [
+        430
+      ],
+      "vertices": 415,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.36884876330458827
+    },
+    {
+      "indexColumn": 385,
+      "type": "COLUMN",
+      "sources": [
+        446
+      ],
+      "vertices": 234,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3195570894770561
+    },
+    {
+      "indexColumn": 386,
+      "type": "COLUMN",
+      "sources": [
+        582
+      ],
+      "vertices": 414,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.38817140931455085
+    },
+    {
+      "indexColumn": 387,
+      "type": "COLUMN",
+      "sources": [
+        481
+      ],
+      "vertices": 310,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3120577293737108
+    },
+    {
+      "indexColumn": 388,
+      "type": "COLUMN",
+      "sources": [
+        69
+      ],
+      "vertices": 1029,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3819740810486305
+    },
+    {
+      "indexColumn": 389,
+      "type": "COLUMN",
+      "sources": [
+        343
+      ],
+      "vertices": 329,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3114641917504106
+    },
+    {
+      "indexColumn": 390,
+      "type": "COLUMN",
+      "sources": [
+        60
+      ],
+      "vertices": 1031,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.40893292322897556
+    },
+    {
+      "indexColumn": 391,
+      "type": "COLUMN",
+      "sources": [
+        625
+      ],
+      "vertices": 233,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5346692687991285
+    },
+    {
+      "indexColumn": 392,
+      "type": "COLUMN",
+      "sources": [
+        270
+      ],
+      "vertices": 326,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5662404252062395
+    },
+    {
+      "indexColumn": 393,
+      "type": "COLUMN",
+      "sources": [
+        461
+      ],
+      "vertices": 299,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.31474849766167656
+    },
+    {
+      "indexColumn": 394,
+      "type": "COLUMN",
+      "sources": [
+        661
+      ],
+      "vertices": 232,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.27411646414071433
+    },
+    {
+      "indexColumn": 395,
+      "type": "COLUMN",
+      "sources": [
+        314
+      ],
+      "vertices": 280,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3086951560729825
+    },
+    {
+      "indexColumn": 396,
+      "type": "COLUMN",
+      "sources": [
+        44
+      ],
+      "vertices": 1033,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.39546937389857045
+    },
+    {
+      "indexColumn": 397,
+      "type": "COLUMN",
+      "sources": [
+        410
+      ],
+      "vertices": 326,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5655713519991137
+    },
+    {
+      "indexColumn": 398,
+      "type": "COLUMN",
+      "sources": [
+        682
+      ],
+      "vertices": 325,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5764171952856845
+    },
+    {
+      "indexColumn": 399,
+      "type": "COLUMN",
+      "sources": [
+        456
+      ],
+      "vertices": 1033,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.38030614772144483
+    },
+    {
+      "indexColumn": 400,
+      "type": "COLUMN",
+      "sources": [
+        20
+      ],
+      "vertices": 234,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5258563381253734
+    },
+    {
+      "indexColumn": 401,
+      "type": "COLUMN",
+      "sources": [
+        401
+      ],
+      "vertices": 1035,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3978073836209759
+    },
+    {
+      "indexColumn": 402,
+      "type": "COLUMN",
+      "sources": [
+        664
+      ],
+      "vertices": 233,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5292076674923285
+    },
+    {
+      "indexColumn": 403,
+      "type": "COLUMN",
+      "sources": [
+        422
+      ],
+      "vertices": 328,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.30575211863983776
+    },
+    {
+      "indexColumn": 404,
+      "type": "COLUMN",
+      "sources": [
+        581
+      ],
+      "vertices": 257,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.2854215644750962
+    },
+    {
+      "indexColumn": 405,
+      "type": "COLUMN",
+      "sources": [
+        26
+      ],
+      "vertices": 1031,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3884656688511664
+    },
+    {
+      "indexColumn": 406,
+      "type": "COLUMN",
+      "sources": [
+        400
+      ],
+      "vertices": 236,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5264540224255889
+    },
+    {
+      "indexColumn": 407,
+      "type": "COLUMN",
+      "sources": [
+        728
+      ],
+      "vertices": 233,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5268359831121724
+    },
+    {
+      "indexColumn": 408,
+      "type": "COLUMN",
+      "sources": [
+        603
+      ],
+      "vertices": 329,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.31278701424330646
+    },
+    {
+      "indexColumn": 409,
+      "type": "COLUMN",
+      "sources": [
+        179
+      ],
+      "vertices": 1031,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.38545791103566446
+    },
+    {
+      "indexColumn": 410,
+      "type": "COLUMN",
+      "sources": [
+        627
+      ],
+      "vertices": 262,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5347030144660945
+    },
+    {
+      "indexColumn": 411,
+      "type": "COLUMN",
+      "sources": [
+        75
+      ],
+      "vertices": 1031,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.37136841821168914
+    },
+    {
+      "indexColumn": 412,
+      "type": "COLUMN",
+      "sources": [
+        614
+      ],
+      "vertices": 235,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5280392114243252
+    },
+    {
+      "indexColumn": 413,
+      "type": "COLUMN",
+      "sources": [
+        427
+      ],
+      "vertices": 329,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.2977892710030612
+    },
+    {
+      "indexColumn": 414,
+      "type": "COLUMN",
+      "sources": [
+        620
+      ],
+      "vertices": 330,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3423890518564409
+    },
+    {
+      "indexColumn": 415,
+      "type": "COLUMN",
+      "sources": [
+        147
+      ],
+      "vertices": 277,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.2976865958790204
+    },
+    {
+      "indexColumn": 416,
+      "type": "COLUMN",
+      "sources": [
+        689
+      ],
+      "vertices": 233,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.27390298680884084
+    },
+    {
+      "indexColumn": 417,
+      "type": "COLUMN",
+      "sources": [
+        694
+      ],
+      "vertices": 312,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3809493126206782
+    },
+    {
+      "indexColumn": 418,
+      "type": "COLUMN",
+      "sources": [
+        492
+      ],
+      "vertices": 303,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5522171726423981
+    },
+    {
+      "indexColumn": 419,
+      "type": "COLUMN",
+      "sources": [
+        118
+      ],
+      "vertices": 1031,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.39973719711936373
+    },
+    {
+      "indexColumn": 420,
+      "type": "COLUMN",
+      "sources": [
+        690
+      ],
+      "vertices": 235,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5326112349651808
+    },
+    {
+      "indexColumn": 421,
+      "type": "COLUMN",
+      "sources": [
+        71
+      ],
+      "vertices": 1033,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.42510296772746886
+    },
+    {
+      "indexColumn": 422,
+      "type": "COLUMN",
+      "sources": [
+        256
+      ],
+      "vertices": 274,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5368957755482345
+    },
+    {
+      "indexColumn": 423,
+      "type": "COLUMN",
+      "sources": [
+        505
+      ],
+      "vertices": 1037,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.397264849077922
+    },
+    {
+      "indexColumn": 424,
+      "type": "COLUMN",
+      "sources": [
+        553
+      ],
+      "vertices": 233,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5258377416819867
+    },
+    {
+      "indexColumn": 425,
+      "type": "COLUMN",
+      "sources": [
+        356
+      ],
+      "vertices": 240,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5386060879370689
+    },
+    {
+      "indexColumn": 426,
+      "type": "COLUMN",
+      "sources": [
+        464
+      ],
+      "vertices": 331,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3151061408886665
+    },
+    {
+      "indexColumn": 427,
+      "type": "COLUMN",
+      "sources": [
+        460
+      ],
+      "vertices": 327,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3195107659837861
+    },
+    {
+      "indexColumn": 428,
+      "type": "COLUMN",
+      "sources": [
+        300
+      ],
+      "vertices": 1035,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.39285032625388083
+    },
+    {
+      "indexColumn": 429,
+      "type": "COLUMN",
+      "sources": [
+        42
+      ],
+      "vertices": 1033,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.404813561201487
+    },
+    {
+      "indexColumn": 430,
+      "type": "COLUMN",
+      "sources": [
+        718
+      ],
+      "vertices": 236,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5273575541496853
+    },
+    {
+      "indexColumn": 431,
+      "type": "COLUMN",
+      "sources": [
+        743
+      ],
+      "vertices": 235,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5767664576270427
+    },
+    {
+      "indexColumn": 432,
+      "type": "COLUMN",
+      "sources": [
+        113
+      ],
+      "vertices": 328,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3275296003036076
+    },
+    {
+      "indexColumn": 433,
+      "type": "COLUMN",
+      "sources": [
+        231
+      ],
+      "vertices": 1035,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3829983298694038
+    },
+    {
+      "indexColumn": 434,
+      "type": "COLUMN",
+      "sources": [
+        556
+      ],
+      "vertices": 330,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5739425188019582
+    },
+    {
+      "indexColumn": 435,
+      "type": "COLUMN",
+      "sources": [
+        202
+      ],
+      "vertices": 1035,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3880447503550295
+    },
+    {
+      "indexColumn": 436,
+      "type": "COLUMN",
+      "sources": [
+        619
+      ],
+      "vertices": 235,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5303437410259821
+    },
+    {
+      "indexColumn": 437,
+      "type": "COLUMN",
+      "sources": [
+        313
+      ],
+      "vertices": 1035,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3769427524815035
+    },
+    {
+      "indexColumn": 438,
+      "type": "COLUMN",
+      "sources": [
+        713
+      ],
+      "vertices": 233,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5650476383453099
+    },
+    {
+      "indexColumn": 439,
+      "type": "COLUMN",
+      "sources": [
+        551
+      ],
+      "vertices": 261,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.30691387025919425
+    },
+    {
+      "indexColumn": 440,
+      "type": "COLUMN",
+      "sources": [
+        363
+      ],
+      "vertices": 281,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3308610626703071
+    },
+    {
+      "indexColumn": 441,
+      "type": "COLUMN",
+      "sources": [
+        573
+      ],
+      "vertices": 285,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3342209780484319
+    },
+    {
+      "indexColumn": 442,
+      "type": "COLUMN",
+      "sources": [
+        491
+      ],
+      "vertices": 326,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3363475505663508
+    },
+    {
+      "indexColumn": 443,
+      "type": "COLUMN",
+      "sources": [
+        630
+      ],
+      "vertices": 235,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.28792996077775845
+    },
+    {
+      "indexColumn": 444,
+      "type": "COLUMN",
+      "sources": [
+        295
+      ],
+      "vertices": 332,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.34266398833797956
+    },
+    {
+      "indexColumn": 445,
+      "type": "COLUMN",
+      "sources": [
+        149
+      ],
+      "vertices": 1039,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4063371372418647
+    },
+    {
+      "indexColumn": 446,
+      "type": "COLUMN",
+      "sources": [
+        127
+      ],
+      "vertices": 1041,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4075600549763357
+    },
+    {
+      "indexColumn": 447,
+      "type": "COLUMN",
+      "sources": [
+        486
+      ],
+      "vertices": 233,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5334548305388543
+    },
+    {
+      "indexColumn": 448,
+      "type": "COLUMN",
+      "sources": [
+        51
+      ],
+      "vertices": 325,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5721969058729982
+    },
+    {
+      "indexColumn": 449,
+      "type": "COLUMN",
+      "sources": [
+        146
+      ],
+      "vertices": 1039,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3971687437762329
+    },
+    {
+      "indexColumn": 450,
+      "type": "COLUMN",
+      "sources": [
+        299
+      ],
+      "vertices": 330,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5576166107147305
+    },
+    {
+      "indexColumn": 451,
+      "type": "COLUMN",
+      "sources": [
+        660
+      ],
+      "vertices": 235,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3586788374902079
+    },
+    {
+      "indexColumn": 452,
+      "type": "COLUMN",
+      "sources": [
+        345
+      ],
+      "vertices": 1035,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3928934115562579
+    },
+    {
+      "indexColumn": 453,
+      "type": "COLUMN",
+      "sources": [
+        174
+      ],
+      "vertices": 326,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5897499480442254
+    },
+    {
+      "indexColumn": 454,
+      "type": "COLUMN",
+      "sources": [
+        667
+      ],
+      "vertices": 240,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.32120019988294535
+    },
+    {
+      "indexColumn": 455,
+      "type": "COLUMN",
+      "sources": [
+        259
+      ],
+      "vertices": 1035,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3903171345627162
+    },
+    {
+      "indexColumn": 456,
+      "type": "COLUMN",
+      "sources": [
+        325
+      ],
+      "vertices": 234,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.525812048886114
+    },
+    {
+      "indexColumn": 457,
+      "type": "COLUMN",
+      "sources": [
+        110
+      ],
+      "vertices": 1039,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.39572087043275506
+    },
+    {
+      "indexColumn": 458,
+      "type": "COLUMN",
+      "sources": [
+        572
+      ],
+      "vertices": 314,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5619934807237791
+    },
+    {
+      "indexColumn": 459,
+      "type": "COLUMN",
+      "sources": [
+        390
+      ],
+      "vertices": 234,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5670617253976453
+    },
+    {
+      "indexColumn": 460,
+      "type": "COLUMN",
+      "sources": [
+        6
+      ],
+      "vertices": 280,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.2825667212095446
+    },
+    {
+      "indexColumn": 461,
+      "type": "COLUMN",
+      "sources": [
+        477
+      ],
+      "vertices": 333,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.32923774616614887
+    },
+    {
+      "indexColumn": 462,
+      "type": "COLUMN",
+      "sources": [
+        207
+      ],
+      "vertices": 235,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5244733616577252
+    },
+    {
+      "indexColumn": 463,
+      "type": "COLUMN",
+      "sources": [
+        72
+      ],
+      "vertices": 1039,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3902456087085081
+    },
+    {
+      "indexColumn": 464,
+      "type": "COLUMN",
+      "sources": [
+        385
+      ],
+      "vertices": 265,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5790983184208645
+    },
+    {
+      "indexColumn": 465,
+      "type": "COLUMN",
+      "sources": [
+        371
+      ],
+      "vertices": 325,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.34221915161190364
+    },
+    {
+      "indexColumn": 466,
+      "type": "COLUMN",
+      "sources": [
+        128
+      ],
+      "vertices": 299,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.31786846270618874
+    },
+    {
+      "indexColumn": 467,
+      "type": "COLUMN",
+      "sources": [
+        84
+      ],
+      "vertices": 1037,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.405363171216473
+    },
+    {
+      "indexColumn": 468,
+      "type": "COLUMN",
+      "sources": [
+        495
+      ],
+      "vertices": 231,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5361346138472252
+    },
+    {
+      "indexColumn": 469,
+      "type": "COLUMN",
+      "sources": [
+        119
+      ],
+      "vertices": 1037,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3881728661515348
+    },
+    {
+      "indexColumn": 470,
+      "type": "COLUMN",
+      "sources": [
+        359
+      ],
+      "vertices": 244,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5244578125184647
+    },
+    {
+      "indexColumn": 471,
+      "type": "COLUMN",
+      "sources": [
+        644
+      ],
+      "vertices": 322,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3326238733382574
+    },
+    {
+      "indexColumn": 472,
+      "type": "COLUMN",
+      "sources": [
+        154
+      ],
+      "vertices": 333,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.35753794183647686
+    },
+    {
+      "indexColumn": 473,
+      "type": "COLUMN",
+      "sources": [
+        518
+      ],
+      "vertices": 236,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5245820922034721
+    },
+    {
+      "indexColumn": 474,
+      "type": "COLUMN",
+      "sources": [
+        29
+      ],
+      "vertices": 1041,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.42873711442104223
+    },
+    {
+      "indexColumn": 475,
+      "type": "COLUMN",
+      "sources": [
+        289
+      ],
+      "vertices": 276,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5590382068427624
+    },
+    {
+      "indexColumn": 476,
+      "type": "COLUMN",
+      "sources": [
+        219
+      ],
+      "vertices": 231,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3085941407628361
+    },
+    {
+      "indexColumn": 477,
+      "type": "COLUMN",
+      "sources": [
+        225
+      ],
+      "vertices": 1037,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.39858187871911754
+    },
+    {
+      "indexColumn": 478,
+      "type": "COLUMN",
+      "sources": [
+        613
+      ],
+      "vertices": 328,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3620240352553877
+    },
+    {
+      "indexColumn": 479,
+      "type": "COLUMN",
+      "sources": [
+        305
+      ],
+      "vertices": 1039,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5615156064203564
+    },
+    {
+      "indexColumn": 480,
+      "type": "COLUMN",
+      "sources": [
+        335
+      ],
+      "vertices": 238,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.29163218475928926
+    },
+    {
+      "indexColumn": 481,
+      "type": "COLUMN",
+      "sources": [
+        605
+      ],
+      "vertices": 321,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3260271482096728
+    },
+    {
+      "indexColumn": 482,
+      "type": "COLUMN",
+      "sources": [
+        268
+      ],
+      "vertices": 1037,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.40306387256608184
+    },
+    {
+      "indexColumn": 483,
+      "type": "COLUMN",
+      "sources": [
+        105
+      ],
+      "vertices": 232,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5444444111331366
+    },
+    {
+      "indexColumn": 484,
+      "type": "COLUMN",
+      "sources": [
+        659
+      ],
+      "vertices": 325,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5596290135747288
+    },
+    {
+      "indexColumn": 485,
+      "type": "COLUMN",
+      "sources": [
+        418
+      ],
+      "vertices": 291,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.32641677278485465
+    },
+    {
+      "indexColumn": 486,
+      "type": "COLUMN",
+      "sources": [
+        543
+      ],
+      "vertices": 237,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5260374516013933
+    },
+    {
+      "indexColumn": 487,
+      "type": "COLUMN",
+      "sources": [
+        276
+      ],
+      "vertices": 1043,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4059710781555617
+    },
+    {
+      "indexColumn": 488,
+      "type": "COLUMN",
+      "sources": [
+        479
+      ],
+      "vertices": 254,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5287961193867031
+    },
+    {
+      "indexColumn": 489,
+      "type": "COLUMN",
+      "sources": [
+        326
+      ],
+      "vertices": 322,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.33475252243069487
+    },
+    {
+      "indexColumn": 490,
+      "type": "COLUMN",
+      "sources": [
+        483
+      ],
+      "vertices": 1039,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.39071582113353115
+    },
+    {
+      "indexColumn": 491,
+      "type": "COLUMN",
+      "sources": [
+        81
+      ],
+      "vertices": 1037,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.38331714786503895
+    },
+    {
+      "indexColumn": 492,
+      "type": "COLUMN",
+      "sources": [
+        497
+      ],
+      "vertices": 233,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5320278414401229
+    },
+    {
+      "indexColumn": 493,
+      "type": "COLUMN",
+      "sources": [
+        578
+      ],
+      "vertices": 328,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5588581218804304
+    },
+    {
+      "indexColumn": 494,
+      "type": "COLUMN",
+      "sources": [
+        669
+      ],
+      "vertices": 322,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.312955435553236
+    },
+    {
+      "indexColumn": 495,
+      "type": "COLUMN",
+      "sources": [
+        535
+      ],
+      "vertices": 237,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.34404105361269566
+    },
+    {
+      "indexColumn": 496,
+      "type": "COLUMN",
+      "sources": [
+        121
+      ],
+      "vertices": 1041,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4367542990815139
+    },
+    {
+      "indexColumn": 497,
+      "type": "COLUMN",
+      "sources": [
+        538
+      ],
+      "vertices": 257,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5841810335858982
+    },
+    {
+      "indexColumn": 498,
+      "type": "COLUMN",
+      "sources": [
+        172
+      ],
+      "vertices": 1041,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4263365585052531
+    },
+    {
+      "indexColumn": 499,
+      "type": "COLUMN",
+      "sources": [
+        747
+      ],
+      "vertices": 63,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5291563426975481
+    },
+    {
+      "indexColumn": 500,
+      "type": "COLUMN",
+      "sources": [
+        100
+      ],
+      "vertices": 1043,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4106456527043224
+    },
+    {
+      "indexColumn": 501,
+      "type": "COLUMN",
+      "sources": [
+        715
+      ],
+      "vertices": 233,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5286316031046571
+    },
+    {
+      "indexColumn": 502,
+      "type": "COLUMN",
+      "sources": [
+        444
+      ],
+      "vertices": 237,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5745425989947466
+    },
+    {
+      "indexColumn": 503,
+      "type": "COLUMN",
+      "sources": [
+        329
+      ],
+      "vertices": 324,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.31125270203351774
+    },
+    {
+      "indexColumn": 504,
+      "type": "COLUMN",
+      "sources": [
+        137
+      ],
+      "vertices": 331,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.31914325217129513
+    },
+    {
+      "indexColumn": 505,
+      "type": "COLUMN",
+      "sources": [
+        577
+      ],
+      "vertices": 249,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.29440454788247455
+    },
+    {
+      "indexColumn": 506,
+      "type": "COLUMN",
+      "sources": [
+        271
+      ],
+      "vertices": 295,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.32188985800565934
+    },
+    {
+      "indexColumn": 507,
+      "type": "COLUMN",
+      "sources": [
+        36
+      ],
+      "vertices": 1043,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.40136270362971393
+    },
+    {
+      "indexColumn": 508,
+      "type": "COLUMN",
+      "sources": [
+        227
+      ],
+      "vertices": 238,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5375232919536159
+    },
+    {
+      "indexColumn": 509,
+      "type": "COLUMN",
+      "sources": [
+        554
+      ],
+      "vertices": 1043,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.39352492488045265
+    },
+    {
+      "indexColumn": 510,
+      "type": "COLUMN",
+      "sources": [
+        673
+      ],
+      "vertices": 282,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5657520435211787
+    },
+    {
+      "indexColumn": 511,
+      "type": "COLUMN",
+      "sources": [
+        599
+      ],
+      "vertices": 327,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5874437724595177
+    },
+    {
+      "indexColumn": 512,
+      "type": "COLUMN",
+      "sources": [
+        653
+      ],
+      "vertices": 233,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3052974982186364
+    },
+    {
+      "indexColumn": 513,
+      "type": "COLUMN",
+      "sources": [
+        697
+      ],
+      "vertices": 235,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.32860301204560965
+    },
+    {
+      "indexColumn": 514,
+      "type": "COLUMN",
+      "sources": [
+        514
+      ],
+      "vertices": 322,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3605154831685038
+    },
+    {
+      "indexColumn": 515,
+      "type": "COLUMN",
+      "sources": [
+        399
+      ],
+      "vertices": 1045,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.38910211646206494
+    },
+    {
+      "indexColumn": 516,
+      "type": "COLUMN",
+      "sources": [
+        208
+      ],
+      "vertices": 1045,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4190585559485459
+    },
+    {
+      "indexColumn": 517,
+      "type": "COLUMN",
+      "sources": [
+        635
+      ],
+      "vertices": 237,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5517042270413869
+    },
+    {
+      "indexColumn": 518,
+      "type": "COLUMN",
+      "sources": [
+        316
+      ],
+      "vertices": 1045,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.41418390061305116
+    },
+    {
+      "indexColumn": 519,
+      "type": "COLUMN",
+      "sources": [
+        114
+      ],
+      "vertices": 318,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5834702022830827
+    },
+    {
+      "indexColumn": 520,
+      "type": "COLUMN",
+      "sources": [
+        406
+      ],
+      "vertices": 295,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5881559666591923
+    },
+    {
+      "indexColumn": 521,
+      "type": "COLUMN",
+      "sources": [
+        487
+      ],
+      "vertices": 234,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3267822909114441
+    },
+    {
+      "indexColumn": 522,
+      "type": "COLUMN",
+      "sources": [
+        480
+      ],
+      "vertices": 235,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.32774184203228474
+    },
+    {
+      "indexColumn": 523,
+      "type": "COLUMN",
+      "sources": [
+        353
+      ],
+      "vertices": 321,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3366733362705986
+    },
+    {
+      "indexColumn": 524,
+      "type": "COLUMN",
+      "sources": [
+        467
+      ],
+      "vertices": 1047,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.42679762887299266
+    },
+    {
+      "indexColumn": 525,
+      "type": "COLUMN",
+      "sources": [
+        330
+      ],
+      "vertices": 328,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5745223649912732
+    },
+    {
+      "indexColumn": 526,
+      "type": "COLUMN",
+      "sources": [
+        34
+      ],
+      "vertices": 1045,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4075423108623542
+    },
+    {
+      "indexColumn": 527,
+      "type": "COLUMN",
+      "sources": [
+        416
+      ],
+      "vertices": 321,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5917253757360965
+    },
+    {
+      "indexColumn": 528,
+      "type": "COLUMN",
+      "sources": [
+        536
+      ],
+      "vertices": 233,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.35091963255140535
+    },
+    {
+      "indexColumn": 529,
+      "type": "COLUMN",
+      "sources": [
+        368
+      ],
+      "vertices": 1043,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4041205150320873
+    },
+    {
+      "indexColumn": 530,
+      "type": "COLUMN",
+      "sources": [
+        611
+      ],
+      "vertices": 235,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5975828137519369
+    },
+    {
+      "indexColumn": 531,
+      "type": "COLUMN",
+      "sources": [
+        649
+      ],
+      "vertices": 325,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3434599099528819
+    },
+    {
+      "indexColumn": 532,
+      "type": "COLUMN",
+      "sources": [
+        421
+      ],
+      "vertices": 284,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.33409629864177254
+    },
+    {
+      "indexColumn": 533,
+      "type": "COLUMN",
+      "sources": [
+        459
+      ],
+      "vertices": 1047,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4025304471338693
+    },
+    {
+      "indexColumn": 534,
+      "type": "COLUMN",
+      "sources": [
+        201
+      ],
+      "vertices": 319,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5618356399112114
+    },
+    {
+      "indexColumn": 535,
+      "type": "COLUMN",
+      "sources": [
+        716
+      ],
+      "vertices": 235,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.32015734968803927
+    },
+    {
+      "indexColumn": 536,
+      "type": "COLUMN",
+      "sources": [
+        217
+      ],
+      "vertices": 1045,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3994976211664528
+    },
+    {
+      "indexColumn": 537,
+      "type": "COLUMN",
+      "sources": [
+        643
+      ],
+      "vertices": 249,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.564386226931167
+    },
+    {
+      "indexColumn": 538,
+      "type": "COLUMN",
+      "sources": [
+        41
+      ],
+      "vertices": 237,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.33081855525514897
+    },
+    {
+      "indexColumn": 539,
+      "type": "COLUMN",
+      "sources": [
+        116
+      ],
+      "vertices": 331,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3386246318915144
+    },
+    {
+      "indexColumn": 540,
+      "type": "COLUMN",
+      "sources": [
+        563
+      ],
+      "vertices": 1049,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4064990618387664
+    },
+    {
+      "indexColumn": 541,
+      "type": "COLUMN",
+      "sources": [
+        370
+      ],
+      "vertices": 320,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3189897379275128
+    },
+    {
+      "indexColumn": 542,
+      "type": "COLUMN",
+      "sources": [
+        107
+      ],
+      "vertices": 235,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3376073712796353
+    },
+    {
+      "indexColumn": 543,
+      "type": "COLUMN",
+      "sources": [
+        155
+      ],
+      "vertices": 1047,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4135003889714076
+    },
+    {
+      "indexColumn": 544,
+      "type": "COLUMN",
+      "sources": [
+        83
+      ],
+      "vertices": 275,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5755734896774887
+    },
+    {
+      "indexColumn": 545,
+      "type": "COLUMN",
+      "sources": [
+        28
+      ],
+      "vertices": 1045,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4094701146834838
+    },
+    {
+      "indexColumn": 546,
+      "type": "COLUMN",
+      "sources": [
+        336
+      ],
+      "vertices": 328,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5748413171962206
+    },
+    {
+      "indexColumn": 547,
+      "type": "COLUMN",
+      "sources": [
+        684
+      ],
+      "vertices": 238,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.31610273069344796
+    },
+    {
+      "indexColumn": 548,
+      "type": "COLUMN",
+      "sources": [
+        355
+      ],
+      "vertices": 1049,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.37874076914754295
+    },
+    {
+      "indexColumn": 549,
+      "type": "COLUMN",
+      "sources": [
+        610
+      ],
+      "vertices": 234,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5402686798754703
+    },
+    {
+      "indexColumn": 550,
+      "type": "COLUMN",
+      "sources": [
+        678
+      ],
+      "vertices": 320,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.35823904687277397
+    },
+    {
+      "indexColumn": 551,
+      "type": "COLUMN",
+      "sources": [
+        148
+      ],
+      "vertices": 1047,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.38832098812961213
+    },
+    {
+      "indexColumn": 552,
+      "type": "COLUMN",
+      "sources": [
+        681
+      ],
+      "vertices": 270,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5638233893859743
+    },
+    {
+      "indexColumn": 553,
+      "type": "COLUMN",
+      "sources": [
+        641
+      ],
+      "vertices": 237,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.31462451502224215
+    },
+    {
+      "indexColumn": 554,
+      "type": "COLUMN",
+      "sources": [
+        184
+      ],
+      "vertices": 1051,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4069457003723079
+    },
+    {
+      "indexColumn": 555,
+      "type": "COLUMN",
+      "sources": [
+        633
+      ],
+      "vertices": 237,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5505789858881727
+    },
+    {
+      "indexColumn": 556,
+      "type": "COLUMN",
+      "sources": [
+        267
+      ],
+      "vertices": 330,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5789963659447499
+    },
+    {
+      "indexColumn": 557,
+      "type": "COLUMN",
+      "sources": [
+        566
+      ],
+      "vertices": 318,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.32071870524638507
+    },
+    {
+      "indexColumn": 558,
+      "type": "COLUMN",
+      "sources": [
+        531
+      ],
+      "vertices": 267,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.33869256170936507
+    },
+    {
+      "indexColumn": 559,
+      "type": "COLUMN",
+      "sources": [
+        360
+      ],
+      "vertices": 1051,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.39815807729972164
+    },
+    {
+      "indexColumn": 560,
+      "type": "COLUMN",
+      "sources": [
+        526
+      ],
+      "vertices": 234,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5495547542184228
+    },
+    {
+      "indexColumn": 561,
+      "type": "COLUMN",
+      "sources": [
+        258
+      ],
+      "vertices": 237,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5684533139311676
+    },
+    {
+      "indexColumn": 562,
+      "type": "COLUMN",
+      "sources": [
+        187
+      ],
+      "vertices": 319,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.36008183544097644
+    },
+    {
+      "indexColumn": 563,
+      "type": "COLUMN",
+      "sources": [
+        257
+      ],
+      "vertices": 1049,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.40339576273188943
+    },
+    {
+      "indexColumn": 564,
+      "type": "COLUMN",
+      "sources": [
+        92
+      ],
+      "vertices": 1047,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.41729474606030525
+    },
+    {
+      "indexColumn": 565,
+      "type": "COLUMN",
+      "sources": [
+        675
+      ],
+      "vertices": 326,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5754738537699036
+    },
+    {
+      "indexColumn": 566,
+      "type": "COLUMN",
+      "sources": [
+        185
+      ],
+      "vertices": 1049,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.38185242466234504
+    },
+    {
+      "indexColumn": 567,
+      "type": "COLUMN",
+      "sources": [
+        606
+      ],
+      "vertices": 233,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5289662717586646
+    },
+    {
+      "indexColumn": 568,
+      "type": "COLUMN",
+      "sources": [
+        693
+      ],
+      "vertices": 242,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5328463021968249
+    },
+    {
+      "indexColumn": 569,
+      "type": "COLUMN",
+      "sources": [
+        88
+      ],
+      "vertices": 297,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3338639884167979
+    },
+    {
+      "indexColumn": 570,
+      "type": "COLUMN",
+      "sources": [
+        352
+      ],
+      "vertices": 238,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5303724937709147
+    },
+    {
+      "indexColumn": 571,
+      "type": "COLUMN",
+      "sources": [
+        408
+      ],
+      "vertices": 317,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3249257463481575
+    },
+    {
+      "indexColumn": 572,
+      "type": "COLUMN",
+      "sources": [
+        122
+      ],
+      "vertices": 1047,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.410360834518904
+    },
+    {
+      "indexColumn": 573,
+      "type": "COLUMN",
+      "sources": [
+        662
+      ],
+      "vertices": 235,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5310840141576726
+    },
+    {
+      "indexColumn": 574,
+      "type": "COLUMN",
+      "sources": [
+        318
+      ],
+      "vertices": 287,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5812471025740286
+    },
+    {
+      "indexColumn": 575,
+      "type": "COLUMN",
+      "sources": [
+        48
+      ],
+      "vertices": 1049,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4059459853959628
+    },
+    {
+      "indexColumn": 576,
+      "type": "COLUMN",
+      "sources": [
+        561
+      ],
+      "vertices": 316,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5748639058387954
+    },
+    {
+      "indexColumn": 577,
+      "type": "COLUMN",
+      "sources": [
+        337
+      ],
+      "vertices": 328,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5938539622311297
+    },
+    {
+      "indexColumn": 578,
+      "type": "COLUMN",
+      "sources": [
+        281
+      ],
+      "vertices": 1049,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.38935882046773806
+    },
+    {
+      "indexColumn": 579,
+      "type": "COLUMN",
+      "sources": [
+        173
+      ],
+      "vertices": 1049,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.40872503376079894
+    },
+    {
+      "indexColumn": 580,
+      "type": "COLUMN",
+      "sources": [
+        658
+      ],
+      "vertices": 235,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5413831022241553
+    },
+    {
+      "indexColumn": 581,
+      "type": "COLUMN",
+      "sources": [
+        646
+      ],
+      "vertices": 236,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5478123720283615
+    },
+    {
+      "indexColumn": 582,
+      "type": "COLUMN",
+      "sources": [
+        190
+      ],
+      "vertices": 1045,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3806032371360507
+    },
+    {
+      "indexColumn": 583,
+      "type": "COLUMN",
+      "sources": [
+        163
+      ],
+      "vertices": 324,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5770818546675996
+    },
+    {
+      "indexColumn": 584,
+      "type": "COLUMN",
+      "sources": [
+        210
+      ],
+      "vertices": 299,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.30324326371765276
+    },
+    {
+      "indexColumn": 585,
+      "type": "COLUMN",
+      "sources": [
+        552
+      ],
+      "vertices": 316,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.32311386192562774
+    },
+    {
+      "indexColumn": 586,
+      "type": "COLUMN",
+      "sources": [
+        750
+      ],
+      "vertices": 303,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.32899694932577705
+    },
+    {
+      "indexColumn": 587,
+      "type": "COLUMN",
+      "sources": [
+        86
+      ],
+      "vertices": 1055,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.404614808280264
+    },
+    {
+      "indexColumn": 588,
+      "type": "COLUMN",
+      "sources": [
+        730
+      ],
+      "vertices": 238,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5699818466872365
+    },
+    {
+      "indexColumn": 589,
+      "type": "COLUMN",
+      "sources": [
+        508
+      ],
+      "vertices": 237,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5946167592733517
+    },
+    {
+      "indexColumn": 590,
+      "type": "COLUMN",
+      "sources": [
+        123
+      ],
+      "vertices": 1049,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.39777319838938247
+    },
+    {
+      "indexColumn": 591,
+      "type": "COLUMN",
+      "sources": [
+        469
+      ],
+      "vertices": 268,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5681287770322935
+    },
+    {
+      "indexColumn": 592,
+      "type": "COLUMN",
+      "sources": [
+        598
+      ],
+      "vertices": 269,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5685582552929063
+    },
+    {
+      "indexColumn": 593,
+      "type": "COLUMN",
+      "sources": [
+        78
+      ],
+      "vertices": 1053,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.394824429431867
+    },
+    {
+      "indexColumn": 594,
+      "type": "COLUMN",
+      "sources": [
+        135
+      ],
+      "vertices": 325,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5702688898856841
+    },
+    {
+      "indexColumn": 595,
+      "type": "COLUMN",
+      "sources": [
+        541
+      ],
+      "vertices": 249,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.585841228940834
+    },
+    {
+      "indexColumn": 596,
+      "type": "COLUMN",
+      "sources": [
+        703
+      ],
+      "vertices": 236,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3245035519474348
+    },
+    {
+      "indexColumn": 597,
+      "type": "COLUMN",
+      "sources": [
+        540
+      ],
+      "vertices": 239,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.32464575328591105
+    },
+    {
+      "indexColumn": 598,
+      "type": "COLUMN",
+      "sources": [
+        333
+      ],
+      "vertices": 1053,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.412295870683951
+    },
+    {
+      "indexColumn": 599,
+      "type": "COLUMN",
+      "sources": [
+        636
+      ],
+      "vertices": 316,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.6103933566199852
+    },
+    {
+      "indexColumn": 600,
+      "type": "COLUMN",
+      "sources": [
+        440
+      ],
+      "vertices": 1049,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4264711517018135
+    },
+    {
+      "indexColumn": 601,
+      "type": "COLUMN",
+      "sources": [
+        39
+      ],
+      "vertices": 323,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5685842170134864
+    },
+    {
+      "indexColumn": 602,
+      "type": "COLUMN",
+      "sources": [
+        431
+      ],
+      "vertices": 1049,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3971621902244305
+    },
+    {
+      "indexColumn": 603,
+      "type": "COLUMN",
+      "sources": [
+        458
+      ],
+      "vertices": 234,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.560183925190508
+    },
+    {
+      "indexColumn": 604,
+      "type": "COLUMN",
+      "sources": [
+        413
+      ],
+      "vertices": 253,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5722404977535379
+    },
+    {
+      "indexColumn": 605,
+      "type": "COLUMN",
+      "sources": [
+        711
+      ],
+      "vertices": 239,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.34659285605919216
+    },
+    {
+      "indexColumn": 606,
+      "type": "COLUMN",
+      "sources": [
+        96
+      ],
+      "vertices": 1051,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.40853970350829055
+    },
+    {
+      "indexColumn": 607,
+      "type": "COLUMN",
+      "sources": [
+        489
+      ],
+      "vertices": 314,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5673832394958421
+    },
+    {
+      "indexColumn": 608,
+      "type": "COLUMN",
+      "sources": [
+        377
+      ],
+      "vertices": 1049,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3833848267972282
+    },
+    {
+      "indexColumn": 609,
+      "type": "COLUMN",
+      "sources": [
+        545
+      ],
+      "vertices": 325,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.580654239255497
+    },
+    {
+      "indexColumn": 610,
+      "type": "COLUMN",
+      "sources": [
+        323
+      ],
+      "vertices": 1049,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3878576688484793
+    },
+    {
+      "indexColumn": 611,
+      "type": "COLUMN",
+      "sources": [
+        253
+      ],
+      "vertices": 234,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5758104240608637
+    },
+    {
+      "indexColumn": 612,
+      "type": "COLUMN",
+      "sources": [
+        746
+      ],
+      "vertices": 239,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5769864257260132
+    },
+    {
+      "indexColumn": 613,
+      "type": "COLUMN",
+      "sources": [
+        555
+      ],
+      "vertices": 304,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3225024912686282
+    },
+    {
+      "indexColumn": 614,
+      "type": "COLUMN",
+      "sources": [
+        494
+      ],
+      "vertices": 278,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3222600190966587
+    },
+    {
+      "indexColumn": 615,
+      "type": "COLUMN",
+      "sources": [
+        12
+      ],
+      "vertices": 1049,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3982818133695291
+    },
+    {
+      "indexColumn": 616,
+      "type": "COLUMN",
+      "sources": [
+        417
+      ],
+      "vertices": 320,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5513709688127049
+    },
+    {
+      "indexColumn": 617,
+      "type": "COLUMN",
+      "sources": [
+        193
+      ],
+      "vertices": 312,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3328206432214757
+    },
+    {
+      "indexColumn": 618,
+      "type": "COLUMN",
+      "sources": [
+        443
+      ],
+      "vertices": 236,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3165639816414648
+    },
+    {
+      "indexColumn": 619,
+      "type": "COLUMN",
+      "sources": [
+        35
+      ],
+      "vertices": 1051,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.4027508369744378
+    },
+    {
+      "indexColumn": 620,
+      "type": "COLUMN",
+      "sources": [
+        247
+      ],
+      "vertices": 300,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5459663676474299
+    },
+    {
+      "indexColumn": 621,
+      "type": "COLUMN",
+      "sources": [
+        527
+      ],
+      "vertices": 238,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.31056166119111195
+    },
+    {
+      "indexColumn": 622,
+      "type": "COLUMN",
+      "sources": [
+        280
+      ],
+      "vertices": 1051,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.39158075649366986
+    },
+    {
+      "indexColumn": 623,
+      "type": "COLUMN",
+      "sources": [
+        93
+      ],
+      "vertices": 1049,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3783440879925614
+    },
+    {
+      "indexColumn": 624,
+      "type": "COLUMN",
+      "sources": [
+        663
+      ],
+      "vertices": 235,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5679390954151162
+    },
+    {
+      "indexColumn": 625,
+      "type": "COLUMN",
+      "sources": [
+        631
+      ],
+      "vertices": 319,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.33584371005293406
+    },
+    {
+      "indexColumn": 626,
+      "type": "COLUMN",
+      "sources": [
+        342
+      ],
+      "vertices": 286,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3119689206890709
+    },
+    {
+      "indexColumn": 627,
+      "type": "COLUMN",
+      "sources": [
+        737
+      ],
+      "vertices": 241,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.30415525426028434
+    },
+    {
+      "indexColumn": 628,
+      "type": "COLUMN",
+      "sources": [
+        391
+      ],
+      "vertices": 1055,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.38433642051909966
+    },
+    {
+      "indexColumn": 629,
+      "type": "COLUMN",
+      "sources": [
+        616
+      ],
+      "vertices": 248,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5656845909880145
+    },
+    {
+      "indexColumn": 630,
+      "type": "COLUMN",
+      "sources": [
+        311
+      ],
+      "vertices": 312,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5696259672309048
+    },
+    {
+      "indexColumn": 631,
+      "type": "COLUMN",
+      "sources": [
+        384
+      ],
+      "vertices": 1053,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3987796913495497
+    },
+    {
+      "indexColumn": 632,
+      "type": "COLUMN",
+      "sources": [
+        468
+      ],
+      "vertices": 267,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5516387170697226
+    },
+    {
+      "indexColumn": 633,
+      "type": "COLUMN",
+      "sources": [
+        565
+      ],
+      "vertices": 235,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3256988902779572
+    },
+    {
+      "indexColumn": 634,
+      "type": "COLUMN",
+      "sources": [
+        275
+      ],
+      "vertices": 1051,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.38646213174692046
+    },
+    {
+      "indexColumn": 635,
+      "type": "COLUMN",
+      "sources": [
+        490
+      ],
+      "vertices": 1049,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3971048552253155
+    },
+    {
+      "indexColumn": 636,
+      "type": "COLUMN",
+      "sources": [
+        710
+      ],
+      "vertices": 239,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5465395570666083
+    },
+    {
+      "indexColumn": 637,
+      "type": "COLUMN",
+      "sources": [
+        580
+      ],
+      "vertices": 308,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5808197737367388
+    },
+    {
+      "indexColumn": 638,
+      "type": "COLUMN",
+      "sources": [
+        462
+      ],
+      "vertices": 323,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.32709879102092976
+    },
+    {
+      "indexColumn": 639,
+      "type": "COLUMN",
+      "sources": [
+        304
+      ],
+      "vertices": 1051,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.39906695940506726
+    },
+    {
+      "indexColumn": 640,
+      "type": "COLUMN",
+      "sources": [
+        546
+      ],
+      "vertices": 236,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.556416293362555
+    },
+    {
+      "indexColumn": 641,
+      "type": "COLUMN",
+      "sources": [
+        233
+      ],
+      "vertices": 1049,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.41081631358334414
+    },
+    {
+      "indexColumn": 642,
+      "type": "COLUMN",
+      "sources": [
+        65
+      ],
+      "vertices": 307,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5741197131086728
+    },
+    {
+      "indexColumn": 643,
+      "type": "COLUMN",
+      "sources": [
+        499
+      ],
+      "vertices": 243,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.28829937434707137
+    },
+    {
+      "indexColumn": 644,
+      "type": "COLUMN",
+      "sources": [
+        23
+      ],
+      "vertices": 1047,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.40843137207983293
+    },
+    {
+      "indexColumn": 645,
+      "type": "COLUMN",
+      "sources": [
+        579
+      ],
+      "vertices": 241,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.542812872321214
+    },
+    {
+      "indexColumn": 646,
+      "type": "COLUMN",
+      "sources": [
+        732
+      ],
+      "vertices": 320,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3276351463861219
+    },
+    {
+      "indexColumn": 647,
+      "type": "COLUMN",
+      "sources": [
+        340
+      ],
+      "vertices": 1051,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.40911372212896624
+    },
+    {
+      "indexColumn": 648,
+      "type": "COLUMN",
+      "sources": [
+        448
+      ],
+      "vertices": 298,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.567954640641543
+    },
+    {
+      "indexColumn": 649,
+      "type": "COLUMN",
+      "sources": [
+        688
+      ],
+      "vertices": 237,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.305465411884732
+    },
+    {
+      "indexColumn": 650,
+      "type": "COLUMN",
+      "sources": [
+        617
+      ],
+      "vertices": 292,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.32236587391635924
+    },
+    {
+      "indexColumn": 651,
+      "type": "COLUMN",
+      "sources": [
+        277
+      ],
+      "vertices": 282,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3258193683073054
+    },
+    {
+      "indexColumn": 652,
+      "type": "COLUMN",
+      "sources": [
+        153
+      ],
+      "vertices": 1049,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3927215909505078
+    },
+    {
+      "indexColumn": 653,
+      "type": "COLUMN",
+      "sources": [
+        453
+      ],
+      "vertices": 241,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5512227398133381
+    },
+    {
+      "indexColumn": 654,
+      "type": "COLUMN",
+      "sources": [
+        49
+      ],
+      "vertices": 273,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5698132753779057
+    },
+    {
+      "indexColumn": 655,
+      "type": "COLUMN",
+      "sources": [
+        320
+      ],
+      "vertices": 290,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3262917640625852
+    },
+    {
+      "indexColumn": 656,
+      "type": "COLUMN",
+      "sources": [
+        19
+      ],
+      "vertices": 235,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3526262148105366
+    },
+    {
+      "indexColumn": 657,
+      "type": "COLUMN",
+      "sources": [
+        698
+      ],
+      "vertices": 247,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.34456324162602275
+    },
+    {
+      "indexColumn": 658,
+      "type": "COLUMN",
+      "sources": [
+        708
+      ],
+      "vertices": 320,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3538299491102425
+    },
+    {
+      "indexColumn": 659,
+      "type": "COLUMN",
+      "sources": [
+        615
+      ],
+      "vertices": 310,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.33550288972107484
+    },
+    {
+      "indexColumn": 660,
+      "type": "COLUMN",
+      "sources": [
+        559
+      ],
+      "vertices": 261,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3548941636187774
+    },
+    {
+      "indexColumn": 661,
+      "type": "COLUMN",
+      "sources": [
+        647
+      ],
+      "vertices": 235,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3241937361926328
+    },
+    {
+      "indexColumn": 662,
+      "type": "COLUMN",
+      "sources": [
+        287
+      ],
+      "vertices": 280,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.32634524308083884
+    },
+    {
+      "indexColumn": 663,
+      "type": "COLUMN",
+      "sources": [
+        216
+      ],
+      "vertices": 242,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3516935184475719
+    },
+    {
+      "indexColumn": 664,
+      "type": "COLUMN",
+      "sources": [
+        402
+      ],
+      "vertices": 307,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3619440700569995
+    },
+    {
+      "indexColumn": 665,
+      "type": "COLUMN",
+      "sources": [
+        608
+      ],
+      "vertices": 230,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.33414700640561457
+    },
+    {
+      "indexColumn": 666,
+      "type": "COLUMN",
+      "sources": [
+        670
+      ],
+      "vertices": 270,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.34390704861696925
+    },
+    {
+      "indexColumn": 667,
+      "type": "COLUMN",
+      "sources": [
+        629
+      ],
+      "vertices": 256,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3540721834909186
+    },
+    {
+      "indexColumn": 668,
+      "type": "COLUMN",
+      "sources": [
+        419
+      ],
+      "vertices": 242,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.32288140408361604
+    },
+    {
+      "indexColumn": 669,
+      "type": "COLUMN",
+      "sources": [
+        136
+      ],
+      "vertices": 306,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.34957038471002944
+    },
+    {
+      "indexColumn": 670,
+      "type": "COLUMN",
+      "sources": [
+        473
+      ],
+      "vertices": 235,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3298133317987999
+    },
+    {
+      "indexColumn": 671,
+      "type": "COLUMN",
+      "sources": [
+        264
+      ],
+      "vertices": 1069,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3839748488051672
+    },
+    {
+      "indexColumn": 672,
+      "type": "COLUMN",
+      "sources": [
+        306
+      ],
+      "vertices": 313,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3297920363286867
+    },
+    {
+      "indexColumn": 673,
+      "type": "COLUMN",
+      "sources": [
+        585
+      ],
+      "vertices": 340,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3304628269529179
+    },
+    {
+      "indexColumn": 674,
+      "type": "COLUMN",
+      "sources": [
+        415
+      ],
+      "vertices": 229,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3190656697870872
+    },
+    {
+      "indexColumn": 675,
+      "type": "COLUMN",
+      "sources": [
+        97
+      ],
+      "vertices": 224,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.32163399461885334
+    },
+    {
+      "indexColumn": 676,
+      "type": "COLUMN",
+      "sources": [
+        74
+      ],
+      "vertices": 1071,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.39220481270833785
+    },
+    {
+      "indexColumn": 677,
+      "type": "COLUMN",
+      "sources": [
+        696
+      ],
+      "vertices": 221,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5538242001238793
+    },
+    {
+      "indexColumn": 678,
+      "type": "COLUMN",
+      "sources": [
+        685
+      ],
+      "vertices": 218,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5661006047232809
+    },
+    {
+      "indexColumn": 679,
+      "type": "COLUMN",
+      "sources": [
+        284
+      ],
+      "vertices": 1071,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.382376991772164
+    },
+    {
+      "indexColumn": 680,
+      "type": "COLUMN",
+      "sources": [
+        465
+      ],
+      "vertices": 325,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3349019056311684
+    },
+    {
+      "indexColumn": 681,
+      "type": "COLUMN",
+      "sources": [
+        637
+      ],
+      "vertices": 358,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.34419545658159456
+    },
+    {
+      "indexColumn": 682,
+      "type": "COLUMN",
+      "sources": [
+        25
+      ],
+      "vertices": 1071,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.38653751435224726
+    },
+    {
+      "indexColumn": 683,
+      "type": "COLUMN",
+      "sources": [
+        520
+      ],
+      "vertices": 216,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5469503493188002
+    },
+    {
+      "indexColumn": 684,
+      "type": "COLUMN",
+      "sources": [
+        162
+      ],
+      "vertices": 211,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5650423400592176
+    },
+    {
+      "indexColumn": 685,
+      "type": "COLUMN",
+      "sources": [
+        56
+      ],
+      "vertices": 1071,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3639009064178309
+    },
+    {
+      "indexColumn": 686,
+      "type": "COLUMN",
+      "sources": [
+        203
+      ],
+      "vertices": 1073,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.36402007643655243
+    },
+    {
+      "indexColumn": 687,
+      "type": "COLUMN",
+      "sources": [
+        612
+      ],
+      "vertices": 207,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5467452927052084
+    },
+    {
+      "indexColumn": 688,
+      "type": "COLUMN",
+      "sources": [
+        221
+      ],
+      "vertices": 203,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3426947542493227
+    },
+    {
+      "indexColumn": 689,
+      "type": "COLUMN",
+      "sources": [
+        506
+      ],
+      "vertices": 339,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5416369394983428
+    },
+    {
+      "indexColumn": 690,
+      "type": "COLUMN",
+      "sources": [
+        192
+      ],
+      "vertices": 1071,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.37136105271311376
+    },
+    {
+      "indexColumn": 691,
+      "type": "COLUMN",
+      "sources": [
+        726
+      ],
+      "vertices": 193,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5380759330185978
+    },
+    {
+      "indexColumn": 692,
+      "type": "COLUMN",
+      "sources": [
+        3
+      ],
+      "vertices": 372,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3308653289630722
+    },
+    {
+      "indexColumn": 693,
+      "type": "COLUMN",
+      "sources": [
+        237
+      ],
+      "vertices": 1069,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3766179963505265
+    },
+    {
+      "indexColumn": 694,
+      "type": "COLUMN",
+      "sources": [
+        680
+      ],
+      "vertices": 197,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5342282868179024
+    },
+    {
+      "indexColumn": 695,
+      "type": "COLUMN",
+      "sources": [
+        68
+      ],
+      "vertices": 1069,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.35644959169231605
+    },
+    {
+      "indexColumn": 696,
+      "type": "COLUMN",
+      "sources": [
+        392
+      ],
+      "vertices": 382,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3341277376952407
+    },
+    {
+      "indexColumn": 697,
+      "type": "COLUMN",
+      "sources": [
+        79
+      ],
+      "vertices": 350,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.33876681670712927
+    },
+    {
+      "indexColumn": 698,
+      "type": "COLUMN",
+      "sources": [
+        73
+      ],
+      "vertices": 1069,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.35193851903966206
+    },
+    {
+      "indexColumn": 699,
+      "type": "COLUMN",
+      "sources": [
+        182
+      ],
+      "vertices": 186,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.527136354915477
+    },
+    {
+      "indexColumn": 700,
+      "type": "COLUMN",
+      "sources": [
+        266
+      ],
+      "vertices": 183,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.33041625846476885
+    },
+    {
+      "indexColumn": 701,
+      "type": "COLUMN",
+      "sources": [
+        272
+      ],
+      "vertices": 1069,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5288571100520686
+    },
+    {
+      "indexColumn": 702,
+      "type": "COLUMN",
+      "sources": [
+        76
+      ],
+      "vertices": 1067,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.34792732769772594
+    },
+    {
+      "indexColumn": 703,
+      "type": "COLUMN",
+      "sources": [
+        260
+      ],
+      "vertices": 1065,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3549309397098742
+    },
+    {
+      "indexColumn": 704,
+      "type": "COLUMN",
+      "sources": [
+        740
+      ],
+      "vertices": 172,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.528513246045047
+    },
+    {
+      "indexColumn": 705,
+      "type": "COLUMN",
+      "sources": [
+        361
+      ],
+      "vertices": 173,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5336807925923395
+    },
+    {
+      "indexColumn": 706,
+      "type": "COLUMN",
+      "sources": [
+        471
+      ],
+      "vertices": 406,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3415620326789329
+    },
+    {
+      "indexColumn": 707,
+      "type": "COLUMN",
+      "sources": [
+        511
+      ],
+      "vertices": 371,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.34479968718038934
+    },
+    {
+      "indexColumn": 708,
+      "type": "COLUMN",
+      "sources": [
+        124
+      ],
+      "vertices": 1069,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.38632455984693453
+    },
+    {
+      "indexColumn": 709,
+      "type": "COLUMN",
+      "sources": [
+        652
+      ],
+      "vertices": 326,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5716927188128444
+    },
+    {
+      "indexColumn": 710,
+      "type": "COLUMN",
+      "sources": [
+        719
+      ],
+      "vertices": 344,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5751566450151147
+    },
+    {
+      "indexColumn": 711,
+      "type": "COLUMN",
+      "sources": [
+        249
+      ],
+      "vertices": 1067,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.37290265192948724
+    },
+    {
+      "indexColumn": 712,
+      "type": "COLUMN",
+      "sources": [
+        501
+      ],
+      "vertices": 153,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5344157255113858
+    },
+    {
+      "indexColumn": 713,
+      "type": "COLUMN",
+      "sources": [
+        238
+      ],
+      "vertices": 1063,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.345707716624832
+    },
+    {
+      "indexColumn": 714,
+      "type": "COLUMN",
+      "sources": [
+        731
+      ],
+      "vertices": 155,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5379166650424667
+    },
+    {
+      "indexColumn": 715,
+      "type": "COLUMN",
+      "sources": [
+        502
+      ],
+      "vertices": 1063,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3432550762649518
+    },
+    {
+      "indexColumn": 716,
+      "type": "COLUMN",
+      "sources": [
+        587
+      ],
+      "vertices": 1061,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.34195198488396616
+    },
+    {
+      "indexColumn": 717,
+      "type": "COLUMN",
+      "sources": [
+        532
+      ],
+      "vertices": 1059,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3340272046488645
+    },
+    {
+      "indexColumn": 718,
+      "type": "COLUMN",
+      "sources": [
+        197
+      ],
+      "vertices": 1059,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3435319119528742
+    },
+    {
+      "indexColumn": 719,
+      "type": "COLUMN",
+      "sources": [
+        362
+      ],
+      "vertices": 437,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3349667866476052
+    },
+    {
+      "indexColumn": 720,
+      "type": "COLUMN",
+      "sources": [
+        437
+      ],
+      "vertices": 406,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3369013122190875
+    },
+    {
+      "indexColumn": 721,
+      "type": "COLUMN",
+      "sources": [
+        278
+      ],
+      "vertices": 1059,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.36213755812208615
+    },
+    {
+      "indexColumn": 722,
+      "type": "COLUMN",
+      "sources": [
+        309
+      ],
+      "vertices": 1061,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3533467985671702
+    },
+    {
+      "indexColumn": 723,
+      "type": "COLUMN",
+      "sources": [
+        597
+      ],
+      "vertices": 122,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3226834976478514
+    },
+    {
+      "indexColumn": 724,
+      "type": "COLUMN",
+      "sources": [
+        529
+      ],
+      "vertices": 1059,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.347525621813222
+    },
+    {
+      "indexColumn": 725,
+      "type": "COLUMN",
+      "sources": [
+        745
+      ],
+      "vertices": 117,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3413938185703514
+    },
+    {
+      "indexColumn": 726,
+      "type": "COLUMN",
+      "sources": [
+        171
+      ],
+      "vertices": 1055,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3479460069354654
+    },
+    {
+      "indexColumn": 727,
+      "type": "COLUMN",
+      "sources": [
+        397
+      ],
+      "vertices": 1053,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.33664651502392556
+    },
+    {
+      "indexColumn": 728,
+      "type": "COLUMN",
+      "sources": [
+        439
+      ],
+      "vertices": 1051,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.33381834047780556
+    },
+    {
+      "indexColumn": 729,
+      "type": "COLUMN",
+      "sources": [
+        14
+      ],
+      "vertices": 1049,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3387248043892486
+    },
+    {
+      "indexColumn": 730,
+      "type": "COLUMN",
+      "sources": [
+        510
+      ],
+      "vertices": 1047,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.33118114005191057
+    },
+    {
+      "indexColumn": 731,
+      "type": "COLUMN",
+      "sources": [
+        159
+      ],
+      "vertices": 1045,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3339505788231087
+    },
+    {
+      "indexColumn": 732,
+      "type": "COLUMN",
+      "sources": [
+        160
+      ],
+      "vertices": 1043,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.33756174129991756
+    },
+    {
+      "indexColumn": 733,
+      "type": "COLUMN",
+      "sources": [
+        32
+      ],
+      "vertices": 1041,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.33122379135362223
+    },
+    {
+      "indexColumn": 734,
+      "type": "COLUMN",
+      "sources": [
+        244
+      ],
+      "vertices": 1039,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3342087016805145
+    },
+    {
+      "indexColumn": 735,
+      "type": "COLUMN",
+      "sources": [
+        1
+      ],
+      "vertices": 1037,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3452869151975571
+    },
+    {
+      "indexColumn": 736,
+      "type": "COLUMN",
+      "sources": [
+        332
+      ],
+      "vertices": 1035,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.336100927199656
+    },
+    {
+      "indexColumn": 737,
+      "type": "COLUMN",
+      "sources": [
+        248
+      ],
+      "vertices": 1033,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.34082392932346844
+    },
+    {
+      "indexColumn": 738,
+      "type": "COLUMN",
+      "sources": [
+        188
+      ],
+      "vertices": 1031,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.33086030074769757
+    },
+    {
+      "indexColumn": 739,
+      "type": "COLUMN",
+      "sources": [
+        183
+      ],
+      "vertices": 1033,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3317002930644225
+    },
+    {
+      "indexColumn": 740,
+      "type": "COLUMN",
+      "sources": [
+        161
+      ],
+      "vertices": 1027,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.32913120859042466
+    },
+    {
+      "indexColumn": 741,
+      "type": "COLUMN",
+      "sources": [
+        125
+      ],
+      "vertices": 1029,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.318439343430941
+    },
+    {
+      "indexColumn": 742,
+      "type": "COLUMN",
+      "sources": [
+        349
+      ],
+      "vertices": 1027,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.331189387471468
+    },
+    {
+      "indexColumn": 743,
+      "type": "COLUMN",
+      "sources": [
+        387
+      ],
+      "vertices": 337,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.2890018697685923
+    },
+    {
+      "indexColumn": 744,
+      "type": "COLUMN",
+      "sources": [
+        228
+      ],
+      "vertices": 523,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.31865908241049734
+    },
+    {
+      "indexColumn": 745,
+      "type": "COLUMN",
+      "sources": [
+        542
+      ],
+      "vertices": 338,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.33483421031426375
+    },
+    {
+      "indexColumn": 746,
+      "type": "COLUMN",
+      "sources": [
+        228
+      ],
+      "vertices": 533,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.3705624540145574
+    },
+    {
+      "indexColumn": 747,
+      "type": "COLUMN",
+      "sources": [
+        507
+      ],
+      "vertices": 209,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5314429519433703
+    },
+    {
+      "indexColumn": 748,
+      "type": "COLUMN",
+      "sources": [
+        601
+      ],
+      "vertices": 203,
+      "scaleKind": "height-field-uncut",
+      "dInf": 0.5338753374080132
+    }
+  ]
+}

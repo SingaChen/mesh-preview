@@ -302,6 +302,16 @@
       "page0": "dense-thin-unit1-no-densify/page0.json",
       "dat": "dense-thin-unit1-no-densify/dat/dense-thin-unit1-no-densify.dat",
       "source": "full-generate"
+    },
+    {
+      "id": "dense-thin-mesh8x-unit025-no-densify",
+      "label": "Dense Thin 网格八倍 0.25 不加密",
+      "unitW": 0.25,
+      "unitH": 0.25,
+      "dir": "dense-thin-mesh8x-unit025-no-densify",
+      "page0": "dense-thin-mesh8x-unit025-no-densify/page0.json",
+      "dat": "dense-thin-mesh8x-unit025-no-densify/dat/dense-thin-mesh8x-unit025-no-densify.dat",
+      "source": "full-generate"
     }
   ]
 }

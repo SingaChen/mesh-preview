@@ -253,6 +253,7 @@ import {
   isTransferDir,
   knitBedsByFace,
   parseExcelReadableMap,
+  parseJsonReadableMap,
   EXCEL_LEGEND_FILLS,
 } from "./excel-map.js";
 import { bindDualRange } from "./dual-range.js";
@@ -4205,6 +4206,7 @@ const SHARED_PIECE_COLORS = {
 const SHARED_STAGE_META = ["stage7/exp-readable-map-meta.json", "stage6/exp-readable-map-meta.json", "exp-readable-map-meta.json"];
 const SHARED_STAGE_KNIT = ["stage7/exp-knitcode-v3.json", "stage6/exp-knitcode-v3.json", "exp-knitcode-v3.json"];
 const SHARED_STAGE_XLS = ["stage7/exp-readable-map.xls", "stage6/exp-readable-map.xls", "exp-readable-map.xls"];
+const SHARED_STAGE_READABLE_JSON = ["stage7/exp-readable-map.json", "stage6/exp-readable-map.json", "exp-readable-map.json"];
 
 function sharedNormKey(key) {
   return String(key).replace(/\\/g, "/");
@@ -4360,6 +4362,9 @@ async function buildSharedStepBundle(model) {
       isoUrl: await sharedUrl(id, `run/pieces/${pieceId}/isolines.obj`),
     }))),
   ]);
+  // Runs whose stage 6 no longer writes xls ship exp-readable-map.json instead.
+  // Only looked up when no xls exists, so models with xls load exactly as before.
+  const readableJson = excelUrl ? null : await sharedJsonFirst(id, SHARED_STAGE_READABLE_JSON, false);
   const marks = page0Marks(page0);
   if (marks.drawGeneratrix !== false || marks.lines.some((line) => line.id === "generatrix")) {
     throw new Error("第 0 页不画母线");
@@ -4444,7 +4449,7 @@ async function buildSharedStepBundle(model) {
     : indexPathSequence(preliminary.path, preliminary.mesh.faceCount);
   if (!earlyPartial) assertPathFollowsCircles(prelimPath.stitches, preliminary.offsets);
   const hasPage5 = Boolean(pairedText && rings);
-  const hasReadable = Boolean(readableMeta && excelUrl);
+  const hasReadable = Boolean(readableMeta && (excelUrl || readableJson));
   const hasFinal = hasPage5;
   let orderedFinal = null;
   let finalIndex = { stitches: [] };
@@ -4460,9 +4465,13 @@ async function buildSharedStepBundle(model) {
   }
   if (hasPage5 && hasReadable) {
     const paired = parseStitchObj(pairedText);
-    const excelRes = await fetch(excelUrl);
-    if (!excelRes.ok) throw new Error("步骤分页床图 xls 读不到");
-    excelMap = parseExcelReadableMap(await excelRes.arrayBuffer());
+    if (excelUrl) {
+      const excelRes = await fetch(excelUrl);
+      if (!excelRes.ok) throw new Error("步骤分页床图 xls 读不到");
+      excelMap = parseExcelReadableMap(await excelRes.arrayBuffer());
+    } else {
+      excelMap = parseJsonReadableMap(readableJson);
+    }
     if (excelMap.source !== "excel" || excelMap.rows.length !== readableMeta.sheetRows) {
       throw new Error("步骤分页床图不是 Excel 图例那一张");
     }
